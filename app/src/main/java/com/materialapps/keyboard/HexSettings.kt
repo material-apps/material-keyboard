@@ -153,6 +153,8 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     val touchStored = remember(revision) { AdaptiveTouchStore.stored(context) }
     var resettingTouch by remember { mutableStateOf(false) }
     val passwordManager = remember(revision) { typing.passwordManagerSuggestions }
+    val hexKeyLeft = remember(revision) { typing.hexKeyLeft }
+    val volumeInMenu = remember(revision) { typing.volumeInMenu }
     val keyColors = remember(revision) { typing.keyColors }
     val keyColor = remember(revision) { typing.keyColor }
     val hardwareKeyboard = remember(revision) { typing.hardwareKeyboard }

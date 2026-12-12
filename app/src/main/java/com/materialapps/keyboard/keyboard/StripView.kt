@@ -91,6 +91,9 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
     private val holdHint = context.getString(R.string.keyboard_hint_hold)
     var hint = holdHint
         private set
+    private val hexKey = FrameLayout(context)
+    private val hexFace = View(context)
+    private val mark = ImageView(context)
     /** The Hex menu replaces the keys. */
     var choosing = false
 

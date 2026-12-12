@@ -157,6 +157,7 @@ class HexKeyboard : InputMethodService() {
     // a clock change purge too, listened for only while a text waits to expire. No alarm, no permission, nothing that
     // keeps Hex running; if Android has stopped Hex, the next start purges.
     private val expiry = Handler(Looper.getMainLooper())
+    private val main = Handler(Looper.getMainLooper())
     private val expire = Runnable { expireClips() }
     private val wakeOrClock = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = expireClips()
