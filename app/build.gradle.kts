@@ -74,10 +74,6 @@ android {
     buildFeatures { compose = true; buildConfig = true }
     // TypingModel.asset maps each typing file through openFd, which fails on a compressed asset (TypingAssetsTest).
     androidResources { noCompress += listOf("bin", "hextm", "valid", "capitals", "spellings") }
-    // The same plain-text Android policy ships in Settings and in the Play listing drafts.
-    sourceSets["main"].assets.srcDir(rootProject.file("play/policy"))
-    // The words file's shared cases, read by path rather than copied.
-    sourceSets["test"].resources.srcDir("../../tests/fixtures/hex-words")
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
