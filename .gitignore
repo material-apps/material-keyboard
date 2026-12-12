@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+build/
+gradle-app.setting
+!gradle-wrapper.jar
+
+# IDE / local
+*.iml
+.idea/
+.vscode/
+.kotlin/
+local.properties
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Build output
+*.apk
+*.aab
+*.apk.idsig
+mapping.txt
+
+# Signing / secrets — never commit
+*.jks
+*.keystore
+*.p12
+keystore.properties
+.env
+.env.*

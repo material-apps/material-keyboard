@@ -1,0 +1,126 @@
+import java.security.MessageDigest
+
+plugins {
+    id("com.android.application")
+    kotlin("android")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+// Release signing is configured entirely from the environment in CI.
+// Never commit a keystore or credentials to this repository.
+val releaseKeystoreFile = System.getenv("ANDROID_KEYSTORE_FILE")
+val releaseKeystorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+val releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
+val releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+
+val missingReleaseSigning = buildList {
+    val keystore = releaseKeystoreFile
+    if (keystore == null || keystore.isBlank() ||
+        !file(keystore).isFile || file(keystore).length() == 0L
+    ) {
+        add("ANDROID_KEYSTORE_FILE")
+    }
+    if (releaseKeystorePassword.isNullOrBlank()) add("ANDROID_KEYSTORE_PASSWORD")
+    if (releaseKeyAlias.isNullOrBlank()) add("ANDROID_KEY_ALIAS")
+    if (releaseKeyPassword.isNullOrBlank()) add("ANDROID_KEY_PASSWORD")
+}
+
+// Never let a release build run without complete signing configuration.
+gradle.taskGraph.whenReady {
+    if (missingReleaseSigning.isNotEmpty() &&
+        gradle.taskGraph.allTasks.any { it.name.contains("Release") }
+    ) {
+        throw GradleException(
+            "Release builds require signing, but these environment variables are missing: " +
+                missingReleaseSigning.joinToString() +
+                ". Set the ANDROID_KEYSTORE_* variables. Unsigned release builds are not allowed."
+        )
+    }
+}
+
+android {
+    namespace = "com.materialapps.keyboard"
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = "com.materialapps.keyboard"
+        minSdk = 31
+        targetSdk = 36
+        versionCode = 10000
+        versionName = "0.1.0"
+        buildConfigField("String", "FEEDBACK_KEY", "\"\"")
+        // Labs › Diagnostics: debug builds only (below), never the Play release.
+        buildConfigField("boolean", "DIAGNOSTICS", "false")
+    }
+    signingConfigs {
+        create("release") {
+            releaseKeystoreFile?.let { storeFile = file(it) }
+            storePassword = releaseKeystorePassword
+            keyAlias = releaseKeyAlias
+            keyPassword = releaseKeyPassword
+        }
+    }
+    buildTypes {
+        debug { buildConfigField("boolean", "DIAGNOSTICS", "true") }
+        release {
+            isDebuggable = false
+            isMinifyEnabled = true
+            isShrinkResources = true
+            signingConfig = signingConfigs.getByName("release")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+    }
+    packaging.resources.excludes += "DebugProbesKt.bin"
+    buildFeatures { compose = true; buildConfig = true }
+    // TypingModel.asset maps each typing file through openFd, which fails on a compressed asset (TypingAssetsTest).
+    androidResources { noCompress += listOf("bin", "hextm", "valid", "capitals", "spellings") }
+    // The same plain-text Android policy ships in Settings and in the Play listing drafts.
+    sourceSets["main"].assets.srcDir(rootProject.file("play/policy"))
+    // The words file's shared cases, read by path rather than copied.
+    sourceSets["test"].resources.srcDir("../../tests/fixtures/hex-words")
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+kotlin.compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
+
+// Unmodified InterVariable.ttf from rsms/inter v4.1, stored locally for offline builds.
+val verifyInter by tasks.registering {
+    val font = file("src/main/res/font/inter_variable.ttf")
+    inputs.file(font)
+    doLast {
+        check(MessageDigest.getInstance("SHA-256").digest(font.readBytes()).joinToString("") { "%02x".format(it) }
+            == "4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf") { "Inter v4.1 checksum mismatch" }
+    }
+}
+// Pin the licensed HXTM files. An older prototype word-pair list cannot slip into an APK.
+val verifyTypingModels by tasks.registering {
+    val dir = file("src/main/assets/typing")
+    val names = listOf("en.hextm", "es.hextm", "de.hextm", "nb.hextm", "fr.hextm", "it.hextm", "pt.hextm", "en.valid",
+        "es.valid", "de.valid", "nb.valid", "fr.valid", "it.valid", "pt.valid",
+        "en.capitals", "es.capitals", "de.capitals", "fr.capitals", "it.capitals", "pt.capitals", "en.spellings")
+    val manifest = dir.resolve("SHA256SUMS")
+    inputs.files(names.map(dir::resolve) + manifest)
+    doLast {
+        val entries = manifest.readLines().map { it.trim().split(Regex("\\s+")) }.associate { it.last() to it.first() }
+        check(entries.keys == names.toSet())
+        for (name in names) {
+            val actual = MessageDigest.getInstance("SHA-256").digest(dir.resolve(name).readBytes()).joinToString("") { "%02x".format(it) }
+            check(entries[name] == actual) { "Unverified typing model: $name" }
+        }
+    }
+}
+tasks.named("preBuild").configure { dependsOn(verifyInter, verifyTypingModels) }
+
+dependencies {
+    implementation("androidx.activity:activity-compose:1.10.1")
+    // The style bundle Android's password managers require to render inline suggestions in the strip.
+    implementation("androidx.autofill:autofill:1.1.0")
+    implementation(platform("androidx.compose:compose-bom:2025.05.01"))
+    implementation("androidx.compose.material3:material3")
+    // The keyboard's emoji panel (Apache 2.0): categories, recents and skin tones, all kept on the device.
+    implementation("androidx.emoji2:emoji2-emojipicker:1.7.0")
+    testImplementation("junit:junit:4.13.2")
+}

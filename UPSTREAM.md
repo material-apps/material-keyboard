@@ -1,0 +1,36 @@
+# Upstream
+
+This repository is an Android typing-only port derived from the upstream
+Hex project:
+
+- Upstream repository: https://github.com/anomalyco/hex
+- Upstream branch: `dev`
+- Pinned commit: `3c6589b3d9acc3aa86aa38c4d270c67f60186f84`
+- Pinned commit date: 2026-12-12
+
+Android typing-only port; voice excision in progress (stage 1). The
+imported tree is the upstream `android/` subtree, renamed and
+repackaged as `com.materialapps.keyboard` (formerly packaged
+upstream). Standalone voice, native, feedback and preview code has
+been removed mechanically; retained Kotlin files may still reference
+deleted speech classes — that surgery is a later stage.
+
+Excluded from the import (not vendored):
+
+- `android/benchmark/`
+- `android/play/`
+- `android/scripts/`
+
+Only `app/src/main` and `app/src/test` are kept from the upstream
+source sets.
+
+## License
+
+Upstream Hex is MIT licensed:
+
+Copyright (c) 2026 Christopher Langton
+
+The full upstream MIT license text is included in
+`THIRD_PARTY_NOTICES.md` and copied to `licenses/hex-MIT.txt`.
+This port as a whole is distributed under GPLv3 (see `LICENSE`),
+with the retained third-party notices under `app/src/main/assets/licenses/`.
