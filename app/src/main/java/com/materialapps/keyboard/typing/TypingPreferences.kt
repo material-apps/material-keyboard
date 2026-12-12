@@ -12,7 +12,7 @@ import com.materialapps.keyboard.keyboard.KeyVibration
 import com.materialapps.keyboard.keyboard.KeyboardHeight
 import com.materialapps.keyboard.keyboard.KeyColor
 import com.materialapps.keyboard.keyboard.HoldSpace
-import com.materialapps.keyboard.speech.Spoken
+import com.materialapps.keyboard.typing.Spoken
 
 internal class TypingPreferences(private val prefs: SharedPreferences) {
     constructor(context: Context) : this(context.getSharedPreferences("typing", Context.MODE_PRIVATE))
@@ -84,7 +84,7 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         get() = prefs.getBoolean(TOOLS_BETWEEN_WORDS, false)
         set(value) { prefs.edit().putBoolean(TOOLS_BETWEEN_WORDS, value).apply() }
     /** Labs › Keyboard › Smart quotes: typographic ’ ‘ “ ” for the quote keys, suggestions and
-     * dictation, off by default. */
+     * inserted text, off by default. */
     var smartQuotes: Boolean
         get() = prefs.getBoolean(SMART_QUOTES, false)
         set(value) { prefs.edit().putBoolean(SMART_QUOTES, value).apply() }
@@ -149,7 +149,7 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         get() = prefs.getBoolean(CLOSING_QUOTE_TAKES_SPACE, false)
         set(value) { prefs.edit().putBoolean(CLOSING_QUOTE_TAKES_SPACE, value).apply() }
     /** Labs › Keyboard › SwiftKey layout: Microsoft SwiftKey's held letter symbols, bottom row (emoji before the
-     * comma), one-row held period with flicks, a held comma that dictates, and its 123 and {&= pages (#3021). Off by
+     * comma), one-row held period with flicks, and its 123 and {&= pages (#3021). Off by
      * default. */
     var swiftKeyLayout: Boolean
         get() = prefs.getBoolean(SWIFTKEY_LAYOUT, false)
@@ -227,11 +227,6 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var volumeInMenu: Boolean
         get() = prefs.getBoolean(VOLUME_IN_MENU, false)
         set(value) { prefs.edit().putBoolean(VOLUME_IN_MENU, value).apply() }
-    /** Labs › Keyboard › Recent languages first: the Hex menu's Language page lists the languages last picked there
-     * first, after Automatic (#3603). Off by default. */
-    var recentLanguagesFirst: Boolean
-        get() = prefs.getBoolean(RECENT_LANGUAGES_FIRST, false)
-        set(value) { prefs.edit().putBoolean(RECENT_LANGUAGES_FIRST, value).apply() }
     /** Labs › Keyboard › Key click volume: the key click at [keyClickPercent] instead of the phone's own level (#3005).
      * Off by default. */
     var keyClickVolume: Boolean
@@ -255,21 +250,6 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         set(value) { prefs.edit().putInt(KEY_VIBRATION_PERCENT, KeyVibration.clamp(value)).apply() }
     /** The percent typing taps play at, or null for the usual tap (the lab off). */
     val vibrationPercent: Int? get() = if (keyVibration) keyVibrationPercent else null
-    /** Labs › Keyboard › Voice-only mode: a "voice" subtype other keyboards switch to for dictation
-     * alone, off by default. */
-    var voiceOnly: Boolean
-        get() = prefs.getBoolean(VOICE_ONLY, false)
-        set(value) { prefs.edit().putBoolean(VOICE_ONLY, value).apply() }
-    /** Labs › Keyboard › Voice bar from the Hex menu: the Hex menu's Voice only collapses the keys into a dictation
-     * bar in the same field, and its Show keyboard brings them back (#2869). Off by default. */
-    var voiceBarFromMenu: Boolean
-        get() = prefs.getBoolean(VOICE_BAR_FROM_MENU, false)
-        set(value) { prefs.edit().putBoolean(VOICE_BAR_FROM_MENU, value).apply() }
-    /** Labs › Keyboard › Open as the voice bar: with Voice bar from the Hex menu on, each showing of the keyboard starts
-     * as the dictation bar, and Show keyboard brings the keys back until it closes (#3578). Off by default. */
-    var voiceBarFirst: Boolean
-        get() = prefs.getBoolean(VOICE_BAR_FIRST, false)
-        set(value) { prefs.edit().putBoolean(VOICE_BAR_FIRST, value).apply() }
     /** Settings › Keyboard › Height: Normal until another step is chosen. */
     var height: KeyboardHeight
         get() = KeyboardHeight.of(prefs.getString(HEIGHT, null))
@@ -353,15 +333,11 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         const val PASSWORD_MANAGER_SUGGESTIONS = "passwordManagerSuggestions"
         const val CLIPBOARD_HISTORY = "clipboardHistory"
         const val OFFER_COPIED = "offerCopied"
-        const val VOICE_ONLY = "voiceOnly"
-        const val VOICE_BAR_FROM_MENU = "voiceBarFromMenu"
-        const val VOICE_BAR_FIRST = "voiceBarFirst"
         const val HEIGHT = "keyboardHeight"
         const val HOLD_DELAY = "holdDelay"
         const val HEX_KEY_LEFT = "hexKeyLeft"
         const val HOLD_SPACE = "holdSpace"
         const val VOLUME_IN_MENU = "volumeInMenu"
-        const val RECENT_LANGUAGES_FIRST = "recentLanguagesFirst"
         const val KEY_CLICK_VOLUME = "keyClickVolume"
         const val KEY_CLICK_PERCENT = "keyClickPercent"
         const val KEY_VIBRATION = "keyVibration"

@@ -4,7 +4,7 @@ import java.io.File
 import com.materialapps.keyboard.keyboard.EmojiQuery
 import com.materialapps.keyboard.keyboard.emojiStarters
 import com.materialapps.keyboard.keyboard.searchBoost
-import com.materialapps.keyboard.speech.Spoken
+import com.materialapps.keyboard.typing.Spoken
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame

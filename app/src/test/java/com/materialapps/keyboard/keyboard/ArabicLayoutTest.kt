@@ -1,9 +1,8 @@
 package com.materialapps.keyboard.keyboard
 
 import java.io.File
-import com.materialapps.keyboard.speech.DictationLanguage
-import com.materialapps.keyboard.speech.Spoken
-import com.materialapps.keyboard.speech.typingLayout
+import com.materialapps.keyboard.typing.Spoken
+import com.materialapps.keyboard.typing.typingLayout
 import com.materialapps.keyboard.typing.KeyGrid
 import com.materialapps.keyboard.typing.KeyPoint
 import com.materialapps.keyboard.typing.PersonalWords
@@ -33,7 +32,7 @@ class ArabicLayoutTest {
         assertEquals(Spoken.Arabic, Spoken.matching("ar"))
         // No typing model: the keys are only the keys, as Русский's are, so no English word reaches the strip.
         assertFalse(Spoken.Arabic.hasModel)
-        assertNull(typingLayout(Spoken.Arabic, DictationLanguage.English))
+        assertNull(typingLayout(Spoken.Arabic))
     }
 
     @Test fun appleArabicRowsWithShiftAndDeleteAsRussiansAre() {

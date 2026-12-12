@@ -4,7 +4,7 @@ import android.content.SharedPreferences
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import java.io.File
-import com.materialapps.keyboard.speech.Spoken
+import com.materialapps.keyboard.typing.Spoken
 import com.materialapps.keyboard.typing.AdaptiveTouch
 import com.materialapps.keyboard.typing.KeyGrid
 import com.materialapps.keyboard.typing.KeyPoint
@@ -141,7 +141,6 @@ class KeyboardAuditFixesTest {
         var lastShown: List<Suggestion?> = emptyList()
         override fun showPage(page: KeyboardPage) { lastPage = page }
         override fun shown(slots: List<Suggestion?>) { lastShown = slots }
-        override fun undoDictation(shown: Boolean) {}
     }
 
     private companion object {
@@ -456,7 +455,7 @@ class KeyboardAuditFixesTest {
         assertTrue("Enter teaches AdaptiveTouch for the preceding stood word", adaptive.taps > 0)
     }
 
-    @Test fun swipeStrokeNormalizesVerticalTravelByPitchYAndDictationFieldKeepsSameEditorRestart() {
+    @Test fun swipeStrokeNormalizesVerticalTravelByPitchY() {
         val stroke = SwipeStroke(0)
         stroke.add(100.0, 100.0, 0.0)
         // Move 45 px vertically on a 40x60 pitch grid: 45 px > pitchX (40), but only 0.75 * pitchY (< 1.0 pitch!).
@@ -464,14 +463,5 @@ class KeyboardAuditFixesTest {
         assertEquals(0.75, stroke.travelledPitches(40.0, 60.0), 1e-6)
         assertTrue(stroke.withinPitches(1.0, 40.0, 60.0))
 
-        // DictationField: in-place restart on the same editor keeps current; normal start increments current.
-        val field = DictationField()
-        field.started("app.chat")
-        val id = field.current
-        field.started("app.chat", sameField = true)
-        assertEquals(id, field.current)
-        assertTrue(field.takes(id, connected = true, secure = false))
-        field.started("app.chat", sameField = false)
-        assertFalse(field.takes(id, connected = true, secure = false))
     }
 }

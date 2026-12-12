@@ -1,6 +1,6 @@
 package com.materialapps.keyboard.typing
 
-import com.materialapps.keyboard.speech.Spoken
+import com.materialapps.keyboard.typing.Spoken
 
 /** English words that name an emoji (Labs › Keyboard › Emoji suggestions), folded the way the
  * iPhone keyboard folds them. Built from the generated asset, so a lookup is one whole-word,

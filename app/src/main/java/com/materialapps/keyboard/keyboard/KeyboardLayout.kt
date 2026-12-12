@@ -2,7 +2,7 @@ package com.materialapps.keyboard.keyboard
 
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
-import com.materialapps.keyboard.speech.Spoken
+import com.materialapps.keyboard.typing.Spoken
 
 /** The enter key: the editor's own label, else one of the standard actions, else plain return. */
 internal data class EnterKey(val label: String?, val action: Int) {

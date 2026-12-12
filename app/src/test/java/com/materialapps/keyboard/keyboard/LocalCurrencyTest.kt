@@ -1,7 +1,7 @@
 package com.materialapps.keyboard.keyboard
 
 import java.util.Locale
-import com.materialapps.keyboard.speech.Spoken
+import com.materialapps.keyboard.typing.Spoken
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

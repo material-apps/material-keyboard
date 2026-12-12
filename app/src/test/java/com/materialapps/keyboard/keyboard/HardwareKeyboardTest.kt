@@ -9,7 +9,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Labs › Keyboard › Hardware keyboard: when Hex shows its strip instead of letting Android hide the input view while
- * a Bluetooth or USB keyboard is attached, and which of its keys are Hex's own (Ctrl+Space dictates, letters and spaces
+ * a Bluetooth or USB keyboard is attached, and which of its keys are Hex's own (letters and spaces
  * are typed through the model, every other key stays the app's). */
 class HardwareKeyboardTest {
     @Test fun aPhysicalKeyboardIsAnythingButTheSoftKeyboardsOwn() {
@@ -32,17 +32,11 @@ class HardwareKeyboardTest {
         assertFalse(HardwareKeyboard.strip(true, attached, Configuration.HARDKEYBOARDHIDDEN_NO, true))
     }
 
-    @Test fun ctrlSpaceDictatesAndNoOtherChord() {
-        assertTrue(HardwareKeyboard.dictates(KeyEvent.KEYCODE_SPACE, KeyEvent.META_CTRL_ON))
-        assertTrue(HardwareKeyboard.dictates(KeyEvent.KEYCODE_SPACE, KeyEvent.META_CTRL_LEFT_ON))
-        assertTrue(HardwareKeyboard.dictates(KeyEvent.KEYCODE_SPACE, KeyEvent.META_CTRL_RIGHT_ON))
-        // Shift with it still dictates: Ctrl+Shift+Space is the same chord to a keyboard.
-        assertTrue(HardwareKeyboard.dictates(KeyEvent.KEYCODE_SPACE, KeyEvent.META_CTRL_ON or KeyEvent.META_SHIFT_ON))
-        assertFalse(HardwareKeyboard.dictates(KeyEvent.KEYCODE_SPACE, 0))
-        assertFalse(HardwareKeyboard.dictates(KeyEvent.KEYCODE_ENTER, KeyEvent.META_CTRL_ON))
-        assertFalse(HardwareKeyboard.dictates(KeyEvent.KEYCODE_SPACE, KeyEvent.META_CTRL_ON or KeyEvent.META_ALT_ON))
-        assertFalse(HardwareKeyboard.dictates(KeyEvent.KEYCODE_SPACE, KeyEvent.META_CTRL_ON or KeyEvent.META_META_ON))
-        assertEquals(Action.Dictate, HardwareKeyboard.action(KeyEvent.KEYCODE_SPACE, KeyEvent.META_CTRL_ON, ' '.code))
+    @Test fun ctrlSpaceIsAShortcutForTheAppLikeAnyOtherChord() {
+        // A chord with Ctrl, Alt or Meta is a shortcut for the app, never a character Hex types itself.
+        assertEquals(Action.Pass, HardwareKeyboard.action(KeyEvent.KEYCODE_SPACE, KeyEvent.META_CTRL_ON, ' '.code))
+        assertEquals(Action.Pass, HardwareKeyboard.action(KeyEvent.KEYCODE_ENTER, KeyEvent.META_CTRL_ON, 0))
+        assertEquals(Action.Pass, HardwareKeyboard.action(KeyEvent.KEYCODE_SPACE, KeyEvent.META_CTRL_ON or KeyEvent.META_ALT_ON))
     }
 
     @Test fun aCharacterOnItsOwnIsTypedThroughHex() {

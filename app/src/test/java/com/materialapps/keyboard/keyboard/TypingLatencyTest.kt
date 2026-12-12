@@ -4,7 +4,7 @@ import android.content.SharedPreferences
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import java.io.File
-import com.materialapps.keyboard.speech.Spoken
+import com.materialapps.keyboard.typing.Spoken
 import com.materialapps.keyboard.typing.KeyGrid
 import com.materialapps.keyboard.typing.KeyPoint
 import com.materialapps.keyboard.typing.KeyRect
@@ -102,7 +102,6 @@ class TypingLatencyTest {
     private class Surface : KeyboardSurface {
         override fun showPage(page: KeyboardPage) {}
         override fun shown(slots: List<Suggestion?>) {}
-        override fun undoDictation(shown: Boolean) {}
     }
 
     private val pitch = 39.5

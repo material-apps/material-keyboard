@@ -1,6 +1,5 @@
 package com.materialapps.keyboard.words
 
-import com.materialapps.keyboard.speech.WordReplacement
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

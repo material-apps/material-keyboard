@@ -1,36 +1,28 @@
 package com.materialapps.keyboard.keyboard
 
-import com.materialapps.keyboard.speech.DictationLanguage
-import com.materialapps.keyboard.speech.SpeechOptions
-import com.materialapps.keyboard.speech.Spoken
-import com.materialapps.keyboard.speech.SpokenText
-import com.materialapps.keyboard.speech.Style
-import com.materialapps.keyboard.speech.swipeUnreadableIn
-import com.materialapps.keyboard.speech.typingLayout
+import com.materialapps.keyboard.typing.Spoken
+import com.materialapps.keyboard.typing.swipeUnreadableIn
+import com.materialapps.keyboard.typing.typingLayout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Magyar as iPhone Hex has it: the standard Hungarian QWERTZ with its nine accented vowels held, QWERTY with Labs ›
- * Keyboard › Hungarian QWERTY layout, dictated as Whisper's "hu", and no typing model yet. */
+ * Keyboard › Hungarian QWERTY layout, and no typing model yet. */
 class HungarianLayoutTest {
     private fun page(language: Spoken, qwerty: Boolean) =
         KeyboardPage(language, symbols = false, more = false, shifted = false, locked = false, enter = EnterKey(null, 0),
             hungarianQwerty = qwerty)
 
-    @Test fun hungarianIsADictationLanguageWithItsOwnLayout() {
-        assertEquals(DictationLanguage.Hungarian, DictationLanguage.matching("hu"))
-        assertEquals("Magyar", DictationLanguage.Hungarian.label)
-        assertEquals(Spoken.Hungarian, DictationLanguage.Hungarian.layout)
+    @Test fun hungarianIsALayoutWithNoTypingModelYet() {
+        assertEquals("Magyar", Spoken.Hungarian.label)
         assertEquals(Spoken.Hungarian, Spoken.matching("hu"))
-        // A Hungarian phone dictates Magyar, and a pinned Magyar layout does too.
-        assertEquals(DictationLanguage.Hungarian, DictationLanguage.automatic(null, listOf("hu", "en")))
-        assertEquals(DictationLanguage.Hungarian, DictationLanguage.automatic(Spoken.Hungarian, listOf("en")))
-        // No typing model yet, dictated or pinned: its letters type as tapped, and swipes say so.
-        assertEquals(null, typingLayout(null, DictationLanguage.Hungarian))
-        assertEquals(null, typingLayout(Spoken.Hungarian, DictationLanguage.English))
-        assertEquals("Magyar", swipeUnreadableIn(null, DictationLanguage.Hungarian))
-        assertEquals("Magyar", swipeUnreadableIn(Spoken.Hungarian, DictationLanguage.English))
+        assertEquals(Spoken.Hungarian, Spoken.automatic(listOf("hu", "en")))
+        // No typing model yet, pinned or automatic: its letters type as tapped, and swipes say so.
+        assertEquals(null, typingLayout(Spoken.Hungarian))
+        assertEquals(null, typingLayout(null))
+        assertEquals("Magyar", swipeUnreadableIn(Spoken.Hungarian))
+        assertEquals(null, swipeUnreadableIn(null))
     }
 
     @Test fun qwertzByDefaultWithEveryAccentedVowelHeld() {
@@ -59,15 +51,5 @@ class HungarianLayoutTest {
         // Other layouts ignore it.
         for (language in Spoken.entries.filter { it != Spoken.Hungarian })
             assertEquals(page(language, qwerty = false).lines, page(language, qwerty = true).lines)
-    }
-
-    @Test fun dictationKeepsHungarianWords() {
-        fun format(text: String, style: Style) = SpokenText.format(text, SpeechOptions(style, DictationLanguage.Hungarian,
-            clean = true, translate = false, formatLists = true, spokenPunctuation = true))
-        assertEquals("Köszönöm szépen, holnap találkozunk.", format("köszönöm szépen, holnap találkozunk", Style.Polished))
-        assertEquals("köszönöm szépen", format("Köszönöm szépen.", Style.Casual))
-        // A segment's capital on a common word goes; a name keeps its own.
-        assertEquals("és holnap", SpokenText.continuing("És holnap", "a", "hu"))
-        assertEquals("Budapest szép", SpokenText.continuing("Budapest szép", "a", "hu"))
     }
 }

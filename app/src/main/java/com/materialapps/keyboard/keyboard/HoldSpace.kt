@@ -4,18 +4,17 @@ package com.materialapps.keyboard.keyboard
  * a press types, are the same in every choice; only the still hold differs. [Languages] is what a hold has always done,
  * and what no choice keeps. */
 internal enum class HoldSpace(val key: String, val hold: Hold) {
-    /** The dictation-language list opens over the key, as it always has. */
+    /** The keyboard settings open over the key, where the layout language is chosen. */
     Languages("languages", Hold.LanguageList),
     /** The key is a trackpad while it is held: no list opens, and nothing types. */
-    Cursor("cursor", Hold.Trackpad),
-    /** The keyboard dictates while the key is held, as holding the Hex key does, and types no space. */
-    Dictation("dictation", Hold.Dictation);
+    Cursor("cursor", Hold.Trackpad);
 
     /** What a still hold does once the hold delay has passed. */
-    enum class Hold { LanguageList, Trackpad, Dictation }
+    enum class Hold { LanguageList, Trackpad }
 
     companion object {
-        /** The choice [key] names; none, or one this version doesn't know, is [Languages] — or [Cursor] for someone who
+        /** The choice [key] names; none, or one this version doesn't know (including the removed dictation
+         * choice), is [Languages] — or [Cursor] for someone who
          * had turned on the older Hold space to move the cursor switch ([legacyCursor]), so their hold stays a
          * trackpad. A choice of theirs always wins over that switch. */
         fun of(key: String?, legacyCursor: Boolean = false): HoldSpace =

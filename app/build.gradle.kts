@@ -48,7 +48,6 @@ android {
         targetSdk = 36
         versionCode = 10000
         versionName = "0.1.0"
-        buildConfigField("String", "FEEDBACK_KEY", "\"\"")
         // Labs › Diagnostics: debug builds only (below), never the Play release.
         buildConfigField("boolean", "DIAGNOSTICS", "false")
     }

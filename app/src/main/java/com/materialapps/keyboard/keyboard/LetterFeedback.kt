@@ -8,7 +8,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.materialapps.keyboard.R
-import com.materialapps.keyboard.speech.LetterCase
+import com.materialapps.keyboard.typing.LetterCase
 import com.materialapps.keyboard.useInter
 import kotlin.math.roundToInt
 

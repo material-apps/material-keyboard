@@ -8,12 +8,17 @@ Hex project:
 - Pinned commit: `3c6589b3d9acc3aa86aa38c4d270c67f60186f84`
 - Pinned commit date: 2026-12-12
 
-Android typing-only port; voice excision in progress (stage 1). The
+Android typing-only port; voice excision completed (stage 2). The
 imported tree is the upstream `android/` subtree, renamed and
 repackaged as `com.materialapps.keyboard` (formerly packaged
-upstream). Standalone voice, native, feedback and preview code has
-been removed mechanically; retained Kotlin files may still reference
-deleted speech classes — that surgery is a later stage.
+upstream). Stage 1 removed the standalone voice, native, feedback and
+preview code mechanically; stage 2 completed the excision in the
+retained code: the `Spoken` layout enum moved to the typing package,
+the voice bar, speech menu, diagnostics and dictation-insert paths
+were removed from the IME, settings and tests, and the words-file
+import keeps its terms/replacements storage without any speech
+application. No retained Kotlin file references the deleted speech
+classes.
 
 Excluded from the import (not vendored):
 

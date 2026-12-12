@@ -5,7 +5,6 @@
          permission); register them directly instead. -->
     <permission android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" tools:node="remove" />
     <uses-permission android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" tools:node="remove" />
-    <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <!-- The keyboard reads Android's personal dictionary (UserDictionary.Words), which only the enabled
          input method may read; declared so package visibility never hides the provider. -->
     <queries>

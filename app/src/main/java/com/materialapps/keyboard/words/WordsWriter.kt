@@ -1,6 +1,5 @@
 package com.materialapps.keyboard.words
 
-import com.materialapps.keyboard.speech.WordReplacement
 import java.util.Locale
 
 /** A learned dictation fix as the export sees it; [inUse] is applied and not switched off in Settings. */

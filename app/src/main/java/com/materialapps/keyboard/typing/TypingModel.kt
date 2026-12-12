@@ -280,7 +280,7 @@ internal class TypingModel private constructor(private val data: ByteBuffer, val
     companion object {
         private const val UNCOUNTED = 256
         private val sharedAssets = HashMap<String, TypingModel>()
-        /** Process-shared read-only asset model, so the keyboard and SpeechModel share one mapping of en.hextm. */
+        /** Process-shared read-only asset model, so every reader shares one mapping of the asset. */
         @Synchronized fun sharedAsset(assets: AssetManager, language: String): TypingModel =
             sharedAssets.getOrPut(language) { asset(assets, language) }
         private fun mapped(channel: FileChannel, offset: Long, size: Long): ByteBuffer {

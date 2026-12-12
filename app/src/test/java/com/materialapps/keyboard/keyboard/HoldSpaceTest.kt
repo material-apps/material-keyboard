@@ -5,7 +5,7 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Test
 
 /** Labs › Keyboard › Hold space (HoldSpace.kt): the choice a still hold reads, what each choice does,
- * and that no choice is the language list a hold has always opened — including for someone who still has the older
+ * and that every choice is one hold — including for someone who still has the older
  * Hold space to move the cursor switch on. */
 class HoldSpaceTest {
     @Test fun noChoiceIsTodaysLanguageList() {
@@ -19,7 +19,8 @@ class HoldSpaceTest {
     @Test fun everyChoiceIsReadBackByItsKey() {
         HoldSpace.entries.forEach { assertEquals(it, HoldSpace.of(it.key)) }
         assertEquals(HoldSpace.Cursor, HoldSpace.of("cursor"))
-        assertEquals(HoldSpace.Dictation, HoldSpace.of("dictation"))
+        // The removed dictation choice reads back as today's default.
+        assertEquals(HoldSpace.Languages, HoldSpace.of("dictation"))
         assertEquals(HoldSpace.Languages, HoldSpace.of("languages"))
     }
 
@@ -28,18 +29,16 @@ class HoldSpaceTest {
         assertEquals(HoldSpace.Cursor, HoldSpace.of(null, legacyCursor = true))
         // A choice they make after it wins over the switch, the language list included.
         assertEquals(HoldSpace.Languages, HoldSpace.of("languages", legacyCursor = true))
-        assertEquals(HoldSpace.Dictation, HoldSpace.of("dictation", legacyCursor = true))
+        assertEquals(HoldSpace.Languages, HoldSpace.of("dictation", legacyCursor = true))
     }
 
-    @Test fun aHoldOpensTheListMovesTheCursorOrDictatesAndNeverTwoOfThem() {
+    @Test fun aHoldOpensTheListOrMovesTheCursorAndNeverBoth() {
         assertEquals(HoldSpace.Hold.LanguageList, HoldSpace.Languages.hold)
         assertEquals(HoldSpace.Hold.Trackpad, HoldSpace.Cursor.hold)
-        assertEquals(HoldSpace.Hold.Dictation, HoldSpace.Dictation.hold)
-        // Three choices, three different holds: the row can never be two of them at once.
-        assertEquals(3, HoldSpace.entries.map { it.hold }.toSet().size)
-        // Only Dictate starts a dictation, and only Change language opens the list.
-        assertEquals(listOf(HoldSpace.Dictation), HoldSpace.entries.filter { it.hold == HoldSpace.Hold.Dictation })
+        // Two choices, two different holds: the row can never be both at once.
+        assertEquals(2, HoldSpace.entries.map { it.hold }.toSet().size)
+        // Only Change language opens the list.
         assertEquals(listOf(HoldSpace.Languages), HoldSpace.entries.filter { it.hold == HoldSpace.Hold.LanguageList })
-        assertNotEquals(HoldSpace.Cursor.hold, HoldSpace.Dictation.hold)
+        assertNotEquals(HoldSpace.Cursor.hold, HoldSpace.Languages.hold)
     }
 }

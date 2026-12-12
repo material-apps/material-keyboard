@@ -1,6 +1,5 @@
 package com.materialapps.keyboard.words
 
-import com.materialapps.keyboard.speech.WordReplacement
 import java.text.Normalizer
 
 /** A phone's two lists as an import reads and changes them: Custom vocabulary's terms and Word replacements. */

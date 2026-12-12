@@ -11,7 +11,7 @@ class KeyVibrationTest {
     @Test fun aVibratorWithoutAmplitudeControlKeepsTheDefaultTap() =
         assertNull(KeyVibration.amplitude(Tap.Press, 80, false))
 
-    @Test fun dictationCuesAndHeldDeleteWordsKeepTheirStrength() {
+    @Test fun startEndAndWordTapsKeepTheirStrength() {
         for (tap in listOf(Tap.Start, Tap.End, Tap.Word)) assertNull(KeyVibration.amplitude(tap, 80, true))
     }
 

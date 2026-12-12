@@ -1,34 +1,26 @@
 package com.materialapps.keyboard.keyboard
 
-import com.materialapps.keyboard.speech.DictationLanguage
-import com.materialapps.keyboard.speech.SpeechOptions
-import com.materialapps.keyboard.speech.Spoken
-import com.materialapps.keyboard.speech.SpokenText
-import com.materialapps.keyboard.speech.Style
-import com.materialapps.keyboard.speech.swipeUnreadableIn
-import com.materialapps.keyboard.speech.typingLayout
+import com.materialapps.keyboard.typing.Spoken
+import com.materialapps.keyboard.typing.swipeUnreadableIn
+import com.materialapps.keyboard.typing.typingLayout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Türkçe: Whisper's "tr", the Turkish Q keys with both i's, and Turkish case (i/İ, ı/I) in dictated text. No typing
- * model yet. */
+/** Türkçe: the Turkish Q keys with both i's, and Turkish case (i/İ, ı/I). No typing model yet. */
 class TurkishLayoutTest {
     private fun page(shifted: Boolean = false) =
         KeyboardPage(Spoken.Turkish, symbols = false, more = false, shifted = shifted, locked = false, enter = EnterKey(null, 0))
 
-    private fun format(text: String, style: Style, lowercase: Boolean = false) = SpokenText.format(text,
-        SpeechOptions(style, DictationLanguage.Turkish, clean = true, translate = false, lowercase = lowercase))
-
-    @Test fun turkishIsADictationLanguageWithItsOwnLayout() {
-        assertEquals(DictationLanguage.Turkish, DictationLanguage.matching("tr"))
-        assertEquals("Türkçe", DictationLanguage.Turkish.label)
-        assertEquals(Spoken.Turkish, DictationLanguage.Turkish.layout)
+    @Test fun turkishIsALayoutWithNoTypingModelYet() {
+        assertEquals("Türkçe", Spoken.Turkish.label)
+        assertEquals(Spoken.Turkish, Spoken.matching("tr"))
         assertTrue(Spoken.Turkish in Spoken.available())
-        assertEquals(DictationLanguage.Turkish, DictationLanguage.automatic(null, listOf("tr", "en")))
-        assertEquals(DictationLanguage.Turkish, DictationLanguage.automatic(Spoken.Turkish, listOf("en")))
-        assertEquals(null, typingLayout(null, DictationLanguage.Turkish))
-        assertEquals("Türkçe", swipeUnreadableIn(Spoken.Turkish, DictationLanguage.English))
+        assertEquals(Spoken.Turkish, Spoken.automatic(listOf("tr", "en")))
+        assertEquals(null, typingLayout(Spoken.Turkish))
+        assertEquals(null, typingLayout(null))
+        assertEquals("Türkçe", swipeUnreadableIn(Spoken.Turkish))
+        assertEquals(null, swipeUnreadableIn(null))
     }
 
     @Test fun turkishQWithBothIsAndTheirOwnCapitals() {
@@ -49,26 +41,5 @@ class TurkishLayoutTest {
         for (c in "ğüşöç") assertEquals(emptyList<String>(), LetterFeedback.options(c, "tr"))
         // Other layouts keep root case: English's shifted i still holds I.
         assertEquals("I", LetterFeedback.options('I', "en").first())
-    }
-
-    @Test fun dictationFollowsTurkishCase() {
-        assertEquals("İstanbul'a gidiyorum.", format("istanbul'a gidiyorum", Style.Polished))
-        assertEquals("ışık yandı", format("Işık yandı.", Style.Casual))
-        assertEquals("için geldim", format("İçin geldim.", Style.Casual))
-        assertEquals("istanbul", format("İSTANBUL", Style.Verbatim, lowercase = true))
-        assertEquals("ıspanak ve istanbul", format("ISPANAK ve İSTANBUL", Style.Verbatim, lowercase = true))
-        assertEquals("İlk not", format("ilk not", Style.Notes))
-        // A segment's capital on a common word goes, in Turkish case; a name keeps its own.
-        assertEquals("için geldim", SpokenText.continuing("İçin geldim", "a", "tr"))
-        assertEquals("İstanbul güzel", SpokenText.continuing("İstanbul güzel", "a", "tr"))
-    }
-
-    @Test fun turkishHesitationsAreTrimmedButShortWordsStay() {
-        assertEquals("Geliyorum.", format("ııı geliyorum", Style.Polished))
-        assertEquals("Geliyorum.", format("Eee, geliyorum", Style.Polished))
-        assertEquals("Peki geliyorum.", format("hımm peki ımm geliyorum", Style.Polished))
-        assertEquals("E tamam.", format("e tamam", Style.Polished))
-        assertEquals("Ee tamam.", format("ee tamam", Style.Polished))
-        assertEquals("Henry II geldi.", format("Henry II geldi", Style.Polished))
     }
 }

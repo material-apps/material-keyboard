@@ -4,7 +4,7 @@ import android.content.SharedPreferences
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import java.io.File
-import com.materialapps.keyboard.speech.Spoken
+import com.materialapps.keyboard.typing.Spoken
 import com.materialapps.keyboard.typing.SpatialDecoder
 import com.materialapps.keyboard.typing.Suggestion
 import com.materialapps.keyboard.typing.TypingModel
@@ -127,7 +127,6 @@ class HardwareTypingTest {
         var lastShown: List<Suggestion?> = emptyList()
         override fun showPage(page: KeyboardPage) {}
         override fun shown(slots: List<Suggestion?>) { lastShown = slots }
-        override fun undoDictation(shown: Boolean) {}
     }
 
     private companion object {

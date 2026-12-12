@@ -7,11 +7,7 @@ import android.text.InputType
 import android.view.KeyEvent
 import android.view.inputmethod.EditorInfo
 import java.util.concurrent.Executor
-import com.materialapps.keyboard.speech.DictationEdit
-import com.materialapps.keyboard.speech.DictationEdits
-import com.materialapps.keyboard.speech.DictationText
-import com.materialapps.keyboard.speech.Spoken
-import com.materialapps.keyboard.speech.SpokenText
+import com.materialapps.keyboard.typing.Spoken
 import com.materialapps.keyboard.typing.AdaptiveTouch
 import com.materialapps.keyboard.typing.Correction
 import com.materialapps.keyboard.typing.FastTaps
@@ -36,38 +32,8 @@ internal interface KeyboardSurface {
     fun suggestions(slots: List<Suggestion>) = shown(Suggestion.place(slots))
     /** The strip's slots as shown, left to right ([Suggestion.SLOTS], null for an empty one). */
     fun shown(slots: List<Suggestion?>)
-    /** Offer Undo dictation, or stop offering it. */
-    fun undoDictation(shown: Boolean)
     /** The strip's tools changed (Labs › Keyboard › Keyboard tools): Undo follows the last autocorrection. */
     fun toolsChanged() {}
-}
-
-/** Whether a dictation may be joined to the text at the cursor. A signed dictation (Labs › Signature) joins
- * the text before it as usual, with its signature on a line of its own; the dictation after it starts on a
- * new line below that signature while the signed text is still right before the cursor, so it is never
- * lowercased or spaced onto the signature line. */
-internal class DictationContinuation {
-    /** The signed dictation's inserted text, while the next dictation still starts a line below it. */
-    private var signed: String? = null
-
-    /** How far back before the cursor to read to tell whether a signed dictation is still there. */
-    val reach get() = (signed?.length ?: 0) + 1
-
-    /** Whether the text before the cursor ([before], read back from its end) still ends with a signed
-     * dictation's text: the next dictation goes on a line below it, not on its line. The trailing space
-     * [insertion] may have added after the signed text is ignored. */
-    fun standalone(before: String?): Boolean {
-        val text = signed ?: return false
-        return before != null && (before.endsWith(text) || before.endsWith("$text "))
-    }
-
-    /** A dictation went in: [inserted] when a signature was appended, so the next one starts on a new line
-     * while that text stays before the cursor. An unsigned dictation leaves the text it followed, so undoing
-     * it puts the signature right before the cursor again. */
-    fun record(inserted: String?) { if (inserted != null) signed = inserted.trimEnd(' ') }
-
-    /** Any edit, a new field or leaving the editor ends it. */
-    fun clear() { signed = null }
 }
 
 /** Keys in, text out: the current word, autocorrection and its undo, spaces, shift and the key pages.
@@ -76,8 +42,8 @@ internal class KeyboardEngine(
     private val target: KeyboardTextTarget,
     private val feedback: TypingPreferences,
     private val layoutLanguage: () -> Spoken,
-    /** The typing model's language, or null when the keys are only English's stand-in for a dictation language
-     * with no layout: they keep English's keys and accents, but must not suggest or correct English words. */
+    /** The typing model's language, or null when the layout has no typing model of its own: its letters
+     * type as tapped, with no suggestions or corrections from another language's words. */
     private val typingLanguage: () -> String?,
     private val loadDecoder: (String) -> SpatialDecoder,
     /** Reads Android's personal dictionary for a model; runs on [background]. */
@@ -89,9 +55,6 @@ internal class KeyboardEngine(
     private val swipeUnavailable: () -> Unit = {},
     private val clock: () -> Long = { SystemClock.uptimeMillis() },
     private val main: Handler? = runCatching { Handler(Looper.getMainLooper()) }.getOrNull(),
-    /** Labs › Learn from my fixes: what became of a tracked dictation. Null reports nothing; the tracker
-     * only follows a dictation when [insertDictation] is told to learn. */
-    private val learned: ((DictationEdit) -> Unit)? = null,
     /** Labs › Keyboard › Adaptive touch while it is on, else null. */
     private val adaptiveTouch: () -> AdaptiveTouch? = { null },
     /** Labs › Keyboard › Looser fast taps while it is on, else null. */
@@ -103,8 +66,6 @@ internal class KeyboardEngine(
         /** The fix and the decoder's readings wait for this pause in typing: working them out costs a
          * search (2 ms median, 16 ms p95 per letter on the API 31 emulator), which shouldn't delay keys. */
         const val CHIP_PAUSE_MS = 100L
-        /** Undo dictation stays this long unless something else happens first (iPhone Hex: 12 s). */
-        const val UNDO_MS = 12_000L
     }
     private var pendingChip: Runnable? = null
     private val steady = SteadyStrip()
@@ -242,21 +203,6 @@ internal class KeyboardEngine(
     private var heldAnchor: String? = null
     var secure = true
         private set
-    // Undo dictation, as iPhone Hex's: the dictation just inserted and the text after it then, offered
-    // back until the next edit, 12 s, or the cursor leaving its end, so the chip never does nothing.
-    private data class Dictated(val text: String, val after: String)
-    private var dictated: Dictated? = null
-    private val dropDictation = Runnable { offerUndo(null) }
-    private val continuation = DictationContinuation()
-    // Labs › Learn from my fixes: the dictation just inserted, followed by anchors until it settles (60 s, a new
-    // dictation, or leaving the field). It holds text only in memory and reports only what it saw in place.
-    private val tracker = DictationTracker(target, clock) { learned?.invoke(it) }
-    private val checkDictation = object : Runnable {
-        override fun run() {
-            tracker.observe()
-            if (tracker.isTracking) main?.postDelayed(this, DictationTracker.checkInterval)
-        }
-    }
     // Keyboard › Swipe typing (SwipeTyping.kt). The word a swipe just typed, until anything else changes the text:
     // the strip offers its other readings, any of which takes its place, and delete takes it back.
     private data class Swiped(val word: String, val alternatives: List<String>)
@@ -280,7 +226,6 @@ internal class KeyboardEngine(
             selStart = attribute.initialSelStart; selEnd = attribute.initialSelEnd
             return
         }
-        tracker.finish()
         edited()
         // The previous field's word, composing region and all, is gone with it.
         composing = false; composingStart = -1
@@ -303,10 +248,8 @@ internal class KeyboardEngine(
     }
 
     fun updateSelection(oldSelStart: Int, oldSelEnd: Int, newSelStart: Int, newSelEnd: Int) {
-        tracker.observe()
         selectionSeq++
         selStart = newSelStart; selEnd = newSelEnd
-        dictated?.let { if (!undoable(it)) offerUndo(null) }
         if (oldSelStart != newSelStart || oldSelEnd != newSelEnd) {
             if (expectedCaret >= 0) {
                 if (newSelStart == expectedCaret && newSelEnd == expectedCaret) {
@@ -1122,7 +1065,6 @@ internal class KeyboardEngine(
         endComposing()
         keyIn(); kept.drop()
         // Hex's own Delete is the person removing text, so a field that then empties was cleared by them.
-        tracker.keyboardRemoved()
         // A TYPE_NULL field's text can't be read back, and its editor takes no surrounding-text delete: a
         // delete is the key press itself, one per call, and a held key repeats the call as Gboard's does.
         if (keyEventEditor) {
@@ -1184,7 +1126,7 @@ internal class KeyboardEngine(
         // Only a multi-line field takes "\n" as text; a one-line field without an action gets the Enter key (#2864).
         when (EnterPress.run(target, info?.inputType ?: (InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE),
             info?.imeOptions ?: 0, info?.actionLabel, info?.actionId ?: 0)) {
-            EnterPress.Action -> tracker.sent()
+            EnterPress.Action -> Unit
             EnterPress.LineBreak -> {
                 if (commitToTarget("\n") && word != null) showPredictions(advanceBefore(afterSwap, 0, "\n"))
                 inputDone()
@@ -1218,82 +1160,21 @@ internal class KeyboardEngine(
         if (emojiQuery != null || !feedback.deleteWords || secure || keyEventEditor || selStart < 0 || selStart != selEnd || !target.connected) return -1
         val before = target.before(2000) ?: return -1
         val length = DeleteSlide.wordLengths(before).firstOrNull() ?: return 0
-        tracker.keyboardRemoved()
         edited(); adaptive?.forget(); resetTyping(); clearSpaces(); showStrip(emptyList())
         return if (deleteBeforeTarget(length)) length else -1
     }
     /** The delete slide lifted with words selected: they go. */
     fun deleteSelection() {
         if (emojiQuery != null || !target.connected) return
-        tracker.keyboardRemoved()
         edited(); adaptive?.forget()
         commitToTarget(""); resetTyping(); showStrip(emptyList())
     }
 
-    /** Dictation starts: the word in progress is left as typed. The signed dictation before still makes this
-     * one stand alone, so its continuation is kept. The dictation before is judged now, before this one's text
-     * reaches the field. */
-    fun clearForDictation() {
-        tracker.settle(); scheduleDictationCheck()
-        offerUndo(null); adaptive?.forget(); resetTyping(); clearSpaces(); showStrip(emptyList())
-    }
-
     /** The editor or the keyboard went away: forget the word, never carry it to the next field. */
     fun leave() {
-        tracker.finish(); main?.removeCallbacks(checkDictation)
         adaptive?.forget(); adaptive?.save()
         shift.reset()
         edited(); resetTyping(); clearSpaces(); word = null; showStrip(emptyList())
-    }
-
-    /** Dictated text with only the separators missing at the cursor; mid-sentence its first word loses
-     * the capital Whisper gave it ([SpokenText.continuing], [language] as dictated or "en" translated).
-     * [signature] says a signature was appended (Labs › Signature): it joins the text at the cursor as
-     * usual, with the signature on a line of its own. The next dictation starts on a new line below that
-     * signature while the signed text is still right before the cursor, so it is never lowercased or
-     * spaced onto the signature line. */
-    fun insertDictation(text: String, language: String?, signature: Boolean = false, heard: String? = null,
-                        learn: Boolean = false) {
-        if (!target.connected) return
-        endComposing()
-        val before = if (secure) null else target.before(maxOf(64, continuation.reach))
-        // The lab's anchors; off, the single character spacing has always read.
-        val after = target.after(if (learn) DictationTracker.anchorLength else 1)
-        val standalone = continuation.standalone(before)
-        val joinable = !signature && !standalone
-        val shaped = if (!joinable) text else {
-            // The keyboard's own word list for that language, when loaded, knows far more ordinary words than
-            // the speech side's short list: a word it has in lowercase and the books rarely capitalise
-            // loses Whisper's capital; a name, or a word with a spelling of its own ("ChatGPT"), keeps it (iOS asks
-            // UITextChecker the same).
-            val model = models[if (language == "no") "nb" else language]?.model
-            if (model == null) SpokenText.continuing(text, before, language)
-            else SpokenText.continuing(text, before, language) {
-                model.index(it) >= 0 && (model.capitals?.percent(it) ?: -1) < 50 && model.spellings?.of(it) == null
-            }
-        }
-        // Spacing is decided on the straight quotes, as it always was, so a dictation's spacing is
-        // unchanged: the same smart quotes as the keys and the strip then go in with their spacing.
-        val spaced = dictationInsertion(shaped, before, after?.firstOrNull(), standalone)
-        val result = if (smartQuotesHere()) SmartQuotes.text(spaced, before?.lastOrNull()) else spaced
-        // The dictation before is judged against the field as it is now, never the one this call is about to add.
-        tracker.settle()
-        if (result.isNotEmpty() && commitToTarget(result)) {
-            adaptive?.forget()
-            continuation.record(if (signature) result else null)
-            if (!secure) offerUndo(Dictated(result, target.after(16).orEmpty()))
-            val words = DictationText.words(result).size
-            // A signed dictation carries a line Hex added, not just what was said: it is never tracked.
-            if (learn && !signature && heard != null && !secure && wordField && !keyEventEditor && learnsTyping &&
-                words in 1..DictationEdits.maxWords) tracker.inserted(heard, result, before, after)
-            scheduleDictationCheck()
-        }
-    }
-
-    /** Keeps the tracker's clock while it follows a dictation or holds one for a redictation. */
-    private fun scheduleDictationCheck() {
-        main?.removeCallbacks(checkDictation)
-        if (tracker.isTracking) main?.postDelayed(checkDictation, DictationTracker.checkInterval)
     }
 
     /** Whether the strip's Undo tool can revert the last autocorrection: it is still right before the
@@ -1333,33 +1214,11 @@ internal class KeyboardEngine(
         return true
     }
 
-    /** Undo dictation: the last dictation goes, if it is still right before the cursor with nothing selected. */
-    fun undoDictation() {
-        val d = dictated ?: return
-        offerUndo(null)
-        if (undoable(d) && replace(d.text, "")) {
-            tracker.undone()
-            resetTyping(); clearSpaces(); showPredictions(before())
-        }
-    }
-    private fun undoable(d: Dictated): Boolean {
-        if (secure || !target.connected || hasSelection() || !endsWith(d.text)) return false
-        val after = target.after(d.after.length).orEmpty()
-        return after.startsWith(d.after) || d.after.startsWith(after)
-    }
-    private fun offerUndo(next: Dictated?) {
-        main?.removeCallbacks(dropDictation)
-        val shown = dictated != null
-        dictated = next
-        if (next != null) main?.postDelayed(dropDictation, UNDO_MS)
-        if (shown || next != null) surface?.undoDictation(next != null)
-    }
-    /** Any edit through the keys ends the Undo dictation offer, a signed dictation's effect on the next, and the
-     * last key press's read of the text after the cursor. */
+    /** Any edit through the keys ends the last key press's read of the text after the cursor. */
     private fun edited() {
         afterRead = false
         edits++
-        if (dictated != null) offerUndo(null); continuation.clear(); forgetSwipe(); retries.forget()
+        forgetSwipe(); retries.forget()
     }
 
     // MARK: Swipe typing (Keyboard › Swipe typing; SwipeTyping.kt and KeyPlaneView)
@@ -1371,7 +1230,7 @@ internal class KeyboardEngine(
      * (not a password, email address or number, where Hex reads no words), with its typing model loaded and not
      * English's list standing in for a language without one. */
     val swipes get() = emojiQuery == null && feedback.swipe && !secure && word?.standIn == false && !symbols && pad == null && target.connected
-    /** Where [swipes] would be but English's list only stands in for the dictation language's words, or the layout has
+    /** Where [swipes] would be but English's list only stands in for the layout's words, or the layout has
      * no model yet: a swipe types nothing, as before, and the strip says so ([swipeUnavailable]). */
     val swipeUnreadable get() = emojiQuery == null && feedback.swipe && !secure && (word?.standIn == true || (wordField && literalLayout)) &&
         !symbols && pad == null && target.connected
@@ -1385,9 +1244,8 @@ internal class KeyboardEngine(
             return null
         }
         val w = word ?: return null
-        // A word delete took back stays remembered for this swipe; anything else ends the Undo dictation offer.
-        if (dictated != null) offerUndo(null)
-        continuation.clear(); cancelChip(); forgetSwipe(); adaptive?.forget()
+        // A word delete took back stays remembered for this swipe.
+        cancelChip(); forgetSwipe(); adaptive?.forget()
         val reader = w.decoder.swipe.also { it.prepare(feedback.suggestSwearWords) }
         swiping = true
         showStrip(emptyList())
@@ -1498,8 +1356,7 @@ internal class KeyboardEngine(
         val b = before()
         if (!SwipeText.takesBack(b, swipeAnchor, s.word, feedback.swipeDeleteLetters) || !replace(s.word, "")) return false
         adaptive?.forget()
-        if (dictated != null) offerUndo(null)
-        continuation.clear(); clearSpaces(); resetTyping()
+        clearSpaces(); resetTyping()
         val left = advanceBefore(b, s.word.length, "")
         swiped = null
         retries.tookBack(s.word, left)

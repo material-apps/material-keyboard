@@ -70,8 +70,8 @@ class SmartQuotesTest {
         assertEquals("\"don’t\"", SmartQuotes.word("\"don't\""))
     }
 
-    @Test fun quotesAfterTheSpacingADictationAddsStillOpen() {
-        // Dictation spaces its text before the quotes are converted, so the leading space is what the
+    @Test fun quotesAfterLeadingSpacingStillOpen() {
+        // Inserted text is spaced before the quotes are converted, so the leading space is what the
         // first quote follows.
         assertEquals(" “this”", SmartQuotes.text(" \"this\"", 'a'))
         assertEquals("\n“this”", SmartQuotes.text("\n\"this\"", 'a'))

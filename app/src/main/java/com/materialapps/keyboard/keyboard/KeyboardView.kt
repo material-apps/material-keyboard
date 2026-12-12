@@ -10,7 +10,6 @@ import android.widget.LinearLayout
 import androidx.core.view.children
 import androidx.core.view.doOnPreDraw
 import com.materialapps.keyboard.R
-import com.materialapps.keyboard.speech.SpeechPhase
 import com.materialapps.keyboard.typing.Suggestion
 
 /** The keyboard's root view: the strip, then the keys or the Hex menu in their place. [compact] is Labs › Keyboard ›
@@ -23,8 +22,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     private val size = KeySize.of(resources, ime.feedback.height)
     private val strip = StripView(context, ime, this, compact)
     private val keys = KeyPlaneView(context, ime, this, feedback, size)
-    private val menu: SpeechMenu
-    private var phase = SpeechPhase.Idle
+    private val menu: KeyboardMenu
     /** Where the key held for More characters was, so TalkBack's focus can go back to it. */
     private var heldAt: IntArray? = null
 
@@ -49,9 +47,9 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         addView(strip, LayoutParams(LayoutParams.MATCH_PARENT, strip.stripHeight))
         addView(keys, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         if (compact) keys.visibility = GONE
-        menu = SpeechMenu(context, ime, strip::title, ::closeMenu).apply { visibility = GONE }
+        menu = KeyboardMenu(context, ime, strip::title, ::closeMenu).apply { visibility = GONE }
         addView(menu, LayoutParams(-1, keys.menuHeight))
-        status(SpeechPhase.Idle, context.getString(if (compact) R.string.keyboard_hint_hardware else R.string.keyboard_hint_hold))
+        status(context.getString(if (compact) R.string.keyboard_hint_hardware else R.string.keyboard_hint_hold))
     }
 
     /** Whether these keys are still the size Settings asks for: a new height needs a new view. */
@@ -66,7 +64,6 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         if (accessibilityPaneTitle != title) accessibilityPaneTitle = title
     }
     override fun shown(slots: List<Suggestion?>) = strip.suggestions(slots)
-    override fun undoDictation(shown: Boolean) = strip.undo(shown)
     override fun toolsChanged() = strip.update()
     fun notice(notice: StripNotice?) = strip.notice(notice)
     /** The strip's notice showing now, if any. */
@@ -78,8 +75,8 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     /** Emoji in place of the strip and the keys, the window's height unchanged (Gboard's panel
      * replaces its toolbar too); ABC brings both back. Never in the strip without keys, which has no page for it. */
     fun openEmoji() {
-        if (compact || strip.recording) return
-        closeMenu(); ime.engine.clearForDictation()
+        if (compact) return
+        closeMenu()
         strip.visibility = GONE; keys.openEmoji(strip.stripHeight)
     }
     /** Labs › Keyboard › Emoji search is open: Back leaves it. */
@@ -96,13 +93,12 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         menu.layoutParams = params
     }
     fun openMenu() {
-        if (compact || strip.recording) return
+        if (compact) return
         closeEmoji()
         resizeMenu()
         keys.visibility = GONE; menu.visibility = VISIBLE
         strip.choosing = true; strip.menuOpened(); menu.home(); strip.update()
     }
-    fun openLanguageMenu() { openMenu(); menu.language() }
     /** The strip's Clipboard tool: the menu's Clipboard page, which going back closes. */
     fun openClipboard() { openMenu(); if (menu.visibility == VISIBLE) menu.clipboardPage(direct = true) }
     fun openAccents(accents: List<String>, from: View) {
@@ -128,32 +124,14 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             find(keys)?.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
         }
     }
-    /** [note]: [hint] is a dictation's note, not the idle hint. */
-    fun status(phase: SpeechPhase, hint: String, note: Boolean = false) {
-        cue(this.phase, phase); this.phase = phase
-        val idle = phase == SpeechPhase.Idle
-        strip.prepare(phase, hint)
-        if (!idle) { heldAt = null; closeMenu() }
-        strip.status(phase, hint, menu.visibility == VISIBLE, note)
-        // Keep the snapshotted paste language visible until this dictation has finished.
-        if (idle) keys.refreshSpace()
+    /** The strip's hint line: the idle hint, unless the menu is choosing, when its title shows instead. */
+    fun status(hint: String) {
+        strip.status(hint)
+        keys.refreshSpace()
         strip.update()
-    }
-    /** iPhone Hex's light tap as dictation starts; as the microphone closes (done, cancelled or failed), a
-     * lighter tick that iPhone Hex doesn't have, so someone using TalkBack, which is quiet while Hex records,
-     * feels both ends: a click and a tick, as Android's own pair for a gesture's start and end. */
-    private fun cue(from: SpeechPhase, to: SpeechPhase) {
-        fun recording(p: SpeechPhase) = p == SpeechPhase.Opening || p == SpeechPhase.Listening
-        val cue = when {
-            !recording(from) && recording(to) -> Tap.Start
-            recording(from) && !recording(to) -> Tap.End
-            else -> return
-        }
-        tap(context, ime.feedback.haptics, cue)
     }
     /** Labs › Keyboard › Hex key on the left changed: the strip moves its Hex key to that end. */
     fun hexKeySideChanged() = strip.placeHexKey()
-    fun setLevel(value: Float) = strip.setLevel(value)
     fun flushRollover() = keys.flushRollover()
     fun cancelGestures() { strip.cancelGestures(); keys.cancelGestures() }
     /** The editor went away: the next one starts on the letters. */
