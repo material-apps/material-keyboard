@@ -65,6 +65,12 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var actionSelectAll: Boolean
         get() = prefs.getBoolean(ACTION_SELECT_ALL, true)
         set(value) { prefs.edit().putBoolean(ACTION_SELECT_ALL, value).apply() }
+    var actionCopy: Boolean
+        get() = prefs.getBoolean(ACTION_COPY, true)
+        set(value) { prefs.edit().putBoolean(ACTION_COPY, value).apply() }
+    var actionPaste: Boolean
+        get() = prefs.getBoolean(ACTION_PASTE, true)
+        set(value) { prefs.edit().putBoolean(ACTION_PASTE, value).apply() }
     var actionClipboard: Boolean
         get() = prefs.getBoolean(ACTION_CLIPBOARD, true)
         set(value) { prefs.edit().putBoolean(ACTION_CLIPBOARD, value).apply() }
@@ -323,6 +329,8 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         const val ACTION_UNDO = "actionUndo"
         const val ACTION_REDO = "actionRedo"
         const val ACTION_SELECT_ALL = "actionSelectAll"
+        const val ACTION_COPY = "actionCopy"
+        const val ACTION_PASTE = "actionPaste"
         const val ACTION_CLIPBOARD = "actionClipboard"
         const val ACTION_ONE_HANDED = "actionOneHanded"
         const val ACTION_NEXT_KEYBOARD = "actionNextKeyboard"

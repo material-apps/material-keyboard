@@ -50,6 +50,8 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
                 row(s(R.string.keyboard_action_undo), onOff(f.actionUndo)) { f.actionUndo = !f.actionUndo; show(next) }
                 row(s(R.string.keyboard_action_redo), onOff(f.actionRedo)) { f.actionRedo = !f.actionRedo; show(next) }
                 row(s(R.string.keyboard_action_select_all), onOff(f.actionSelectAll)) { f.actionSelectAll = !f.actionSelectAll; show(next) }
+                row(s(R.string.keyboard_tool_copy), onOff(f.actionCopy)) { f.actionCopy = !f.actionCopy; show(next) }
+                row(s(R.string.keyboard_tool_paste), onOff(f.actionPaste)) { f.actionPaste = !f.actionPaste; show(next) }
                 row(s(R.string.keyboard_menu_clipboard), onOff(f.actionClipboard)) { f.actionClipboard = !f.actionClipboard; show(next) }
                 row(s(R.string.keyboard_action_one_handed), onOff(f.actionOneHanded)) { f.actionOneHanded = !f.actionOneHanded; show(next) }
                 row(s(R.string.keyboard_next), onOff(f.actionNextKeyboard)) { f.actionNextKeyboard = !f.actionNextKeyboard; show(next) }

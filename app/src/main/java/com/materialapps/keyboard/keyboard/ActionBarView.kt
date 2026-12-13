@@ -46,6 +46,8 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         if (f.actionUndo) tool(R.drawable.ic_undo, R.string.keyboard_action_undo) { ime.sendShortcut(KeyEvent.KEYCODE_Z) }
         if (f.actionRedo) tool(R.drawable.ic_undo, R.string.keyboard_action_redo, mirrored = true) { ime.sendShortcut(KeyEvent.KEYCODE_Y) }
         if (f.actionSelectAll) tool(R.drawable.ic_select_all, R.string.keyboard_action_select_all) { ime.selectAllText() }
+        if (f.actionCopy) tool(R.drawable.ic_copy, R.string.keyboard_tool_copy) { ime.copySelection() }
+        if (f.actionPaste) tool(R.drawable.ic_paste, R.string.keyboard_tool_paste) { ime.pasteClipboard() }
         if (f.actionClipboard) tool(R.drawable.ic_clipboard, R.string.keyboard_menu_clipboard) { host.openClipboard() }
         if (f.actionOneHanded) tool(R.drawable.ic_one_handed, R.string.keyboard_one_handed_coming_soon, enabled = false) {}
         if (f.actionNextKeyboard) tool(R.drawable.ic_keyboard, R.string.keyboard_next) { ime.nextIme() }

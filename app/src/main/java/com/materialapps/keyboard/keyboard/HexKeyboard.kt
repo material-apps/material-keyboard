@@ -1,6 +1,7 @@
 package com.materialapps.keyboard.keyboard
 
 import android.content.BroadcastReceiver
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
@@ -92,7 +93,8 @@ class HexKeyboard : InputMethodService() {
         if (key == TypingPreferences.NUMBER_ROW) engine.numberRowChanged()
         if (key == TypingPreferences.ACTION_BAR_LEFT) view?.refreshStripSides()
         if (key == TypingPreferences.ACTION_UNDO || key == TypingPreferences.ACTION_REDO ||
-            key == TypingPreferences.ACTION_SELECT_ALL || key == TypingPreferences.ACTION_CLIPBOARD ||
+            key == TypingPreferences.ACTION_SELECT_ALL || key == TypingPreferences.ACTION_COPY ||
+            key == TypingPreferences.ACTION_PASTE || key == TypingPreferences.ACTION_CLIPBOARD ||
             key == TypingPreferences.ACTION_ONE_HANDED || key == TypingPreferences.ACTION_NEXT_KEYBOARD ||
             key == TypingPreferences.ACTION_SETTINGS) view?.refreshActionBar()
         if (key == TypingPreferences.SWIFTKEY_LAYOUT) engine.swiftKeyLayoutChanged()
@@ -387,6 +389,12 @@ class HexKeyboard : InputMethodService() {
     /** The Action Bar's Select all: the editor's own select-all action. */
     internal fun selectAllText() {
         currentInputConnection?.performContextMenuAction(android.R.id.selectAll)
+    }
+    /** The Action Bar's Copy: the selected text to the clipboard, selection kept; nothing selected, nothing done. */
+    internal fun copySelection() {
+        val text = currentInputConnection?.getSelectedText(0)?.toString()
+        if (text.isNullOrEmpty()) return
+        clipboard?.setPrimaryClip(ClipData.newPlainText("text", text))
     }
     /** The strip's Paste tool: the editor's own paste, so Hex never reads the clipboard itself. */
     internal fun pasteClipboard() {
