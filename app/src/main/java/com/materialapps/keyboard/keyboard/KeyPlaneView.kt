@@ -34,7 +34,7 @@ import com.materialapps.keyboard.typing.KeyPoint
 import com.materialapps.keyboard.typing.KeyRect
 import com.materialapps.keyboard.typing.TouchPlane
 import com.materialapps.keyboard.typing.TypingWord
-import com.materialapps.keyboard.useInter
+import com.materialapps.keyboard.useFont
 import kotlin.math.roundToInt
 
 /** The keys: three rows from the page's layout, then ?123, comma, space, period and enter. Every
@@ -230,7 +230,7 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
         emojiKey = caps.icon(R.drawable.ic_emoji, context.getString(R.string.keyboard_emoji), caps.key,
             { if (current?.symbols == true) ime.engine.pad(Pad.Symbols) else host.openEmoji() })
         emojiKey.face.addView(TextView(context).apply {
-            text = context.getString(R.string.keyboard_pad_label); setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 13f); useInter(500); setTextColor(ink)
+            text = context.getString(R.string.keyboard_pad_label); setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP, 13f); useFont(500); setTextColor(ink)
             gravity = Gravity.CENTER; includeFontPadding = false; setLineSpacing(0f, 0.9f); visibility = GONE
         }, FrameLayout.LayoutParams(-1, -1))
         emojiKey.textEntry = false

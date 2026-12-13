@@ -495,7 +495,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
 
 @Composable internal fun Label(text: String, size: Int = 16, weight: FontWeight = FontWeight.Normal,
                               muted: Boolean = false, inverted: Boolean = false, lines: Int = 1, mod: Modifier = Modifier) {
-    BasicText(text, mod, style = TextStyle(fontFamily = inter, fontWeight = weight, fontSize = size.sp,
+    BasicText(text, mod, style = TextStyle(fontFamily = robotoFlex, fontWeight = weight, fontSize = size.sp,
         lineHeight = (size + 5).sp, color = colorResource(if (inverted) R.color.page else if (muted) R.color.quiet else R.color.ink)),
         maxLines = lines, overflow = TextOverflow.Ellipsis)
 }
@@ -564,7 +564,7 @@ private fun PracticeCard(practice: String, mod: Modifier = Modifier, change: (St
     Card(mod) {
         BasicTextField(value = practice, onValueChange = change, maxLines = 4,
             modifier = Modifier.fillMaxWidth().padding(16.dp),
-            textStyle = TextStyle(color = ink, fontFamily = inter, fontSize = 16.sp),
+            textStyle = TextStyle(color = ink, fontFamily = robotoFlex, fontSize = 16.sp),
             cursorBrush = SolidColor(ink), decorationBox = { field ->
                 Box { if (practice.isEmpty()) Label(stringResource(R.string.settings_test_keyboard), muted = true); field() }
             })

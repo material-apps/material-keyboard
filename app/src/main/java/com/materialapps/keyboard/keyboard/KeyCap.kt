@@ -16,7 +16,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
-import com.materialapps.keyboard.useInter
+import com.materialapps.keyboard.useFont
 import kotlin.math.roundToInt
 
 /** One key. The whole view is its touch target; its padding places the drawn keycap (KeyRowLayout sets it). */
@@ -79,7 +79,7 @@ internal class KeyCap(context: Context, fill: Int, private val paints: KeyPaints
     fun hint(text: String?) {
         if (text == null) { if (hint?.visibility == VISIBLE) { hint?.visibility = GONE; requestLayout() }; return }
         val h = hint ?: TextView(context).apply {
-            useInter(500); includeFontPadding = false; setTextColor(paints.quiet)
+            useFont(500); includeFontPadding = false; setTextColor(paints.quiet)
             face.addView(this, LayoutParams(-2, -2, Gravity.TOP or Gravity.END))
         }.also { hint = it }
         if (h.text != text || h.visibility != VISIBLE) requestLayout()
@@ -174,7 +174,7 @@ internal class KeyCaps(private val context: Context, val paints: KeyPaints, priv
         val c = KeyCap(context, fill, paints, desc, haptics, clickPercent, vibrationPercent, click)
         c.labelSize = size; c.labelBase = labelBase
         c.label = TextView(context).apply {
-            text = s; useInter(if (size >= 20f) 400 else 500)
+            text = s; useFont(if (size >= 20f) 400 else 500)
             gravity = Gravity.CENTER; includeFontPadding = false
             maxLines = 1; setTextColor(ink)
             c.face.addView(this, FrameLayout.LayoutParams(-1, -1))
