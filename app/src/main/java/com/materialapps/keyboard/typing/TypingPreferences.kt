@@ -50,6 +50,33 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var numberRow: Boolean
         get() = prefs.getBoolean(NUMBER_ROW, true)
         set(value) { prefs.edit().putBoolean(NUMBER_ROW, value).apply() }
+    /** Keyboard › Expand button on the left: the strip's expand chevron at the left end (the mic placeholder
+     * at the right), off puts the chevron at the right and the mic at the left. On by default. */
+    var actionBarLeft: Boolean
+        get() = prefs.getBoolean(ACTION_BAR_LEFT, true)
+        set(value) { prefs.edit().putBoolean(ACTION_BAR_LEFT, value).apply() }
+    /** Action Bar tools: which of its tools show. Each on by default; Menu (the tools setup) always shows. */
+    var actionUndo: Boolean
+        get() = prefs.getBoolean(ACTION_UNDO, true)
+        set(value) { prefs.edit().putBoolean(ACTION_UNDO, value).apply() }
+    var actionRedo: Boolean
+        get() = prefs.getBoolean(ACTION_REDO, true)
+        set(value) { prefs.edit().putBoolean(ACTION_REDO, value).apply() }
+    var actionSelectAll: Boolean
+        get() = prefs.getBoolean(ACTION_SELECT_ALL, true)
+        set(value) { prefs.edit().putBoolean(ACTION_SELECT_ALL, value).apply() }
+    var actionClipboard: Boolean
+        get() = prefs.getBoolean(ACTION_CLIPBOARD, true)
+        set(value) { prefs.edit().putBoolean(ACTION_CLIPBOARD, value).apply() }
+    var actionOneHanded: Boolean
+        get() = prefs.getBoolean(ACTION_ONE_HANDED, true)
+        set(value) { prefs.edit().putBoolean(ACTION_ONE_HANDED, value).apply() }
+    var actionNextKeyboard: Boolean
+        get() = prefs.getBoolean(ACTION_NEXT_KEYBOARD, true)
+        set(value) { prefs.edit().putBoolean(ACTION_NEXT_KEYBOARD, value).apply() }
+    var actionSettings: Boolean
+        get() = prefs.getBoolean(ACTION_SETTINGS, true)
+        set(value) { prefs.edit().putBoolean(ACTION_SETTINGS, value).apply() }
     /** Labs › Keyboard › Local currency: the phone's own currency on the ?123 page and d's held symbol
      * instead of $. Off by default. */
     var localCurrency: Boolean
@@ -292,6 +319,14 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     companion object {
         const val SUGGEST_SWEAR_WORDS = "suggestSwearWords"
         const val NUMBER_ROW = "numberRow"
+        const val ACTION_BAR_LEFT = "actionBarLeft"
+        const val ACTION_UNDO = "actionUndo"
+        const val ACTION_REDO = "actionRedo"
+        const val ACTION_SELECT_ALL = "actionSelectAll"
+        const val ACTION_CLIPBOARD = "actionClipboard"
+        const val ACTION_ONE_HANDED = "actionOneHanded"
+        const val ACTION_NEXT_KEYBOARD = "actionNextKeyboard"
+        const val ACTION_SETTINGS = "actionSettings"
         const val LOCAL_CURRENCY = "localCurrency"
         const val EMOJI_SUGGESTIONS = "emojiSuggestions"
         const val EMOJI_SEARCH = "emojiSearch"

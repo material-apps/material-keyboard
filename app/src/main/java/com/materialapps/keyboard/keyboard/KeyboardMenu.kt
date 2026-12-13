@@ -15,11 +15,11 @@ import kotlin.math.roundToInt
 internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
                           private val title: (String) -> Unit, private val close: () -> Unit) : ScrollView(context) {
     private enum class Page(val title: Int) {
-        Home(R.string.keyboard_menu), Feedback(R.string.keyboard_menu_feedback),
+        Tools(R.string.keyboard_menu_tools), Feedback(R.string.keyboard_menu_feedback),
         Accents(R.string.keyboard_menu_accents), Clipboard(R.string.keyboard_menu_clipboard),
     }
     private val body = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-    private var page = Page.Home
+    private var page = Page.Tools
     /** Clipboard history's page; [direct]: opened from the strip's tool, so going back leaves the menu. */
     private val clipboard = ClipboardPage(context, body, paste = { close(); ime.pasteCopied(it) }, redraw = { show(Page.Clipboard) })
     private var direct = false
@@ -27,13 +27,13 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
     private fun dp(n: Int) = (resources.displayMetrics.density * n).roundToInt()
     private fun s(id: Int) = context.getString(id)
     private fun onOff(on: Boolean) = s(if (on) R.string.keyboard_on else R.string.keyboard_off)
-    fun home() = show(Page.Home)
+    fun tools() = show(Page.Tools)
     fun accents(values: List<String>, pick: (String) -> Unit) {
         page = Page.Accents; title(s(page.title)); body.removeAllViews(); scrollTo(0, 0)
         values.forEach { v -> row(v, "") { pick(v) } }
     }
     /** More characters came from a key, so going back leaves the menu. */
-    fun back() { if (page == Page.Home || page == Page.Accents || page == Page.Clipboard && direct) close() else home() }
+    fun back() { if (page == Page.Tools || page == Page.Accents || page == Page.Clipboard && direct) close() else tools() }
     fun clipboardPage(direct: Boolean) {
         this.direct = direct; clipboard.holding = null; clipboard.clearing = false; show(Page.Clipboard)
     }
@@ -43,7 +43,17 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         val again = next == Page.Clipboard && page == Page.Clipboard
         page = next; title(s(next.title)); body.removeAllViews(); if (!again) scrollTo(0, 0)
         when (next) {
-            Page.Home -> {
+            Page.Tools -> {
+                // The Action Bar's tools: which of them show. Toggling applies to the bar at once
+                // (the keyboard's preference listener rebuilds it).
+                val f = ime.feedback
+                row(s(R.string.keyboard_action_undo), onOff(f.actionUndo)) { f.actionUndo = !f.actionUndo; show(next) }
+                row(s(R.string.keyboard_action_redo), onOff(f.actionRedo)) { f.actionRedo = !f.actionRedo; show(next) }
+                row(s(R.string.keyboard_action_select_all), onOff(f.actionSelectAll)) { f.actionSelectAll = !f.actionSelectAll; show(next) }
+                row(s(R.string.keyboard_menu_clipboard), onOff(f.actionClipboard)) { f.actionClipboard = !f.actionClipboard; show(next) }
+                row(s(R.string.keyboard_action_one_handed), onOff(f.actionOneHanded)) { f.actionOneHanded = !f.actionOneHanded; show(next) }
+                row(s(R.string.keyboard_next), onOff(f.actionNextKeyboard)) { f.actionNextKeyboard = !f.actionNextKeyboard; show(next) }
+                row(s(R.string.keyboard_tool_settings), onOff(f.actionSettings)) { f.actionSettings = !f.actionSettings; show(next) }
                 // Clipboard history; never in a password field.
                 if (ime.feedback.clipboardHistory && !ime.engine.secure)
                     row(s(R.string.keyboard_menu_clipboard), s(R.string.keyboard_menu_arrow)) { clipboardPage(direct = false) }

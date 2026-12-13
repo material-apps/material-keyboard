@@ -107,6 +107,8 @@
     <string name="letter_symbols_detail">Hold a letter to type a symbol, like m for ?</string>
     <string name="number_row">Number row</string>
     <string name="number_row_detail">Shows 1–0 above the letters</string>
+    <string name="settings_expand_left">Expand button on the left</string>
+    <string name="settings_expand_left_detail">Puts the Action Bar expand button at the left end of the strip, with the mic placeholder at the right</string>
     <string name="local_currency">Local currency</string>
     <string name="local_currency_detail">Uses your region’s currency on the ?123 page and d’s held symbol instead of $</string>
     <string name="keyboard_tools">Keyboard tools</string>

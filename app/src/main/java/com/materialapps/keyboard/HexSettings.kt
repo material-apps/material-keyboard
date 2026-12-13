@@ -170,6 +170,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     val haptics = remember(revision) { typing.haptics }
     val letterSymbols = remember(revision) { typing.letterSymbols }
     val numberRow = remember(revision) { typing.numberRow }
+    val actionBarLeft = remember(revision) { typing.actionBarLeft }
     val localCurrency = remember(revision) { typing.localCurrency }
     fun open(next: Page) {
         page = next
@@ -239,6 +240,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             // Shown under Autocorrect while it is on, as on iPhone (it was alone on an Experiments page, on by default).
                             if (autocorrect) { Rule(); Toggle(stringResource(R.string.settings_spatial), stringResource(R.string.settings_spatial_detail), spatial) { typing.spatial = it } }
                             Rule(); Toggle(stringResource(R.string.number_row), stringResource(R.string.number_row_detail), numberRow) { typing.numberRow = it }
+                            Rule(); Toggle(stringResource(R.string.settings_expand_left), stringResource(R.string.settings_expand_left_detail), actionBarLeft) { typing.actionBarLeft = it }
                             Rule(); Toggle(stringResource(R.string.settings_swipe), stringResource(R.string.settings_swipe_detail), swipe) { typing.swipe = it }
                             Rule(); Toggle(stringResource(R.string.settings_swear_words), stringResource(R.string.settings_swear_words_detail), swearWords) { typing.suggestSwearWords = it }
                             // The words the keyboard keeps and suggests are Android's own personal dictionary.

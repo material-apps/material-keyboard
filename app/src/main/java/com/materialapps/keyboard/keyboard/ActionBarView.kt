@@ -1,0 +1,84 @@
+package com.materialapps.keyboard.keyboard
+
+import android.content.Context
+import android.content.res.Configuration
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.StateListDrawable
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
+import android.widget.ImageView
+import android.widget.LinearLayout
+import com.materialapps.keyboard.R
+import kotlin.math.roundToInt
+
+/** The Action Bar: a slide-down row of tool icons above the strip, opened by the strip's expand
+ * chevron. Collapsed it is GONE, so the keyboard's height is the strip's alone; expanded it grows
+ * the IME window by its own height (the strip's height). Which tools show is each tool's
+ * TypingPreferences action pref; Menu (the tools setup page) always shows and cannot be hidden. */
+internal class ActionBarView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView) : HorizontalScrollView(context) {
+    private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
+    private val ink = context.getColor(R.color.ink)
+    private val pill = (KeyboardMetrics.PILL * resources.displayMetrics.density).roundToInt()
+    /** This bar's height: the strip's, portrait or landscape as the strip uses. */
+    val barHeight = (if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
+        KeyboardMetrics.STRIP_LANDSCAPE else KeyboardMetrics.STRIP) * resources.displayMetrics.density
+
+    private val row = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+    }
+
+    init {
+        isHorizontalScrollBarEnabled = false
+        setBackgroundColor(context.getColor(R.color.keyboard))
+        addView(row, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT))
+        visibility = GONE
+        rebuild()
+    }
+
+    /** Rebuilds the tools from the preferences (called when the bar shows and when a tool pref changes). */
+    fun rebuild() {
+        row.removeAllViews()
+        val f = ime.feedback
+        if (f.actionUndo) tool(R.drawable.ic_undo, R.string.keyboard_action_undo) { ime.sendShortcut(KeyEvent.KEYCODE_Z) }
+        if (f.actionRedo) tool(R.drawable.ic_undo, R.string.keyboard_action_redo, mirrored = true) { ime.sendShortcut(KeyEvent.KEYCODE_Y) }
+        if (f.actionSelectAll) tool(R.drawable.ic_select_all, R.string.keyboard_action_select_all) { ime.selectAllText() }
+        if (f.actionClipboard) tool(R.drawable.ic_clipboard, R.string.keyboard_menu_clipboard) { host.openClipboard() }
+        if (f.actionOneHanded) tool(R.drawable.ic_one_handed, R.string.keyboard_one_handed_coming_soon, enabled = false) {}
+        if (f.actionNextKeyboard) tool(R.drawable.ic_keyboard, R.string.keyboard_next) { ime.nextIme() }
+        if (f.actionSettings) tool(R.drawable.ic_settings, R.string.keyboard_tool_settings) { ime.openKeyboardSettings() }
+        // Menu (the tools setup page) always shows.
+        tool(R.drawable.ic_menu, R.string.keyboard_action_menu) { host.openMenu() }
+    }
+
+    /** One Action Bar tool: its icon in a round pressable, named for TalkBack. Disabled tools are dimmed placeholders. */
+    private fun tool(res: Int, label: Int, enabled: Boolean = true, mirrored: Boolean = false, action: () -> Unit) {
+        val button = FrameLayout(context).apply {
+            isFocusable = true
+            isEnabled = enabled
+            contentDescription = context.getString(label)
+            if (!enabled) alpha = 0.45f
+            addView(View(context).apply {
+                isDuplicateParentStateEnabled = true
+                background = pressable(context.getColor(R.color.modifier))
+            }, LayoutParams(pill, pill, Gravity.CENTER))
+            val icon = ImageView(context).apply {
+                setImageResource(res)
+                imageTintList = android.content.res.ColorStateList.valueOf(ink)
+                if (mirrored) scaleX = -1f
+            }
+            addView(icon, LayoutParams(dp(20), dp(20), Gravity.CENTER))
+            setOnClickListener { action() }
+        }
+        row.addView(button, LinearLayout.LayoutParams(dp(48), LayoutParams.MATCH_PARENT))
+    }
+
+    private fun shape(fill: Int, radius: Float) = GradientDrawable().apply { setColor(fill); cornerRadius = radius }
+    private fun pressable(fill: Int) = StateListDrawable().apply {
+        addState(intArrayOf(android.R.attr.state_pressed), GradientDrawable().apply { shape(context.getColor(R.color.pressed), pill / 2f) })
+        addState(intArrayOf(), GradientDrawable().apply { shape(fill, pill / 2f) })
+    }
+}

@@ -12,6 +12,7 @@ import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
+import android.os.SystemClock
 import android.os.Looper
 import android.provider.Settings
 import android.provider.UserDictionary
@@ -89,6 +90,11 @@ class HexKeyboard : InputMethodService() {
         if (key == TypingPreferences.SUGGEST_SWEAR_WORDS) engine.swearWordsChanged()
         if (key == TypingPreferences.KEY_COLORS || key == TypingPreferences.KEY_COLOR) recolor()
         if (key == TypingPreferences.NUMBER_ROW) engine.numberRowChanged()
+        if (key == TypingPreferences.ACTION_BAR_LEFT) view?.refreshStripSides()
+        if (key == TypingPreferences.ACTION_UNDO || key == TypingPreferences.ACTION_REDO ||
+            key == TypingPreferences.ACTION_SELECT_ALL || key == TypingPreferences.ACTION_CLIPBOARD ||
+            key == TypingPreferences.ACTION_ONE_HANDED || key == TypingPreferences.ACTION_NEXT_KEYBOARD ||
+            key == TypingPreferences.ACTION_SETTINGS) view?.refreshActionBar()
         if (key == TypingPreferences.SWIFTKEY_LAYOUT) engine.swiftKeyLayoutChanged()
         if (key == TypingPreferences.COMPACT_GERMAN) engine.compactGermanChanged()
         if (key == TypingPreferences.HUNGARIAN_QWERTY) engine.hungarianQwertyChanged()
@@ -371,6 +377,17 @@ class HexKeyboard : InputMethodService() {
         return true
     }
 
+    /** An Action Bar shortcut: Ctrl+Z (undo) or Ctrl+Y (redo) as key events to the editor. */
+    internal fun sendShortcut(keyCode: Int) {
+        val connection = currentInputConnection ?: return
+        val now = SystemClock.uptimeMillis()
+        connection.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0, KeyEvent.META_CTRL_ON))
+        connection.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0, KeyEvent.META_CTRL_ON))
+    }
+    /** The Action Bar's Select all: the editor's own select-all action. */
+    internal fun selectAllText() {
+        currentInputConnection?.performContextMenuAction(android.R.id.selectAll)
+    }
     /** The strip's Paste tool: the editor's own paste, so Hex never reads the clipboard itself. */
     internal fun pasteClipboard() {
         if (!engine.secure && currentInputConnection?.performContextMenuAction(android.R.id.paste) == true) engine.pasted()

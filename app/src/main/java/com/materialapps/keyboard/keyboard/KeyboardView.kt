@@ -21,6 +21,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     /** The rows' height these keys were built at (Settings › Keyboard › Height on this screen). */
     private val size = KeySize.of(resources, ime.feedback.height)
     private val strip = StripView(context, ime, this, compact)
+    private val actionBar = ActionBarView(context, ime, this)
     private val keys = KeyPlaneView(context, ime, this, feedback, size)
     private val menu: KeyboardMenu
     /** Where the key held for More characters was, so TalkBack's focus can go back to it. */
@@ -44,6 +45,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             insets
         }
         setBackgroundColor(context.getColor(R.color.keyboard))
+        addView(actionBar, 0, LayoutParams(LayoutParams.MATCH_PARENT, actionBar.barHeight.toInt()))
         addView(strip, LayoutParams(LayoutParams.MATCH_PARENT, strip.stripHeight))
         addView(keys, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         if (compact) keys.visibility = GONE
@@ -97,7 +99,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         closeEmoji()
         resizeMenu()
         keys.visibility = GONE; menu.visibility = VISIBLE
-        strip.choosing = true; strip.setExpanded(true); strip.menuOpened(); menu.home(); strip.update()
+        strip.choosing = true; strip.setExpanded(false); strip.menuOpened(); menu.tools(); strip.update()
     }
     /** The strip's Clipboard tool: the menu's Clipboard page, which going back closes. */
     fun openClipboard() { openMenu(); if (menu.visibility == VISIBLE) menu.clipboardPage(direct = true) }
@@ -109,9 +111,10 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     fun backInMenu() { if (menu.visibility == VISIBLE) menu.back() }
     /** [configure] false: the caller sets typing up next (a new field), so the keys are drawn once. */
     fun closeMenu(configure: Boolean = true) {
+        strip.setExpanded(false)
         if (menu.visibility != VISIBLE) return
         menu.visibility = GONE; keys.visibility = VISIBLE
-        strip.choosing = false; strip.setExpanded(false); strip.menuClosed(); keys.refreshSpace()
+        strip.choosing = false; strip.menuClosed(); keys.refreshSpace()
         if (configure) ime.engine.configureTyping(keepWord = true)
         strip.update()
         // TalkBack's focus goes back to the key that was held, as on Gboard, not to the first suggestion.
@@ -124,6 +127,18 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             find(keys)?.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
         }
     }
+    /** The Action Bar above the strip shows or goes (never in compact, where the chevron is hidden). */
+    fun setActionBarVisible(visible: Boolean) {
+        val show = visible && !compact
+        if ((actionBar.visibility == VISIBLE) == show) return
+        actionBar.visibility = if (show) VISIBLE else GONE
+        if (show) actionBar.rebuild()
+        requestLayout()
+    }
+    /** An Action Bar tool preference changed: rebuild its tools. */
+    fun refreshActionBar() = actionBar.rebuild()
+    /** Keyboard › Expand button on the left changed: swap the strip's end buttons. */
+    fun refreshStripSides() = strip.placeSlots()
     /** The strip's hint line: the idle hint, unless the menu is choosing, when its title shows instead. */
     fun status(hint: String) {
         strip.status(hint)

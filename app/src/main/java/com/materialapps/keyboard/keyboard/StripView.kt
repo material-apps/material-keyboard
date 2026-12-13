@@ -93,9 +93,14 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
 
     // The expand chevron at the strip's trailing end: tap toggles the functions menu (the keys' full-height swap).
     private val expandKey = toolButton(R.drawable.ic_chevron_right, R.string.keyboard_expand_actions) {
-        if (choosing) host.closeMenu() else host.openMenu()
+        if (choosing) host.closeMenu() else setExpanded(!barOpen)
     }
     private val chevron = expandKey.getChildAt(1) as ImageView
+    // The mic placeholder at the strip's far end: disabled, coming soon, never records.
+    private val micKey = toolButton(R.drawable.ic_mic, R.string.keyboard_mic_coming_soon) {
+    }.apply { isEnabled = false; alpha = 0.45f }
+    /** Whether the Action Bar above the strip is showing. */
+    private var barOpen = false
 
     init {
         // Everything centres on the line Gboard's toolbar icons sit on, a little above the middle.
@@ -191,16 +196,38 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         idleRow.addView(menuTitle, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, -1))
         if (compact) menuTitle.visibility = GONE
         addView(idleRow, LayoutParams(-1, -1))
-        (idleRow.layoutParams as LayoutParams).apply { marginStart = side; marginEnd = side + chevronWidth }
 
-        addView(expandKey, LayoutParams(chevronWidth, -1).apply { gravity = Gravity.END; marginEnd = side })
+        addView(expandKey, LayoutParams(chevronWidth, -1))
+        addView(micKey, LayoutParams(chevronWidth, -1))
+        placeSlots()
     }
 
-    /** The functions menu opened or closed: the chevron turns from > (collapsed) to ^ (expanded). */
+    /** The Action Bar opened or closed: the chevron turns from > (collapsed) to ^ (expanded), and the
+     * bar above the strip shows or goes (growing the IME window by the bar's height). */
     fun setExpanded(expanded: Boolean) {
+        barOpen = expanded
         chevron.rotation = if (expanded) -90f else 0f
         expandKey.contentDescription = context.getString(
             if (expanded) R.string.keyboard_collapse_actions else R.string.keyboard_expand_actions)
+        host.setActionBarVisible(expanded)
+    }
+
+    /** The expand chevron and the mic placeholder at opposite ends of the strip (Keyboard › Expand button
+     * on the left swaps them). Both hidden in compact, where the strip has no keys to expand from. */
+    fun placeSlots() {
+        val left = ime.feedback.actionBarLeft
+        (expandKey.layoutParams as LayoutParams).apply {
+            gravity = if (left) Gravity.START else Gravity.END
+            marginStart = if (left) side else 0; marginEnd = if (left) 0 else side
+        }
+        (micKey.layoutParams as LayoutParams).apply {
+            gravity = if (left) Gravity.END else Gravity.START
+            marginStart = if (left) 0 else side; marginEnd = if (left) side else 0
+        }
+        val reserve = if (compact) 0 else chevronWidth
+        (idleRow.layoutParams as LayoutParams).apply { marginStart = side + reserve; marginEnd = side + reserve }
+        val visibility = if (compact) GONE else VISIBLE
+        expandKey.visibility = visibility; micKey.visibility = visibility
     }
 
     /** The slots left to right, as placed ([Suggestion.place], [SteadyStrip]): with what was typed among
