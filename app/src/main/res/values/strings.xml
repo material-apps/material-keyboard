@@ -109,6 +109,10 @@
     <string name="number_row_detail">Shows 1–0 above the letters</string>
     <string name="settings_expand_left">Expand button on the left</string>
     <string name="settings_expand_left_detail">Puts the Action Bar expand button at the left end of the strip, with the mic placeholder at the right</string>
+    <string name="settings_one_handed">One-handed mode</string>
+    <string name="settings_one_handed_detail">Narrows the keyboard to one side, so it is easier to reach with one thumb</string>
+    <string name="settings_one_handed_left">One-handed on the left</string>
+    <string name="settings_one_handed_left_detail">Anchors the one-handed keyboard to the left for left-handed use; off anchors it to the right</string>
     <string name="local_currency">Local currency</string>
     <string name="local_currency_detail">Uses your region’s currency on the ?123 page and d’s held symbol instead of $</string>
     <string name="keyboard_tools">Keyboard tools</string>

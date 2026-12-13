@@ -92,6 +92,7 @@ class HexKeyboard : InputMethodService() {
         if (key == TypingPreferences.KEY_COLORS || key == TypingPreferences.KEY_COLOR) recolor()
         if (key == TypingPreferences.NUMBER_ROW) engine.numberRowChanged()
         if (key == TypingPreferences.ACTION_BAR_LEFT) view?.refreshStripSides()
+        if (key == TypingPreferences.ONE_HANDED || key == TypingPreferences.ONE_HANDED_LEFT) view?.applyOneHanded()
         if (key == TypingPreferences.ACTION_UNDO || key == TypingPreferences.ACTION_REDO ||
             key == TypingPreferences.ACTION_SELECT_ALL || key == TypingPreferences.ACTION_COPY ||
             key == TypingPreferences.ACTION_PASTE || key == TypingPreferences.ACTION_CLIPBOARD ||
@@ -209,6 +210,7 @@ class HexKeyboard : InputMethodService() {
         super.onConfigurationChanged(newConfig)
         matchNavigationBar()
         // A keyboard attached or folded away, or Android's "Show on-screen keyboard" changed: the strip or the keys.
+        view?.applyOneHanded()
         if (view != null && compactShown != hardwareStrip()) rebuildView()
     }
 
@@ -379,26 +381,44 @@ class HexKeyboard : InputMethodService() {
         return true
     }
 
-    /** An Action Bar shortcut: Ctrl+Z (undo) or Ctrl+Y (redo) as key events to the editor. */
+    /** An Action Bar shortcut: a Ctrl chord as key events to the editor. */
     internal fun sendShortcut(keyCode: Int) {
         val connection = currentInputConnection ?: return
         val now = SystemClock.uptimeMillis()
         connection.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0, KeyEvent.META_CTRL_ON))
         connection.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0, KeyEvent.META_CTRL_ON))
     }
-    /** The Action Bar's Select all: the editor's own select-all action. */
-    internal fun selectAllText() {
-        currentInputConnection?.performContextMenuAction(android.R.id.selectAll)
+    /** The Action Bar's Undo: the editor's own undo first, Ctrl+Z only where it refuses. */
+    internal fun undoText() {
+        if (currentInputConnection?.performContextMenuAction(android.R.id.undo) != true) sendShortcut(KeyEvent.KEYCODE_Z)
     }
-    /** The Action Bar's Copy: the selected text to the clipboard, selection kept; nothing selected, nothing done. */
+    /** The Action Bar's Redo: the editor's own redo first, Ctrl+Y only where it refuses. */
+    internal fun redoText() {
+        if (currentInputConnection?.performContextMenuAction(android.R.id.redo) != true) sendShortcut(KeyEvent.KEYCODE_Y)
+    }
+    /** The Action Bar's Select all: the editor's own select-all first, Ctrl+A only where it refuses. */
+    internal fun selectAllText() {
+        if (currentInputConnection?.performContextMenuAction(android.R.id.selectAll) != true) sendShortcut(KeyEvent.KEYCODE_A)
+    }
+    /** The Action Bar's Copy: the editor's own copy first (selection kept); where it refuses, the selected
+     * text read back to the clipboard ourselves. Never in a password field; nothing selected, nothing done. */
     internal fun copySelection() {
-        val text = currentInputConnection?.getSelectedText(0)?.toString()
+        if (engine.secure) return
+        val connection = currentInputConnection ?: return
+        if (connection.performContextMenuAction(android.R.id.copy)) return
+        val text = connection.getSelectedText(0)?.toString()
         if (text.isNullOrEmpty()) return
         clipboard?.setPrimaryClip(ClipData.newPlainText("text", text))
     }
-    /** The strip's Paste tool: the editor's own paste, so Hex never reads the clipboard itself. */
+    /** The strip's Paste tool: the editor's own paste first, so the clipboard is read ourselves only where
+     * the editor refuses that action. Never in a password field. */
     internal fun pasteClipboard() {
-        if (!engine.secure && currentInputConnection?.performContextMenuAction(android.R.id.paste) == true) engine.pasted()
+        if (engine.secure) return
+        val connection = currentInputConnection ?: return
+        if (connection.performContextMenuAction(android.R.id.paste)) { engine.pasted(); return }
+        val clip = clipboard?.primaryClip
+        val text = if (clip != null && clip.itemCount > 0) clip.getItemAt(0).coerceToText(this)?.toString() else null
+        if (!text.isNullOrEmpty() && connection.commitText(text, 1)) engine.pasted()
     }
     /** The strip's Settings tool: Hex opens on its Keyboard page, not Home. */
     internal fun openKeyboardSettings() = startActivity(Intent(this, MainActivity::class.java)

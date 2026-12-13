@@ -1,4 +1,5 @@
 <resources>
+    <string name="keyboard_one_handed_coming_soon">Одноручный режим</string>
     <!-- The keyboard's own strings (Russian), apart from the app's. -->
 <string name="keyboard_hint_password">В полях пароля диктовка выключена</string>
     <string name="keyboard_hint_hardware">Нажмите Hex или Ctrl+Space, чтобы диктовать</string>

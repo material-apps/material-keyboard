@@ -5,7 +5,6 @@ import android.content.res.Configuration
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.view.Gravity
-import android.view.KeyEvent
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
@@ -43,13 +42,22 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
     fun rebuild() {
         row.removeAllViews()
         val f = ime.feedback
-        if (f.actionUndo) tool(R.drawable.ic_undo, R.string.keyboard_action_undo) { ime.sendShortcut(KeyEvent.KEYCODE_Z) }
-        if (f.actionRedo) tool(R.drawable.ic_undo, R.string.keyboard_action_redo, mirrored = true) { ime.sendShortcut(KeyEvent.KEYCODE_Y) }
+        if (f.actionUndo) tool(R.drawable.ic_undo, R.string.keyboard_action_undo) { ime.undoText() }
+        if (f.actionRedo) tool(R.drawable.ic_undo, R.string.keyboard_action_redo, mirrored = true) { ime.redoText() }
         if (f.actionSelectAll) tool(R.drawable.ic_select_all, R.string.keyboard_action_select_all) { ime.selectAllText() }
         if (f.actionCopy) tool(R.drawable.ic_copy, R.string.keyboard_tool_copy) { ime.copySelection() }
         if (f.actionPaste) tool(R.drawable.ic_paste, R.string.keyboard_tool_paste) { ime.pasteClipboard() }
         if (f.actionClipboard) tool(R.drawable.ic_clipboard, R.string.keyboard_menu_clipboard) { host.openClipboard() }
-        if (f.actionOneHanded) tool(R.drawable.ic_one_handed, R.string.keyboard_one_handed_coming_soon, enabled = false) {}
+        if (f.actionOneHanded) {
+            // One-handed mode: tap turns it on, taps again switch its side, a long-press turns it off.
+            tool(R.drawable.ic_one_handed,
+                if (f.oneHanded) R.string.keyboard_one_handed_on else R.string.keyboard_one_handed_coming_soon,
+                selected = f.oneHanded,
+                longPress = { ime.feedback.oneHanded = false; rebuild() }) {
+                if (!ime.feedback.oneHanded) ime.feedback.oneHanded = true else ime.feedback.oneHandedLeft = !ime.feedback.oneHandedLeft
+                rebuild()
+            }
+        }
         if (f.actionNextKeyboard) tool(R.drawable.ic_keyboard, R.string.keyboard_next) { ime.nextIme() }
         if (f.actionSettings) tool(R.drawable.ic_settings, R.string.keyboard_tool_settings) { ime.openKeyboardSettings() }
         // Menu (the tools setup page) always shows.
@@ -57,7 +65,7 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
     }
 
     /** One Action Bar tool: its icon in a round pressable, named for TalkBack. Disabled tools are dimmed placeholders. */
-    private fun tool(res: Int, label: Int, enabled: Boolean = true, mirrored: Boolean = false, action: () -> Unit) {
+    private fun tool(res: Int, label: Int, enabled: Boolean = true, mirrored: Boolean = false, selected: Boolean = false, longPress: (() -> Unit)? = null, action: () -> Unit) {
         val button = FrameLayout(context).apply {
             isFocusable = true
             isEnabled = enabled
@@ -73,13 +81,16 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
                 if (mirrored) scaleX = -1f
             }
             addView(icon, LayoutParams(dp(20), dp(20), Gravity.CENTER))
+            isSelected = selected
             setOnClickListener { action() }
+            if (longPress != null) setOnLongClickListener { longPress(); true }
         }
         row.addView(button, LinearLayout.LayoutParams(dp(48), LayoutParams.MATCH_PARENT))
     }
 
     private fun shape(fill: Int, radius: Float) = GradientDrawable().apply { setColor(fill); cornerRadius = radius }
     private fun pressable(fill: Int) = StateListDrawable().apply {
+        addState(intArrayOf(android.R.attr.state_selected), GradientDrawable().apply { shape(context.getColor(R.color.pressed), pill / 2f) })
         addState(intArrayOf(android.R.attr.state_pressed), GradientDrawable().apply { shape(context.getColor(R.color.pressed), pill / 2f) })
         addState(intArrayOf(), GradientDrawable().apply { shape(fill, pill / 2f) })
     }

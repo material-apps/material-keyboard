@@ -1,4 +1,5 @@
 <resources>
+    <string name="keyboard_one_handed_coming_soon">Tek el modu</string>
     <!-- Klavyenin kendi dizeleri (Türkçe), uygulamanınkilerden ayrı. -->
     <string name="keyboard_hint_hold">Yazın veya kaydırın</string>
     <string name="keyboard_hint_password">Parola alanlarında dikte kapalı</string>

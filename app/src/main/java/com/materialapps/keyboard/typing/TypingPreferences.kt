@@ -83,6 +83,14 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var actionSettings: Boolean
         get() = prefs.getBoolean(ACTION_SETTINGS, true)
         set(value) { prefs.edit().putBoolean(ACTION_SETTINGS, value).apply() }
+    /** Keyboard › One-handed mode: the keyboard narrowed to one side. Off by default. */
+    var oneHanded: Boolean
+        get() = prefs.getBoolean(ONE_HANDED, false)
+        set(value) { prefs.edit().putBoolean(ONE_HANDED, value).apply() }
+    /** Keyboard › One-handed on the left: anchored left instead of the default right. Off by default. */
+    var oneHandedLeft: Boolean
+        get() = prefs.getBoolean(ONE_HANDED_LEFT, false)
+        set(value) { prefs.edit().putBoolean(ONE_HANDED_LEFT, value).apply() }
     /** Labs › Keyboard › Local currency: the phone's own currency on the ?123 page and d's held symbol
      * instead of $. Off by default. */
     var localCurrency: Boolean
@@ -335,6 +343,8 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         const val ACTION_ONE_HANDED = "actionOneHanded"
         const val ACTION_NEXT_KEYBOARD = "actionNextKeyboard"
         const val ACTION_SETTINGS = "actionSettings"
+        const val ONE_HANDED = "oneHanded"
+        const val ONE_HANDED_LEFT = "oneHandedLeft"
         const val LOCAL_CURRENCY = "localCurrency"
         const val EMOJI_SUGGESTIONS = "emojiSuggestions"
         const val EMOJI_SEARCH = "emojiSearch"

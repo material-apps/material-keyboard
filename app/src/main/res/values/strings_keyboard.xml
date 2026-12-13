@@ -42,7 +42,8 @@
     <string name="keyboard_action_redo">Redo</string>
     <string name="keyboard_action_select_all">Select all</string>
     <string name="keyboard_action_one_handed">One-handed</string>
-    <string name="keyboard_one_handed_coming_soon">One-handed mode coming soon</string>
+    <string name="keyboard_one_handed_coming_soon">One-handed mode</string>
+    <string name="keyboard_one_handed_on">One-handed mode on. Tap to switch side, hold to turn off</string>
     <string name="keyboard_mic_coming_soon">Voice input coming soon</string>
     <string name="keyboard_action_menu">Menu</string>
     <string name="keyboard_menu_tools">Tools</string>

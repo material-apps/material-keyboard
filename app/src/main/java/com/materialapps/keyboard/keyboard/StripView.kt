@@ -202,14 +202,18 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         placeSlots()
     }
 
-    /** The Action Bar opened or closed: the chevron turns from > (collapsed) to ^ (expanded), and the
-     * bar above the strip shows or goes (growing the IME window by the bar's height). */
+    /** The Action Bar opened or closed: the bar above the strip slides in or out (growing the IME window
+     * by the bar's height); the chevron's rotation follows the slide's fraction ([setChevronFraction]). */
     fun setExpanded(expanded: Boolean) {
         barOpen = expanded
-        chevron.rotation = if (expanded) -90f else 0f
-        expandKey.contentDescription = context.getString(
-            if (expanded) R.string.keyboard_collapse_actions else R.string.keyboard_expand_actions)
         host.setActionBarVisible(expanded)
+    }
+
+    /** The chevron at [fraction] of the Action Bar's slide: > collapsed, ^ expanded, description flips halfway. */
+    fun setChevronFraction(fraction: Float) {
+        chevron.rotation = -90f * fraction
+        expandKey.contentDescription = context.getString(
+            if (fraction >= 0.5f) R.string.keyboard_collapse_actions else R.string.keyboard_expand_actions)
     }
 
     /** The expand chevron and the mic placeholder at opposite ends of the strip (Keyboard › Expand button
