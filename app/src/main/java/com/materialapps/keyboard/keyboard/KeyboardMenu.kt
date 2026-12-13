@@ -4,6 +4,8 @@ import android.content.Context
 import android.media.AudioManager
 import android.util.TypedValue
 import android.view.Gravity
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -47,15 +49,20 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
                 // The Action Bar's tools: which of them show. Toggling applies to the bar at once
                 // (the keyboard's preference listener rebuilds it).
                 val f = ime.feedback
-                row(s(R.string.keyboard_action_undo), onOff(f.actionUndo)) { f.actionUndo = !f.actionUndo; show(next) }
-                row(s(R.string.keyboard_action_redo), onOff(f.actionRedo)) { f.actionRedo = !f.actionRedo; show(next) }
-                row(s(R.string.keyboard_action_select_all), onOff(f.actionSelectAll)) { f.actionSelectAll = !f.actionSelectAll; show(next) }
-                row(s(R.string.keyboard_tool_copy), onOff(f.actionCopy)) { f.actionCopy = !f.actionCopy; show(next) }
-                row(s(R.string.keyboard_tool_paste), onOff(f.actionPaste)) { f.actionPaste = !f.actionPaste; show(next) }
-                row(s(R.string.keyboard_menu_clipboard), onOff(f.actionClipboard)) { f.actionClipboard = !f.actionClipboard; show(next) }
-                row(s(R.string.keyboard_action_one_handed), onOff(f.actionOneHanded)) { f.actionOneHanded = !f.actionOneHanded; show(next) }
-                row(s(R.string.keyboard_next), onOff(f.actionNextKeyboard)) { f.actionNextKeyboard = !f.actionNextKeyboard; show(next) }
-                row(s(R.string.keyboard_tool_settings), onOff(f.actionSettings)) { f.actionSettings = !f.actionSettings; show(next) }
+                // One row per Action Bar tool, in the bar's current order: tap toggles its visibility,
+                // ↑/↓ move it (the bar rebuilds through the preferences listener).
+                val order = f.actionOrder
+                order.forEachIndexed { index, id ->
+                    fun swapped(delta: Int) {
+                        val moved = order.toMutableList()
+                        val to = index + delta
+                        if (to in moved.indices) { val tool = moved.removeAt(index); moved.add(to, tool); f.actionOrder = moved }
+                        show(next)
+                    }
+                    toolRow(toolLabel(id), toolOn(id), upEnabled = index > 0, downEnabled = index < order.lastIndex,
+                        toggle = { setTool(id, !toolOn(id)); show(next) },
+                        up = { swapped(-1) }, down = { swapped(1) })
+                }
                 // Clipboard history; never in a password field.
                 if (ime.feedback.clipboardHistory && !ime.engine.secure)
                     row(s(R.string.keyboard_menu_clipboard), s(R.string.keyboard_menu_arrow)) { clipboardPage(direct = false) }
@@ -83,6 +90,78 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
     private fun showVolumePanel() {
         context.getSystemService(AudioManager::class.java)?.adjustSuggestedStreamVolume(
             AudioManager.ADJUST_SAME, AudioManager.USE_DEFAULT_STREAM_TYPE, AudioManager.FLAG_SHOW_UI)
+    }
+
+    /** A reorderable tool's row label. */
+    private fun toolLabel(id: String) = s(when (id) {
+        "undo" -> R.string.keyboard_action_undo
+        "redo" -> R.string.keyboard_action_redo
+        "selectAll" -> R.string.keyboard_action_select_all
+        "copy" -> R.string.keyboard_tool_copy
+        "paste" -> R.string.keyboard_tool_paste
+        "clipboard" -> R.string.keyboard_menu_clipboard
+        "oneHanded" -> R.string.keyboard_action_one_handed
+        "nextKeyboard" -> R.string.keyboard_next
+        else -> R.string.keyboard_tool_settings
+    })
+    private fun toolOn(id: String) = when (id) {
+        "undo" -> ime.feedback.actionUndo
+        "redo" -> ime.feedback.actionRedo
+        "selectAll" -> ime.feedback.actionSelectAll
+        "copy" -> ime.feedback.actionCopy
+        "paste" -> ime.feedback.actionPaste
+        "clipboard" -> ime.feedback.actionClipboard
+        "oneHanded" -> ime.feedback.actionOneHanded
+        "nextKeyboard" -> ime.feedback.actionNextKeyboard
+        else -> ime.feedback.actionSettings
+    }
+    private fun setTool(id: String, on: Boolean) {
+        val f = ime.feedback
+        when (id) {
+            "undo" -> f.actionUndo = on
+            "redo" -> f.actionRedo = on
+            "selectAll" -> f.actionSelectAll = on
+            "copy" -> f.actionCopy = on
+            "paste" -> f.actionPaste = on
+            "clipboard" -> f.actionClipboard = on
+            "oneHanded" -> f.actionOneHanded = on
+            "nextKeyboard" -> f.actionNextKeyboard = on
+            else -> f.actionSettings = on
+        }
+    }
+
+    /** One reorderable tool row: its name and On/Off, tap toggles it, ↑/↓ move it in the Action Bar. */
+    private fun toolRow(label: String, on: Boolean, upEnabled: Boolean, downEnabled: Boolean,
+                        toggle: () -> Unit, up: () -> Unit, down: () -> Unit) {
+        val line = LinearLayout(context).apply {
+            gravity = Gravity.CENTER_VERTICAL; setPadding(dp(16), dp(4), dp(4), dp(4))
+            minimumHeight = dp(44); isFocusable = true
+            contentDescription = label + ", " + onOff(on)
+            setOnClickListener { toggle() }
+        }
+        fun text(s: String, weight: Int, color: Int) = TextView(context).apply {
+            text = s; setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f); useInter(weight); includeFontPadding = false
+            setTextColor(context.getColor(color)); importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        line.addView(text(label, 500, R.color.ink), LinearLayout.LayoutParams(0, -2, 1f))
+        line.addView(text(onOff(on), 450, R.color.quiet))
+        line.addView(arrowButton(up = true, enabled = upEnabled, click = up), LinearLayout.LayoutParams(dp(40), -1))
+        line.addView(arrowButton(up = false, enabled = downEnabled, click = down), LinearLayout.LayoutParams(dp(40), -1))
+        body.addView(line)
+    }
+
+    /** A 40dp ↑/↓ move button: the chevron turned up or down, dimmed and disabled at either end of the order. */
+    private fun arrowButton(up: Boolean, enabled: Boolean, click: () -> Unit) = FrameLayout(context).apply {
+        isFocusable = true
+        isEnabled = enabled
+        alpha = if (enabled) 1f else 0.35f
+        contentDescription = context.getString(if (up) R.string.keyboard_move_up else R.string.keyboard_move_down)
+        addView(ImageView(context).apply {
+            setImageResource(R.drawable.ic_chevron_right)
+            imageTintList = android.content.res.ColorStateList.valueOf(context.getColor(R.color.ink))
+            rotation = if (up) -90f else 90f
+        }, FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER))
+        setOnClickListener { click() }
     }
 
     private fun row(label: String, value: String, click: () -> Unit) {

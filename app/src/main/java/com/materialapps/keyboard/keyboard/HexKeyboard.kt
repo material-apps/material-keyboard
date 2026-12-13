@@ -97,7 +97,7 @@ class HexKeyboard : InputMethodService() {
             key == TypingPreferences.ACTION_SELECT_ALL || key == TypingPreferences.ACTION_COPY ||
             key == TypingPreferences.ACTION_PASTE || key == TypingPreferences.ACTION_CLIPBOARD ||
             key == TypingPreferences.ACTION_ONE_HANDED || key == TypingPreferences.ACTION_NEXT_KEYBOARD ||
-            key == TypingPreferences.ACTION_SETTINGS) view?.refreshActionBar()
+            key == TypingPreferences.ACTION_SETTINGS || key == TypingPreferences.ACTION_ORDER) view?.refreshActionBar()
         if (key == TypingPreferences.SWIFTKEY_LAYOUT) engine.swiftKeyLayoutChanged()
         if (key == TypingPreferences.COMPACT_GERMAN) engine.compactGermanChanged()
         if (key == TypingPreferences.HUNGARIAN_QWERTY) engine.hungarianQwertyChanged()

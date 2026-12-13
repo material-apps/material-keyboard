@@ -14,6 +14,24 @@ import com.materialapps.keyboard.keyboard.KeyColor
 import com.materialapps.keyboard.keyboard.HoldSpace
 import com.materialapps.keyboard.typing.Spoken
 
+internal object ActionOrder {
+    /** The Action Bar tools in their canonical (default) order. Menu is not one of them: it always shows last. */
+    val canonical = listOf("undo", "redo", "selectAll", "copy", "paste", "clipboard", "oneHanded", "nextKeyboard", "settings")
+
+    /** The stored order read back: null or blank is the canonical order; unknown ids are dropped, duplicates
+     * keep their first occurrence, and any missing canonical ids are appended in canonical order. */
+    fun parse(raw: String?): List<String> {
+        if (raw.isNullOrBlank()) return canonical
+        val seen = LinkedHashSet<String>()
+        for (part in raw.split(',')) {
+            val id = part.trim()
+            if (id in canonical) seen.add(id)
+        }
+        for (id in canonical) seen.add(id)
+        return seen.toList()
+    }
+}
+
 internal class TypingPreferences(private val prefs: SharedPreferences) {
     constructor(context: Context) : this(context.getSharedPreferences("typing", Context.MODE_PRIVATE))
     var layout: Spoken?
@@ -83,6 +101,10 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var actionSettings: Boolean
         get() = prefs.getBoolean(ACTION_SETTINGS, true)
         set(value) { prefs.edit().putBoolean(ACTION_SETTINGS, value).apply() }
+    /** Action Bar › Tools order ([ActionOrder.parse] of the stored string); Menu always shows last. */
+    var actionOrder: List<String>
+        get() = ActionOrder.parse(prefs.getString(ACTION_ORDER, null))
+        set(value) { prefs.edit().putString(ACTION_ORDER, ActionOrder.parse(value.joinToString(",")).joinToString(",")).apply() }
     /** Keyboard › One-handed mode: the keyboard narrowed to one side. Off by default. */
     var oneHanded: Boolean
         get() = prefs.getBoolean(ONE_HANDED, false)
@@ -343,6 +365,7 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         const val ACTION_ONE_HANDED = "actionOneHanded"
         const val ACTION_NEXT_KEYBOARD = "actionNextKeyboard"
         const val ACTION_SETTINGS = "actionSettings"
+        const val ACTION_ORDER = "actionOrder"
         const val ONE_HANDED = "oneHanded"
         const val ONE_HANDED_LEFT = "oneHandedLeft"
         const val LOCAL_CURRENCY = "localCurrency"

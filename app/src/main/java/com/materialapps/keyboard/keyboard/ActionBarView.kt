@@ -38,29 +38,31 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         rebuild()
     }
 
-    /** Rebuilds the tools from the preferences (called when the bar shows and when a tool pref changes). */
+    /** Rebuilds the tools from the preferences, in the stored order (Menu always last, always visible). */
     fun rebuild() {
         row.removeAllViews()
         val f = ime.feedback
-        if (f.actionUndo) tool(R.drawable.ic_undo, R.string.keyboard_action_undo) { ime.undoText() }
-        if (f.actionRedo) tool(R.drawable.ic_undo, R.string.keyboard_action_redo, mirrored = true) { ime.redoText() }
-        if (f.actionSelectAll) tool(R.drawable.ic_select_all, R.string.keyboard_action_select_all) { ime.selectAllText() }
-        if (f.actionCopy) tool(R.drawable.ic_copy, R.string.keyboard_tool_copy) { ime.copySelection() }
-        if (f.actionPaste) tool(R.drawable.ic_paste, R.string.keyboard_tool_paste) { ime.pasteClipboard() }
-        if (f.actionClipboard) tool(R.drawable.ic_clipboard, R.string.keyboard_menu_clipboard) { host.openClipboard() }
-        if (f.actionOneHanded) {
-            // One-handed mode: tap turns it on, taps again switch its side, a long-press turns it off.
-            tool(R.drawable.ic_one_handed,
-                if (f.oneHanded) R.string.keyboard_one_handed_on else R.string.keyboard_one_handed_coming_soon,
-                selected = f.oneHanded,
-                longPress = { ime.feedback.oneHanded = false; rebuild() }) {
-                if (!ime.feedback.oneHanded) ime.feedback.oneHanded = true else ime.feedback.oneHandedLeft = !ime.feedback.oneHandedLeft
-                rebuild()
+        for (id in f.actionOrder) when (id) {
+            "undo" -> if (f.actionUndo) tool(R.drawable.ic_undo, R.string.keyboard_action_undo) { ime.undoText() }
+            "redo" -> if (f.actionRedo) tool(R.drawable.ic_undo, R.string.keyboard_action_redo, mirrored = true) { ime.redoText() }
+            "selectAll" -> if (f.actionSelectAll) tool(R.drawable.ic_select_all, R.string.keyboard_action_select_all) { ime.selectAllText() }
+            "copy" -> if (f.actionCopy) tool(R.drawable.ic_copy, R.string.keyboard_tool_copy) { ime.copySelection() }
+            "paste" -> if (f.actionPaste) tool(R.drawable.ic_paste, R.string.keyboard_tool_paste) { ime.pasteClipboard() }
+            "clipboard" -> if (f.actionClipboard) tool(R.drawable.ic_clipboard, R.string.keyboard_menu_clipboard) { host.openClipboard() }
+            "oneHanded" -> if (f.actionOneHanded) {
+                // One-handed mode: tap turns it on, taps again switch its side, a long-press turns it off.
+                tool(R.drawable.ic_one_handed,
+                    if (f.oneHanded) R.string.keyboard_one_handed_on else R.string.keyboard_one_handed_coming_soon,
+                    selected = f.oneHanded,
+                    longPress = { ime.feedback.oneHanded = false; rebuild() }) {
+                    if (!ime.feedback.oneHanded) ime.feedback.oneHanded = true else ime.feedback.oneHandedLeft = !ime.feedback.oneHandedLeft
+                    rebuild()
+                }
             }
+            "nextKeyboard" -> if (f.actionNextKeyboard) tool(R.drawable.ic_keyboard, R.string.keyboard_next) { ime.nextIme() }
+            "settings" -> if (f.actionSettings) tool(R.drawable.ic_settings, R.string.keyboard_tool_settings) { ime.openKeyboardSettings() }
         }
-        if (f.actionNextKeyboard) tool(R.drawable.ic_keyboard, R.string.keyboard_next) { ime.nextIme() }
-        if (f.actionSettings) tool(R.drawable.ic_settings, R.string.keyboard_tool_settings) { ime.openKeyboardSettings() }
-        // Menu (the tools setup page) always shows.
+        // Menu (the tools setup page) always shows last.
         tool(R.drawable.ic_menu, R.string.keyboard_action_menu) { host.openMenu() }
     }
 
