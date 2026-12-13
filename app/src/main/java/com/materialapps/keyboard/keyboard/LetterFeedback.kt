@@ -9,7 +9,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.materialapps.keyboard.R
 import com.materialapps.keyboard.typing.LetterCase
-import com.materialapps.keyboard.useFont
+import com.materialapps.keyboard.useInter
 import kotlin.math.roundToInt
 
 /** Both callouts live inside the input window. No popup takes focus away from the editor. */
@@ -81,7 +81,7 @@ internal class LetterFeedback(private val host: ViewGroup, private val paints: K
         for (line in rows.asReversed()) bar.addView(LinearLayout(context).apply {
             for (s in line) addView(TextView(context).apply {
                 text = s; gravity = Gravity.CENTER; setTextColor(paints.ink)
-                useFont(500); textSize = if (hold) 21f else 27f; includeFontPadding = false
+                useInter(500); textSize = if (hold) 21f else 27f; includeFontPadding = false
             }, LinearLayout.LayoutParams(cell, -1))
         }, LinearLayout.LayoutParams(-1, rowHeight))
         panel = bar; highlight()

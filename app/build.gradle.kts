@@ -81,13 +81,13 @@ android {
 
 kotlin.compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
 
-// The bundled Latin-subset Roboto Flex variable font, stored locally for offline builds.
-val verifyRobotoFont by tasks.registering {
-    val font = file("src/main/res/font/roboto_flex.ttf")
+// Unmodified InterVariable.ttf from rsms/inter v4.1, stored locally for offline builds.
+val verifyInter by tasks.registering {
+    val font = file("src/main/res/font/inter_variable.ttf")
     inputs.file(font)
     doLast {
         check(MessageDigest.getInstance("SHA-256").digest(font.readBytes()).joinToString("") { "%02x".format(it) }
-            == "6bc6c3d5edf6f75cd08c6973f76b9515727654c9ac1408e6ac9aab7727522b9c") { "Roboto Flex checksum mismatch" }
+            == "4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf") { "Inter v4.1 checksum mismatch" }
     }
 }
 // Pin the licensed HXTM files. An older prototype word-pair list cannot slip into an APK.
@@ -107,7 +107,7 @@ val verifyTypingModels by tasks.registering {
         }
     }
 }
-tasks.named("preBuild").configure { dependsOn(verifyRobotoFont, verifyTypingModels) }
+tasks.named("preBuild").configure { dependsOn(verifyInter, verifyTypingModels) }
 
 dependencies {
     implementation("androidx.activity:activity-compose:1.10.1")

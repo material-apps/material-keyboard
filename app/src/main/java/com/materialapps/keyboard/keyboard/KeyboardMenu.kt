@@ -8,7 +8,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.materialapps.keyboard.R
-import com.materialapps.keyboard.useFont
+import com.materialapps.keyboard.useInter
 import kotlin.math.roundToInt
 
 /** Stays inside the IME window; opening a choice never changes the active editor. */
@@ -81,7 +81,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
             setOnClickListener { click() }
         }
         fun text(s: String, weight: Int, color: Int) = TextView(context).apply {
-            text = s; setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f); useFont(weight); includeFontPadding = false
+            text = s; setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f); useInter(weight); includeFontPadding = false
             setTextColor(context.getColor(color)); importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         line.addView(text(label, 500, R.color.ink), LinearLayout.LayoutParams(0, -2, 1f))
