@@ -1,6 +1,6 @@
 <resources>
     <!-- Klavyenin kendi dizeleri (Türkçe), uygulamanınkilerden ayrı. -->
-    <string name="keyboard_hint_hold">Konuşmak için Hex\'i basılı tutun</string>
+    <string name="keyboard_hint_hold">Yazın veya kaydırın</string>
     <string name="keyboard_hint_password">Parola alanlarında dikte kapalı</string>
     <!-- Labs › Keyboard › Hardware keyboard: Bluetooth veya USB klavye bağlıyken tuşsuz şerit. -->
     <string name="keyboard_hint_hardware">Dikte için Hex\'e dokunun veya Ctrl+Space\'e basın</string>
@@ -31,8 +31,7 @@
     <string name="keyboard_tools_show">Klavye araçlarını göster</string>
     <string name="keyboard_tools_hide">Önerileri göster</string>
     <string name="keyboard_next">Sonraki klavye</string>
-    <string name="keyboard_hex">Hex dikte</string>
-    <string name="keyboard_space">Boşluk</string>
+<string name="keyboard_space">Boşluk</string>
     <string name="keyboard_period">Nokta</string>
     <string name="keyboard_comma">Virgül</string>
     <string name="keyboard_tab">Sekme</string>

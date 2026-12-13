@@ -182,9 +182,7 @@
     <string name="password_manager_suggestions_detail">Otomatik doldurma hizmetinizdeki girişleri, kodları ve kartları öneri şeridinde gösterir</string>
     <string name="hardware_keyboard">Fiziksel klavye</string>
     <string name="hardware_keyboard_detail">Bluetooth veya USB klavye bağlıyken klavyeyi gizlemek yerine mikrofonlu ve önerili bir şerit tutar ve klavyede yazdıklarınızı düzeltir. Dikte için Ctrl+Space</string>
-    <string name="hex_key_left">Hex tuşu solda</string>
-    <string name="hex_key_left_detail">Konuşmak için basılı tuttuğunuz Hex tuşunu öneri şeridinin sol ucuna taşır</string>
-    <string name="volume_in_menu">Hex menüsünde ses düzeyi</string>
+<string name="volume_in_menu">Hex menüsünde ses düzeyi</string>
     <string name="volume_in_menu_detail">Hex menüsüne, telefonun ses düzeyi denetimlerini açan “Ses düzeyi” öğesini ekler</string>
     <string name="recent_languages_first">Önce son kullanılan diller</string>
     <string name="recent_languages_first_detail">Hex menüsünde en son seçtiğiniz dilleri Otomatik’ten sonra en üstte listeler</string>

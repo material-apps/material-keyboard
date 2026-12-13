@@ -1,7 +1,6 @@
 <resources>
     <!-- The keyboard's own strings (Russian), apart from the app's. -->
-    <string name="keyboard_hint_hold">Удерживайте Hex, чтобы говорить</string>
-    <string name="keyboard_hint_password">В полях пароля диктовка выключена</string>
+<string name="keyboard_hint_password">В полях пароля диктовка выключена</string>
     <string name="keyboard_hint_hardware">Нажмите Hex или Ctrl+Space, чтобы диктовать</string>
     <string name="keyboard_note_swipe">Непрерывный ввод пока недоступен для языка %1$s</string>
     <string name="keyboard_note_dismiss">Закрыть</string>
@@ -30,8 +29,7 @@
     <string name="keyboard_tools_show">Показать инструменты клавиатуры</string>
     <string name="keyboard_tools_hide">Показать подсказки</string>
     <string name="keyboard_next">Следующая клавиатура</string>
-    <string name="keyboard_hex">Диктовка Hex</string>
-    <string name="keyboard_space">Пробел</string>
+<string name="keyboard_space">Пробел</string>
     <string name="keyboard_period">Точка</string>
     <string name="keyboard_comma">Запятая</string>
     <string name="keyboard_at">Знак @</string>

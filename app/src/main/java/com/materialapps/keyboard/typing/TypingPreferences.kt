@@ -211,11 +211,6 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var passwordManagerSuggestions: Boolean
         get() = prefs.getBoolean(PASSWORD_MANAGER_SUGGESTIONS, false)
         set(value) { prefs.edit().putBoolean(PASSWORD_MANAGER_SUGGESTIONS, value).apply() }
-    /** Labs › Keyboard › Hex key on the left: the strip's Hex key, ✕ and the recording bar at its left end instead
-     * of its right, for the other hand (#2800). Off by default. */
-    var hexKeyLeft: Boolean
-        get() = prefs.getBoolean(HEX_KEY_LEFT, false)
-        set(value) { prefs.edit().putBoolean(HEX_KEY_LEFT, value).apply() }
     /** Labs › Keyboard › Hold space: what a still hold of the space bar does ([HoldSpace]). Its slide to move the
      * cursor, and a press that types its space, are unchanged. Change language until another is chosen, which is the
      * lab off; the older Hold space to move the cursor switch (on: Move the cursor) stands while none was. */
@@ -335,7 +330,6 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         const val OFFER_COPIED = "offerCopied"
         const val HEIGHT = "keyboardHeight"
         const val HOLD_DELAY = "holdDelay"
-        const val HEX_KEY_LEFT = "hexKeyLeft"
         const val HOLD_SPACE = "holdSpace"
         const val VOLUME_IN_MENU = "volumeInMenu"
         const val KEY_CLICK_VOLUME = "keyClickVolume"

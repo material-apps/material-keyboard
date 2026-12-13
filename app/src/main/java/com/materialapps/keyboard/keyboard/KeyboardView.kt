@@ -97,7 +97,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         closeEmoji()
         resizeMenu()
         keys.visibility = GONE; menu.visibility = VISIBLE
-        strip.choosing = true; strip.menuOpened(); menu.home(); strip.update()
+        strip.choosing = true; strip.setExpanded(true); strip.menuOpened(); menu.home(); strip.update()
     }
     /** The strip's Clipboard tool: the menu's Clipboard page, which going back closes. */
     fun openClipboard() { openMenu(); if (menu.visibility == VISIBLE) menu.clipboardPage(direct = true) }
@@ -111,7 +111,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     fun closeMenu(configure: Boolean = true) {
         if (menu.visibility != VISIBLE) return
         menu.visibility = GONE; keys.visibility = VISIBLE
-        strip.choosing = false; strip.menuClosed(); keys.refreshSpace()
+        strip.choosing = false; strip.setExpanded(false); strip.menuClosed(); keys.refreshSpace()
         if (configure) ime.engine.configureTyping(keepWord = true)
         strip.update()
         // TalkBack's focus goes back to the key that was held, as on Gboard, not to the first suggestion.
@@ -130,10 +130,8 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         keys.refreshSpace()
         strip.update()
     }
-    /** Labs › Keyboard › Hex key on the left changed: the strip moves its Hex key to that end. */
-    fun hexKeySideChanged() = strip.placeHexKey()
     fun flushRollover() = keys.flushRollover()
-    fun cancelGestures() { strip.cancelGestures(); keys.cancelGestures() }
+    fun cancelGestures() { keys.cancelGestures() }
     /** The editor went away: the next one starts on the letters. */
     fun reset() { heldAt = null; closeMenu(); closeEmoji() }
 }

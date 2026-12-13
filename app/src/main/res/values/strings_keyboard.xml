@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- The keyboard's own strings, apart from the app's so each can change without the other. Translated into
          Simplified Chinese (values-zh-rCN); see strings.xml for the other languages. -->
-    <string name="keyboard_hint_hold">Hold Hex to talk</string>
+    <string name="keyboard_hint_hold">Type or swipe</string>
     <string name="keyboard_hint_password">Dictation off in password fields</string>
     <!-- Labs › Keyboard › Hardware keyboard: the strip without keys while a Bluetooth or USB keyboard is attached. -->
     <string name="keyboard_hint_hardware">Tap Hex or press Ctrl+Space to dictate</string>
@@ -36,6 +36,8 @@
     <string name="keyboard_menu_open">Hex menu</string>
     <string name="keyboard_menu_done">Done</string>
     <string name="keyboard_menu_more" translatable="false">⋯</string>
+    <string name="keyboard_expand_actions">Expand actions</string>
+    <string name="keyboard_collapse_actions">Collapse actions</string>
     <string name="keyboard_numbers_label" translatable="false">\?123</string>
     <!-- Labs › Keyboard › Arabic layout: Apple's Arabic keyboard's own labels for the same two pages. -->
     <string name="keyboard_numbers_label_arabic" translatable="false">١٢٣</string>
@@ -53,8 +55,7 @@
     <string name="keyboard_tools_show">Show keyboard tools</string>
     <string name="keyboard_tools_hide">Show suggestions</string>
     <string name="keyboard_next">Next keyboard</string>
-    <string name="keyboard_hex">Hex dictation</string>
-    <string name="keyboard_space">Space</string>
+<string name="keyboard_space">Space</string>
     <string name="keyboard_space_translate" translatable="false">%1$s → English</string>
     <string name="keyboard_period">Period</string>
     <string name="keyboard_comma">Comma</string>

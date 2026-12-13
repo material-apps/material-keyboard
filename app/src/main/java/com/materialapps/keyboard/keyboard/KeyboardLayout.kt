@@ -131,11 +131,10 @@ internal object KeyboardMetrics {
     const val KEY_HEIGHT_LANDSCAPE = 39f
     const val BOTTOM_LANDSCAPE = 2f
     const val CORNER = 7f
-    /** The Hex key's target at the strip's trailing end: its centre is where Gboard's mic is. */
-    const val HEX_KEY = 42.7f
+    /** The expand chevron's target at the strip's trailing end. */
+    const val EXPAND_KEY = 42.7f
     /** The Hex key's circle when pressed or dictating, and the recording bar's height. */
     const val PILL = 34f
-    const val MARK = 24f
     const val MENU_ROWS = 4
     /** A slide on space moves the cursor one character after this much travel, then one more each step
      * (Gboard: about 45 px and 33 px on a 2.625 density Pixel 8). */

@@ -194,9 +194,7 @@
     <string name="password_manager_suggestions_detail">Показывает логины, коды и карты из сервиса автозаполнения в панели подсказок</string>
     <string name="hardware_keyboard">Физическая клавиатура</string>
     <string name="hardware_keyboard_detail">Когда подключена клавиатура Bluetooth или USB, оставляет панель с микрофоном и подсказками вместо того, чтобы скрывать клавиатуру, и исправляет то, что вы на ней печатаете. Ctrl+Space — диктовка</string>
-    <string name="hex_key_left">Клавиша Hex слева</string>
-    <string name="hex_key_left_detail">Переносит клавишу Hex, которую вы удерживаете, чтобы говорить, на левый край панели подсказок</string>
-    <string name="volume_in_menu">Громкость в меню Hex</string>
+<string name="volume_in_menu">Громкость в меню Hex</string>
     <string name="volume_in_menu_detail">Добавляет в меню Hex пункт «Громкость», который открывает регуляторы громкости телефона</string>
     <string name="recent_languages_first">Недавние языки первыми</string>
     <string name="recent_languages_first_detail">Показывает языки, недавно выбранные в меню Hex, первыми после «Автоматически»</string>
