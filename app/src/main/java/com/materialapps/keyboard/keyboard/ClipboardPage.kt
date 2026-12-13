@@ -20,7 +20,8 @@ import kotlin.math.roundToInt
  * closes the menu; a hold keeps the text in view and adds Pin, Delete and Cancel under it. Clear asks first and says
  * that pinned texts stay. The tiles take the system's key colour, as the emoji panel does, whatever the key colours. */
 internal class ClipboardPage(private val context: Context, private val body: LinearLayout,
-                             private val paste: (String) -> Unit, private val redraw: () -> Unit) {
+                             private val paste: (String) -> Unit, private val redraw: () -> Unit,
+                             private val current: () -> String? = { null }) {
     /** The text held for Pin and Delete, and whether Clear is asking. Both reset when the page opens. */
     var holding: String? = null
     var clearing = false
@@ -30,14 +31,18 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
     private fun color(id: Int) = context.getColor(id)
 
     fun fill() {
-        val items = ClipboardHistory.items(context)
+        val history = ClipboardHistory.items(context)
+        // The clipboard's current text leads, even with history recording off — unless history's first tile is it already.
+        val currentText = current()?.takeIf { it.isNotEmpty() }
+        val items = if (currentText != null && history.firstOrNull()?.text != currentText)
+            listOf(CopiedText(currentText, System.currentTimeMillis())) + history else history
         if (items.isEmpty()) {
             body.addView(text(s(R.string.keyboard_clipboard_empty), 14f, 450, R.color.quiet).apply {
                 gravity = Gravity.CENTER; setPadding(dp(16f), dp(28f), dp(16f), dp(28f))
             }, LinearLayout.LayoutParams(-1, -2))
             return
         }
-        header(items.count { !it.pinned })
+        header(history.count { !it.pinned })
         items.forEach(::tile)
         body.addView(View(context), LinearLayout.LayoutParams(-1, dp(KeyboardMetrics.GAP)))
     }

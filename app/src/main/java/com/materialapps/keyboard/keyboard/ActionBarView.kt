@@ -34,12 +34,19 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         isHorizontalScrollBarEnabled = false
         setBackgroundColor(context.getColor(R.color.keyboard))
         addView(row, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT))
-        visibility = GONE
-        rebuild()
+        visibility = INVISIBLE
+    }
+
+    /** Whether the tools have been built yet: built lazily on first expand, rebuilt only on pref changes. */
+    private var built = false
+
+    fun ensureBuilt() {
+        if (!built) rebuild()
     }
 
     /** Rebuilds the tools from the preferences, in the stored order (Menu always last, always visible). */
     fun rebuild() {
+        built = true
         row.removeAllViews()
         val f = ime.feedback
         for (id in f.actionOrder) when (id) {
@@ -50,12 +57,12 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
             "paste" -> if (f.actionPaste) tool(R.drawable.ic_paste, R.string.keyboard_tool_paste) { ime.pasteClipboard() }
             "clipboard" -> if (f.actionClipboard) tool(R.drawable.ic_clipboard, R.string.keyboard_menu_clipboard) { host.openClipboard() }
             "oneHanded" -> if (f.actionOneHanded) {
-                // One-handed mode: tap turns it on, taps again switch its side, a long-press turns it off.
+                // One-handed mode: tap toggles it, a long-press switches its side.
                 tool(R.drawable.ic_one_handed,
                     if (f.oneHanded) R.string.keyboard_one_handed_on else R.string.keyboard_one_handed_coming_soon,
                     selected = f.oneHanded,
-                    longPress = { ime.feedback.oneHanded = false; rebuild() }) {
-                    if (!ime.feedback.oneHanded) ime.feedback.oneHanded = true else ime.feedback.oneHandedLeft = !ime.feedback.oneHandedLeft
+                    longPress = { ime.feedback.oneHandedLeft = !ime.feedback.oneHandedLeft; rebuild() }) {
+                    ime.feedback.oneHanded = !ime.feedback.oneHanded
                     rebuild()
                 }
             }

@@ -2,6 +2,7 @@ package com.materialapps.keyboard.keyboard
 
 import android.content.BroadcastReceiver
 import android.content.ClipData
+import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
@@ -409,6 +410,20 @@ class HexKeyboard : InputMethodService() {
         val text = connection.getSelectedText(0)?.toString()
         if (text.isNullOrEmpty()) return
         clipboard?.setPrimaryClip(ClipData.newPlainText("text", text))
+    }
+    /** The clipboard's current plain text for the Clipboard page's first tile, or null: never in a password
+     * field, never a sensitive clip, nothing when the clipboard holds no text. */
+    internal fun currentClipboardText(): String? {
+        if (engine.secure) return null
+        return try {
+            val clip = clipboard?.primaryClip ?: return null
+            if (clip.itemCount == 0) return null
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                clip.description?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true) return null
+            clip.getItemAt(0).coerceToText(this)?.toString()
+        } catch (_: Exception) {
+            null
+        }
     }
     /** The strip's Paste tool: the editor's own paste first, so the clipboard is read ourselves only where
      * the editor refuses that action. Never in a password field. */

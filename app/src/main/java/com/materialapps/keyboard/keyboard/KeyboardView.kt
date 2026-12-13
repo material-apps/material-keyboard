@@ -2,22 +2,34 @@ package com.materialapps.keyboard.keyboard
 
 import android.animation.ValueAnimator
 import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Outline
 import android.graphics.Rect
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewOutlineProvider
 import android.view.WindowInsets
 import android.view.animation.DecelerateInterpolator
 import android.view.accessibility.AccessibilityNodeInfo
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.core.view.children
 import androidx.core.view.doOnPreDraw
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import com.materialapps.keyboard.R
 import com.materialapps.keyboard.typing.Suggestion
 
 /** The keyboard's root view: the strip, then the keys or the Hex menu in their place. [compact] is Labs › Keyboard ›
- * Hardware keyboard: the strip alone, the keys left out, while a Bluetooth or USB keyboard is attached. */
-internal class KeyboardView(context: Context, private val ime: HexKeyboard, val compact: Boolean = false) : LinearLayout(context), KeyboardSurface {
+ * Hardware keyboard: the strip alone, the keys left out, while a Bluetooth or USB keyboard is attached.
+ *
+ * The root is a FrameLayout holding one inner panel (the action-bar container, strip, keys and menu).
+ * One-handed mode narrows the panel to one side with a floating rounded look over a transparent root,
+ * plus switch/exit buttons in the blank area; otherwise the panel fills the root exactly as before. */
+internal class KeyboardView(context: Context, private val ime: HexKeyboard, val compact: Boolean = false) : FrameLayout(context), KeyboardSurface {
     /** Labs › Keyboard › Key colors as these keys were built: another choice builds a new view. */
     val paints = KeyPaints(context, ime.feedback.drawnKeyColor)
     private val feedback = LetterFeedback(this, paints)
@@ -27,15 +39,22 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     private val actionBar = ActionBarView(context, ime, this)
     private val keys = KeyPlaneView(context, ime, this, feedback, size)
     private val menu: KeyboardMenu
+    /** The inner panel: everything that narrows and floats in one-handed mode. */
+    private val panel = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+    /** The fixed strip-height container at the panel's top: the strip, with the Action Bar sliding over it. */
+    private val topContainer = FrameLayout(context).apply { clipChildren = true }
+    /** One-handed mode's switch-side and exit buttons in the blank area beside the panel. */
+    private val switchSideKey = roundButton(R.drawable.ic_chevron_right, R.string.keyboard_one_handed_switch_side)
+    private val exitOneHandedKey = roundButton(R.drawable.ic_cancel, R.string.keyboard_one_handed_exit)
     /** Where the key held for More characters was, so TalkBack's focus can go back to it. */
     private var heldAt: IntArray? = null
     // The system-bar insets as last reported; applyPadding composes the one-handed narrowing over them.
     private var baseLeft = 0
     private var baseRight = 0
     private var baseBottom = 0
+    private var floating = false
 
     init {
-        orientation = VERTICAL
         layoutDirection = View.LAYOUT_DIRECTION_LTR
         // On edge-to-edge IME windows the system draws its back and switcher buttons and the
         // gesture handle over the bottom of our window: 48 dp, which Android 14 and later report
@@ -53,13 +72,36 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             insets
         }
         setBackgroundColor(context.getColor(R.color.keyboard))
-        addView(actionBar, 0, LayoutParams(LayoutParams.MATCH_PARENT, 0))
-        addView(strip, LayoutParams(LayoutParams.MATCH_PARENT, strip.stripHeight))
-        addView(keys, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
+        topContainer.addView(strip, FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+        actionBar.translationY = -actionBar.barHeight
+        topContainer.addView(actionBar, FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, actionBar.barHeight.toInt()).apply { gravity = Gravity.TOP })
+        panel.addView(topContainer, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, strip.stripHeight))
+        panel.addView(keys, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         if (compact) keys.visibility = GONE
         menu = KeyboardMenu(context, ime, strip::title, ::closeMenu).apply { visibility = GONE }
-        addView(menu, LayoutParams(-1, keys.menuHeight))
+        panel.addView(menu, LinearLayout.LayoutParams(-1, keys.menuHeight))
+        addView(panel, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply { gravity = Gravity.BOTTOM })
+        addView(switchSideKey, FrameLayout.LayoutParams(dp(40), dp(40)).apply { gravity = Gravity.TOP or Gravity.START })
+        addView(exitOneHandedKey, FrameLayout.LayoutParams(dp(40), dp(40)).apply { gravity = Gravity.TOP or Gravity.START })
+        switchSideKey.visibility = GONE; exitOneHandedKey.visibility = GONE
         status(context.getString(if (compact) R.string.keyboard_hint_hardware else R.string.keyboard_hint_hold))
+    }
+
+    private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
+
+    /** A small round button for the blank area beside a one-handed panel: sheet-coloured disc, ink icon. */
+    private fun roundButton(res: Int, label: Int): FrameLayout = FrameLayout(context).apply {
+        isFocusable = true
+        contentDescription = context.getString(label)
+        background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(context.getColor(R.color.sheet))
+        }
+        elevation = dp(4).toFloat()
+        addView(ImageView(context).apply {
+            setImageResource(res)
+            imageTintList = android.content.res.ColorStateList.valueOf(context.getColor(R.color.ink))
+        }, FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
     }
 
     /** Whether these keys are still the size Settings asks for: a new height needs a new view. */
@@ -87,13 +129,13 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     fun openEmoji() {
         if (compact) return
         closeMenu()
-        strip.visibility = GONE; keys.openEmoji(strip.stripHeight)
+        topContainer.visibility = GONE; keys.openEmoji(strip.stripHeight)
     }
     /** Labs › Keyboard › Emoji search is open: Back leaves it. */
     val searchingEmoji get() = keys.emojiOpen && keys.searching
     fun closeEmoji() {
         if (!keys.emojiOpen) return
-        keys.closeEmoji(); strip.visibility = VISIBLE; strip.update()
+        keys.closeEmoji(); topContainer.visibility = VISIBLE; strip.update()
     }
     /** The menu takes the keys' height for the page, the number row included: opening it never resizes. */
     private fun resizeMenu() {
@@ -135,12 +177,13 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             find(keys)?.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
         }
     }
-    /** The Action Bar's slide: its height fraction, driven by [barAnimator] (0 collapsed, 1 shown). */
+    /** The Action Bar's slide: its fraction, driven by [barAnimator] (0 collapsed, 1 shown). */
     private var barFraction = 0f
     private var barAnimator: ValueAnimator? = null
 
-    /** The Action Bar above the strip slides in or out (never in compact, where the chevron is hidden):
-     * ~180ms decelerating from wherever it is, instant when animators are disabled. */
+    /** The Action Bar slides over the strip in or out (never in compact, where the chevron is hidden):
+     * ~180ms decelerating from wherever it is, instant when animators are disabled. Only translation
+     * moves — no height changes, no per-frame relayout. */
     fun setActionBarVisible(visible: Boolean) {
         val show = visible && !compact
         val target = if (show) 1f else 0f
@@ -149,9 +192,10 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             barFraction = target; applyBarFraction(target)
             return
         }
-        if (show) actionBar.rebuild()
+        if (show) actionBar.ensureBuilt()
         val from = barFraction
         if (from == target) { applyBarFraction(target); return }
+        if (show) actionBar.visibility = VISIBLE
         barAnimator?.cancel()
         val animator = ValueAnimator.ofFloat(from, target).apply {
             duration = (180 * abs(target - from)).toLong().coerceAtLeast(1)
@@ -164,7 +208,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
                 override fun onAnimationEnd(animation: android.animation.Animator) {
                     if (barAnimator === animation) {
                         barAnimator = null
-                        if (barFraction <= 0f) actionBar.visibility = GONE
+                        if (barFraction <= 0f) actionBar.visibility = INVISIBLE
                     }
                 }
             })
@@ -173,14 +217,12 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         animator.start()
     }
 
-    /** The Action Bar at [fraction] of its height, and the strip's chevron turned with it. */
+    /** The Action Bar at [fraction] of its slide, and the strip's chevron turned with it. */
     private fun applyBarFraction(fraction: Float) {
         if (fraction > 0f && actionBar.visibility != VISIBLE) actionBar.visibility = VISIBLE
-        val height = (actionBar.barHeight * fraction).toInt()
-        val params = actionBar.layoutParams as LayoutParams
-        if (params.height != height) { params.height = height; actionBar.layoutParams = params }
+        actionBar.translationY = -actionBar.barHeight * (1f - fraction)
         strip.setChevronFraction(fraction)
-        requestLayout()
+        if (fraction <= 0f && barAnimator == null) actionBar.visibility = INVISIBLE
     }
 
     override fun onDetachedFromWindow() {
@@ -192,17 +234,75 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     fun applyOneHanded() = applyPadding()
 
     /** The window padding: the system bars, plus 22% of the width on the far side while one-handed
-     * mode narrows the keyboard in portrait (never in landscape). Unchanged padding is not re-set. */
+     * mode narrows the panel in portrait (never in landscape). Unchanged padding is not re-set. */
     private fun applyPadding() {
         val fullWidth = if (width > 0) width else resources.displayMetrics.widthPixels
-        val portrait = resources.configuration.orientation != android.content.res.Configuration.ORIENTATION_LANDSCAPE
+        val portrait = resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
         val extra = if (ime.feedback.oneHanded && portrait) (fullWidth * 0.22f).toInt() else 0
         val leftAnchored = ime.feedback.oneHandedLeft
         val newLeft = baseLeft + if (leftAnchored) 0 else extra
         val newRight = baseRight + if (leftAnchored) extra else 0
-        if (paddingLeft == newLeft && paddingRight == newRight && paddingBottom == baseBottom) return
-        setPadding(newLeft, 0, newRight, baseBottom)
+        if (paddingLeft != newLeft || paddingRight != newRight || paddingBottom != baseBottom) {
+            setPadding(newLeft, 0, newRight, baseBottom)
+        }
+        applyFloating(extra > 0)
     }
+
+    /** The floating panel look while one-handed in portrait: rounded keyboard-coloured panel with
+     * elevation over a transparent root, switch/exit buttons in the blank side. Off restores the
+     * flat full-width look (root keyboard colour, panel transparent). */
+    private fun applyFloating(floatingNow: Boolean) {
+        if (floatingNow == floating) {
+            // Already floating (or not): the side may still have switched, so re-place the overlay buttons.
+            if (floatingNow) placeOverlayButtons()
+            return
+        }
+        floating = floatingNow
+        if (floatingNow) {
+            setBackgroundColor(android.graphics.Color.TRANSPARENT)
+            panel.background = GradientDrawable().apply {
+                cornerRadius = dp(16).toFloat()
+                setColor(context.getColor(R.color.keyboard))
+            }
+            panel.elevation = dp(8).toFloat()
+            panel.outlineProvider = object : ViewOutlineProvider() {
+                override fun getOutline(view: View, outline: Outline) {
+                    outline.setRoundRect(0, 0, view.width, view.height, dp(16).toFloat())
+                }
+            }
+            panel.clipToOutline = true
+        } else {
+            setBackgroundColor(context.getColor(R.color.keyboard))
+            panel.background = null
+            panel.elevation = 0f
+            panel.clipToOutline = false
+        }
+        placeOverlayButtons()
+        val overlayVisibility = if (floatingNow) VISIBLE else GONE
+        switchSideKey.visibility = overlayVisibility
+        exitOneHandedKey.visibility = overlayVisibility
+    }
+
+    /** The overlay buttons at the edge opposite the panel's anchor, near the top of the blank area. */
+    private fun placeOverlayButtons() {
+        val leftAnchored = ime.feedback.oneHandedLeft
+        val edge = if (leftAnchored) Gravity.END else Gravity.START
+        (switchSideKey.layoutParams as LayoutParams).apply {
+            gravity = Gravity.TOP or edge
+            marginStart = if (leftAnchored) 0 else dp(6); marginEnd = if (leftAnchored) dp(6) else 0
+            topMargin = dp(8)
+        }
+        (exitOneHandedKey.layoutParams as LayoutParams).apply {
+            gravity = Gravity.TOP or edge
+            marginStart = if (leftAnchored) 0 else dp(6); marginEnd = if (leftAnchored) dp(6) else 0
+            topMargin = dp(56)
+        }
+        // The switch chevron points toward the other side: right when anchored right, left when anchored left.
+        (switchSideKey.getChildAt(0) as ImageView).rotation = if (leftAnchored) 180f else 0f
+        switchSideKey.setOnClickListener { ime.feedback.oneHandedLeft = !ime.feedback.oneHandedLeft }
+        exitOneHandedKey.setOnClickListener { ime.feedback.oneHanded = false }
+    }
+
     /** An Action Bar tool preference changed: rebuild its tools. */
     fun refreshActionBar() = actionBar.rebuild()
     /** Keyboard › Expand button on the left changed: swap the strip's end buttons. */
