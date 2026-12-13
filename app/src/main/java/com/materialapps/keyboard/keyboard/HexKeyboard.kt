@@ -60,7 +60,7 @@ class HexKeyboard : InputMethodService() {
         ?: Spoken.automatic(systemLocales(this).map { it.language }, feedback.arabicLayout)
     /** The keys' typing model, or none when the layout has no model of its own yet: its letters type as tapped,
      * with no next words or autocorrections for its text. */
-    internal val typingLanguage get() = typingLayout(feedback.layout?.takeIf { !it.labs || feedback.arabicLayout })?.layoutCode
+    internal val typingLanguage get() = typingLayout(layoutLanguage)?.layoutCode
     // Android's personal dictionary is read off the main thread, and again whenever it changes.
     private val words = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, LinkedBlockingQueue(),
         { Thread(it, "Hex personal words") }, ThreadPoolExecutor.DiscardPolicy())
