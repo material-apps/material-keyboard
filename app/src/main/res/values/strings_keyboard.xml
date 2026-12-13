@@ -49,6 +49,7 @@
     <string name="keyboard_mic_coming_soon">Voice input coming soon</string>
     <string name="keyboard_action_menu">Menu</string>
     <string name="keyboard_menu_tools">Tools</string>
+    <string name="keyboard_tools_reset">Reset tools</string>
     <string name="keyboard_move_up">Move up</string>
     <string name="keyboard_move_down">Move down</string>
     <string name="keyboard_numbers_label" translatable="false">\?123</string>

@@ -10,6 +10,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import com.materialapps.keyboard.R
+import com.materialapps.keyboard.typing.ActionOrder
 import com.materialapps.keyboard.useInter
 import kotlin.math.roundToInt
 
@@ -32,7 +33,25 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
     fun tools() = show(Page.Tools)
     fun accents(values: List<String>, pick: (String) -> Unit) {
         page = Page.Accents; title(s(page.title)); body.removeAllViews(); scrollTo(0, 0)
+        headerRow(s(page.title))
         values.forEach { v -> row(v, "") { pick(v) } }
+    }
+
+    /** The page header on every page: the Hex mark logo and the page title, not clickable. */
+    private fun headerRow(pageTitle: String) {
+        val line = LinearLayout(context).apply {
+            gravity = Gravity.CENTER_VERTICAL; setPadding(dp(16), dp(4), dp(16), dp(4)); minimumHeight = dp(44)
+        }
+        line.addView(ImageView(context).apply {
+            setImageResource(R.drawable.hex_mark)
+            imageTintList = android.content.res.ColorStateList.valueOf(context.getColor(R.color.ink))
+        }, LinearLayout.LayoutParams(dp(27), dp(27)).apply { marginEnd = dp(10) })
+        line.addView(TextView(context).apply {
+            text = pageTitle; setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f); useInter(550)
+            includeFontPadding = false; setTextColor(context.getColor(R.color.ink))
+            importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(0, -2, 1f))
+        body.addView(line)
     }
     /** More characters came from a key, so going back leaves the menu. */
     fun back() { if (page == Page.Tools || page == Page.Accents || page == Page.Clipboard && direct) close() else tools() }
@@ -44,6 +63,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         // The Clipboard page redraws in place after a hold, Pin or Clear: it keeps its scroll.
         val again = next == Page.Clipboard && page == Page.Clipboard
         page = next; title(s(next.title)); body.removeAllViews(); if (!again) scrollTo(0, 0)
+        headerRow(s(next.title))
         when (next) {
             Page.Tools -> {
                 // The Action Bar's tools: which of them show. Toggling applies to the bar at once
@@ -59,7 +79,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
                         if (to in moved.indices) { val tool = moved.removeAt(index); moved.add(to, tool); f.actionOrder = moved }
                         show(next)
                     }
-                    toolRow(toolLabel(id), toolOn(id), upEnabled = index > 0, downEnabled = index < order.lastIndex,
+                    toolRow(id, toolLabel(id), toolOn(id), upEnabled = index > 0, downEnabled = index < order.lastIndex,
                         toggle = { setTool(id, !toolOn(id)); show(next) },
                         up = { swapped(-1) }, down = { swapped(1) })
                 }
@@ -74,6 +94,14 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
                 if (ime.feedback.volumeInMenu) row(s(R.string.keyboard_menu_volume), "") { close(); showVolumePanel() }
                 // The system's own switcher sits in the navigation bar; this reaches the next keyboard without it.
                 row(s(R.string.keyboard_next), "") { close(); ime.nextIme() }
+                // Reset the Action Bar tools to their defaults: canonical order, every tool showing.
+                row(s(R.string.keyboard_tools_reset), "") {
+                    f.actionOrder = ActionOrder.canonical
+                    f.actionUndo = true; f.actionRedo = true; f.actionSelectAll = true; f.actionCopy = true
+                    f.actionPaste = true; f.actionClipboard = true; f.actionOneHanded = true
+                    f.actionNextKeyboard = true; f.actionSettings = true
+                    show(next)
+                }
             }
             Page.Feedback -> {
                 val f = ime.feedback
@@ -130,8 +158,21 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         }
     }
 
-    /** One reorderable tool row: its name and On/Off, tap toggles it, ↑/↓ move it in the Action Bar. */
-    private fun toolRow(label: String, on: Boolean, upEnabled: Boolean, downEnabled: Boolean,
+    /** A tool's Action Bar icon (and whether it is mirrored, as Redo is): the same glyphs the bar shows. */
+    private fun toolIcon(id: String): Pair<Int, Boolean> = when (id) {
+        "undo" -> R.drawable.ic_undo to false
+        "redo" -> R.drawable.ic_undo to true
+        "selectAll" -> R.drawable.ic_select_all to false
+        "copy" -> R.drawable.ic_copy to false
+        "paste" -> R.drawable.ic_paste to false
+        "clipboard" -> R.drawable.ic_clipboard to false
+        "oneHanded" -> R.drawable.ic_one_handed to false
+        "nextKeyboard" -> R.drawable.ic_keyboard to false
+        else -> R.drawable.ic_settings to false
+    }
+
+    /** One reorderable tool row: its icon, name and On/Off, tap toggles it, ↑/↓ move it in the Action Bar. */
+    private fun toolRow(id: String, label: String, on: Boolean, upEnabled: Boolean, downEnabled: Boolean,
                         toggle: () -> Unit, up: () -> Unit, down: () -> Unit) {
         val line = LinearLayout(context).apply {
             gravity = Gravity.CENTER_VERTICAL; setPadding(dp(16), dp(4), dp(4), dp(4))
@@ -143,6 +184,12 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
             text = s; setTextSize(TypedValue.COMPLEX_UNIT_DIP, 15f); useInter(weight); includeFontPadding = false
             setTextColor(context.getColor(color)); importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         }
+        val (iconRes, mirrored) = toolIcon(id)
+        line.addView(ImageView(context).apply {
+            setImageResource(iconRes)
+            imageTintList = android.content.res.ColorStateList.valueOf(context.getColor(R.color.ink))
+            if (mirrored) scaleX = -1f
+        }, LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(10) })
         line.addView(text(label, 500, R.color.ink), LinearLayout.LayoutParams(0, -2, 1f))
         line.addView(text(onOff(on), 450, R.color.quiet))
         line.addView(arrowButton(up = true, enabled = upEnabled, click = up), LinearLayout.LayoutParams(dp(40), -1))
