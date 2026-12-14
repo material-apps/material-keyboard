@@ -69,7 +69,6 @@
     <string name="keyboard_tool_undo">Undo autocorrection</string>
     <string name="keyboard_tools_show">Show keyboard tools</string>
     <string name="keyboard_tools_hide">Show suggestions</string>
-    <string name="keyboard_next">Next keyboard</string>
 <string name="keyboard_space">Space</string>
     <string name="keyboard_space_translate" translatable="false">%1$s → English</string>
     <string name="keyboard_period">Period</string>

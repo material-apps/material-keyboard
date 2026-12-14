@@ -31,7 +31,6 @@ import android.view.WindowInsetsController
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InlineSuggestionsRequest
 import android.view.inputmethod.InlineSuggestionsResponse
-import android.view.inputmethod.InputMethodManager
 import android.widget.inline.InlinePresentationSpec
 import androidx.autofill.inline.UiVersions
 import androidx.autofill.inline.common.TextViewStyle
@@ -97,7 +96,7 @@ class HexKeyboard : InputMethodService() {
         if (key == TypingPreferences.ACTION_UNDO || key == TypingPreferences.ACTION_REDO ||
             key == TypingPreferences.ACTION_SELECT_ALL || key == TypingPreferences.ACTION_COPY ||
             key == TypingPreferences.ACTION_PASTE || key == TypingPreferences.ACTION_CLIPBOARD ||
-            key == TypingPreferences.ACTION_ONE_HANDED || key == TypingPreferences.ACTION_NEXT_KEYBOARD ||
+            key == TypingPreferences.ACTION_ONE_HANDED ||
             key == TypingPreferences.ACTION_SETTINGS || key == TypingPreferences.ACTION_ORDER) view?.refreshActionBar()
         if (key == TypingPreferences.SWIFTKEY_LAYOUT) engine.swiftKeyLayoutChanged()
         if (key == TypingPreferences.COMPACT_GERMAN) engine.compactGermanChanged()
@@ -420,20 +419,19 @@ class HexKeyboard : InputMethodService() {
             if (clip.itemCount == 0) return null
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
                 clip.description?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true) return null
-            clip.getItemAt(0).coerceToText(this)?.toString()
+            clip.getItemAt(0).text?.toString() ?: clip.getItemAt(0).coerceToText(this)?.toString()
         } catch (_: Exception) {
             null
         }
     }
-    /** The strip's Paste tool: the editor's own paste first, so the clipboard is read ourselves only where
-     * the editor refuses that action. Never in a password field. */
+    /** The strip's Paste tool: the last copied text committed directly first; the editor's own paste
+     * action only where there is nothing to commit or it refuses. Never in a password field. */
     internal fun pasteClipboard() {
         if (engine.secure) return
         val connection = currentInputConnection ?: return
-        if (connection.performContextMenuAction(android.R.id.paste)) { engine.pasted(); return }
-        val clip = clipboard?.primaryClip
-        val text = if (clip != null && clip.itemCount > 0) clip.getItemAt(0).coerceToText(this)?.toString() else null
-        if (!text.isNullOrEmpty() && connection.commitText(text, 1)) engine.pasted()
+        val text = currentClipboardText()
+        if (!text.isNullOrEmpty() && connection.commitText(text, 1)) { engine.pasted(); return }
+        if (connection.performContextMenuAction(android.R.id.paste)) engine.pasted()
     }
     /** The strip's Settings tool: Hex opens on its Keyboard page, not Home. */
     internal fun openKeyboardSettings() = startActivity(Intent(this, MainActivity::class.java)
@@ -450,9 +448,6 @@ class HexKeyboard : InputMethodService() {
         if (isInputViewShown) { engine.configureTyping(keepWord = true); view?.status(idleHint()) }
     }
 
-    internal fun nextIme() {
-        if (!switchToNextInputMethod(false)) getSystemService(InputMethodManager::class.java).showInputMethodPicker()
-    }
     private fun idleHint() = getString(when {
         engine.secure -> R.string.keyboard_hint_password
         compactShown -> R.string.keyboard_hint_hardware

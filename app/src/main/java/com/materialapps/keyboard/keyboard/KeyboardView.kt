@@ -15,6 +15,7 @@ import android.view.animation.DecelerateInterpolator
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.core.view.children
 import androidx.core.view.doOnPreDraw
@@ -37,6 +38,8 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     private val size = KeySize.of(resources, ime.feedback.height)
     private val strip = StripView(context, ime, this, compact)
     private val actionBar = ActionBarView(context, ime, this)
+    /** The expand chevron's icon (the expand button lives in the top container, above the Action Bar). */
+    private val chevronIcon: ImageView by lazy { strip.expandKey.getChildAt(1) as ImageView }
     private val keys = KeyPlaneView(context, ime, this, feedback, size)
     private val menu: KeyboardMenu
     /** The inner panel: everything that narrows and floats in one-handed mode. */
@@ -75,6 +78,9 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         topContainer.addView(strip, FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         actionBar.translationY = -actionBar.barHeight
         topContainer.addView(actionBar, FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, actionBar.barHeight.toInt()).apply { gravity = Gravity.TOP })
+        topContainer.addView(strip.expandKey, FrameLayout.LayoutParams(
+            (KeyboardMetrics.EXPAND_KEY * resources.displayMetrics.density).roundToInt(), strip.stripHeight))
+        positionChevron()
         panel.addView(topContainer, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, strip.stripHeight))
         panel.addView(keys, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         if (compact) keys.visibility = GONE
@@ -221,7 +227,9 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     private fun applyBarFraction(fraction: Float) {
         if (fraction > 0f && actionBar.visibility != VISIBLE) actionBar.visibility = VISIBLE
         actionBar.translationY = -actionBar.barHeight * (1f - fraction)
-        strip.setChevronFraction(fraction)
+        chevronIcon.rotation = -90f * fraction
+        strip.expandKey.contentDescription = context.getString(
+            if (fraction >= 0.5f) R.string.keyboard_collapse_actions else R.string.keyboard_expand_actions)
         if (fraction <= 0f && barAnimator == null) actionBar.visibility = INVISIBLE
     }
 
@@ -246,6 +254,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             setPadding(newLeft, 0, newRight, baseBottom)
         }
         applyFloating(extra > 0)
+        positionChevron()
     }
 
     /** The floating panel look while one-handed in portrait: rounded keyboard-coloured panel with
@@ -306,7 +315,24 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     /** An Action Bar tool preference changed: rebuild its tools. */
     fun refreshActionBar() = actionBar.rebuild()
     /** Keyboard › Expand button on the left changed: swap the strip's end buttons. */
-    fun refreshStripSides() = strip.placeSlots()
+    fun refreshStripSides() {
+        strip.placeSlots()
+        positionChevron()
+    }
+
+    /** The expand chevron above the Action Bar at its preferred end (hidden in compact), and the bar's
+     * content padding cleared on that side so tools never sit under the chevron. */
+    fun positionChevron() {
+        val params = strip.expandKey.layoutParams as? FrameLayout.LayoutParams ?: return
+        val left = ime.feedback.actionBarLeft
+        val sidePx = (KeyboardMetrics.SIDE * resources.displayMetrics.density).roundToInt()
+        params.gravity = Gravity.TOP or if (left) Gravity.START else Gravity.END
+        params.marginStart = if (left) sidePx else 0
+        params.marginEnd = if (left) 0 else sidePx
+        strip.expandKey.layoutParams = params
+        strip.expandKey.visibility = if (compact) GONE else VISIBLE
+        actionBar.setChevronSidePadding(left)
+    }
     /** The strip's hint line: the idle hint, unless the menu is choosing, when its title shows instead. */
     fun status(hint: String) {
         strip.status(hint)

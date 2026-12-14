@@ -5,7 +5,7 @@ derived from the upstream Hex Android app (see `UPSTREAM.md` at the
 pinned commit recorded there), and retains the third-party license
 texts shipped in `app/src/main/assets/licenses/` (Unicode, CC BY 4.0,
 Google Books CC BY 3.0, CC0 1.0, MPL 1.1, RLA, SCOWL, Inter OFL,
-Apache 2.0, and the credits file).
+Material Icons / AndroidX Apache 2.0, and the credits file).
 
 ## Upstream Hex (MIT)
 

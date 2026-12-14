@@ -16,7 +16,7 @@ import com.materialapps.keyboard.typing.Spoken
 
 internal object ActionOrder {
     /** The Action Bar tools in their canonical (default) order. Menu is not one of them: it always shows last. */
-    val canonical = listOf("undo", "redo", "selectAll", "copy", "paste", "clipboard", "oneHanded", "nextKeyboard", "settings")
+    val canonical = listOf("undo", "redo", "selectAll", "copy", "paste", "clipboard", "oneHanded", "settings")
 
     /** The stored order read back: null or blank is the canonical order; unknown ids are dropped, duplicates
      * keep their first occurrence, and any missing canonical ids are appended in canonical order. */
@@ -95,9 +95,6 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var actionOneHanded: Boolean
         get() = prefs.getBoolean(ACTION_ONE_HANDED, true)
         set(value) { prefs.edit().putBoolean(ACTION_ONE_HANDED, value).apply() }
-    var actionNextKeyboard: Boolean
-        get() = prefs.getBoolean(ACTION_NEXT_KEYBOARD, true)
-        set(value) { prefs.edit().putBoolean(ACTION_NEXT_KEYBOARD, value).apply() }
     var actionSettings: Boolean
         get() = prefs.getBoolean(ACTION_SETTINGS, true)
         set(value) { prefs.edit().putBoolean(ACTION_SETTINGS, value).apply() }
@@ -363,7 +360,6 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         const val ACTION_PASTE = "actionPaste"
         const val ACTION_CLIPBOARD = "actionClipboard"
         const val ACTION_ONE_HANDED = "actionOneHanded"
-        const val ACTION_NEXT_KEYBOARD = "actionNextKeyboard"
         const val ACTION_SETTINGS = "actionSettings"
         const val ACTION_ORDER = "actionOrder"
         const val ONE_HANDED = "oneHanded"

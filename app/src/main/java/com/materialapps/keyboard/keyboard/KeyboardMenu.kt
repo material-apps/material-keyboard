@@ -1,7 +1,6 @@
 package com.materialapps.keyboard.keyboard
 
 import android.content.Context
-import android.media.AudioManager
 import android.util.TypedValue
 import android.view.Gravity
 import android.widget.FrameLayout
@@ -43,7 +42,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
             gravity = Gravity.CENTER_VERTICAL; setPadding(dp(16), dp(4), dp(16), dp(4)); minimumHeight = dp(44)
         }
         line.addView(ImageView(context).apply {
-            setImageResource(R.drawable.hex_mark)
+            setImageResource(R.drawable.ic_keyboard)
             imageTintList = android.content.res.ColorStateList.valueOf(context.getColor(R.color.ink))
         }, LinearLayout.LayoutParams(dp(27), dp(27)).apply { marginEnd = dp(10) })
         line.addView(TextView(context).apply {
@@ -83,23 +82,12 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
                         toggle = { setTool(id, !toolOn(id)); show(next) },
                         up = { swapped(-1) }, down = { swapped(1) })
                 }
-                // Clipboard history; never in a password field.
-                if (ime.feedback.clipboardHistory && !ime.engine.secure)
-                    row(s(R.string.keyboard_menu_clipboard), s(R.string.keyboard_menu_arrow)) { clipboardPage(direct = false) }
-                row(s(R.string.keyboard_menu_feedback), s(R.string.keyboard_menu_arrow)) { show(Page.Feedback) }
-                // Keyboard settings, as the strip's Settings tool opens them.
-                row(s(R.string.keyboard_tool_settings), "") { close(); ime.openKeyboardSettings() }
-                // Labs › Keyboard › Volume in the Hex menu: Android's own volume panel, as a volume key shows it. The
-                // volume stays as it is until the person moves a slider; the keyboard and its field stay open.
-                if (ime.feedback.volumeInMenu) row(s(R.string.keyboard_menu_volume), "") { close(); showVolumePanel() }
-                // The system's own switcher sits in the navigation bar; this reaches the next keyboard without it.
-                row(s(R.string.keyboard_next), "") { close(); ime.nextIme() }
                 // Reset the Action Bar tools to their defaults: canonical order, every tool showing.
                 row(s(R.string.keyboard_tools_reset), "") {
                     f.actionOrder = ActionOrder.canonical
                     f.actionUndo = true; f.actionRedo = true; f.actionSelectAll = true; f.actionCopy = true
                     f.actionPaste = true; f.actionClipboard = true; f.actionOneHanded = true
-                    f.actionNextKeyboard = true; f.actionSettings = true
+                    f.actionSettings = true
                     show(next)
                 }
             }
@@ -113,13 +101,6 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         }
     }
 
-    /** Android chooses the stream (media while something plays, else its default), as a volume key would; ADJUST_SAME
-     * changes nothing, so it needs no permission or Do Not Disturb access. */
-    private fun showVolumePanel() {
-        context.getSystemService(AudioManager::class.java)?.adjustSuggestedStreamVolume(
-            AudioManager.ADJUST_SAME, AudioManager.USE_DEFAULT_STREAM_TYPE, AudioManager.FLAG_SHOW_UI)
-    }
-
     /** A reorderable tool's row label. */
     private fun toolLabel(id: String) = s(when (id) {
         "undo" -> R.string.keyboard_action_undo
@@ -129,7 +110,6 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         "paste" -> R.string.keyboard_tool_paste
         "clipboard" -> R.string.keyboard_menu_clipboard
         "oneHanded" -> R.string.keyboard_action_one_handed
-        "nextKeyboard" -> R.string.keyboard_next
         else -> R.string.keyboard_tool_settings
     })
     private fun toolOn(id: String) = when (id) {
@@ -140,7 +120,6 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         "paste" -> ime.feedback.actionPaste
         "clipboard" -> ime.feedback.actionClipboard
         "oneHanded" -> ime.feedback.actionOneHanded
-        "nextKeyboard" -> ime.feedback.actionNextKeyboard
         else -> ime.feedback.actionSettings
     }
     private fun setTool(id: String, on: Boolean) {
@@ -153,7 +132,6 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
             "paste" -> f.actionPaste = on
             "clipboard" -> f.actionClipboard = on
             "oneHanded" -> f.actionOneHanded = on
-            "nextKeyboard" -> f.actionNextKeyboard = on
             else -> f.actionSettings = on
         }
     }
@@ -167,7 +145,6 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         "paste" -> R.drawable.ic_paste to false
         "clipboard" -> R.drawable.ic_clipboard to false
         "oneHanded" -> R.drawable.ic_one_handed to false
-        "nextKeyboard" -> R.drawable.ic_keyboard to false
         else -> R.drawable.ic_settings to false
     }
 

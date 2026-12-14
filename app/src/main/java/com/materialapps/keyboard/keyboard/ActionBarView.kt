@@ -44,6 +44,12 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         if (!built) rebuild()
     }
 
+    /** Pad the content row on the chevron's side (Keyboard › Expand button on the left) so no tool sits under it. */
+    fun setChevronSidePadding(left: Boolean) {
+        val pad = (KeyboardMetrics.EXPAND_KEY * resources.displayMetrics.density).roundToInt()
+        row.setPadding(if (left) pad else 0, row.paddingTop, if (left) 0 else pad, row.paddingBottom)
+    }
+
     /** Rebuilds the tools from the preferences, in the stored order (Menu always last, always visible). */
     fun rebuild() {
         built = true
@@ -66,7 +72,6 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
                     rebuild()
                 }
             }
-            "nextKeyboard" -> if (f.actionNextKeyboard) tool(R.drawable.ic_keyboard, R.string.keyboard_next) { ime.nextIme() }
             "settings" -> if (f.actionSettings) tool(R.drawable.ic_settings, R.string.keyboard_tool_settings) { ime.openKeyboardSettings() }
         }
         // Menu (the tools setup page) always shows last.

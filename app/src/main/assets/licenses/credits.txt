@@ -1,4 +1,5 @@
 Kotlin and AndroidX: Apache License 2.0.
+Material Icons (content_copy): Apache License 2.0.
 The keyboard's emoji panel: the AndroidX emoji picker and Guava, by Google. Apache License 2.0.
 The keyboard's emoji suggestions: Unicode emoji-test.txt 18.0 and CLDR 49 names and
 keywords, Unicode License v3. Full licence: unicode.txt.
