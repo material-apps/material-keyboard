@@ -1,6 +1,7 @@
 package com.materialapps.keyboard.keyboard
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
@@ -8,6 +9,7 @@ import android.text.TextUtils
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
@@ -21,8 +23,9 @@ import kotlin.math.roundToInt
  * that pinned texts stay. The tiles take the system's key colour, as the emoji panel does, whatever the key colours. */
 internal class ClipboardPage(private val context: Context, private val body: LinearLayout,
                              private val paste: (String) -> Unit, private val redraw: () -> Unit,
-                             private val current: () -> String? = { null }) {
-    /** The text held for Pin and Delete, and whether Clear is asking. Both reset when the page opens. */
+                             private val current: () -> String? = { null },
+                             private val pasteImage: (String) -> Unit = {}) {
+    /** The copy held for Pin and Delete (its text, or its image's file path), and whether Clear is asking. Both reset when the page opens. */
     var holding: String? = null
     var clearing = false
     private val density = context.resources.displayMetrics.density
@@ -44,6 +47,9 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         }
         header(history.count { !it.pinned })
         items.forEach(::tile)
+        body.addView(text(s(R.string.clipboard_limit_note), 12f, 450, R.color.quiet).apply {
+            setPadding(dp(16f), dp(12f), dp(16f), 0)
+        }, LinearLayout.LayoutParams(-1, -2))
         body.addView(View(context), LinearLayout.LayoutParams(-1, dp(KeyboardMetrics.GAP)))
     }
 
@@ -68,42 +74,68 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
     }
 
     private fun tile(item: CopiedText) {
-        val held = item.text == holding
+        val key = item.uri ?: item.text
+        val held = key == holding
         val tile = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             background = keyShape(held)
         }
         val face = LinearLayout(context).apply {
             gravity = Gravity.CENTER_VERTICAL; setPadding(dp(12f), dp(10f), dp(12f), dp(10f)); minimumHeight = dp(44f)
-            isFocusable = true; contentDescription = item.text +
+            isFocusable = true; contentDescription = (if (item.isImage) s(R.string.clipboard_image) else item.text) +
                 if (item.pinned) ", " + s(R.string.keyboard_clipboard_pinned) else ""
-            setOnClickListener { holding = null; clearing = false; paste(item.text) }
-            setOnLongClickListener { holding = if (held) null else item.text; clearing = false; redraw(); true }
+            setOnClickListener {
+                holding = null; clearing = false
+                if (item.isImage) pasteImage(item.uri!!) else paste(item.text)
+            }
+            setOnLongClickListener { holding = if (held) null else key; clearing = false; redraw(); true }
             // TalkBack's actions in place of the hold.
             ViewCompat.addAccessibilityAction(this, s(if (item.pinned) R.string.keyboard_clipboard_unpin else R.string.keyboard_clipboard_pin)) { _, _ ->
-                ClipboardHistory.pin(context, item.text, !item.pinned); redraw(); true
+                ClipboardHistory.pinItem(context, item, !item.pinned); redraw(); true
             }
             ViewCompat.addAccessibilityAction(this, s(R.string.keyboard_clipboard_delete)) { _, _ ->
-                ClipboardHistory.delete(context, item.text); redraw(); true
+                ClipboardHistory.deleteItem(context, item); redraw(); true
             }
         }
-        face.addView(text(ClipboardRules.preview(item.text), 15f, 450, R.color.ink).apply {
-            maxLines = if (held) 2 else 3; ellipsize = TextUtils.TruncateAt.END
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        }, LinearLayout.LayoutParams(0, -2, 1f))
-        if (item.pinned) face.addView(text(s(R.string.keyboard_clipboard_pinned), 12f, 500, R.color.quiet).apply {
-            setPadding(dp(10f), 0, 0, 0); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        })
+        if (item.isImage) {
+            val thumb = thumbnail(item.uri!!)
+            if (thumb != null) {
+                face.addView(ImageView(context).apply {
+                    setImageBitmap(thumb); scaleType = ImageView.ScaleType.FIT_CENTER
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                }, LinearLayout.LayoutParams(dp(96f), dp(96f)).apply { marginEnd = dp(12f) })
+            } else {
+                face.addView(text(s(R.string.clipboard_image), 15f, 450, R.color.ink).apply {
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                }, LinearLayout.LayoutParams(0, -2, 1f))
+            }
+        } else {
+            face.addView(text(ClipboardRules.preview(item.text), 15f, 450, R.color.ink).apply {
+                maxLines = if (held) 2 else 3; ellipsize = TextUtils.TruncateAt.END
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+        }
+        if (item.pinned) {
+            // Pin badge: the lock glyph beside the Pinned word, clear at a glance without shouting.
+            face.addView(ImageView(context).apply {
+                setImageResource(R.drawable.ic_lock)
+                imageTintList = android.content.res.ColorStateList.valueOf(color(R.color.quiet))
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }, LinearLayout.LayoutParams(dp(16f), dp(16f)).apply { marginEnd = dp(6f) })
+            face.addView(text(s(R.string.keyboard_clipboard_pinned), 12f, 500, R.color.quiet).apply {
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            })
+        }
         tile.addView(face, LinearLayout.LayoutParams(-1, -2))
         if (held) {
-            // The text stays in view above what is done to it.
+            // The copy stays in view above what is done to it.
             val actions = LinearLayout(context).apply { gravity = Gravity.CENTER_VERTICAL }
             fun add(label: Int, act: () -> Unit) = actions.addView(action(label) { act(); holding = null; redraw() },
                 LinearLayout.LayoutParams(0, dp(44f), 1f))
             add(if (item.pinned) R.string.keyboard_clipboard_unpin else R.string.keyboard_clipboard_pin) {
-                ClipboardHistory.pin(context, item.text, !item.pinned)
+                ClipboardHistory.pinItem(context, item, !item.pinned)
             }
-            add(R.string.keyboard_clipboard_delete) { ClipboardHistory.delete(context, item.text) }
+            add(R.string.keyboard_clipboard_delete) { ClipboardHistory.deleteItem(context, item) }
             add(R.string.keyboard_clipboard_cancel) { }
             tile.addView(View(context).apply { setBackgroundColor(color(R.color.rule)) },
                 LinearLayout.LayoutParams(-1, maxOf(1, dp(0.5f))).apply { marginStart = dp(12f); marginEnd = dp(12f) })
@@ -115,6 +147,20 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
             val side = dp(KeyboardMetrics.SIDE + KeyboardMetrics.GAP / 2)
             marginStart = side; marginEnd = side; topMargin = dp(KeyboardMetrics.GAP)
         })
+    }
+
+    /** An image copy's thumbnail at about 96dp: bounds first, then a sampled decode; null when it cannot be read. */
+    private fun thumbnail(path: String): android.graphics.Bitmap? = try {
+        val target = dp(96f).coerceAtLeast(1)
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(path, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) null else {
+            var sample = 1
+            while (bounds.outWidth / (sample * 2) >= target || bounds.outHeight / (sample * 2) >= target) sample *= 2
+            BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = sample })
+        }
+    } catch (_: Exception) {
+        null
     }
 
     /** A key's own look: its colour and corner, darker while pressed; a held tile keeps the pressed colour. */

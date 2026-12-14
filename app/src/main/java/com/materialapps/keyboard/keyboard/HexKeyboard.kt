@@ -11,6 +11,7 @@ import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.database.ContentObserver
 import android.graphics.drawable.Icon
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -432,6 +433,14 @@ class HexKeyboard : InputMethodService() {
         val text = currentClipboardText()
         if (!text.isNullOrEmpty() && connection.commitText(text, 1)) { engine.pasted(); return }
         if (connection.performContextMenuAction(android.R.id.paste)) engine.pasted()
+    }
+    /** The Clipboard page's image paste: the stored image becomes the primary clip and the editor is asked
+     * to paste it; where it refuses, the clip stays set for the person's own paste. Never in a password field. */
+    internal fun pasteImage(uri: Uri) {
+        if (engine.secure) return
+        val connection = currentInputConnection ?: return
+        clipboard?.setPrimaryClip(ClipData.newUri(contentResolver, "image", uri))
+        connection.performContextMenuAction(android.R.id.paste)
     }
     /** The strip's Settings tool: Hex opens on its Keyboard page, not Home. */
     internal fun openKeyboardSettings() = startActivity(Intent(this, MainActivity::class.java)
