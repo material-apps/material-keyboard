@@ -94,7 +94,7 @@ val verifyInter by tasks.registering {
 // source under typing-packs/. An older prototype word-pair list cannot slip into an APK or a pack.
 val verifyTypingModels by tasks.registering {
     val dir = file("src/main/assets/typing")
-    val packs = file("typing-packs")
+    val packs = rootProject.file("typing-packs")
     fun pack(code: String) = packs.resolve(code)
     // Every SHA256SUMS entry with the directory its file now lives in.
     val files = listOf(
