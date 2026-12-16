@@ -10,6 +10,35 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.27] - 2026-12-16
+
+### Added
+
+- Settings › About page: centered app mark, name, and version; description,
+  Privacy (in-app privacy policy and libraries & licenses), Support
+  (Buy Me a Coffee, GitHub Sponsor, more ways), whole-card More Material
+  Apps link, four-icon Contact row, and copyright footer. Links open with
+  an implicit view intent and need no new permissions.
+- Shared stock `ModalBottomSheet` choice sheet (no drag handle,
+  `shapes.sheetTop`) for theme mode, keyboard layout, keyboard height, key
+  color, hold delay, and hold space.
+
+### Changed
+
+- Settings rewritten to stock Material 3 components: `ListItem` rows in
+  stock cards, stock `Switch`, `Slider` (no color overrides),
+  `HorizontalDivider`, stock `AlertDialog` confirmations, and M3 type scale
+  section headers. Removed the legacy custom row/card/text helpers.
+- Labs row files (key click, vibration, held delete words, imported words)
+  and the words-file review sheet migrated to the same stock components and
+  theme tokens.
+- App language and Languages pack pages keep full-page `ListItem` layouts;
+  the Languages download/progress actions use stock buttons.
+- Removed the unused `interBold` font-family val; the static Inter Bold
+  file remains bundled and checksum-pinned by `verifyInter`.
+- Recorded about brand/contact icons in `STYLE.md` §10 and documented the
+  settings/About patterns in `docs/style-notes.md`.
+
 ## [0.1.26] - 2026-12-16
 
 ### Added

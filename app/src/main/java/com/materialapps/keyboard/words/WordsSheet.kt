@@ -1,24 +1,31 @@
 package com.materialapps.keyboard.words
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -30,14 +37,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.materialapps.keyboard.Action
-import com.materialapps.keyboard.Card
-import com.materialapps.keyboard.Label
 import com.materialapps.keyboard.R
-import com.materialapps.keyboard.Rule
-import com.materialapps.keyboard.Toggle
 
 private const val shownRows = 20
 private const val shownExamples = 3
@@ -47,29 +49,53 @@ private const val shownExamples = 3
  * text, no links), shortened and in its own direction-isolated run ([WordsText.shown]). */
 @Composable
 internal fun WordsSheet(model: WordsModel, done: () -> Unit) {
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-        Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().verticalScroll(rememberScrollState())
-            .padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            val state = model.state
-            Row(Modifier.heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
-                val added = state is WordsModel.State.Added && !state.merged.summary.nothingNew
-                Label(stringResource(if (added) R.string.words_added_title else R.string.words_sheet_title),
-                    size = 26, weight = FontWeight.SemiBold, lines = 2, mod = Modifier.semantics { heading() })
-            }
-            when (state) {
-                null, WordsModel.State.Reading -> Label(stringResource(R.string.words_reading), muted = true)
-                is WordsModel.State.Refused -> {
-                    Label(stringResource(refusal(state.reason)), lines = Int.MAX_VALUE)
-                    Buttons(stringResource(R.string.words_done), done)
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                val state = model.state
+                Row(Modifier.heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
+                    val added = state is WordsModel.State.Added && !state.merged.summary.nothingNew
+                    Text(
+                        text = stringResource(if (added) R.string.words_added_title else R.string.words_sheet_title),
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.semantics { heading() },
+                    )
                 }
-                is WordsModel.State.Review -> Review(model, state) { model.forget(); done() }
-                is WordsModel.State.Added -> {
-                    Label(confirmation(state.merged.summary), lines = Int.MAX_VALUE)
-                    Buttons(stringResource(R.string.words_done), done, stringResource(R.string.words_undo), model::undo)
-                }
-                WordsModel.State.Undone -> {
-                    Label(stringResource(R.string.words_undone), lines = Int.MAX_VALUE)
-                    Buttons(stringResource(R.string.words_done), done)
+                when (state) {
+                    null, WordsModel.State.Reading -> Text(
+                        text = stringResource(R.string.words_reading),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    is WordsModel.State.Refused -> {
+                        Text(
+                            text = stringResource(refusal(state.reason)),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Buttons(stringResource(R.string.words_done), done)
+                    }
+                    is WordsModel.State.Review -> Review(model, state) { model.forget(); done() }
+                    is WordsModel.State.Added -> {
+                        Text(
+                            text = confirmation(state.merged.summary),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Buttons(stringResource(R.string.words_done), done, stringResource(R.string.words_undo), model::undo)
+                    }
+                    WordsModel.State.Undone -> {
+                        Text(
+                            text = stringResource(R.string.words_undone),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Buttons(stringResource(R.string.words_done), done)
+                    }
                 }
             }
         }
@@ -84,27 +110,47 @@ private fun Review(model: WordsModel, review: WordsModel.State.Review, cancel: (
     val whole = remember(review, model.useTheirs) { WordsMerge.phone(before, read, useTheirs = model.useTheirs) }
     val merged = remember(review, model.vocabulary, model.replacements, model.useTheirs) { model.preview(review) }
     val madeBy = listOfNotNull(read.madeByApp, read.madeByVersion)
-    if (madeBy.isNotEmpty()) Label(stringResource(R.string.words_made_by, WordsText.shown(madeBy.joinToString(" "))),
-        muted = true, size = 14, lines = 2)
-    if (read.newerVersion) Label(stringResource(R.string.words_newer), muted = true, size = 14, lines = Int.MAX_VALUE)
-    if (!review.customVocabulary) Card {
-        Toggle(stringResource(R.string.words_turn_on), stringResource(R.string.words_turn_on_detail), model.turnOn,
-            noteLines = Int.MAX_VALUE) { model.turnOn = it }
+    if (madeBy.isNotEmpty()) Text(
+        text = stringResource(R.string.words_made_by, WordsText.shown(madeBy.joinToString(" "))),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+    )
+    if (read.newerVersion) Text(
+        text = stringResource(R.string.words_newer),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    if (!review.customVocabulary) Card(Modifier.fillMaxWidth()) {
+        ListItem(
+            modifier = Modifier.toggleable(value = model.turnOn, role = Role.Switch) { model.turnOn = it },
+            headlineContent = { Text(stringResource(R.string.words_turn_on)) },
+            supportingContent = { Text(stringResource(R.string.words_turn_on_detail)) },
+            trailingContent = { Switch(checked = model.turnOn, onCheckedChange = null) },
+        )
     }
     val s = whole.summary
-    if (read.vocabulary.isNotEmpty()) Card {
-        Toggle(stringResource(R.string.words_part_vocabulary), counts(s.addedTerms, s.alreadyHaveTerms, 0), model.vocabulary) {
-            model.vocabulary = it
-        }
+    if (read.vocabulary.isNotEmpty()) Card(Modifier.fillMaxWidth()) {
+        ListItem(
+            modifier = Modifier.toggleable(value = model.vocabulary, role = Role.Switch) { model.vocabulary = it },
+            headlineContent = { Text(stringResource(R.string.words_part_vocabulary)) },
+            supportingContent = { Text(counts(s.addedTerms, s.alreadyHaveTerms, 0)) },
+            trailingContent = { Switch(checked = model.vocabulary, onCheckedChange = null) },
+        )
         if (model.vocabulary) Rows(whole.after.terms.drop(before.terms.size).map(WordsText::shown))
     }
-    if (read.replacements.isNotEmpty() || read.vocabulary.any { it.soundsLike.isNotEmpty() }) Card {
-        Toggle(stringResource(R.string.words_replacements), counts(s.addedReplacements, s.alreadyHaveReplacements, whole.clashes.size),
-            model.replacements) { model.replacements = it }
+    if (read.replacements.isNotEmpty() || read.vocabulary.any { it.soundsLike.isNotEmpty() }) Card(Modifier.fillMaxWidth()) {
+        ListItem(
+            modifier = Modifier.toggleable(value = model.replacements, role = Role.Switch) { model.replacements = it },
+            headlineContent = { Text(stringResource(R.string.words_replacements)) },
+            supportingContent = { Text(counts(s.addedReplacements, s.alreadyHaveReplacements, whole.clashes.size)) },
+            trailingContent = { Switch(checked = model.replacements, onCheckedChange = null) },
+        )
         if (model.replacements) {
             Rows(whole.after.replacements.drop(before.replacements.size).map { WordsText.shown(it.heard) + " → " + WordsText.shown(it.write) })
             for (clash in whole.clashes) {
-                Rule()
+                HorizontalDivider(Modifier.padding(start = 16.dp))
                 Clash(clash, clash.path in model.useTheirs) { theirs ->
                     model.useTheirs = if (theirs) model.useTheirs + clash.path else model.useTheirs - clash.path
                 }
@@ -113,7 +159,7 @@ private fun Review(model: WordsModel, review: WordsModel.State.Review, cancel: (
     }
     if (merged.notApplied.isNotEmpty()) Section(stringResource(R.string.words_not_usable)) {
         merged.notApplied.groupBy { it.reason }.entries.forEachIndexed { index, (reason, skips) ->
-            if (index != 0) Rule()
+            if (index != 0) HorizontalDivider(Modifier.padding(start = 16.dp))
             val texts = skips.map { WordsText.shown(text(read, it.path)) }
             val examples = texts.take(shownExamples).joinToString(", ") + if (texts.size > shownExamples) ", " + WordsText.ELLIPSIS else ""
             Line(pluralStringResource(notUsable(reason), skips.size, skips.size, examples))
@@ -121,7 +167,7 @@ private fun Review(model: WordsModel, review: WordsModel.State.Review, cancel: (
     }
     if (read.skipped.isNotEmpty()) Section(stringResource(R.string.words_skipped_title)) {
         read.skipped.groupingBy { it.reason }.eachCount().entries.forEachIndexed { index, (reason, count) ->
-            if (index != 0) Rule()
+            if (index != 0) HorizontalDivider(Modifier.padding(start = 16.dp))
             Line(stringResource(R.string.words_skipped, count, stringResource(skipped(reason))))
         }
     }
@@ -135,26 +181,57 @@ private fun Review(model: WordsModel, review: WordsModel.State.Review, cancel: (
 }.joinToString(" · ")
 
 @Composable private fun Rows(items: List<String>) {
-    for (item in items.take(shownRows)) { Rule(); Line(item, size = 16) }
-    if (items.size > shownRows) { Rule(); Line(stringResource(R.string.words_more, items.size - shownRows), muted = true) }
+    for (item in items.take(shownRows)) { HorizontalDivider(Modifier.padding(start = 16.dp)); Line(item, large = true) }
+    if (items.size > shownRows) { HorizontalDivider(Modifier.padding(start = 16.dp)); Line(stringResource(R.string.words_more, items.size - shownRows), muted = true) }
 }
 
-@Composable private fun Line(text: String, size: Int = 14, muted: Boolean = false) =
-    Label(text, size = size, muted = muted, lines = 3, mod = Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
+@Composable private fun Line(text: String, large: Boolean = false, muted: Boolean = false) =
+    Text(
+        text = text,
+        style = if (large) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
+        color = if (muted) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
+        maxLines = 3,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+    )
 
 @Composable private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Label(title, muted = true, size = 14, mod = Modifier.padding(start = 16.dp))
-        Card(content = content)
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(start = 4.dp),
+        )
+        Card(Modifier.fillMaxWidth(), content = content)
     }
 }
 
 @Composable private fun Clash(clash: WordsClash, theirs: Boolean, choose: (Boolean) -> Unit) {
-    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 12.dp)) {
-        Label(WordsText.shown(clash.heard), weight = FontWeight.Medium, lines = 2)
-        Label(stringResource(R.string.words_yours, WordsText.shown(clash.yours)), muted = true, size = 13, lines = 3)
-        Label(stringResource(R.string.words_theirs, WordsText.shown(clash.theirs)), muted = true, size = 13, lines = 3)
-        Row(Modifier.selectableGroup()) {
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)) {
+        Text(
+            text = WordsText.shown(clash.heard),
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            text = stringResource(R.string.words_yours, WordsText.shown(clash.yours)),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 2.dp),
+        )
+        Text(
+            text = stringResource(R.string.words_theirs, WordsText.shown(clash.theirs)),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Row(Modifier.selectableGroup().padding(top = 4.dp)) {
             Choice(stringResource(R.string.words_keep_mine), !theirs) { choose(false) }
             Choice(stringResource(R.string.words_use_this), theirs) { choose(true) }
         }
@@ -162,10 +239,23 @@ private fun Review(model: WordsModel, review: WordsModel.State.Review, cancel: (
 }
 
 @Composable private fun Choice(text: String, selected: Boolean, pick: () -> Unit) {
-    Box(Modifier.heightIn(min = 48.dp).selectable(selected, role = Role.RadioButton, onClick = pick).padding(end = 16.dp),
-        contentAlignment = Alignment.CenterStart) {
-        Label((if (selected) "✓ " else "") + text, size = 15, muted = !selected,
-            weight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
+    Row(
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = pick)
+            .padding(end = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        RadioButton(selected = selected, onClick = null)
+        Spacer(Modifier.width(4.dp))
+        Text(
+            text = text,
+            style = if (selected) MaterialTheme.typography.bodyMediumEmphasized
+            else MaterialTheme.typography.bodyMedium,
+            color = if (selected) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

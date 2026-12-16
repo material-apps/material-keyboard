@@ -24,13 +24,8 @@ internal val inter = FontFamily(*listOf(400, 500, 600, 700).map { w ->
         variationSettings = FontVariation.Settings(FontVariation.weight(w)))
 }.toTypedArray())
 
-/**
- * Static 700-weight Inter for bold spans where the variable `wght` axis does not render bold
- * reliably on every platform text stack.
- */
-internal val interBold = FontFamily(
-    Font(R.font.inter_bold, weight = FontWeight.Bold),
-)
+// The static Inter Bold file stays bundled and checksum-pinned by verifyInter for future bold spans;
+// Compose typography currently uses the variable font's real weight instances.
 
 private fun TextStyle.inInter() = copy(fontFamily = inter, fontFeatureSettings = "tnum")
 

@@ -375,4 +375,40 @@
     <string name="words_refused_cant_open">Material Keyboard couldn’t open that file.</string>
     <!-- Labs › Dictate from Quick Settings: the Labs row, the tile's label and the sheet's lines. -->
 <!-- Labs › Dictation sounds. -->
+    <!-- About -->
+    <string name="about">About</string>
+    <string name="about_version">Version %1$s (%2$d)</string>
+    <string name="about_card_title">What is Material Keyboard?</string>
+    <string name="about_description">Material Keyboard is a private, typing-only Android keyboard with tap and swipe typing, autocorrection, clipboard history, and emoji. Your words stay on your phone; language packs download only when you choose.</string>
+    <string name="about_privacy_hint">Your typing stays on this device.</string>
+    <string name="privacy_policy_desc">Read the full privacy policy</string>
+    <string name="source_code">Source code</string>
+    <string name="source_code_desc">View Material Keyboard on GitHub</string>
+    <string name="about_licences">Libraries &amp; licenses</string>
+    <string name="about_licences_desc">Open-source licenses and third-party notices</string>
+    <string name="support_section">Support Material Keyboard</string>
+    <string name="support_donate_intro">Material Keyboard is free and open source. If it helps you, you can support it.</string>
+    <string name="support_coffee">Buy Me a Coffee</string>
+    <string name="support_coffee_desc">One time tip</string>
+    <string name="support_sponsor">GitHub Sponsor</string>
+    <string name="support_sponsor_desc">Recurring donation</string>
+    <string name="support_more_ways">More ways to support</string>
+    <string name="support_more_ways_desc">Star, report bugs, or contribute on GitHub</string>
+    <string name="more_apps_section">More Material Apps</string>
+    <string name="more_apps_org">Material Apps</string>
+    <string name="more_apps_row_desc">See more Material themed open source apps.</string>
+    <string name="contact_section">Contact</string>
+    <string name="contact_github">GitHub</string>
+    <string name="contact_x">X</string>
+    <string name="contact_discord">Discord</string>
+    <string name="contact_mail">Mail</string>
+    <string name="license_copyright" translatable="false">Copyright (C) 2026 Material Apps contributors</string>
+    <string name="document_unavailable">This document isn’t available.</string>
+    <string name="about_url_source" translatable="false">https://github.com/material-apps/material-keyboard</string>
+    <string name="about_url_org" translatable="false">https://material-apps.github.io</string>
+    <string name="about_url_bmc" translatable="false">https://buymeacoffee.com/potatemeister</string>
+    <string name="about_url_sponsors" translatable="false">https://github.com/sponsors/potatemeister</string>
+    <string name="about_url_x" translatable="false">https://x.com/potatameister</string>
+    <string name="about_url_discord" translatable="false">https://discord.gg/dSPXHWtHAX</string>
+    <string name="about_url_mail" translatable="false">mailto:potata@tuta.io</string>
 </resources>

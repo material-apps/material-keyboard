@@ -5,21 +5,27 @@ import android.os.Handler
 import android.os.Looper
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
 import kotlin.concurrent.thread
-import com.materialapps.keyboard.Action
-import com.materialapps.keyboard.Entry
-import com.materialapps.keyboard.Label
 import com.materialapps.keyboard.R
-import com.materialapps.keyboard.Rule
-import com.materialapps.keyboard.Toggle
 import com.materialapps.keyboard.typing.ImportedWords
 import com.materialapps.keyboard.typing.TypingPreferences
 
@@ -30,7 +36,8 @@ internal fun ImportedWordsRows(typing: TypingPreferences, revision: Int) {
     val context = LocalContext.current
     val on = remember(revision) { typing.importedWords }
     // The count is saved with the list, so recomposing never reads the list itself.
-    val kept = remember(revision) { ImportedWords.count(context) }
+    var wordsRevision by remember { mutableIntStateOf(0) }
+    val kept = remember(revision, wordsRevision) { ImportedWords.count(context) }
     var status by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf(false) }
@@ -56,38 +63,72 @@ internal fun ImportedWordsRows(typing: TypingPreferences, revision: Int) {
                         append(" ").append(res.getQuantityString(R.plurals.imported_words_full, result.full, number.format(result.full)))
                 }
             }
-            main.post { busy = false; status = text }
+            main.post { busy = false; status = text; wordsRevision++ }
         }
     }
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) importFrom(uri) }
     LaunchedEffect(on) { if (!on) status = null }
-    Toggle(stringResource(R.string.imported_words), stringResource(R.string.imported_words_detail), on,
-        noteLines = Int.MAX_VALUE) { typing.importedWords = it }
+    ListItem(
+        modifier = Modifier.toggleable(value = on, role = Role.Switch) { typing.importedWords = it },
+        headlineContent = { Text(stringResource(R.string.imported_words)) },
+        supportingContent = { Text(stringResource(R.string.imported_words_detail)) },
+        trailingContent = { Switch(checked = on, onCheckedChange = null) },
+    )
     if (on) {
-        Rule()
-        Entry(stringResource(R.string.imported_words_import),
-            if (kept > 0) res.getQuantityString(R.plurals.imported_words_kept, kept, number.format(kept))
-            else stringResource(R.string.imported_words_import_detail),
-            value = if (busy) "…" else "›", action = { if (!busy) open.launch(arrayOf("*/*")) })
+        HorizontalDivider(Modifier.padding(start = 16.dp))
+        val importSupporting = if (kept > 0) {
+            res.getQuantityString(R.plurals.imported_words_kept, kept, number.format(kept))
+        } else {
+            stringResource(R.string.imported_words_import_detail)
+        }
+        ListItem(
+            modifier = Modifier.clickable(role = Role.Button) { if (!busy) open.launch(arrayOf("*/*")) },
+            headlineContent = { Text(stringResource(R.string.imported_words_import)) },
+            supportingContent = { Text(importSupporting) },
+            trailingContent = {
+                if (busy) {
+                    Text("…", style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                } else {
+                    Icon(painterResource(R.drawable.ic_chevron_right), null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            },
+        )
         // An import's result can run to three sentences: shown in full under the row, not cut to the note's two lines.
         status?.let {
-            Label(it, size = 13, muted = true, lines = Int.MAX_VALUE,
-                mod = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp))
+            Text(
+                text = it,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+            )
         }
     }
     if (kept > 0) {
-        Rule()
-        if (removing) {
-            Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(start = 16.dp, end = 4.dp),
-                verticalAlignment = Alignment.CenterVertically) {
-                Label(stringResource(R.string.imported_words_remove_confirm), size = 14, lines = 2, mod = Modifier.weight(1f))
-                Action(stringResource(R.string.learn_fixes_cancel)) { removing = false }
-                Action(stringResource(R.string.imported_words_remove_action)) {
-                    ImportedWords.clear(context); removing = false; status = null
+        HorizontalDivider(Modifier.padding(start = 16.dp))
+        ListItem(
+            modifier = Modifier.clickable(role = Role.Button) { removing = true },
+            headlineContent = { Text(stringResource(R.string.imported_words_remove)) },
+        )
+    }
+    if (removing) {
+        AlertDialog(
+            onDismissRequest = { removing = false },
+            title = { Text(stringResource(R.string.imported_words_remove_confirm)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    ImportedWords.clear(context)
+                    removing = false
+                    status = null
+                    wordsRevision++
+                }) { Text(stringResource(R.string.imported_words_remove_action)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { removing = false }) {
+                    Text(stringResource(R.string.learn_fixes_cancel))
                 }
-            }
-        } else {
-            Entry(stringResource(R.string.imported_words_remove), value = "", action = { removing = true })
-        }
+            },
+        )
     }
 }

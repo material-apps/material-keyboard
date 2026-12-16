@@ -24,6 +24,8 @@ language pack downloads.
 - Material 3 Expressive setup/settings theme with HCT seed schemes
   (12 presets), light/dark/system mode, Dynamic Color on Android 12+,
   Inter typography, and a text-size control with live preview.
+- Stock Material 3 settings rows, shared bottom-sheet choice pickers, and
+  an About page with privacy, support, contact, and license links.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
   Translations beyond the existing locales are being completed in

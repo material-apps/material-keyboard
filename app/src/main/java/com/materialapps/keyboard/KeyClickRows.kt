@@ -1,14 +1,18 @@
 package com.materialapps.keyboard
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -24,27 +28,34 @@ internal fun KeyClickRows(typing: TypingPreferences, revision: Int) {
     val on = remember(revision) { typing.keyClickVolume }
     // Saved when the drag ends, so the settings listener doesn't recompose the page at every step.
     var percent by remember(revision) { mutableIntStateOf(typing.keyClickPercent) }
-    Toggle(stringResource(R.string.key_click_volume), stringResource(R.string.key_click_volume_detail), on) {
-        typing.keyClickVolume = it
-    }
+    ListItem(
+        modifier = Modifier.toggleable(value = on, role = Role.Switch) { typing.keyClickVolume = it },
+        headlineContent = { Text(stringResource(R.string.key_click_volume)) },
+        supportingContent = { Text(stringResource(R.string.key_click_volume_detail)) },
+        trailingContent = { Switch(checked = on, onCheckedChange = null) },
+    )
     if (!on) return
     val name = stringResource(R.string.key_click_volume)
-    val ink = MaterialTheme.colorScheme.primary
-    val track = MaterialTheme.colorScheme.surfaceVariant
-    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Slider(value = percent.toFloat(),
-            onValueChange = { v ->
-                val p = KeyClick.clamp((v / KeyClick.STEP).roundToInt() * KeyClick.STEP)
-                if (p != percent) { percent = p; KeyClick.preview(context, p) }
-            },
-            onValueChangeFinished = { typing.keyClickPercent = percent },
-            valueRange = KeyClick.MIN.toFloat()..KeyClick.MAX.toFloat(),
-            steps = (KeyClick.MAX - KeyClick.MIN) / KeyClick.STEP - 1,
-            colors = SliderDefaults.colors(thumbColor = ink, activeTrackColor = ink, inactiveTrackColor = track,
-                activeTickColor = track, inactiveTickColor = ink),
-            modifier = Modifier.weight(1f).semantics { contentDescription = name })
-        Label(stringResource(R.string.key_click_volume_percent, percent), size = 14,
-            mod = Modifier.widthIn(min = 44.dp))
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+        Row(Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Slider(
+                value = percent.toFloat(),
+                onValueChange = { v ->
+                    val p = KeyClick.clamp((v / KeyClick.STEP).roundToInt() * KeyClick.STEP)
+                    if (p != percent) { percent = p; KeyClick.preview(context, p) }
+                },
+                onValueChangeFinished = { typing.keyClickPercent = percent },
+                valueRange = KeyClick.MIN.toFloat()..KeyClick.MAX.toFloat(),
+                steps = (KeyClick.MAX - KeyClick.MIN) / KeyClick.STEP - 1,
+                modifier = Modifier.weight(1f).semantics { contentDescription = name },
+            )
+            Text(
+                text = stringResource(R.string.key_click_volume_percent, percent),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.widthIn(min = 44.dp),
+            )
+        }
     }
 }

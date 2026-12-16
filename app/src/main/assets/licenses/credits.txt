@@ -1,5 +1,10 @@
 Kotlin and AndroidX: Apache License 2.0.
 Material Icons (content_copy): Apache License 2.0.
+Material Symbols Rounded glyphs (code, menu_book, open_in_new, star, mail): Apache License 2.0.
+About brand marks: Buy Me a Coffee cup logo, Buy Me a Coffee brand asset (https://www.buymeacoffee.com);
+GitHub and X marks from Simple Icons (CC0 1.0); Discord mark from Font Awesome Free 6.7.2
+(icons CC BY 4.0, Copyright 2024 Fonticons, Inc., https://fontawesome.com; scaled and tinted;
+https://creativecommons.org/licenses/by/4.0/).
 The keyboard's emoji panel: the AndroidX emoji picker and Guava, by Google. Apache License 2.0.
 The keyboard's emoji suggestions: Unicode emoji-test.txt 18.0 and CLDR 49 names and
 keywords, Unicode License v3. Full licence: unicode.txt.

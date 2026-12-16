@@ -1,13 +1,17 @@
 package com.materialapps.keyboard
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -23,9 +27,12 @@ internal fun DeleteWordsRows(typing: TypingPreferences, revision: Int) {
     // Saved when the drag ends, so the settings listener doesn't recompose the page at every step.
     var delay by remember(revision) { mutableIntStateOf(typing.deleteWordsDelay) }
     var speedup by remember(revision) { mutableIntStateOf(typing.deleteWordsSpeedup) }
-    Toggle(stringResource(R.string.delete_words), stringResource(R.string.delete_words_detail), on) {
-        typing.deleteWords = it
-    }
+    ListItem(
+        modifier = Modifier.toggleable(value = on, role = Role.Switch) { typing.deleteWords = it },
+        headlineContent = { Text(stringResource(R.string.delete_words)) },
+        supportingContent = { Text(stringResource(R.string.delete_words_detail)) },
+        trailingContent = { Switch(checked = on, onCheckedChange = null) },
+    )
     if (!on) return
     StepSlider(stringResource(R.string.delete_words_delay), stringResource(R.string.delete_words_delay_ms, delay), delay,
         HeldDeleteWords.DELAY_MIN, HeldDeleteWords.DELAY_MAX, HeldDeleteWords.DELAY_STEP,
@@ -39,22 +46,32 @@ internal fun DeleteWordsRows(typing: TypingPreferences, revision: Int) {
 @Composable
 private fun StepSlider(name: String, shown: String, value: Int, min: Int, max: Int, step: Int,
                        change: (Int) -> Unit, done: () -> Unit) {
-    val ink = MaterialTheme.colorScheme.primary
-    val track = MaterialTheme.colorScheme.surfaceVariant
-    Label(name, size = 14, mod = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp))
-    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Slider(value = value.toFloat(),
-            onValueChange = { v ->
-                val n = ((v - min) / step).roundToInt() * step + min
-                if (n != value) change(n.coerceIn(min, max))
-            },
-            onValueChangeFinished = done,
-            valueRange = min.toFloat()..max.toFloat(),
-            steps = (max - min) / step - 1,
-            colors = SliderDefaults.colors(thumbColor = ink, activeTrackColor = ink, inactiveTrackColor = track,
-                activeTickColor = track, inactiveTickColor = ink),
-            modifier = Modifier.weight(1f).semantics { contentDescription = name })
-        Label(shown, size = 14, mod = Modifier.widthIn(min = 64.dp))
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+        Text(
+            text = name,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
+        )
+        Row(Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Slider(
+                value = value.toFloat(),
+                onValueChange = { v ->
+                    val n = ((v - min) / step).roundToInt() * step + min
+                    if (n != value) change(n.coerceIn(min, max))
+                },
+                onValueChangeFinished = done,
+                valueRange = min.toFloat()..max.toFloat(),
+                steps = (max - min) / step - 1,
+                modifier = Modifier.weight(1f).semantics { contentDescription = name },
+            )
+            Text(
+                text = shown,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.widthIn(min = 64.dp),
+            )
+        }
     }
 }

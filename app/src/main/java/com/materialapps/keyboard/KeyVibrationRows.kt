@@ -4,14 +4,18 @@ import android.os.Build
 import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -37,32 +41,43 @@ internal fun KeyVibrationRows(typing: TypingPreferences, revision: Int) {
         else @Suppress("DEPRECATION") context.getSystemService(Vibrator::class.java)
         vibrator?.hasAmplitudeControl() == true
     }
-    Toggle(stringResource(R.string.key_vibration), stringResource(R.string.key_vibration_detail), on) {
-        typing.keyVibration = it
-    }
+    ListItem(
+        modifier = Modifier.toggleable(value = on, role = Role.Switch) { typing.keyVibration = it },
+        headlineContent = { Text(stringResource(R.string.key_vibration)) },
+        supportingContent = { Text(stringResource(R.string.key_vibration_detail)) },
+        trailingContent = { Switch(checked = on, onCheckedChange = null) },
+    )
     if (!on) return
     if (!scales) {
-        Label(stringResource(R.string.key_vibration_unsupported), size = 14, muted = true, lines = 3,
-            mod = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
+        Text(
+            text = stringResource(R.string.key_vibration_unsupported),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+        )
         return
     }
     val name = stringResource(R.string.key_vibration)
-    val ink = MaterialTheme.colorScheme.primary
-    val track = MaterialTheme.colorScheme.surfaceVariant
-    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Slider(value = percent.toFloat(),
-            onValueChange = { v ->
-                val p = KeyVibration.clamp((v / KeyVibration.STEP).roundToInt() * KeyVibration.STEP)
-                if (p != percent) { percent = p; tap(context, typing.haptics, Tap.Press, p) }
-            },
-            onValueChangeFinished = { typing.keyVibrationPercent = percent },
-            valueRange = KeyVibration.MIN.toFloat()..KeyVibration.MAX.toFloat(),
-            steps = (KeyVibration.MAX - KeyVibration.MIN) / KeyVibration.STEP - 1,
-            colors = SliderDefaults.colors(thumbColor = ink, activeTrackColor = ink, inactiveTrackColor = track,
-                activeTickColor = track, inactiveTickColor = ink),
-            modifier = Modifier.weight(1f).semantics { contentDescription = name })
-        Label(stringResource(R.string.key_vibration_percent, percent), size = 14,
-            mod = Modifier.widthIn(min = 44.dp))
+    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+        Row(Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Slider(
+                value = percent.toFloat(),
+                onValueChange = { v ->
+                    val p = KeyVibration.clamp((v / KeyVibration.STEP).roundToInt() * KeyVibration.STEP)
+                    if (p != percent) { percent = p; tap(context, typing.haptics, Tap.Press, p) }
+                },
+                onValueChangeFinished = { typing.keyVibrationPercent = percent },
+                valueRange = KeyVibration.MIN.toFloat()..KeyVibration.MAX.toFloat(),
+                steps = (KeyVibration.MAX - KeyVibration.MIN) / KeyVibration.STEP - 1,
+                modifier = Modifier.weight(1f).semantics { contentDescription = name },
+            )
+            Text(
+                text = stringResource(R.string.key_vibration_percent, percent),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.widthIn(min = 44.dp),
+            )
+        }
     }
 }
