@@ -10,6 +10,22 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.25] - 2026-12-16
+
+### Added
+
+- Three new language packs listed in `typing-packs.json` and available
+  from Settings › Languages: Hindi (`hi`), Bengali (`bn`) and Urdu (`ur`),
+  model-only MTKB v1 packs hosted in the `material-keyboard-models`
+  `lang-packs-2` release. All 16 packs are now listed in the index.
+- Devanagari (हिन्दी), Bengali (বাংলা) and Urdu (اردو) keyboard layouts:
+  three 12/11/10 letter rows for each, with the common consonants and all
+  vowel signs on the keys and the remaining alphabet letters, independent
+  vowels, nukta forms, hamza seats and signs in long-press hold families.
+- Setup suggests the pack matching the phone's system language for Hindi,
+  Bengali and Urdu (`hi`, `bn`, `ur`).
+- All 17 typing languages (English plus 16 packs) now have layouts.
+
 ## [0.1.24] - 2026-12-16
 
 ### Added
@@ -66,7 +82,8 @@ No unreleased changes yet.
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.24...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.25...HEAD
+[0.1.25]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.25
 [0.1.24]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.24
 [0.1.23]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.23
 [0.1.22]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.22

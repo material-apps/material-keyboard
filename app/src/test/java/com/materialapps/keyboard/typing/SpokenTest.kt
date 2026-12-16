@@ -40,7 +40,8 @@ class SpokenTest {
         // keeps it so installed packs read their own language model.
         for ((code, language) in listOf("ru" to Spoken.Russian, "tr" to Spoken.Turkish,
                 "ar" to Spoken.Arabic, "id" to Spoken.Indonesian, "nl" to Spoken.Dutch,
-                "pl" to Spoken.Polish, "vi" to Spoken.Vietnamese)) {
+                "pl" to Spoken.Polish, "vi" to Spoken.Vietnamese,
+                "hi" to Spoken.Hindi, "bn" to Spoken.Bengali, "ur" to Spoken.Urdu)) {
             assertEquals(language, Spoken.matching(code))
             assertEquals(language, Spoken.automatic(listOf(code)))
             assertEquals(language.layoutCode, code)

@@ -276,7 +276,7 @@ private fun SetupRow(title: String, note: String, ready: Boolean) {
 private fun suggestedLanguagePack(context: Context): PackInfo? {
     for (locale in systemLocales(context)) {
         val code = when (locale.language) {
-            "es", "de", "fr", "it", "pt", "id", "nl", "pl", "vi", "ru", "tr", "ar" -> locale.language
+            "es", "de", "fr", "it", "pt", "id", "nl", "pl", "vi", "ru", "tr", "ar", "hi", "bn", "ur" -> locale.language
             "nb", "no", "nn" -> "nb"
             else -> continue
         }

@@ -18,7 +18,10 @@ internal enum class Spoken(val code: String, val label: String, val hasModel: Bo
     // Apple's Arabic keyboard's rows and holds, as iPhone Hex draws them (iOS KeyboardLanguage.swift, #2433):
     // Arabic writes without capitals, so shift types the same letters, and its digits are Eastern Arabic.
     Arabic("ar", "العربية"), Indonesian("id", "Bahasa Indonesia"), Dutch("nl", "Nederlands"),
-    Polish("pl", "Polski"), Vietnamese("vi", "Tiếng Việt");
+    Polish("pl", "Polski"), Vietnamese("vi", "Tiếng Việt"),
+    // Devanagari, Bengali and Urdu scripts write without capitals; like العربية and Русский, shift types the
+    // same letters, and the remaining alphabet forms are held on the keys (LetterFeedback).
+    Hindi("hi", "हिन्दी"), Bengali("bn", "বাংলা"), Urdu("ur", "اردو");
 
     // The typing model uses BCP 47 "nb" for Norwegian.
     val layoutCode get() = if (this == Norwegian) "nb" else code

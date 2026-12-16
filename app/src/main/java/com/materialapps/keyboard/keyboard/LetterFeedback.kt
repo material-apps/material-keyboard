@@ -124,6 +124,55 @@ internal class LetterFeedback(private val host: ViewGroup, private val paints: K
             'ء' to listOf("ء", "أ", "إ", "ؤ", "ئ"),
             'ل' to listOf("ل", "لا"),
         )
+        /** हिन्दी: the InScript keys' varga families, independent vowels on their vowel signs, nukta forms
+         * (क़, ख़, ग़, ज़, ड़, ढ़, फ़) and the signs held with each other. */
+        private val hindiHolds = mapOf(
+            'क' to listOf("क", "क\u093C", "ख", "ख\u093C", "ग", "ग\u093C", "घ", "ङ"),
+            'ग' to listOf("ग", "ग\u093C"),
+            'च' to listOf("च", "छ", "ज", "ज\u093C", "झ", "ञ"),
+            'ज' to listOf("ज", "ज\u093C"),
+            'ट' to listOf("ट", "ठ", "ड", "ड\u093C", "ढ", "ढ\u093C", "ण"),
+            'ड' to listOf("ड", "ड\u093C"),
+            'त' to listOf("त", "थ", "द", "ध", "न"),
+            'प' to listOf("प", "फ", "फ\u093C", "ब", "भ", "म"),
+            'य' to listOf("य", "र", "ल", "व", "श", "ष", "स", "ह"),
+            'ा' to listOf("ा", "अ", "आ"), 'ि' to listOf("ि", "इ"), 'ी' to listOf("ी", "ई"),
+            'ु' to listOf("ु", "उ"), 'ू' to listOf("ू", "ऊ"), 'ृ' to listOf("ृ", "ऋ"),
+            'े' to listOf("े", "ए"), 'ै' to listOf("ै", "ऐ"), 'ो' to listOf("ो", "ओ"),
+            'ौ' to listOf("ौ", "औ"), 'ॉ' to listOf("ॉ", "ऑ"),
+            'ं' to listOf("ं", "ँ", "ः"), 'ँ' to listOf("ँ", "ं", "ः"), '्' to listOf("्", "\u093C"),
+            '\u093C' to listOf("\u093C", "्"),
+        )
+        /** বাংলা: the same held families, with ড় ঢ় য় as their base consonants and the nukta, ৗ on ৌ. */
+        private val bengaliHolds = mapOf(
+            'ক' to listOf("ক", "খ", "গ", "ঘ", "ঙ"),
+            'চ' to listOf("চ", "ছ", "জ", "ঝ", "ঞ"),
+            'ট' to listOf("ট", "ঠ", "ড", "ড\u09BC", "ঢ", "ঢ\u09BC", "ণ"),
+            'ড' to listOf("ড", "ড\u09BC"),
+            'ত' to listOf("ত", "থ", "দ", "ধ", "ন"),
+            'প' to listOf("প", "ফ", "ব", "ভ", "ম"),
+            'য' to listOf("য", "য\u09BC", "র", "ল", "শ", "ষ", "স", "হ"),
+            'া' to listOf("া", "অ", "আ"), 'ি' to listOf("ি", "ই"), 'ী' to listOf("ী", "ঈ"),
+            'ু' to listOf("ু", "উ"), 'ূ' to listOf("ূ", "ঊ"), 'ৃ' to listOf("ৃ", "ঋ"),
+            'ে' to listOf("ে", "এ"), 'ৈ' to listOf("ৈ", "ঐ"), 'ো' to listOf("ো", "ও"),
+            'ৌ' to listOf("ৌ", "ঔ", "ৗ"),
+            'ং' to listOf("ং", "ঁ", "ঃ"), 'ঁ' to listOf("ঁ", "ং", "ঃ"), 'ঃ' to listOf("ঃ", "ং", "ঁ"),
+            '্' to listOf("্", "\u09BC"), '\u09BC' to listOf("\u09BC", "্"),
+        )
+        /** اردو: the hamza seats and Arabic forms held on their Urdu letters, and the remaining alphabet
+         * letters on related keys. */
+        private val urduHolds = mapOf(
+            'ا' to listOf("ا", "آ", "أ", "إ", "ء"),
+            'و' to listOf("و", "ؤ"),
+            'ی' to listOf("ی", "ي", "ى", "ئ", "ے"),
+            'ہ' to listOf("ہ", "ه", "ة", "ۃ"),
+            'ک' to listOf("ک", "ك"),
+            'د' to listOf("د", "ڈ", "ذ"),
+            'ر' to listOf("ر", "ڑ", "ز", "ژ"),
+            'س' to listOf("س", "ث", "ص", "ش"),
+            'ط' to listOf("ط", "ظ", "ض"),
+            'ئ' to listOf("ئ", "ء", "ؤ"),
+        )
         fun options(c: Char, language: String): List<String> {
             // Türkçe's I is ı's capital and İ is i's, so a shifted key still finds its own holds.
             val lower = LetterCase.lower(c, language)
@@ -131,6 +180,9 @@ internal class LetterFeedback(private val host: ViewGroup, private val paints: K
             // Arabic keyboard holds them (iPhone Hex's Arabic, #2433). Arabic has no capitals, and لا is a form of
             // its own rather than two letters.
             if (language == "ar") return arabicHolds[lower].orEmpty()
+            if (language == "hi") return hindiHolds[lower].orEmpty()
+            if (language == "bn") return bengaliHolds[lower].orEmpty()
+            if (language == "ur") return urduHolds[lower].orEmpty()
             val raw = when (language) {
                 "es" -> when (lower) {
                     'a' -> "aáàäâãåąæāª"; 'e' -> "eéèëêęėē"; 'i' -> "iíïìîįī"; 'o' -> "oóòöôõøœōº"; 'u' -> "uúüùûū"; else -> accents[lower]

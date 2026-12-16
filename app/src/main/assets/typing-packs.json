@@ -9,6 +9,15 @@
     "engine": "mtkb-v1"
   },
   {
+    "code": "bn",
+    "name": "Bengali",
+    "asset": "bn.zip",
+    "sizeBytes": 3875485,
+    "sha256": "1c7ba718d7a8c0952c283353a997f0ecf5f5ecc5047749b94e34881b4c9aa599",
+    "url": "https://github.com/material-apps/material-keyboard-models/releases/download/lang-packs-2/bn.zip",
+    "engine": "mtkb-v1"
+  },
+  {
     "code": "nl",
     "name": "Dutch",
     "asset": "nl.zip",
@@ -33,6 +42,15 @@
     "sizeBytes": 6528730,
     "sha256": "106207c7b594ba8ee6131b2833e25f4ff3832b77d37b202ff6dcbd8d097132a7",
     "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-1/de.zip",
+    "engine": "mtkb-v1"
+  },
+  {
+    "code": "hi",
+    "name": "Hindi",
+    "asset": "hi.zip",
+    "sizeBytes": 2539827,
+    "sha256": "3fdc1b95cff4dd78ddbf10def0bad624ff07cf91f6421ec4cdda592fd5508b2b",
+    "url": "https://github.com/material-apps/material-keyboard-models/releases/download/lang-packs-2/hi.zip",
     "engine": "mtkb-v1"
   },
   {
@@ -105,6 +123,15 @@
     "sizeBytes": 3338945,
     "sha256": "1062626dbd3afdae908f8e7fe602668a9e366ff3bcd2ae4e997cd445e8273ce3",
     "url": "https://github.com/material-apps/material-keyboard-models/releases/download/lang-packs-2/tr.zip",
+    "engine": "mtkb-v1"
+  },
+  {
+    "code": "ur",
+    "name": "Urdu",
+    "asset": "ur.zip",
+    "sizeBytes": 2171221,
+    "sha256": "5e0d51f8a6697a6d5dde1ec43c365951836c0df411afd042b7b60eabc03a69a4",
+    "url": "https://github.com/material-apps/material-keyboard-models/releases/download/lang-packs-2/ur.zip",
     "engine": "mtkb-v1"
   },
   {

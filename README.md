@@ -8,16 +8,16 @@ language pack downloads.
 ## Features
 
 - Tap typing with autocorrection and next-word predictions for English
-  (bundled MTKB v1 word-pair model, memory-mapped from assets), with 13
+  (bundled MTKB v1 word-pair model, memory-mapped from assets), with 16
   more typing languages available as optional language packs: Spanish,
   German, French, Italian, Norwegian Bokmål, Portuguese, Arabic,
-  Indonesian, Dutch, Polish, Russian, Turkish and Vietnamese.
+  Indonesian, Dutch, Polish, Russian, Turkish, Vietnamese, Hindi,
+  Bengali and Urdu.
 - Swipe typing on the same models, with personal-dictionary words and
   imported word lists.
-- Layouts for the 14 typing languages above (English plus the 13 packs),
-  including Arabic, Russian and Turkish; Hungarian and Swedish layouts
-  type as tapped. Hindi, Bengali and Urdu layouts and packs are coming
-  in a following release.
+- Layouts for the 17 typing languages above (English plus the 16 packs),
+  including Arabic, Russian, Turkish, Hindi, Bengali and Urdu; Hungarian
+  and Swedish layouts type as tapped.
 - Clipboard history (Labs), emoji panel with search and favourites,
   hardware-keyboard support, and inline autofill suggestions from
   password managers.
@@ -36,20 +36,20 @@ typing data, your words and clipboard history stay on the device.
 
 - `VIBRATE` — haptic key feedback.
 - `INTERNET` — only user-initiated language pack downloads from the
-  `lang-packs-1` GitHub release. No analytics, accounts, ads, or
-  background network use; casting is not needed.
+  `lang-packs-1` and `lang-packs-2` GitHub releases. No analytics,
+  accounts, ads, or background network use; casting is not needed.
 
 ## Language packs
 
-English is bundled in the APK (about 8.3 MB). The other 13 languages are
+English is bundled in the APK (about 8.3 MB). The other 16 languages are
 hosted as GitHub Releases assets, one `<code>.zip` per language, and listed
 in `app/src/main/assets/typing-packs.json`:
 
 - The original six (Spanish, German, French, Italian, Norwegian, Portuguese)
   are under the `lang-packs-1` tag of this repository.
-- The seven newer model-only packs (Arabic, Indonesian, Dutch, Polish,
-  Russian, Turkish, Vietnamese) are under the `lang-packs-2` tag of the
-  `material-apps/material-keyboard-models` repository.
+- The ten newer model-only packs (Arabic, Bengali, Hindi, Indonesian, Dutch,
+  Polish, Russian, Turkish, Urdu, Vietnamese) are under the `lang-packs-2`
+  tag of the `material-apps/material-keyboard-models` repository.
 
 Download packs from Settings › Languages, or accept the suggestion shown
 on the setup screen when the phone's system language has a pack.
