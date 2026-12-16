@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- ইমোজি বাছাইয়ের বিভাগ শিরোনাম বাক্যরীতিতে, অ্যাপের বাকি অংশের মতো। -->
+    <string name="emoji_category_recent" tools:override="true">সম্প্রতি ব্যবহৃত</string>
+    <string name="emoji_category_emotions" tools:override="true">স্মাইলি ও আবেগ</string>
+    <string name="emoji_category_people" tools:override="true">মানুষ</string>
+    <string name="emoji_category_animals_nature" tools:override="true">প্রাণী ও প্রকৃতি</string>
+    <string name="emoji_category_food_drink" tools:override="true">খাবার ও পানীয়</string>
+    <string name="emoji_category_travel_places" tools:override="true">ভ্রমণ ও স্থান</string>
+    <string name="emoji_category_activity" tools:override="true">কার্যকলাপ ও অনুষ্ঠান</string>
+    <string name="emoji_category_objects" tools:override="true">বস্তু</string>
+    <string name="emoji_category_symbols" tools:override="true">চিহ্ন</string>
+    <string name="emoji_category_flags" tools:override="true">পতাকা</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- عناوين أقسام منتقي الرموز التعبيرية بأسلوب الجملة، مثل بقية التطبيق. -->
+    <string name="emoji_category_recent" tools:override="true">المستخدمة مؤخرًا</string>
+    <string name="emoji_category_emotions" tools:override="true">الوجوه التعبيرية والمشاعر</string>
+    <string name="emoji_category_people" tools:override="true">الأشخاص</string>
+    <string name="emoji_category_animals_nature" tools:override="true">الحيوانات والطبيعة</string>
+    <string name="emoji_category_food_drink" tools:override="true">الطعام والشراب</string>
+    <string name="emoji_category_travel_places" tools:override="true">السفر والأماكن</string>
+    <string name="emoji_category_activity" tools:override="true">الأنشطة والفعاليات</string>
+    <string name="emoji_category_objects" tools:override="true">الأشياء</string>
+    <string name="emoji_category_symbols" tools:override="true">الرموز</string>
+    <string name="emoji_category_flags" tools:override="true">الأعلام</string>
+</resources>

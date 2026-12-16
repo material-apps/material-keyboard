@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- इमोजी चुनने वाले के अनुभाग शीर्षक वाक्य-शैली में, ऐप के बाकी हिस्से की तरह। -->
+    <string name="emoji_category_recent" tools:override="true">हाल ही में इस्तेमाल किए गए</string>
+    <string name="emoji_category_emotions" tools:override="true">स्माइली और भावनाएँ</string>
+    <string name="emoji_category_people" tools:override="true">लोग</string>
+    <string name="emoji_category_animals_nature" tools:override="true">जानवर और प्रकृति</string>
+    <string name="emoji_category_food_drink" tools:override="true">खाना और पेय</string>
+    <string name="emoji_category_travel_places" tools:override="true">यात्रा और स्थान</string>
+    <string name="emoji_category_activity" tools:override="true">गतिविधियाँ और आयोजन</string>
+    <string name="emoji_category_objects" tools:override="true">वस्तुएँ</string>
+    <string name="emoji_category_symbols" tools:override="true">प्रतीक</string>
+    <string name="emoji_category_flags" tools:override="true">झंडे</string>
+</resources>

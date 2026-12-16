@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- ایموجی چننے والے کے سیکشن عنوانات جملے کے انداز میں، ایپ کے باقی حصے کی طرح۔ -->
+    <string name="emoji_category_recent" tools:override="true">حال ہی میں استعمال شدہ</string>
+    <string name="emoji_category_emotions" tools:override="true">مسکراتے چہرے اور جذبات</string>
+    <string name="emoji_category_people" tools:override="true">لوگ</string>
+    <string name="emoji_category_animals_nature" tools:override="true">جانور اور فطرت</string>
+    <string name="emoji_category_food_drink" tools:override="true">کھانے پینے کی چیزیں</string>
+    <string name="emoji_category_travel_places" tools:override="true">سفر اور مقامات</string>
+    <string name="emoji_category_activity" tools:override="true">سرگرمیاں اور تقریبات</string>
+    <string name="emoji_category_objects" tools:override="true">اشیاء</string>
+    <string name="emoji_category_symbols" tools:override="true">علامات</string>
+    <string name="emoji_category_flags" tools:override="true">جھنڈے</string>
+</resources>
