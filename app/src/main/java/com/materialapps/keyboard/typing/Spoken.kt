@@ -7,17 +7,18 @@ import android.os.Build
 import java.util.Locale
 
 /** A keyboard layout's language: its keys, accents and typing model. A layout can have keys
- * without a typing model of its own yet ([hasModel] false): Русский's ЙЦУКЕН, Magyar's QWERTZ, Svenska's
- * QWERTY and Türkçe's Q type their letters as tapped. العربية is Labs › Keyboard › Arabic layout ([labs], off): its keys type as tapped too,
- * as iPhone Hex's Arabic does. */
-internal enum class Spoken(val code: String, val label: String, val hasModel: Boolean = true, val labs: Boolean = false) {
+ * without a typing model of its own yet ([hasModel] false): Magyar's QWERTZ and Svenska's QWERTY
+ * type their letters as tapped. The rest, including العربية, Русский and Türkçe, read their
+ * language pack's model when installed. */
+internal enum class Spoken(val code: String, val label: String, val hasModel: Boolean = true) {
     English("en", "English"), Spanish("es", "Español"), German("de", "Deutsch"), Norwegian("no", "Norsk"),
     French("fr", "Français"), Italian("it", "Italiano"), Portuguese("pt", "Português"),
-    Russian("ru", "Русский", hasModel = false), Hungarian("hu", "Magyar", hasModel = false),
-    Swedish("sv", "Svenska", hasModel = false), Turkish("tr", "Türkçe", hasModel = false),
+    Russian("ru", "Русский"), Hungarian("hu", "Magyar", hasModel = false),
+    Swedish("sv", "Svenska", hasModel = false), Turkish("tr", "Türkçe"),
     // Apple's Arabic keyboard's rows and holds, as iPhone Hex draws them (iOS KeyboardLanguage.swift, #2433):
     // Arabic writes without capitals, so shift types the same letters, and its digits are Eastern Arabic.
-    Arabic("ar", "العربية", hasModel = false, labs = true);
+    Arabic("ar", "العربية"), Indonesian("id", "Bahasa Indonesia"), Dutch("nl", "Nederlands"),
+    Polish("pl", "Polski"), Vietnamese("vi", "Tiếng Việt");
 
     // The typing model uses BCP 47 "nb" for Norwegian.
     val layoutCode get() = if (this == Norwegian) "nb" else code
@@ -26,18 +27,13 @@ internal enum class Spoken(val code: String, val label: String, val hasModel: Bo
             "no", "nb", "nn" -> Norwegian
             else -> entries.firstOrNull { it.code == code }
         }
-        /** The layouts Keyboard › Keyboard layout offers: the Arabic one only while Labs › Keyboard › Arabic
-         * layout is on, so the lab off hides it exactly as a shipped build does. */
-        fun available(arabicLayout: Boolean = false): List<Spoken> =
-            entries.filter { !it.labs || (it == Arabic && arabicLayout) }
+        /** The layouts Keyboard › Keyboard layout offers. */
+        fun available(): List<Spoken> = entries
         /** The automatic layout: the phone's first language with a layout of its own that is usable
          * ([available], e.g. its language pack is installed), else English. Layout-only languages
          * (no model) are always available; callers with no install state keep the old behaviour. */
-        fun automatic(system: List<String>, arabicLayout: Boolean = false,
-                       available: (Spoken) -> Boolean = { true }): Spoken =
-            system.firstNotNullOfOrNull { code ->
-                matching(code)?.takeIf { l -> (!l.labs || (l == Arabic && arabicLayout)) && available(l) }
-            } ?: English
+        fun automatic(system: List<String>, available: (Spoken) -> Boolean = { true }): Spoken =
+            system.firstNotNullOfOrNull { code -> matching(code)?.takeIf(available) } ?: English
     }
 }
 

@@ -3,6 +3,7 @@ package com.materialapps.keyboard.keyboard
 import java.io.File
 import com.materialapps.keyboard.typing.Spoken
 import com.materialapps.keyboard.typing.typingLayout
+import com.materialapps.keyboard.typing.swipeUnreadableIn
 import com.materialapps.keyboard.typing.KeyGrid
 import com.materialapps.keyboard.typing.KeyPoint
 import com.materialapps.keyboard.typing.PersonalWords
@@ -11,28 +12,26 @@ import com.materialapps.keyboard.typing.Suggestion
 import com.materialapps.keyboard.typing.TypingModel
 import com.materialapps.keyboard.typing.TypingWord
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Labs › Keyboard › Arabic layout: Apple's Arabic keys (as iPhone Hex draws them, #2433), Eastern Arabic digits,
- * ، ؛ ؟, the hamza seats and forms on held letters, and no English word of any kind. */
+/** العربية: Apple's Arabic keys (as iPhone Hex draws them, #2433), Eastern Arabic digits, ، ؛ ؟, the
+ * hamza seats and forms on held letters, and a typing pack like the other language layouts. */
 class ArabicLayoutTest {
     private fun page(symbols: Boolean = false, more: Boolean = false, kind: FieldKind = FieldKind.Text,
                      numberRow: Boolean = false) =
         KeyboardPage(Spoken.Arabic, symbols, more, shifted = false, locked = false, enter = EnterKey(null, 0),
             kind = kind, numberRow = numberRow)
 
-    @Test fun arabicIsALabLayoutThatTypesAsTapped() {
-        // Off the lab the layout is not offered at all; on, it sits after the others.
-        assertFalse(Spoken.Arabic in Spoken.available())
-        assertEquals(Spoken.entries, Spoken.available(arabicLayout = true))
-        assertEquals(Spoken.Arabic, Spoken.available(arabicLayout = true).last())
+    @Test fun arabicIsANormalLanguageWithATypingModel() {
         assertEquals(Spoken.Arabic, Spoken.matching("ar"))
-        // No typing model: the keys are only the keys, as Русский's are, so no English word reaches the strip.
-        assertFalse(Spoken.Arabic.hasModel)
-        assertNull(typingLayout(Spoken.Arabic))
+        assertTrue(Spoken.Arabic in Spoken.available())
+        assertEquals(Spoken.entries, Spoken.available())
+        assertTrue(Spoken.Arabic.hasModel)
+        assertEquals(Spoken.Arabic, typingLayout(Spoken.Arabic))
+        assertEquals(Spoken.Arabic, Spoken.automatic(listOf("ar", "en")))
+        assertEquals(null, swipeUnreadableIn(Spoken.Arabic))
     }
 
     @Test fun appleArabicRowsWithShiftAndDeleteAsRussiansAre() {

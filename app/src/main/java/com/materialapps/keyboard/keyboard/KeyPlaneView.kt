@@ -523,7 +523,7 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
                     val g = if (symbols) null else geometry()
                     typeFromKey(cased(c), g, p, aimed = false)
                 }
-                typesOnLift(k, preview = { if (tab) null else cased(c) }, holds = { listOf(holds()) }, swipes = !symbols && c.isLetter(),
+                typesOnLift(k, preview = { if (tab) null else cased(c) }, holds = { LetterFeedback.holdRows(holds()) }, swipes = !symbols && c.isLetter(),
                     down = { e ->
                         downText = cased(c)
                         touch = KeyPoint((k.left + e.getX(e.actionIndex)).toDouble(), (row.top + e.getY(e.actionIndex)).toDouble())

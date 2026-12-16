@@ -10,6 +10,27 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.24] - 2026-12-16
+
+### Added
+
+- Seven new language packs listed in `typing-packs.json` and available from
+  Settings › Languages: Arabic (`ar`), Indonesian (`id`), Dutch (`nl`),
+  Polish (`pl`), Russian (`ru`), Turkish (`tr`) and Vietnamese (`vi`). They
+  are model-only MTKB v1 packs hosted in the `material-keyboard-models`
+  `lang-packs-2` release (the existing six packs stay in `lang-packs-1`).
+- Typing models for Russian, Turkish and Arabic, and Arabic is now a normal
+  always-available layout instead of a Labs option; the obsolete Arabic
+  layout Labs toggle was removed.
+- Indonesian, Dutch, Polish and Vietnamese QWERTY layouts, with Polish
+  diacritics and Vietnamese `đ`/tone holds; long Vietnamese vowel holds split
+  into readable pop-up rows.
+- Setup suggests the pack matching the phone's system language for the new
+  languages (`id`, `nl`, `pl`, `vi`, `ru`, `tr`, `ar`) as well as the
+  existing ones.
+- `scripts/build-typing-packs.py --verify` validates all index entries and
+  verifies the locally sourced packs, skipping remote-only packs.
+
 ## [0.1.23] - 2026-12-16
 
 ### Changed
@@ -45,6 +66,7 @@ No unreleased changes yet.
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.23...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.24...HEAD
+[0.1.24]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.24
 [0.1.23]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.23
 [0.1.22]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.22

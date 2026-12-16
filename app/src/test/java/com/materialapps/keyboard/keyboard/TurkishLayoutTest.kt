@@ -7,19 +7,19 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Türkçe: the Turkish Q keys with both i's, and Turkish case (i/İ, ı/I). No typing model yet. */
+/** Türkçe: the Turkish Q keys with both i's, Turkish case (i/İ, ı/I), and its typing model when installed. */
 class TurkishLayoutTest {
     private fun page(shifted: Boolean = false) =
         KeyboardPage(Spoken.Turkish, symbols = false, more = false, shifted = shifted, locked = false, enter = EnterKey(null, 0))
 
-    @Test fun turkishIsALayoutWithNoTypingModelYet() {
+    @Test fun turkishHasATypingModelAndItsOwnQKeys() {
         assertEquals("Türkçe", Spoken.Turkish.label)
         assertEquals(Spoken.Turkish, Spoken.matching("tr"))
         assertTrue(Spoken.Turkish in Spoken.available())
+        assertTrue(Spoken.Turkish.hasModel)
+        assertEquals(Spoken.Turkish, typingLayout(Spoken.Turkish))
         assertEquals(Spoken.Turkish, Spoken.automatic(listOf("tr", "en")))
-        assertEquals(null, typingLayout(Spoken.Turkish))
-        assertEquals(null, typingLayout(null))
-        assertEquals("Türkçe", swipeUnreadableIn(Spoken.Turkish))
+        assertEquals(null, swipeUnreadableIn(Spoken.Turkish))
         assertEquals(null, swipeUnreadableIn(null))
     }
 

@@ -138,7 +138,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
         Spoken.automatic(systemLocales(context).map { it.language }) { TypingPacks.available(context, it) }
     }
     val selectedLayout = remember(revision, packRevision) {
-        typing.layout?.takeIf { (!it.labs || (it == Spoken.Arabic && typing.arabicLayout)) && TypingPacks.available(context, it) }
+        typing.layout?.takeIf { TypingPacks.available(context, it) }
     }
     val height = remember(revision) { typing.height }
     val emojiSuggestions = remember(revision) { typing.emojiSuggestions }
@@ -159,7 +159,6 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     val swiftKeyLayout = remember(revision) { typing.swiftKeyLayout }
     val compactGerman = remember(revision) { typing.compactGerman }
     val hungarianQwerty = remember(revision) { typing.hungarianQwerty }
-    val arabicLayout = remember(revision) { typing.arabicLayout }
     val learnWords = remember(revision) { typing.learnWords }
     val adaptiveTouch = remember(revision) { typing.adaptiveTouch }
     val fastTaps = remember(revision) { typing.fastTaps }
@@ -381,10 +380,6 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 Rule()
                                 Toggle(stringResource(R.string.hungarian_qwerty), stringResource(R.string.hungarian_qwerty_detail),
                                     hungarianQwerty) { typing.hungarianQwerty = it }
-                                // Labs › Keyboard › Arabic layout: off, العربية is not listed in Keyboard › Keyboard layout,
-                                // and a layout chosen before is kept until the lab is on again.
-                                Toggle(stringResource(R.string.arabic_layout), stringResource(R.string.arabic_layout_detail),
-                                    arabicLayout, noteLines = Int.MAX_VALUE) { typing.arabicLayout = it }
                                 Rule()
                                 Toggle(stringResource(R.string.learn_words), stringResource(R.string.learn_words_detail),
                                     learnWords) { typing.learnWords = it }
@@ -524,7 +519,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                     }
                     Page.Layout -> Card {
                         val choices: List<Triple<String?, Boolean, () -> Unit>> =
-                            (listOf(null) + Spoken.available(arabicLayout).filter { TypingPacks.available(context, it) })
+                            (listOf(null) + Spoken.available().filter { TypingPacks.available(context, it) })
                                 .map { Triple(it?.label, it == selectedLayout, { typing.layout = it }) }
                         choices.forEachIndexed { i, (label, chosen, pick) ->
                             if (i != 0) Rule()

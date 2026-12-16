@@ -8,14 +8,16 @@ language pack downloads.
 ## Features
 
 - Tap typing with autocorrection and next-word predictions for English
-  (bundled MTKB v1 word-pair model, memory-mapped from assets), with Spanish,
-  German, French, Italian, Norwegian Bokmål and Portuguese available as
-  optional language packs.
+  (bundled MTKB v1 word-pair model, memory-mapped from assets), with 13
+  more typing languages available as optional language packs: Spanish,
+  German, French, Italian, Norwegian Bokmål, Portuguese, Arabic,
+  Indonesian, Dutch, Polish, Russian, Turkish and Vietnamese.
 - Swipe typing on the same models, with personal-dictionary words and
   imported word lists.
-- Layouts for the seven languages above, plus layout-only keyboards
-  (Russian, Hungarian, Swedish, Turkish, and Arabic as a Labs option)
-  whose letters type as tapped.
+- Layouts for the 14 typing languages above (English plus the 13 packs),
+  including Arabic, Russian and Turkish; Hungarian and Swedish layouts
+  type as tapped. Hindi, Bengali and Urdu layouts and packs are coming
+  in a following release.
 - Clipboard history (Labs), emoji panel with search and favourites,
   hardware-keyboard support, and inline autofill suggestions from
   password managers.
@@ -39,20 +41,26 @@ typing data, your words and clipboard history stay on the device.
 
 ## Language packs
 
-English is bundled in the APK (about 8.3 MB). The other six languages are hosted as
-GitHub Releases assets under the tag `lang-packs-1`
-(`https://github.com/material-apps/material-keyboard/releases/tag/lang-packs-1`,
-one `<code>.zip` per language) and listed in
-`app/src/main/assets/typing-packs.json`. Download packs from Settings ›
-Languages, or accept the suggestion shown on the setup screen when the
-phone's system language has a pack. Downloading is strictly
-user-initiated, verified against the index's size and SHA-256, and once
-installed the files live in the app's private
+English is bundled in the APK (about 8.3 MB). The other 13 languages are
+hosted as GitHub Releases assets, one `<code>.zip` per language, and listed
+in `app/src/main/assets/typing-packs.json`:
+
+- The original six (Spanish, German, French, Italian, Norwegian, Portuguese)
+  are under the `lang-packs-1` tag of this repository.
+- The seven newer model-only packs (Arabic, Indonesian, Dutch, Polish,
+  Russian, Turkish, Vietnamese) are under the `lang-packs-2` tag of the
+  `material-apps/material-keyboard-models` repository.
+
+Download packs from Settings › Languages, or accept the suggestion shown
+on the setup screen when the phone's system language has a pack.
+Downloading is strictly user-initiated, verified against the index's size
+and SHA-256, and once installed the files live in the app's private
 `files/typing-packs/<code>/` directory and are loaded instead of bundled
-assets; deleting a pack removes it from the layout picker. The pack
-source files live in `typing-packs/<code>/` in this (GPLv3) repository,
-and `scripts/build-typing-packs.py` builds the deterministic zips. Models use
-the Material Keyboard `.mtkb` format (MTKB v1, not AOSP-compatible).
+assets; deleting a pack removes it from the layout picker. The six original
+pack source files live in `typing-packs/<code>/` in this (GPLv3) repository,
+and `scripts/build-typing-packs.py` builds the deterministic zips; `--verify`
+checks every index entry and rebuilds those local six byte-for-byte. Models
+use the Material Keyboard `.mtkb` format (MTKB v1, not AOSP-compatible).
 
 ## Requirements
 

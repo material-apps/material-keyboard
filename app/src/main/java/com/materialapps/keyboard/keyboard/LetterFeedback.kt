@@ -180,6 +180,18 @@ internal class LetterFeedback(private val host: ViewGroup, private val paints: K
                     'z' -> "zžʒǯ"; 'c' -> "cçčĉ"; 'n' -> "nñňṋṉŋ"
                     else -> null
                 }
+                // Polish QWERTY: the nine Polish diacritics held on their base letters only.
+                "pl" -> when (lower) {
+                    'a' -> "aą"; 'c' -> "cć"; 'e' -> "eę"; 'l' -> "lł"; 'n' -> "nń"; 'o' -> "oó"
+                    's' -> "sś"; 'z' -> "zźż"; else -> null
+                }
+                // Vietnamese QWERTY: đ on d, and the precomposed tone forms with ă, â, ê, ô, ơ and ư on the vowels.
+                // Holds longer than the pop-up's single row are split in KeyPlaneView (LetterFeedback.holdRows).
+                "vi" -> when (lower) {
+                    'a' -> "aàảãáạăằẳẵắặâầẩẫấậ"; 'e' -> "eèẻẽéẹêềểễếệ"; 'i' -> "iìỉĩíị"
+                    'o' -> "oòỏõóọôồổỗốộơờởỡớợ"; 'u' -> "uùủũúụưừửữứự"; 'y' -> "yỳỷỹýỵ"
+                    'd' -> "dđ"; else -> null
+                }
                 // Türkçe: the circumflex first, then the other i, then loanwords' accents. ğ, ü, ş, ö and ç have
                 // keys of their own, so they hold nothing and no vowel or consonant offers them again.
                 "tr" -> when (lower) {
@@ -210,6 +222,11 @@ internal class LetterFeedback(private val host: ViewGroup, private val paints: K
             val first = digit?.toString() ?: symbol?.toString()
             return if (first == null) accents else listOf(first) + accents
         }
+
+        /** A held letter's options as pop-up rows: one row while it fits ([maxColumns]), or rows of at most
+         * [maxColumns] so a long accent list (Vietnamese's vowels) stays readable and reachable by sliding up. */
+        fun holdRows(options: List<String>, maxColumns: Int = 10): List<List<String>> =
+            if (options.size <= maxColumns) listOf(options) else options.chunked(maxColumns)
 
         // Gboard's symbols on the second and third letter rows, the same the ?123 page draws there, keyed
         // by letter so every layout keeps them wherever it draws that letter. A row-1 letter with none of

@@ -1,11 +1,29 @@
 [
   {
-    "code": "es",
-    "name": "Spanish",
-    "asset": "es.zip",
-    "sizeBytes": 4978987,
-    "sha256": "bc97b26ebe67b731f9f21aa2f3888bff32888d429113bf3246a10fb0654d4fe0",
-    "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-1/es.zip",
+    "code": "ar",
+    "name": "Arabic",
+    "asset": "ar.zip",
+    "sizeBytes": 2991211,
+    "sha256": "61a61e63a0659fcc358c54de4cb06ee78f1de0ef77101e1dbba758be67b7c5f3",
+    "url": "https://github.com/material-apps/material-keyboard-models/releases/download/lang-packs-2/ar.zip",
+    "engine": "mtkb-v1"
+  },
+  {
+    "code": "nl",
+    "name": "Dutch",
+    "asset": "nl.zip",
+    "sizeBytes": 3334367,
+    "sha256": "d305fd95e4f4100fba1579a5a8d950bbb76085238ed2d401edb55dc151baa3c9",
+    "url": "https://github.com/material-apps/material-keyboard-models/releases/download/lang-packs-2/nl.zip",
+    "engine": "mtkb-v1"
+  },
+  {
+    "code": "fr",
+    "name": "French",
+    "asset": "fr.zip",
+    "sizeBytes": 5326678,
+    "sha256": "46ee2dce030d15868e1e85701fb31011b2036d197ff54a56f71f24e341542578",
+    "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-1/fr.zip",
     "engine": "mtkb-v1"
   },
   {
@@ -18,12 +36,12 @@
     "engine": "mtkb-v1"
   },
   {
-    "code": "fr",
-    "name": "French",
-    "asset": "fr.zip",
-    "sizeBytes": 5326678,
-    "sha256": "46ee2dce030d15868e1e85701fb31011b2036d197ff54a56f71f24e341542578",
-    "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-1/fr.zip",
+    "code": "id",
+    "name": "Indonesian",
+    "asset": "id.zip",
+    "sizeBytes": 2894833,
+    "sha256": "8e46667f10e5efbbb7e775cd03f610473ec91a70cdbedf15cda62bdcd1c22bb3",
+    "url": "https://github.com/material-apps/material-keyboard-models/releases/download/lang-packs-2/id.zip",
     "engine": "mtkb-v1"
   },
   {
@@ -45,12 +63,57 @@
     "engine": "mtkb-v1"
   },
   {
+    "code": "pl",
+    "name": "Polish",
+    "asset": "pl.zip",
+    "sizeBytes": 3291817,
+    "sha256": "c729fe2e79c02c5d6f00ce0eafffc09425d30534ff76d7ff000064c714e30ab0",
+    "url": "https://github.com/material-apps/material-keyboard-models/releases/download/lang-packs-2/pl.zip",
+    "engine": "mtkb-v1"
+  },
+  {
     "code": "pt",
     "name": "Portuguese",
     "asset": "pt.zip",
     "sizeBytes": 4275914,
     "sha256": "6746b01aeeb380ac2ea5f70191d675928d86a4bc05c9ed14fcacc82cb5dd7e2f",
     "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-1/pt.zip",
+    "engine": "mtkb-v1"
+  },
+  {
+    "code": "ru",
+    "name": "Russian",
+    "asset": "ru.zip",
+    "sizeBytes": 3153171,
+    "sha256": "8389eea5c341be96d467651e47373aed3ece99af2a2d4c1f3253906e156b2355",
+    "url": "https://github.com/material-apps/material-keyboard-models/releases/download/lang-packs-2/ru.zip",
+    "engine": "mtkb-v1"
+  },
+  {
+    "code": "es",
+    "name": "Spanish",
+    "asset": "es.zip",
+    "sizeBytes": 4978987,
+    "sha256": "bc97b26ebe67b731f9f21aa2f3888bff32888d429113bf3246a10fb0654d4fe0",
+    "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-1/es.zip",
+    "engine": "mtkb-v1"
+  },
+  {
+    "code": "tr",
+    "name": "Turkish",
+    "asset": "tr.zip",
+    "sizeBytes": 3338945,
+    "sha256": "1062626dbd3afdae908f8e7fe602668a9e366ff3bcd2ae4e997cd445e8273ce3",
+    "url": "https://github.com/material-apps/material-keyboard-models/releases/download/lang-packs-2/tr.zip",
+    "engine": "mtkb-v1"
+  },
+  {
+    "code": "vi",
+    "name": "Vietnamese",
+    "asset": "vi.zip",
+    "sizeBytes": 1696571,
+    "sha256": "d1b74f0ace6824d048f8e0824a32e9beae10a909f08724904bb222d652d87f27",
+    "url": "https://github.com/material-apps/material-keyboard-models/releases/download/lang-packs-2/vi.zip",
     "engine": "mtkb-v1"
   }
 ]

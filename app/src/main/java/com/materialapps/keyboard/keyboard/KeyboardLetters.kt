@@ -16,6 +16,12 @@ internal object KeyboardLetters {
         "fr" to listOf("azertyuiop", "qsdfghjklm", "wxcvbn'"),
         "it" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
         "pt" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
+        // Indonesian, Dutch, Polish and Vietnamese share the standard QWERTY rows; their accents and
+        // tone marks are held on the letters (LetterFeedback).
+        "id" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
+        "nl" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
+        "pl" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
+        "vi" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
         // ЙЦУКЕН, as iPhone Hex and Gboard draw it: 11, 11 and 9 letters, so shift and delete are one
         // letter wide. ё is held on е and ъ on ь.
         "ru" to listOf("йцукенгшщзх", "фывапролджэ", "ячсмитьбю"),

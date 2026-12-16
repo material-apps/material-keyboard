@@ -64,23 +64,49 @@ def build(root: Path, out_dir: Path):
     return results
 
 
+REQUIRED_FIELDS = ("code", "name", "asset", "sizeBytes", "sha256", "url", "engine")
+
+
 def verify(results, index_path: Path):
     try:
         index = json.loads(index_path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         print(f"verify: cannot read {index_path}: {exc}", file=sys.stderr)
         return 1
+    if not isinstance(index, list):
+        print(f"verify: {index_path} must contain a JSON list", file=sys.stderr)
+        return 1
     built = {r["code"]: r for r in results}
     expected = {}
     for entry in index:
-        try:
-            expected[entry["code"]] = entry
-        except (KeyError, TypeError) as exc:
-            print(f"verify: bad entry in {index_path}: {exc}", file=sys.stderr)
+        if not isinstance(entry, dict):
+            print(f"verify: bad entry in {index_path}: not an object", file=sys.stderr)
             return 1
+        missing = [field for field in REQUIRED_FIELDS if field not in entry]
+        if missing:
+            print(f"verify: bad entry in {index_path}: missing {', '.join(missing)}", file=sys.stderr)
+            return 1
+        code = entry["code"]
+        if not isinstance(code, str) or not code:
+            print(f"verify: bad entry in {index_path}: invalid code", file=sys.stderr)
+            return 1
+        if code in expected:
+            print(f"verify: duplicate entry for {code} in {index_path}", file=sys.stderr)
+            return 1
+        for field in ("name", "asset", "sha256", "url", "engine"):
+            if not isinstance(entry[field], str) or not entry[field]:
+                print(f"verify: bad entry for {code} in {index_path}: invalid {field}", file=sys.stderr)
+                return 1
+        if not isinstance(entry["sizeBytes"], int) or isinstance(entry["sizeBytes"], bool) or entry["sizeBytes"] <= 0:
+            print(f"verify: bad entry for {code} in {index_path}: invalid sizeBytes", file=sys.stderr)
+            return 1
+        expected[code] = entry
     ok = True
-    if set(built) != set(expected):
-        print(f"verify: built packs {sorted(built)} != indexed packs {sorted(expected)}", file=sys.stderr)
+    # Packs without a local typing-packs/<code>/ source are hosted remotely: their fields are
+    # validated above, but there is nothing local to rebuild and compare against.
+    unindexed = sorted(set(built) - set(expected))
+    if unindexed:
+        print(f"verify: built packs missing from index: {', '.join(unindexed)}", file=sys.stderr)
         ok = False
     for code in sorted(set(built) & set(expected)):
         b, e = built[code], expected[code]
@@ -95,7 +121,9 @@ def verify(results, index_path: Path):
             ok = False
     if not ok:
         return 1
-    print(f"verify: {len(results)} packs match {index_path}")
+    remote = sorted(set(expected) - set(built))
+    detail = f" ({len(remote)} remote-only skipped: {', '.join(remote)})" if remote else ""
+    print(f"verify: {len(results)} local packs match {index_path}{detail}")
     return 0
 
 

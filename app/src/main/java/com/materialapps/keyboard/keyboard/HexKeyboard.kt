@@ -59,13 +59,10 @@ import com.materialapps.keyboard.typing.TypingPreferences
 class HexKeyboard : InputMethodService() {
     private var view: KeyboardView? = null
     internal val feedback by lazy { TypingPreferences(this) }
-    /** The layout the keys draw: the pinned one, unless it is العربية's while Labs › Keyboard › Arabic layout is off
-     * (it stays pinned, so turning the lab back on restores it) or its language pack is not installed (it falls
+    /** The layout the keys draw: the pinned one unless its language pack is not installed (it falls
      * back to Automatic, which only picks installed languages), else the automatic layout's own, else English's. */
-    internal val layoutLanguage get() = feedback.layout?.takeIf {
-            (!it.labs || feedback.arabicLayout) && TypingPacks.available(this, it)
-        }
-        ?: Spoken.automatic(systemLocales(this).map { it.language }, feedback.arabicLayout) {
+    internal val layoutLanguage get() = feedback.layout?.takeIf { TypingPacks.available(this, it) }
+        ?: Spoken.automatic(systemLocales(this).map { it.language }) {
             TypingPacks.available(this, it)
         }
     /** The keys' typing model, or none when the layout has no model of its own yet: its letters type as tapped,
@@ -115,8 +112,6 @@ class HexKeyboard : InputMethodService() {
         if (key == TypingPreferences.SWIFTKEY_LAYOUT) engine.swiftKeyLayoutChanged()
         if (key == TypingPreferences.COMPACT_GERMAN) engine.compactGermanChanged()
         if (key == TypingPreferences.HUNGARIAN_QWERTY) engine.hungarianQwertyChanged()
-        // Labs › Keyboard › Arabic layout: turning it on or off draws العربية's keys, or the layout it falls back to.
-        if (key == TypingPreferences.ARABIC_LAYOUT) engine.configureTyping()
         if (key == TypingPreferences.LOCAL_CURRENCY) engine.localCurrencyChanged()
         if (key == TypingPreferences.EMOJI_SUGGESTIONS) engine.emojiSuggestionsChanged()
         if (key == TypingPreferences.KEYBOARD_TOOLS) { engine.keyboardToolsChanged(); watchClipboard() }

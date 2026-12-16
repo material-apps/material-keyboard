@@ -35,11 +35,29 @@ class SpokenTest {
         assertEquals(Spoken.English, typingLayout(Spoken.automatic(listOf("ja"))))
     }
 
-    @Test fun automaticForALayoutWithoutAModelTypesAsTapped() {
-        // Русский has keys but no typing model yet: the automatic layout is Russian, and its typing
-        // layout is null (letters type as tapped, with no suggestions from another language).
+    @Test fun automaticForANewModelLanguageResolvesItsLayout() {
+        // Русский, Türkçe and العربية now have models too: automatic picks the layout and typingLayout
+        // keeps it so installed packs read their own language model.
+        for ((code, language) in listOf("ru" to Spoken.Russian, "tr" to Spoken.Turkish,
+                "ar" to Spoken.Arabic, "id" to Spoken.Indonesian, "nl" to Spoken.Dutch,
+                "pl" to Spoken.Polish, "vi" to Spoken.Vietnamese)) {
+            assertEquals(language, Spoken.matching(code))
+            assertEquals(language, Spoken.automatic(listOf(code)))
+            assertEquals(language.layoutCode, code)
+            assertEquals(language, typingLayout(language))
+            assertEquals(language.label, Spoken.matching(code)?.label)
+        }
         assertEquals(Spoken.Russian, Spoken.automatic(listOf("ru")))
-        assertNull(typingLayout(Spoken.automatic(listOf("ru"))))
+        assertEquals(Spoken.Russian, typingLayout(Spoken.automatic(listOf("ru"))))
+        assertEquals(Spoken.English, typingLayout(Spoken.English))
+    }
+
+    @Test fun automaticForALayoutWithoutAModelTypesAsTapped() {
+        // Magyar has keys but no typing model yet: the automatic layout is Hungarian, and its typing
+        // layout is null (letters type as tapped, with no suggestions from another language).
+        assertEquals(Spoken.Hungarian, Spoken.automatic(listOf("hu")))
+        assertNull(typingLayout(Spoken.automatic(listOf("hu"))))
+        assertNull(typingLayout(Spoken.Hungarian))
         // A pinned layout with a model still wins over the automatic one.
         assertEquals(Spoken.English, typingLayout(Spoken.English))
     }
