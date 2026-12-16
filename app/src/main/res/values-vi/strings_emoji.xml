@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tiêu đề các mục của trình chọn emoji viết hoa đầu câu, như phần còn lại của ứng dụng. -->
+    <string name="emoji_category_recent" tools:override="true">Đã dùng gần đây</string>
+    <string name="emoji_category_emotions" tools:override="true">Mặt cười và cảm xúc</string>
+    <string name="emoji_category_people" tools:override="true">Người</string>
+    <string name="emoji_category_animals_nature" tools:override="true">Động vật và thiên nhiên</string>
+    <string name="emoji_category_food_drink" tools:override="true">Đồ ăn và thức uống</string>
+    <string name="emoji_category_travel_places" tools:override="true">Du lịch và địa điểm</string>
+    <string name="emoji_category_activity" tools:override="true">Hoạt động và sự kiện</string>
+    <string name="emoji_category_objects" tools:override="true">Đồ vật</string>
+    <string name="emoji_category_symbols" tools:override="true">Ký hiệu</string>
+    <string name="emoji_category_flags" tools:override="true">Cờ</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tytuły sekcji wyboru emoji pisane zdaniowo, jak reszta aplikacji. -->
+    <string name="emoji_category_recent" tools:override="true">Ostatnio używane</string>
+    <string name="emoji_category_emotions" tools:override="true">Emotikony i emocje</string>
+    <string name="emoji_category_people" tools:override="true">Ludzie</string>
+    <string name="emoji_category_animals_nature" tools:override="true">Zwierzęta i przyroda</string>
+    <string name="emoji_category_food_drink" tools:override="true">Jedzenie i napoje</string>
+    <string name="emoji_category_travel_places" tools:override="true">Podróże i miejsca</string>
+    <string name="emoji_category_activity" tools:override="true">Aktywności i wydarzenia</string>
+    <string name="emoji_category_objects" tools:override="true">Przedmioty</string>
+    <string name="emoji_category_symbols" tools:override="true">Symbole</string>
+    <string name="emoji_category_flags" tools:override="true">Flagi</string>
+</resources>
