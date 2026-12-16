@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.materialapps.keyboard.AppLocale
 import com.materialapps.keyboard.HexTheme
 import java.io.File
 import kotlin.concurrent.thread
@@ -25,6 +26,11 @@ import kotlin.concurrent.thread
  * Add. No persistable permission is taken, and only a content address is read, never a file path, which could
  * name Hex's own files. */
 class WordsActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        // Android 12L and older: apply the stored in-app language before the activity inflates.
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

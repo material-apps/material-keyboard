@@ -1,8 +1,8 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- The interface is in English, Simplified Chinese (values-zh-rCN), Turkish (values-tr)
-         and Russian (values-ru). German, Spanish, French, Italian and Norwegian have only the emoji picker's titles, so
+         and Russian (values-ru). German, Spanish, French and Italian have only the emoji picker's titles, so
          lint is told not to expect the rest there (MissingTranslation); every string here has a Chinese, a Turkish and
-         a Russian one. -->
+         a Russian one. The remaining UI locales from DESIGN.md are being added in follow-up waves. -->
     <string name="app_name" translatable="false">Material Keyboard</string>
     <string name="full_keyboard">Full keyboard</string>
     <string name="back">Back</string>
@@ -51,6 +51,31 @@
     <!-- Between language names in a list, each in its own language: "English, Español". -->
     <string name="settings_languages">Languages</string>
     <string name="settings_languages_detail">English is built in; download others for tap and swipe typing</string>
+    <string name="settings_app_language">App language</string>
+    <string name="settings_app_language_detail">Choose the language used in Material Keyboard.</string>
+    <string name="language_option_system">System default</string>
+    <!-- Language names stay in their own language. Order: System, English, then the rest
+         alphabetical by English language name. -->
+    <string name="language_option_en" translatable="false">English</string>
+    <string name="language_option_ar" translatable="false">العربية</string>
+    <string name="language_option_bn" translatable="false">বাংলা</string>
+    <string name="language_option_zh_cn" translatable="false">简体中文</string>
+    <string name="language_option_zh_tw" translatable="false">繁體中文</string>
+    <string name="language_option_nl" translatable="false">Nederlands</string>
+    <string name="language_option_fr" translatable="false">Français</string>
+    <string name="language_option_de" translatable="false">Deutsch</string>
+    <string name="language_option_hi" translatable="false">हिन्दी</string>
+    <string name="language_option_id" translatable="false">Indonesia</string>
+    <string name="language_option_it" translatable="false">Italiano</string>
+    <string name="language_option_ja" translatable="false">日本語</string>
+    <string name="language_option_ko" translatable="false">한국어</string>
+    <string name="language_option_pl" translatable="false">Polski</string>
+    <string name="language_option_pt" translatable="false">Português</string>
+    <string name="language_option_ru" translatable="false">Русский</string>
+    <string name="language_option_es" translatable="false">Español</string>
+    <string name="language_option_tr" translatable="false">Türkçe</string>
+    <string name="language_option_ur" translatable="false">اردو</string>
+    <string name="language_option_vi" translatable="false">Tiếng Việt</string>
     <string name="languages_intro">English is built in. Download another language to add its typing model, autocorrect and swipe typing. Packs stay on this phone and can be deleted here.</string>
     <string name="languages_english_builtin">Built in · no download needed</string>
     <string name="languages_download">Download</string>

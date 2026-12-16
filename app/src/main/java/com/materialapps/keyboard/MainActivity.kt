@@ -66,6 +66,11 @@ class MainActivity : ComponentActivity() {
         const val EXTRA_PAGE = "com.materialapps.keyboard.extra.page"
         const val PAGE_KEYBOARD = "keyboard"
     }
+    override fun attachBaseContext(newBase: Context) {
+        // Android 12L and older: apply the stored in-app language before the activity inflates.
+        // Android 13+ applies the platform LocaleManager choice instead.
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
     private val prefs by lazy { getSharedPreferences("setup", MODE_PRIVATE) }
     private val imm by lazy { getSystemService(InputMethodManager::class.java) }
     private var setup by mutableStateOf(Setup())

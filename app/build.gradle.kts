@@ -46,8 +46,8 @@ android {
         applicationId = "com.materialapps.keyboard"
         minSdk = 31
         targetSdk = 36
-        versionCode = 10015
-        versionName = "0.1.15"
+        versionCode = 10016
+        versionName = "0.1.16"
         // Labs › Diagnostics: debug builds only (below), never the Play release.
         buildConfigField("boolean", "DIAGNOSTICS", "false")
     }

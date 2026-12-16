@@ -1,8 +1,10 @@
 package com.materialapps.keyboard
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.os.Build
 import android.provider.Settings
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
@@ -52,6 +54,7 @@ import com.materialapps.keyboard.words.ImportedWordsRows
 
 private enum class Page(val title: Int) {
     Home(R.string.app_name), Keyboard(R.string.settings_keyboard), Languages(R.string.settings_languages),
+    AppLanguage(R.string.settings_app_language),
     Privacy(R.string.settings_privacy), Labs(R.string.settings_labs),
     Layout(R.string.settings_keyboard_layout), Height(R.string.settings_keyboard_height),
     Policy(R.string.settings_privacy_policy), Licences(R.string.settings_licences), Licence(R.string.settings_licences),
@@ -191,6 +194,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     val oneHanded = remember(revision) { typing.oneHanded }
     val oneHandedLeft = remember(revision) { typing.oneHandedLeft }
     val localCurrency = remember(revision) { typing.localCurrency }
+    val appLanguageTag = remember(revision) { AppLocale.selectedTag(context) }
     fun open(next: Page) {
         page = next
     }
@@ -238,6 +242,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                         if (testOnHome) PracticeCard(practice) { practice = it }
                         Card {
                             val entries = listOf(Page.Keyboard to null, Page.Languages to R.string.settings_languages_detail,
+                                Page.AppLanguage to languageNameRes(appLanguageTag),
                                 Page.Privacy to null, Page.Labs to null)
                             entries.forEachIndexed { i, (dest, note) ->
                                 if (i != 0) Rule()
@@ -459,6 +464,24 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             }
                         }
                     }
+                    Page.AppLanguage -> {
+                        Label(stringResource(R.string.settings_app_language_detail), muted = true, size = 14, lines = Int.MAX_VALUE)
+                        Card {
+                            LanguageOptions.forEachIndexed { i, option ->
+                                if (i != 0) Rule()
+                                val chosen = option.tag == appLanguageTag
+                                Entry(stringResource(option.nameRes), value = if (chosen) "✓" else "", action = {
+                                    if (!chosen) {
+                                        AppLocale.select(context, option.tag)
+                                        // Android 13+ recreates the activity itself when LocaleManager changes.
+                                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                                            (context as? Activity)?.recreate()
+                                        }
+                                    }
+                                })
+                            }
+                        }
+                    }
                     Page.Languages -> {
                         Label(stringResource(R.string.languages_intro), muted = true, size = 14, lines = Int.MAX_VALUE)
                         Card {
@@ -527,6 +550,40 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
         }
     }
 }
+
+private data class LanguageOption(val tag: String, val nameRes: Int)
+
+/**
+ * The 20 locales from DESIGN.md. Names stay in their own language. System first, English
+ * second, then the rest alphabetical by English language name.
+ */
+private val LanguageOptions = listOf(
+    LanguageOption(AppLocale.SYSTEM_TAG, R.string.language_option_system),
+    LanguageOption("en", R.string.language_option_en),
+    LanguageOption("ar", R.string.language_option_ar),
+    LanguageOption("bn", R.string.language_option_bn),
+    LanguageOption("zh-CN", R.string.language_option_zh_cn),
+    LanguageOption("zh-TW", R.string.language_option_zh_tw),
+    LanguageOption("nl", R.string.language_option_nl),
+    LanguageOption("fr", R.string.language_option_fr),
+    LanguageOption("de", R.string.language_option_de),
+    LanguageOption("hi", R.string.language_option_hi),
+    LanguageOption("id", R.string.language_option_id),
+    LanguageOption("it", R.string.language_option_it),
+    LanguageOption("ja", R.string.language_option_ja),
+    LanguageOption("ko", R.string.language_option_ko),
+    LanguageOption("pl", R.string.language_option_pl),
+    LanguageOption("pt", R.string.language_option_pt),
+    LanguageOption("ru", R.string.language_option_ru),
+    LanguageOption("es", R.string.language_option_es),
+    LanguageOption("tr", R.string.language_option_tr),
+    LanguageOption("ur", R.string.language_option_ur),
+    LanguageOption("vi", R.string.language_option_vi),
+)
+
+private fun languageNameRes(tag: String): Int =
+    LanguageOptions.firstOrNull { it.tag == tag }?.nameRes
+        ?: R.string.language_option_en
 
 @Composable
 private fun LanguagePackRow(pack: PackInfo) {

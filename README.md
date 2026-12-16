@@ -19,6 +19,10 @@ language pack downloads.
 - Clipboard history (Labs), emoji panel with search and favourites,
   hardware-keyboard support, and inline autofill suggestions from
   password managers.
+- 20 UI locales supported by the collection's locale infrastructure, with
+  an in-app language picker (System default or any of the 20 languages).
+  Translations beyond the existing locales are being completed in
+  follow-up updates; missing strings fall back to English.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 No analytics, ads, tracking or background network use are included.

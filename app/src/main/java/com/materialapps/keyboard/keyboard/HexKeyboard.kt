@@ -38,6 +38,7 @@ import androidx.autofill.inline.common.TextViewStyle
 import androidx.autofill.inline.common.ViewStyle
 import androidx.autofill.inline.v1.InlineSuggestionUi
 import kotlin.math.roundToInt
+import com.materialapps.keyboard.AppLocale
 import com.materialapps.keyboard.MainActivity
 import com.materialapps.keyboard.R
 import com.materialapps.keyboard.typing.Spoken
@@ -207,6 +208,11 @@ class HexKeyboard : InputMethodService() {
     internal fun pasteCopied(text: String) {
         if (engine.secure) return
         if (currentInputConnection?.commitText(text, 1) == true) engine.pasted()
+    }
+
+    override fun attachBaseContext(newBase: Context) {
+        // Android 12L and older: the IME service resolves its resources in the app language too.
+        super.attachBaseContext(AppLocale.wrap(newBase))
     }
 
     override fun onCreate() {
