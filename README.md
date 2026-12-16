@@ -2,7 +2,8 @@
 
 A typing-only Android keyboard: tap and swipe typing with autocorrection
 and next-word suggestions, clipboard history, and emoji — with no voice
-input, no microphone permission, and no network use.
+input, no microphone permission, and no network use beyond user-initiated
+language pack downloads.
 
 ## Features
 
@@ -24,6 +25,13 @@ No analytics, ads, tracking or background network use are included.
 The `INTERNET` permission is declared only for user-initiated language
 pack downloads in Settings › Languages (or the setup suggestion); all
 typing data, your words and clipboard history stay on the device.
+
+## Permissions
+
+- `VIBRATE` — haptic key feedback.
+- `INTERNET` — only user-initiated language pack downloads from the
+  `lang-packs-1` GitHub release. No analytics, accounts, ads, or
+  background network use; casting is not needed.
 
 ## Language packs
 
@@ -49,8 +57,9 @@ build step. Release signing uses CI secrets (`ANDROID_KEYSTORE_*`).
 
 ## License and upstream
 
-This app is GPLv3 (see `LICENSE`). It is a typing-only port of the
-Android app from upstream Hex
+This app is GPLv3 (see `LICENSE`). The Material Keyboard app icon and
+branding are original to this project (not Hex's). It is a typing-only
+port of the Android app from upstream Hex
 (https://github.com/anomalyco/hex), pinned at commit
 `3c6589b3d9acc3aa86aa38c4d270c67f60186f84` — see `UPSTREAM.md`.
 Upstream Hex is MIT licensed, Copyright (c) 2026 Christopher Langton;

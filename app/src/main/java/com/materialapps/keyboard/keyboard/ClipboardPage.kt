@@ -1,20 +1,28 @@
 package com.materialapps.keyboard.keyboard
 
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
+import android.os.Handler
+import android.os.Looper
 import android.text.TextUtils
+import android.util.LruCache
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import com.materialapps.keyboard.R
 import com.materialapps.keyboard.useInter
+import java.io.File
+import java.lang.ref.WeakReference
+import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 
 /** The Hex menu's Clipboard page (Labs › Keyboard › Clipboard history): a line saying what a tap and a hold do, with
@@ -98,17 +106,7 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
             }
         }
         if (item.isImage) {
-            val thumb = thumbnail(item.uri!!)
-            if (thumb != null) {
-                face.addView(ImageView(context).apply {
-                    setImageBitmap(thumb); scaleType = ImageView.ScaleType.FIT_CENTER
-                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                }, LinearLayout.LayoutParams(dp(96f), dp(96f)).apply { marginEnd = dp(12f) })
-            } else {
-                face.addView(text(s(R.string.clipboard_image), 15f, 450, R.color.ink).apply {
-                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                }, LinearLayout.LayoutParams(0, -2, 1f))
-            }
+            imageTile(face, item.uri!!)
         } else {
             face.addView(text(ClipboardRules.preview(item.text), 15f, 450, R.color.ink).apply {
                 maxLines = if (held) 2 else 3; ellipsize = TextUtils.TruncateAt.END
@@ -149,18 +147,82 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         })
     }
 
-    /** An image copy's thumbnail at about 96dp: bounds first, then a sampled decode; null when it cannot be read. */
-    private fun thumbnail(path: String): android.graphics.Bitmap? = try {
-        val target = dp(96f).coerceAtLeast(1)
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeFile(path, bounds)
-        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) null else {
-            var sample = 1
-            while (bounds.outWidth / (sample * 2) >= target || bounds.outHeight / (sample * 2) >= target) sample *= 2
-            BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = sample })
+    /** An image copy's thumbnail at about 96dp: a neutral placeholder at once, then a sampled decode on a background
+     * thread; the Image text stays as the fallback when it cannot be read. Cached by path and mtime so reopening the
+     * menu is instant, and a view only binds while its tag still matches the same item and it is attached. */
+    private fun imageTile(face: LinearLayout, path: String) {
+        val key = cacheKey(path)
+        val image = ImageView(context).apply {
+            tag = key
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            background = GradientDrawable().apply {
+                cornerRadius = KeyboardMetrics.CORNER * density
+                setColor(color(R.color.rule))
+            }
         }
-    } catch (_: Exception) {
-        null
+        val fallback = text(s(R.string.clipboard_image), 15f, 450, R.color.ink).apply {
+            gravity = Gravity.CENTER
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            visibility = View.GONE
+        }
+        val holder = FrameLayout(context).apply {
+            tag = key
+            addView(image, FrameLayout.LayoutParams(-1, -1))
+            addView(fallback, FrameLayout.LayoutParams(-1, -1))
+        }
+        face.addView(holder, LinearLayout.LayoutParams(dp(96f), dp(96f)).apply { marginEnd = dp(12f) })
+        val cached = thumbCache.get(key)
+        if (cached != null) {
+            image.setImageBitmap(cached)
+            image.background = null
+            return
+        }
+        val target = dp(96f).coerceAtLeast(1)
+        val holderRef = WeakReference(holder)
+        thumbExecutor.execute {
+            val bitmap = decodeThumbnail(path, target)
+            if (bitmap != null) thumbCache.put(key, bitmap)
+            mainHandler.post {
+                val view = holderRef.get() ?: return@post
+                if (view.tag != key || view.parent == null) return@post
+                val img = view.getChildAt(0) as? ImageView ?: return@post
+                val label = view.getChildAt(1) as? TextView ?: return@post
+                if (bitmap != null) {
+                    img.setImageBitmap(bitmap)
+                    img.background = null
+                } else {
+                    img.visibility = View.GONE
+                    label.visibility = View.VISIBLE
+                }
+            }
+        }
+    }
+
+    private companion object {
+        /** Decoded thumbnails shared across menu openings, capped at about 8 MB. */
+        val thumbCache = object : LruCache<String, Bitmap>(8 * 1024 * 1024) {
+            override fun sizeOf(key: String, value: Bitmap): Int = value.allocationByteCount.coerceAtLeast(value.byteCount)
+        }
+        val thumbExecutor = Executors.newSingleThreadExecutor { runnable ->
+            Thread(runnable, "Hex clipboard thumbnails").apply { isDaemon = true }
+        }
+        val mainHandler = Handler(Looper.getMainLooper())
+
+        fun cacheKey(path: String): String = path + ":" + File(path).lastModified()
+
+        /** Bounds first, then a sampled decode; null when the image cannot be read. */
+        fun decodeThumbnail(path: String, target: Int): Bitmap? = try {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(path, bounds)
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) null else {
+                var sample = 1
+                while (bounds.outWidth / (sample * 2) >= target || bounds.outHeight / (sample * 2) >= target) sample *= 2
+                BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = sample })
+            }
+        } catch (_: Exception) {
+            null
+        }
     }
 
     /** A key's own look: its colour and corner, darker while pressed; a held tile keeps the pressed colour. */

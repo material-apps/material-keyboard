@@ -2,11 +2,11 @@
     <string name="keyboard_one_handed_coming_soon">Одноручный режим</string>
     <!-- The keyboard's own strings (Russian), apart from the app's. -->
 <string name="keyboard_hint_password">В полях пароля диктовка выключена</string>
-    <string name="keyboard_hint_hardware">Нажмите Hex или Ctrl+Space, чтобы диктовать</string>
+    <string name="keyboard_hint_hardware">Подключена физическая клавиатура</string>
     <string name="keyboard_note_swipe">Непрерывный ввод пока недоступен для языка %1$s</string>
     <string name="keyboard_note_dismiss">Закрыть</string>
     <string name="keyboard_note_learned">«%1$s» добавлено в ваш словарь. Нажмите, чтобы удалить</string>
-    <string name="keyboard_pane">Клавиатура Hex, %1$s</string>
+    <string name="keyboard_pane">Клавиатура Material Keyboard, %1$s</string>
     <string name="keyboard_shift_on">Shift включён</string>
     <string name="keyboard_caps_lock_on">Caps Lock включён</string>
     <string name="keyboard_more_characters">Показать другие символы</string>
@@ -15,8 +15,7 @@
     <string name="keyboard_keep">Оставить %1$s</string>
     <string name="keyboard_suggest">Подсказка %1$s</string>
     <string name="keyboard_suggest_emoji">Подсказка эмодзи %1$s</string>
-    <string name="keyboard_menu">Меню Hex</string>
-    <string name="keyboard_menu_open">Меню Hex</string>
+    <string name="keyboard_menu_open">Меню клавиатуры</string>
     <string name="keyboard_menu_done">Готово</string>
     <string name="keyboard_numbers">Цифры и символы</string>
     <string name="keyboard_letters">Буквы</string>
@@ -44,7 +43,6 @@
     <string name="keyboard_symbols">Символы</string>
     <string name="keyboard_pause">Пауза</string>
     <string name="keyboard_wait">Ожидание</string>
-    <string name="keyboard_caps_lock">Caps Lock</string>
     <string name="keyboard_shift">Shift</string>
     <string name="keyboard_delete">Удалить</string>
     <string name="keyboard_action_done">Готово</string>
@@ -53,13 +51,10 @@
     <string name="keyboard_action_previous">Назад</string>
     <string name="keyboard_action_search">Поиск</string>
     <string name="keyboard_action_send">Отправить</string>
-    <string name="keyboard_menu_style">Стиль</string>
-    <string name="keyboard_menu_language">Язык</string>
     <string name="keyboard_menu_feedback">Отклик при вводе</string>
     <string name="keyboard_menu_accents">Другие символы</string>
     <string name="keyboard_menu_clipboard">Буфер обмена</string>
     <string name="keyboard_paste_copied">Вставить «%1$s»</string>
-    <string name="keyboard_menu_volume">Громкость</string>
     <string name="keyboard_clipboard_empty">Скопированный текст появляется здесь на час</string>
     <string name="keyboard_clipboard_hint">Нажмите, чтобы вставить, удерживайте, чтобы закрепить или удалить</string>
     <plurals name="keyboard_clipboard_clear_confirm">
@@ -74,12 +69,6 @@
     <string name="keyboard_clipboard_delete">Удалить</string>
     <string name="keyboard_clipboard_cancel">Отмена</string>
     <string name="keyboard_clipboard_clear">Очистить</string>
-    <string name="keyboard_menu_automatic">Автоматически</string>
-    <string name="keyboard_paste_english">Вставить на английском</string>
-    <string name="keyboard_paste_spoken">Вставить как сказано</string>
-    <string name="keyboard_menu_clean">Очищать сказанное</string>
-    <string name="keyboard_menu_clean_unavailable">Не для этого языка</string>
-    <string name="keyboard_menu_translate">Переводить сказанное</string>
     <string name="keyboard_menu_popups">Увеличение при нажатии</string>
     <string name="keyboard_menu_haptics">Вибрация клавиш</string>
     <string name="keyboard_on">Вкл.</string>

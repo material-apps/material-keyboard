@@ -4,11 +4,11 @@
     <string name="keyboard_hint_hold">Yazın veya kaydırın</string>
     <string name="keyboard_hint_password">Parola alanlarında dikte kapalı</string>
     <!-- Labs › Keyboard › Hardware keyboard: Bluetooth veya USB klavye bağlıyken tuşsuz şerit. -->
-    <string name="keyboard_hint_hardware">Dikte için Hex\'e dokunun veya Ctrl+Space\'e basın</string>
+    <string name="keyboard_hint_hardware">Fiziksel klavye bağlı</string>
     <string name="keyboard_note_swipe">Kaydırarak yazma şu dilde henüz kullanılamıyor: %1$s</string>
     <string name="keyboard_note_dismiss">Kapat</string>
     <string name="keyboard_note_learned">“%1$s” sözlüğünüze eklendi. Kaldırmak için dokunun</string>
-    <string name="keyboard_pane">Hex klavyesi, %1$s</string>
+    <string name="keyboard_pane">Material Keyboard, %1$s</string>
     <string name="keyboard_shift_on">Shift etkin</string>
     <string name="keyboard_caps_lock_on">Caps Lock etkin</string>
     <string name="keyboard_more_characters">Daha fazla karakter göster</string>
@@ -17,8 +17,7 @@
     <string name="keyboard_keep">Koru: %1$s</string>
     <string name="keyboard_suggest">Öner: %1$s</string>
     <string name="keyboard_suggest_emoji">Emoji öner: %1$s</string>
-    <string name="keyboard_menu">Hex menüsü</string>
-    <string name="keyboard_menu_open">Hex menüsü</string>
+    <string name="keyboard_menu_open">Klavye menüsü</string>
     <string name="keyboard_menu_done">Bitti</string>
     <string name="keyboard_numbers">Rakamlar ve simgeler</string>
     <string name="keyboard_letters">Harfler</string>
@@ -46,7 +45,6 @@
     <string name="keyboard_symbols">Simgeler</string>
     <string name="keyboard_pause">Duraklat</string>
     <string name="keyboard_wait">Bekle</string>
-    <string name="keyboard_caps_lock">Caps Lock</string>
     <string name="keyboard_shift">Shift</string>
     <string name="keyboard_delete">Sil</string>
     <string name="keyboard_action_done">Bitti</string>
@@ -55,13 +53,10 @@
     <string name="keyboard_action_previous">Önceki</string>
     <string name="keyboard_action_search">Ara</string>
     <string name="keyboard_action_send">Gönder</string>
-    <string name="keyboard_menu_style">Üslup</string>
-    <string name="keyboard_menu_language">Dil</string>
     <string name="keyboard_menu_feedback">Yazma geri bildirimi</string>
     <string name="keyboard_menu_accents">Daha fazla karakter</string>
     <string name="keyboard_menu_clipboard">Pano</string>
     <string name="keyboard_paste_copied">“%1$s” yapıştır</string>
-    <string name="keyboard_menu_volume">Ses düzeyi</string>
     <string name="keyboard_clipboard_empty">Kopyaladığınız metin burada bir saat görünür</string>
     <string name="keyboard_clipboard_hint">Yapıştırmak için dokunun, sabitlemek veya silmek için basılı tutun</string>
     <plurals name="keyboard_clipboard_clear_confirm">
@@ -74,12 +69,6 @@
     <string name="keyboard_clipboard_delete">Sil</string>
     <string name="keyboard_clipboard_cancel">İptal</string>
     <string name="keyboard_clipboard_clear">Temizle</string>
-    <string name="keyboard_menu_automatic">Otomatik</string>
-    <string name="keyboard_paste_english">İngilizce yapıştır</string>
-    <string name="keyboard_paste_spoken">Söylendiği gibi yapıştır</string>
-    <string name="keyboard_menu_clean">Söylediklerimi düzelt</string>
-    <string name="keyboard_menu_clean_unavailable">Bu dil için kullanılamaz</string>
-    <string name="keyboard_menu_translate">Söylediklerimi çevir</string>
     <string name="keyboard_menu_popups">Tuş açılır pencereleri</string>
     <string name="keyboard_menu_haptics">Tuş titreşimi</string>
     <string name="keyboard_on">Açık</string>

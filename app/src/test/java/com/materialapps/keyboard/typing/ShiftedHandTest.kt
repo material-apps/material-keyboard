@@ -1,6 +1,6 @@
 package com.materialapps.keyboard.typing
 
-import java.io.File
+import com.materialapps.keyboard.typingModelFile
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -21,7 +21,7 @@ class ShiftedHandTest {
     // [typed] tapped on its keys' centres, then a space after [before]: what space puts in place of the word, or the word.
     private fun type(language: String, typed: String, on: Boolean, before: String = ""): String {
         val grid = grid(language)
-        val model = models.getOrPut(language) { TypingModel.file(File("src/main/assets/typing/$language.hextm"), language) }
+        val model = models.getOrPut(language) { TypingModel.file(typingModelFile(language), language) }
         val word = TypingWord(SpatialDecoder(model), spatial = true)
         word.shiftedWords = on
         word.reset(before)

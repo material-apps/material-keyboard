@@ -4,11 +4,11 @@
     <string name="keyboard_hint_hold">输入或滑动</string>
     <string name="keyboard_hint_password">密码框中不能听写</string>
     <!-- Labs › Keyboard › Hardware keyboard: 连接蓝牙或 USB 键盘时的不带按键的条。 -->
-    <string name="keyboard_hint_hardware">点按 Hex 或按 Ctrl+Space 开始听写</string>
+    <string name="keyboard_hint_hardware">已连接物理键盘</string>
     <string name="keyboard_note_swipe">%1$s 暂不支持滑行输入</string>
     <string name="keyboard_note_dismiss">关闭</string>
     <string name="keyboard_note_learned">已将“%1$s”添加到你的词典。轻点可移除</string>
-    <string name="keyboard_pane">Hex 键盘，%1$s</string>
+    <string name="keyboard_pane">Material Keyboard 键盘，%1$s</string>
     <string name="keyboard_shift_on">已启用 Shift</string>
     <string name="keyboard_caps_lock_on">已启用大写锁定</string>
     <string name="keyboard_more_characters">显示更多字符</string>
@@ -17,8 +17,7 @@
     <string name="keyboard_keep">保留 %1$s</string>
     <string name="keyboard_suggest">建议 %1$s</string>
     <string name="keyboard_suggest_emoji">建议表情符号 %1$s</string>
-    <string name="keyboard_menu">Hex 菜单</string>
-    <string name="keyboard_menu_open">Hex 菜单</string>
+    <string name="keyboard_menu_open">键盘菜单</string>
     <string name="keyboard_menu_done">完成</string>
     <string name="keyboard_numbers">数字和符号</string>
     <string name="keyboard_letters">字母</string>
@@ -46,7 +45,6 @@
     <string name="keyboard_symbols">符号</string>
     <string name="keyboard_pause">暂停</string>
     <string name="keyboard_wait">等待</string>
-    <string name="keyboard_caps_lock">大写锁定</string>
     <string name="keyboard_shift">Shift</string>
     <string name="keyboard_delete">删除</string>
     <string name="keyboard_action_done">完成</string>
@@ -55,13 +53,10 @@
     <string name="keyboard_action_previous">上一项</string>
     <string name="keyboard_action_search">搜索</string>
     <string name="keyboard_action_send">发送</string>
-    <string name="keyboard_menu_style">风格</string>
-    <string name="keyboard_menu_language">语言</string>
     <string name="keyboard_menu_feedback">打字反馈</string>
     <string name="keyboard_menu_accents">更多字符</string>
     <string name="keyboard_menu_clipboard">剪贴板</string>
     <string name="keyboard_paste_copied">粘贴“%1$s”</string>
-    <string name="keyboard_menu_volume">音量</string>
     <string name="keyboard_clipboard_empty">你复制的文字会在这里显示一小时</string>
     <string name="keyboard_clipboard_hint">点按即可粘贴，长按可固定或删除</string>
     <plurals name="keyboard_clipboard_clear_confirm">
@@ -73,12 +68,6 @@
     <string name="keyboard_clipboard_delete">删除</string>
     <string name="keyboard_clipboard_cancel">取消</string>
     <string name="keyboard_clipboard_clear">清除</string>
-    <string name="keyboard_menu_automatic">自动</string>
-    <string name="keyboard_paste_english">以英语粘贴</string>
-    <string name="keyboard_paste_spoken">按原话粘贴</string>
-    <string name="keyboard_menu_clean">整理我说的话</string>
-    <string name="keyboard_menu_clean_unavailable">此语言不可用</string>
-    <string name="keyboard_menu_translate">翻译我说的话</string>
     <string name="keyboard_menu_popups">字符预览</string>
     <string name="keyboard_menu_haptics">按键触感</string>
     <string name="keyboard_on">开</string>

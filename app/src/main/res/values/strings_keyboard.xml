@@ -4,10 +4,10 @@
     <string name="keyboard_hint_hold">Type or swipe</string>
     <string name="keyboard_hint_password">Dictation off in password fields</string>
     <!-- Labs › Keyboard › Hardware keyboard: the strip without keys while a Bluetooth or USB keyboard is attached. -->
-    <string name="keyboard_hint_hardware">Tap Hex or press Ctrl+Space to dictate</string>
+    <string name="keyboard_hint_hardware">Hardware keyboard connected</string>
     <!-- Labs › Keyboard › Voice-only mode's bar. -->
-<!-- Labs › Keyboard › Voice bar from the Hex menu's bar. -->
-<!-- Dictation's notes, the same sentences MicCapture sends (HexKeyboard.speechNote). -->
+<!-- Labs › Keyboard › Voice bar from the keyboard menu's bar. -->
+<!-- Dictation's notes, the same sentences MicCapture sends (speechNote). -->
 <!-- The recorder gave only exact zeros (MicCapture.Silenced): a Mode or the microphone switch muted it. -->
 <!-- A recording reached its 1-minute limit: its text is inserted with this note. -->
 <!-- A swipe while a dictation language without a typing model is dictated (no layout pinned) types nothing: the
@@ -21,7 +21,7 @@
          once a day. -->
 <!-- The strip's offer of a dictation whose field went away (the app moved focus or closed it while it was transcribing):
          a tap types it at the cursor; the words are never shown. Its ✕ for TalkBack. -->
-<string name="keyboard_pane">Hex keyboard, %1$s</string>
+<string name="keyboard_pane">Material Keyboard, %1$s</string>
     <string name="keyboard_shift_on">Shift enabled</string>
     <string name="keyboard_caps_lock_on">Caps lock enabled</string>
     <string name="keyboard_more_characters">Show more characters</string>
@@ -32,8 +32,7 @@
     <string name="keyboard_keep">Keep %1$s</string>
     <string name="keyboard_suggest">Suggest %1$s</string>
     <string name="keyboard_suggest_emoji">Suggest emoji %1$s</string>
-    <string name="keyboard_menu">Hex menu</string>
-    <string name="keyboard_menu_open">Hex menu</string>
+    <string name="keyboard_menu_open">Keyboard menu</string>
     <string name="keyboard_menu_done">Done</string>
     <string name="keyboard_menu_more" translatable="false">⋯</string>
     <string name="keyboard_expand_actions">Expand actions</string>
@@ -70,7 +69,6 @@
     <string name="keyboard_tools_show">Show keyboard tools</string>
     <string name="keyboard_tools_hide">Show suggestions</string>
 <string name="keyboard_space">Space</string>
-    <string name="keyboard_space_translate" translatable="false">%1$s → English</string>
     <string name="keyboard_period">Period</string>
     <string name="keyboard_comma">Comma</string>
     <string name="keyboard_at">At sign</string>
@@ -91,7 +89,6 @@
     <string name="keyboard_symbols">Symbols</string>
     <string name="keyboard_pause">Pause</string>
     <string name="keyboard_wait">Wait</string>
-    <string name="keyboard_caps_lock">Caps lock</string>
     <string name="keyboard_shift">Shift</string>
     <string name="keyboard_delete">Delete</string>
     <string name="keyboard_action_done">Done</string>
@@ -100,13 +97,10 @@
     <string name="keyboard_action_previous">Previous</string>
     <string name="keyboard_action_search">Search</string>
     <string name="keyboard_action_send">Send</string>
-    <string name="keyboard_menu_style">Style</string>
-    <string name="keyboard_menu_language">Language</string>
     <string name="keyboard_menu_feedback">Typing feedback</string>
     <string name="keyboard_menu_accents">More characters</string>
     <string name="keyboard_menu_clipboard">Clipboard</string>
     <string name="keyboard_paste_copied">Paste “%1$s”</string>
-    <string name="keyboard_menu_volume">Volume</string>
     <string name="keyboard_clipboard_empty">Text you copy shows here for an hour</string>
     <string name="clipboard_limit_note">Keeps up to 20 recent and 20 pinned items. Unpinned items are removed after 1 hour.</string>
     <string name="clipboard_image">Image</string>
@@ -121,20 +115,11 @@
     <string name="keyboard_clipboard_delete">Delete</string>
     <string name="keyboard_clipboard_cancel">Cancel</string>
     <string name="keyboard_clipboard_clear">Clear</string>
-    <string name="keyboard_menu_automatic">Automatic</string>
-    <string name="keyboard_paste_english">Paste in English</string>
-    <string name="keyboard_paste_spoken">Paste as spoken</string>
-    <string name="keyboard_menu_clean">Clean up what I say</string>
-    <string name="keyboard_menu_clean_unavailable">Not for this language</string>
-    <string name="keyboard_menu_translate">Translate what I say</string>
     <string name="keyboard_menu_popups">Key pop-ups</string>
     <string name="keyboard_menu_haptics">Key haptics</string>
     <string name="keyboard_on">On</string>
     <string name="keyboard_off">Off</string>
-    <string name="keyboard_menu_chosen" translatable="false">✓</string>
-    <string name="keyboard_menu_arrow" translatable="false">›</string>
-    <string name="keyboard_menu_more_value" translatable="false">"%1$s  ›"</string>
-    <!-- Hex's settings › Keyboard. -->
+    <!-- Settings › Keyboard. -->
     <string name="settings_auto_capitalisation">Auto-capitalisation</string>
     <string name="settings_auto_capitalisation_detail">Capitalises the start of sentences</string>
 </resources>

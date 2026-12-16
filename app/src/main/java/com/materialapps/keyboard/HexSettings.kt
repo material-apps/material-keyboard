@@ -204,7 +204,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                 verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Column {
                     Row(Modifier.heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
-                        if (page == Page.Home) Image(painterResource(R.drawable.hex_mark), null, Modifier.size(27.dp),
+                        if (page == Page.Home) Image(painterResource(R.drawable.ic_keyboard), null, Modifier.size(27.dp),
                             colorFilter = ColorFilter.tint(colorResource(R.color.ink)))
                         else Box(Modifier.size(44.dp).clickable(role = Role.Button) { open(page.parent) },
                             contentAlignment = Alignment.CenterStart) {

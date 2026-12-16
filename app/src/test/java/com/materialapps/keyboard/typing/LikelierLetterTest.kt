@@ -1,6 +1,6 @@
 package com.materialapps.keyboard.typing
 
-import java.io.File
+import com.materialapps.keyboard.typingModelFile
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -17,8 +17,8 @@ class LikelierLetterTest {
         KeyGrid(centres, pitch, 56.0, KeyRect(64.76, 212.0, 303.1, 257.0))
     }
     private val keys = grid.centres.keys
-    private val en by lazy { SpatialDecoder(TypingModel.file(File("src/main/assets/typing/en.hextm"), "en")) }
-    private val fr by lazy { SpatialDecoder(TypingModel.file(File("src/main/assets/typing/fr.hextm"), "fr")) }
+    private val en by lazy { SpatialDecoder(TypingModel.file(typingModelFile("en"), "en")) }
+    private val fr by lazy { SpatialDecoder(TypingModel.file(typingModelFile("fr"), "fr")) }
 
     /** A word [typed] after [prefix], as the keyboard types it. */
     private fun word(decoder: SpatialDecoder, prefix: String, typed: String): TypingWord {

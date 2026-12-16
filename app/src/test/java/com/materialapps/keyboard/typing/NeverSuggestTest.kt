@@ -1,13 +1,13 @@
 package com.materialapps.keyboard.typing
 
 import java.io.File
+import com.materialapps.keyboard.typingModelFile
 import org.junit.Assert.*
 import org.junit.Test
 
 class NeverSuggestTest {
     private fun word(language: String = "en", spatial: Boolean = true): TypingWord {
-        val file = File("src/main/assets/typing/$language.hextm")
-        return TypingWord(SpatialDecoder(TypingModel.file(file, language)), spatial)
+        return TypingWord(SpatialDecoder(TypingModel.file(typingModelFile(language), language)), spatial)
     }
 
     private val grid = KeyGrid(buildMap {
@@ -643,7 +643,7 @@ class NeverSuggestTest {
         }, 107.2, 155.0)
     }
     private fun swipeReader(language: String, swears: Boolean = false) =
-        SwipeReader(SpatialDecoder(TypingModel.file(File("src/main/assets/typing/$language.hextm"), language))).also { it.prepare(swears) }
+        SwipeReader(SpatialDecoder(TypingModel.file(typingModelFile(language), language))).also { it.prepare(swears) }
     /** The word's keys' centres in order (an accented letter on its base letter's key, ß on s, œ on o and e), repeats run
      * together, a point every [step] px, moved by [dx], [dy]; with [pauses] (indexes into those keys) the finger stays
      * 0.15 s on them, at an even 750 px a second otherwise. */

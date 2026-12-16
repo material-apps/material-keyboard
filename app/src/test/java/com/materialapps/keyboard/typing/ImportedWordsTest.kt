@@ -1,5 +1,6 @@
 package com.materialapps.keyboard.typing
 
+import com.materialapps.keyboard.typingModelFile
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.util.zip.ZipEntry
@@ -114,7 +115,7 @@ class ImportedWordsTest {
             }
         }
 
-        val fr = TypingModel.file(File("src/main/assets/typing/fr.hextm"), "fr")
+        val fr = TypingModel.file(typingModelFile("fr"), "fr")
         val frenchWords = listOf("œuvre", "œuvres", "été", "étincelle", "d'accord", "d'abord", "ça", "çà")
         val frenchPersonal = PersonalWords(fr, frenchWords, emptyMap())
         assertEquals(listOf("œuvre", "œuvres"), frenchPersonal.completions("œ", 4))

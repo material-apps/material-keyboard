@@ -1,6 +1,6 @@
 package com.materialapps.keyboard.typing
 
-import java.io.File
+import com.materialapps.keyboard.typingModelFile
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -24,7 +24,7 @@ class LetterSpacesTest {
     // or the word as typed.
     private fun type(language: String, typed: String, low: Double, on: Boolean, before: String = "", rowLow: Boolean = false): String {
         val grid = grid(language)
-        val model = words.getOrPut(language) { TypingModel.file(File("src/main/assets/typing/$language.hextm"), language) }
+        val model = words.getOrPut(language) { TypingModel.file(typingModelFile(language), language) }
         val word = TypingWord(SpatialDecoder(model), spatial = true)
         word.letterSpaces = on
         word.reset(before)

@@ -1,27 +1,24 @@
 <resources>
-    <!-- Русский (ru). Not yet reviewed by a native speaker. Terms as desktop Hex's Russian: dictation is «диктовка»,
+    <!-- Русский (ru). Not yet reviewed by a native speaker. Terms as the desktop app's Russian: dictation is «диктовка»,
          Settings «Настройки», Labs «Лаборатория», the styles «Отточенная», «Свободная», «Заметки», «Дословная».
          Model names stay in English. -->
     <string name="back">Назад</string>
     <string name="full_keyboard">Полная клавиатура</string>
     <string name="setup_on_device" formatted="false">100% на устройстве</string>
     <string name="setup_welcome_title">Говорите вместо того, чтобы печатать,\nв любом приложении.</string>
-    <string name="setup_keyboard">Клавиатура Hex</string>
+    <string name="setup_keyboard">Клавиатура Material Keyboard</string>
     <string name="setup_keyboard_chosen">Текущая клавиатура</string>
-    <string name="setup_keyboard_enabled">Выберите Hex в списке</string>
+    <string name="setup_keyboard_enabled">Выберите Material Keyboard в списке</string>
     <string name="setup_keyboard_off">Включите её в списке Android, затем вернитесь</string>
-    <string name="setup_keyboard_warning">Android предупреждает о каждой клавиатуре, которую вы включаете. Hex хранит то, что вы печатаете, на этом телефоне.</string>
-    <string name="setup_settings">Настройки</string>
+    <string name="setup_keyboard_warning">Android предупреждает о каждой клавиатуре, которую вы включаете. Material Keyboard хранит то, что вы печатаете, на этом телефоне.</string>
     <string name="setup_ready">Готово</string>
-    <string name="setup_next_settings">Открыть настройки</string>
     <string name="setup_next_keyboard">Включить клавиатуру</string>
     <string name="setup_next_choose">Выбрать клавиатуру</string>
     <string name="setup_next_try">Попробовать</string>
     <string name="setup_try_title">Попробуйте клавиатуру</string>
-    <string name="setup_try_detail">Удерживайте клавишу Hex, скажите несколько слов и отпустите.</string>
+    <string name="setup_try_detail">Удерживайте клавишу микрофона, скажите несколько слов и отпустите.</string>
     <string name="setup_try_hint">Здесь появятся ваши слова</string>
-    <string name="setup_try_done">Это Hex. Удерживайте клавишу Hex в любом приложении.</string>
-    <string name="setup_choose_hex">Выберите клавиатуру Hex</string>
+    <string name="setup_choose_hex">Выберите клавиатуру Material Keyboard</string>
     <string name="setup_skip">Пропустить</string>
     <string name="setup_done">Готово</string>
 
@@ -38,7 +35,6 @@
     <string name="settings_keyboard">Клавиатура</string>
     <string name="settings_privacy">Конфиденциальность</string>
     <string name="settings_automatic">Автоматически</string>
-    <string name="language_list_separator">", "</string>
     <string name="settings_keyboard_layout">Раскладка клавиатуры</string>
     <string name="settings_layout_follows">Как у диктовки · %1$s</string>
     <string name="settings_layout_automatic_detail">Следует за языком диктовки</string>
@@ -63,22 +59,20 @@
     <string name="settings_popups">Увеличение при нажатии</string>
     <string name="settings_popups_detail">Показывает букву над пальцем</string>
     <string name="settings_haptics">Вибрация</string>
-    <string name="settings_haptics_detail">Лёгкая вибрация при нажатии клавиш Hex</string>
+    <string name="settings_haptics_detail">Лёгкая вибрация при нажатии клавиш</string>
     <string name="settings_test_keyboard">Проверить клавиатуру…</string>
     <string name="settings_privacy_line">Ваш голос и слова остаются на этом телефоне</string>
-    <!-- Hex Preview has its own copy, with its update check (src/preview/res/values-ru): edit both. -->
-    <string name="settings_privacy_detail">Hex превращает речь в текст на этом телефоне и никогда не отправляет ваш голос или то, что вы печатаете на его клавиатуре. Он не хранит нажатия клавиш и расшифровки.</string>
+    <string name="settings_privacy_detail">Material Keyboard превращает речь в текст на этом телефоне и никогда не отправляет ваш голос или то, что вы печатаете на его клавиатуре. Он не хранит нажатия клавиш и расшифровки.</string>
     <string name="settings_privacy_labs">Некоторые функции Лаборатории хранят кое-что на этом телефоне, только когда вы их включаете, и никогда это не отправляют:</string>
-    <string name="settings_privacy_lab_touch">Усреднённое место, куда вы нажимаете на каждую клавишу. Его удаляет «Удалить то, чему научился Hex» в Лаборатории.</string>
-    <string name="settings_privacy_lab_fast_taps">Одно число — насколько свободнее читаются быстрые нажатия; оно подстраивается по отменённым автозаменам и выбранным исправлениям. Выключение или «Удалить то, чему научился Hex» в Лаборатории сбрасывает его.</string>
+    <string name="settings_privacy_lab_touch">Усреднённое место, куда вы нажимаете на каждую клавишу. Его удаляет «Удалить то, чему научился Material Keyboard» в Лаборатории.</string>
+    <string name="settings_privacy_lab_fast_taps">Одно число — насколько свободнее читаются быстрые нажатия; оно подстраивается по отменённым автозаменам и выбранным исправлениям. Выключение или «Удалить то, чему научился Material Keyboard» в Лаборатории сбрасывает его.</string>
     <string name="settings_privacy_lab_clipboard">Читает то, что вы копируете, и хранит последние 20 текстов, каждый по часу, если вы его не закрепите. Пропускает текст, который приложение помечает как конфиденциальный, и всё, что скопировано при открытом поле пароля. Выключение удаляет их.</string>
     <string name="settings_privacy_lab_words">Слова из файла, который вы решили импортировать. Выключение отключает подсказки; «Удалить импортированные слова» удаляет их.</string>
-    <string name="settings_privacy_lab_learned">Слова, которые вы оставляете как напечатали, добавляются в пользовательский словарь Android, который могут читать и другие клавиатуры. Удаляйте их там или нажмите на строку, которую Hex показывает, когда добавляет слово; удаление Hex их не удаляет.</string>
+    <string name="settings_privacy_lab_learned">Слова, которые вы оставляете как напечатали, добавляются в пользовательский словарь Android, который могут читать и другие клавиатуры. Удаляйте их там или нажмите на строку, которую Material Keyboard показывает, когда добавляет слово; удаление Material Keyboard их не удаляет.</string>
     <string name="settings_privacy_policy">Политика конфиденциальности</string>
     <string name="settings_licences">Лицензии открытого ПО</string>
     <string name="settings_labs">Лаборатория</string>
     <string name="learn_fixes_cancel">Отмена</string>
-    <string name="labs_output">Вывод</string>
     <string name="labs_keyboard">Клавиатура</string>
     <string name="emoji_suggestions">Подсказки эмодзи</string>
     <string name="emoji_suggestions_detail">Показывает эмодзи для набираемого английского слова, например 😊 для «smile»</string>
@@ -101,7 +95,7 @@
     <string name="hold_space_languages">Сменить язык</string>
     <string name="hold_space_languages_detail">При удержании открывается список языков диктовки, как раньше</string>
     <string name="hold_space_cursor_choice">Перемещать курсор</string>
-    <string name="hold_space_cursor_detail_choice">Пока вы удерживаете клавишу, она работает как тачпад. Язык меняется в меню Hex</string>
+    <string name="hold_space_cursor_detail_choice">Пока вы удерживаете клавишу, она работает как тачпад. Язык меняется в меню клавиатуры</string>
     <string name="hold_delay">Задержка удержания</string>
     <string name="hold_delay_detail">Сколько удерживать клавишу, пока не появятся диакритика и символы или не сработает удержание пробела</string>
     <string name="hold_delay_very_short">Очень короткая</string>
@@ -194,15 +188,13 @@
     <string name="password_manager_suggestions_detail">Показывает логины, коды и карты из сервиса автозаполнения в панели подсказок</string>
     <string name="hardware_keyboard">Физическая клавиатура</string>
     <string name="hardware_keyboard_detail">Когда подключена клавиатура Bluetooth или USB, оставляет панель с микрофоном и подсказками вместо того, чтобы скрывать клавиатуру, и исправляет то, что вы на ней печатаете. Ctrl+Space — диктовка</string>
-<string name="volume_in_menu">Громкость в меню Hex</string>
-    <string name="volume_in_menu_detail">Добавляет в меню Hex пункт «Громкость», который открывает регуляторы громкости телефона</string>
-    <string name="recent_languages_first">Недавние языки первыми</string>
-    <string name="recent_languages_first_detail">Показывает языки, недавно выбранные в меню Hex, первыми после «Автоматически»</string>
+<string name="volume_in_menu">Громкость в меню клавиатуры</string>
+    <string name="volume_in_menu_detail">Добавляет в меню клавиатуры пункт «Громкость», который открывает регуляторы громкости телефона</string>
     <string name="key_click_volume">Громкость щелчка клавиш</string>
     <string name="key_click_volume_detail">Воспроизводит щелчок клавиш с заданной вами громкостью вместо громкости телефона. Учитывает звуки при касании</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">Сила вибрации клавиш</string>
-    <string name="key_vibration_detail">Вибрирует при нажатии клавиш с заданной вами силой вместо силы телефона. Учитывает вибрацию Hex и виброотклик системы</string>
+    <string name="key_vibration_detail">Вибрирует при нажатии клавиш с заданной вами силой вместо силы телефона. Учитывает вибрацию Material Keyboard и виброотклик системы</string>
     <string name="key_vibration_unsupported">Этот телефон не умеет менять силу вибрации, поэтому клавиши оставляют обычный отклик</string>
     <string name="key_vibration_percent">%1$d%%</string>
     <string name="key_colors">Цвета клавиш</string>
@@ -215,41 +207,15 @@
     <string name="key_color_burgundy">Бордовый</string>
     <string name="test_keyboard_on_home">Проверка клавиатуры на главной</string>
     <string name="test_keyboard_on_home_detail">Переносит поле проверки клавиатуры со страницы «Клавиатура» на главный экран</string>
-    <string name="words_open_label">Добавить в Hex</string>
+    <string name="words_open_label">Добавить в Material Keyboard</string>
     <string name="words_replacements">Замены слов</string>
-    <string name="words_replacements_none">Слова, которые слышит Hex, и что писать вместо них</string>
-    <string name="words_replacements_intro">Hex пишет это вместо услышанных слов, сравнивая целые слова, до 8 слов. Ваши замены важнее исправлений, которым научился Hex.</string>
-    <string name="words_heard_hint">Слова, которые слышит Hex</string>
-    <string name="words_write_hint">Что писать</string>
     <string name="words_add">Добавить</string>
-    <string name="words_remove">Удалить</string>
-    <string name="words_problem_no_letters">В словах, которые слышит Hex, нужна буква или цифра.</string>
-    <string name="words_problem_hidden">Здесь есть скрытый символ.</string>
-    <string name="words_problem_too_long">Слишком длинно: до 128 символов для услышанного и 1 000 для написанного.</string>
-    <string name="words_problem_too_many_words">Не более 8 услышанных слов.</string>
-    <string name="words_problem_blank">Напишите что-нибудь. Удаление слов пока не поддерживается.</string>
-    <string name="words_problem_duplicate">Вы уже заменяете эти слова.</string>
-    <string name="words_problem_full">В списке помещается 1 000 замен.</string>
-    <string name="words_file">Файл слов</string>
-    <string name="words_file_detail">Откройте, отправьте или сохраните свои слова</string>
-    <string name="words_open">Открыть файл слов…</string>
-    <string name="words_open_detail">Посмотрите, что добавит файл .hexwords, прежде чем что-то изменится</string>
-    <string name="words_export">Экспорт</string>
-    <string name="words_include_learned">Включить исправления, которым научился Hex</string>
-    <string name="words_include_learned_detail">Добавляет используемые выученные исправления с пометкой «выучено»</string>
-    <string name="words_share">Поделиться…</string>
-    <string name="words_save">Сохранить в…</string>
-    <string name="words_export_detail">Экспортирует термины вашего словаря и замены слов в файл hex-words.hexwords, который может открыть Hex на Mac, ПК, iPhone или телефоне Android.</string>
-    <string name="words_exported">Экспортировано: %1$s и %2$s.</string>
-    <string name="words_left_out">Не вошло (%1$d): %2$s.</string>
-    <string name="words_export_failed">Hex не смог записать файл.</string>
-    <string name="words_undo_last">Отменить последний импорт</string>
     <string name="words_sheet_title">Слова из файла</string>
     <string name="words_reading">Чтение файла…</string>
     <string name="words_made_by">Создано в %1$s, по данным файла</string>
-    <string name="words_newer">Создано в более новой версии Hex. Всё, чего эта версия не знает, пропускается.</string>
+    <string name="words_newer">Создано в более новой версии Material Keyboard. Всё, чего эта версия не знает, пропускается.</string>
     <string name="words_turn_on">Включить свой словарь</string>
-    <string name="words_turn_on_detail">Если он выключен, слова добавятся, но Hex не будет их использовать, пока вы его не включите.</string>
+    <string name="words_turn_on_detail">Если он выключен, слова добавятся, но Material Keyboard не будет их использовать, пока вы его не включите.</string>
     <string name="words_part_vocabulary">Словарь</string>
     <string name="words_count_new">Новых: %1$d</string>
     <string name="words_count_there">Уже есть: %1$d</string>
@@ -289,7 +255,7 @@
     <string name="words_skip_bad_part">часть, которая не является списком</string>
     <string name="words_skip_bad_entry">записи неверного вида</string>
     <string name="words_skip_bad_field">поля неверного вида</string>
-    <string name="words_skip_unknown_field">поля, которых эта версия Hex не знает</string>
+    <string name="words_skip_unknown_field">поля, которых эта версия не знает</string>
     <string name="words_skip_hidden">скрытые символы</string>
     <string name="words_skip_no_letters">нет букв или цифр</string>
     <string name="words_skip_too_long">длиннее допустимого</string>
@@ -319,13 +285,13 @@
     <string name="words_used_theirs">взято из файла: %1$d</string>
     <string name="words_nothing_new">В этом файле нет новых слов</string>
     <string name="words_undone">Ваши списки вернулись в прежний вид.</string>
-    <string name="words_refused_too_large">Hex не открыл этот файл: он больше 8 МБ.</string>
-    <string name="words_refused_not_utf8">Hex не открыл этот файл: это не текст, который Hex может прочитать.</string>
-    <string name="words_refused_empty">Hex не открыл этот файл: он пустой.</string>
-    <string name="words_refused_too_deep">Hex не открыл этот файл: вложенность слишком глубокая для файла слов.</string>
-    <string name="words_refused_duplicate_key">Hex не открыл этот файл: одно и то же поле указано дважды.</string>
-    <string name="words_refused_not_json">Hex не открыл этот файл: он повреждён или это не файл слов.</string>
-    <string name="words_refused_not_hex_words">Hex не открыл этот файл: это не файл слов Hex.</string>
-    <string name="words_refused_bad_version">Hex не открыл этот файл: Hex не понимает его версию.</string>
-    <string name="words_refused_cant_open">Hex не смог открыть этот файл.</string>
+    <string name="words_refused_too_large">Material Keyboard не открыл этот файл: он больше 8 МБ.</string>
+    <string name="words_refused_not_utf8">Material Keyboard не открыл этот файл: это не текст, который Material Keyboard может прочитать.</string>
+    <string name="words_refused_empty">Material Keyboard не открыл этот файл: он пустой.</string>
+    <string name="words_refused_too_deep">Material Keyboard не открыл этот файл: вложенность слишком глубокая для файла слов.</string>
+    <string name="words_refused_duplicate_key">Material Keyboard не открыл этот файл: одно и то же поле указано дважды.</string>
+    <string name="words_refused_not_json">Material Keyboard не открыл этот файл: он повреждён или это не файл слов.</string>
+    <string name="words_refused_not_hex_words">Material Keyboard не открыл этот файл: это не файл слов Material Keyboard.</string>
+    <string name="words_refused_bad_version">Material Keyboard не открыл этот файл: Material Keyboard не понимает его версию.</string>
+    <string name="words_refused_cant_open">Material Keyboard не смог открыть этот файл.</string>
     </resources>

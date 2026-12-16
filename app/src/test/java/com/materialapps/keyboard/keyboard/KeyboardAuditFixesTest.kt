@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import android.text.InputType
 import android.view.inputmethod.EditorInfo
 import java.io.File
+import com.materialapps.keyboard.typingModelFile
 import com.materialapps.keyboard.typing.Spoken
 import com.materialapps.keyboard.typing.AdaptiveTouch
 import com.materialapps.keyboard.typing.KeyGrid
@@ -146,7 +147,7 @@ class KeyboardAuditFixesTest {
     private companion object {
         val loadedModels = HashMap<String, TypingModel>()
         fun model(lang: String): TypingModel = loadedModels.getOrPut(lang) {
-            TypingModel.file(File("src/main/assets/typing/$lang.hextm"), lang)
+            TypingModel.file(typingModelFile(lang), lang)
         }
 
         fun layoutGrid(lang: String = "en"): KeyGrid {

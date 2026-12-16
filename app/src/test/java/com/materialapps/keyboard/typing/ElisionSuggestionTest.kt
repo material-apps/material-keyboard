@@ -1,6 +1,6 @@
 package com.materialapps.keyboard.typing
 
-import java.io.File
+import com.materialapps.keyboard.typingModelFile
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -12,8 +12,7 @@ import com.materialapps.keyboard.keyboard.KeyboardLetters
  * "l'altro"), as English's contractions are ("im" -> "I'm"), from the models the keyboard ships. */
 class ElisionSuggestionTest {
     private fun word(language: String): TypingWord {
-        val file = File("src/main/assets/typing/$language.hextm")
-        return TypingWord(SpatialDecoder(TypingModel.file(file, language)), spatial = true)
+        return TypingWord(SpatialDecoder(TypingModel.file(typingModelFile(language), language)), spatial = true)
     }
 
     // Gboard's rows as KeyPlaneView draws them, with the space bar the decoder reads missed spaces over.

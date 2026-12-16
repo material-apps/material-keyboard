@@ -1,6 +1,6 @@
 package com.materialapps.keyboard.typing
 
-import java.io.File
+import com.materialapps.keyboard.typingModelFile
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import com.materialapps.keyboard.keyboard.KeyboardLetters
@@ -8,7 +8,7 @@ import com.materialapps.keyboard.keyboard.KeyboardLetters
 /** A Portuguese verb its accent would make a noun ("pratica", "prática") stays the verb after a word
  * that says a verb follows, and still becomes the noun after an article, with the model the keyboard ships. */
 class PortugueseVerbsTest {
-    private val word = TypingWord(SpatialDecoder(TypingModel.file(File("src/main/assets/typing/pt.hextm"), "pt")), spatial = true)
+    private val word = TypingWord(SpatialDecoder(TypingModel.file(typingModelFile("pt"), "pt")), spatial = true)
     private val keys = KeyboardLetters.rows("pt").let { rows ->
         val columns = rows.maxOf { it.length }
         KeyGrid(buildMap {
