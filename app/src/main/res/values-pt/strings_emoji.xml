@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Títulos das seções do seletor de emoji em maiúscula só na primeira palavra, como no resto do app. -->
+    <string name="emoji_category_recent" tools:override="true">Usados recentemente</string>
+    <string name="emoji_category_emotions" tools:override="true">Smileys e emoções</string>
+    <string name="emoji_category_people" tools:override="true">Pessoas</string>
+    <string name="emoji_category_animals_nature" tools:override="true">Animais e natureza</string>
+    <string name="emoji_category_food_drink" tools:override="true">Comida e bebida</string>
+    <string name="emoji_category_travel_places" tools:override="true">Viagens e lugares</string>
+    <string name="emoji_category_activity" tools:override="true">Atividades e eventos</string>
+    <string name="emoji_category_objects" tools:override="true">Objetos</string>
+    <string name="emoji_category_symbols" tools:override="true">Símbolos</string>
+    <string name="emoji_category_flags" tools:override="true">Bandeiras</string>
+</resources>

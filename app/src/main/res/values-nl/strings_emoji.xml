@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- De sectietitels van de emojikiezer in zinskapitalisatie, zoals de rest van de app. -->
+    <string name="emoji_category_recent" tools:override="true">Onlangs gebruikt</string>
+    <string name="emoji_category_emotions" tools:override="true">Smileys en emoties</string>
+    <string name="emoji_category_people" tools:override="true">Mensen</string>
+    <string name="emoji_category_animals_nature" tools:override="true">Dieren en natuur</string>
+    <string name="emoji_category_food_drink" tools:override="true">Eten en drinken</string>
+    <string name="emoji_category_travel_places" tools:override="true">Reizen en plaatsen</string>
+    <string name="emoji_category_activity" tools:override="true">Activiteiten en evenementen</string>
+    <string name="emoji_category_objects" tools:override="true">Voorwerpen</string>
+    <string name="emoji_category_symbols" tools:override="true">Symbolen</string>
+    <string name="emoji_category_flags" tools:override="true">Vlaggen</string>
+</resources>

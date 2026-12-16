@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Judul bagian pemilih emoji dalam huruf kalimat, seperti bagian lain aplikasi. -->
+    <string name="emoji_category_recent" tools:override="true">Baru-baru ini digunakan</string>
+    <string name="emoji_category_emotions" tools:override="true">Smiley dan emosi</string>
+    <string name="emoji_category_people" tools:override="true">Orang</string>
+    <string name="emoji_category_animals_nature" tools:override="true">Hewan dan alam</string>
+    <string name="emoji_category_food_drink" tools:override="true">Makanan dan minuman</string>
+    <string name="emoji_category_travel_places" tools:override="true">Perjalanan dan tempat</string>
+    <string name="emoji_category_activity" tools:override="true">Aktivitas dan acara</string>
+    <string name="emoji_category_objects" tools:override="true">Benda</string>
+    <string name="emoji_category_symbols" tools:override="true">Simbol</string>
+    <string name="emoji_category_flags" tools:override="true">Bendera</string>
+</resources>
