@@ -20,6 +20,7 @@ captures/
 *.aab
 *.apk.idsig
 mapping.txt
+dist/
 
 # Signing / secrets — never commit
 *.jks

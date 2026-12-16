@@ -51,6 +51,7 @@ import com.materialapps.keyboard.typing.PersonalDictionary
 import com.materialapps.keyboard.typing.PersonalWords
 import com.materialapps.keyboard.typing.SpatialDecoder
 import com.materialapps.keyboard.typing.TypingModel
+import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.TypingPreferences
 
 /** The input method: the editor's lifecycle, the views and typing. Typing lives in [KeyboardEngine]. */
@@ -58,9 +59,14 @@ class HexKeyboard : InputMethodService() {
     private var view: KeyboardView? = null
     internal val feedback by lazy { TypingPreferences(this) }
     /** The layout the keys draw: the pinned one, unless it is العربية's while Labs › Keyboard › Arabic layout is off
-     * (it stays pinned, so turning the lab back on restores it), else the dictation language's own, else English's. */
-    internal val layoutLanguage get() = feedback.layout?.takeIf { !it.labs || feedback.arabicLayout }
-        ?: Spoken.automatic(systemLocales(this).map { it.language }, feedback.arabicLayout)
+     * (it stays pinned, so turning the lab back on restores it) or its language pack is not installed (it falls
+     * back to Automatic, which only picks installed languages), else the automatic layout's own, else English's. */
+    internal val layoutLanguage get() = feedback.layout?.takeIf {
+            (!it.labs || feedback.arabicLayout) && TypingPacks.available(this, it)
+        }
+        ?: Spoken.automatic(systemLocales(this).map { it.language }, feedback.arabicLayout) {
+            TypingPacks.available(this, it)
+        }
     /** The keys' typing model, or none when the layout has no model of its own yet: its letters type as tapped,
      * with no next words or autocorrections for its text. */
     internal val typingLanguage get() = typingLayout(layoutLanguage)?.layoutCode
@@ -77,7 +83,8 @@ class HexKeyboard : InputMethodService() {
     }
     internal val engine by lazy {
         KeyboardEngine(InputConnectionTarget(this), feedback, { layoutLanguage }, { typingLanguage },
-            { SpatialDecoder(TypingModel.sharedAsset(assets, it)) },
+            { SpatialDecoder(if (it == Spoken.English.layoutCode) TypingModel.sharedAsset(assets, it)
+                else TypingModel.sharedInstalled(assets, TypingPacks.installedDir(this, it), it)) },
             readPersonal = { PersonalWords.read(contentResolver, it, if (feedback.importedWords) ImportedWords.read(this) else emptyList()) },
             background = words,
             emoji = EmojiWords(assets, words),

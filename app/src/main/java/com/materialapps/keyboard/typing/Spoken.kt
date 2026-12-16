@@ -30,9 +30,14 @@ internal enum class Spoken(val code: String, val label: String, val hasModel: Bo
          * layout is on, so the lab off hides it exactly as a shipped build does. */
         fun available(arabicLayout: Boolean = false): List<Spoken> =
             entries.filter { !it.labs || (it == Arabic && arabicLayout) }
-        /** The automatic layout: the phone's first language with a layout of its own, else English. */
-        fun automatic(system: List<String>, arabicLayout: Boolean = false): Spoken =
-            system.firstNotNullOfOrNull { matching(it)?.takeIf { l -> !l.labs || (l == Arabic && arabicLayout) } } ?: English
+        /** The automatic layout: the phone's first language with a layout of its own that is usable
+         * ([available], e.g. its language pack is installed), else English. Layout-only languages
+         * (no model) are always available; callers with no install state keep the old behaviour. */
+        fun automatic(system: List<String>, arabicLayout: Boolean = false,
+                       available: (Spoken) -> Boolean = { true }): Spoken =
+            system.firstNotNullOfOrNull { code ->
+                matching(code)?.takeIf { l -> (!l.labs || (l == Arabic && arabicLayout)) && available(l) }
+            } ?: English
     }
 }
 

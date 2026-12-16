@@ -1,0 +1,54 @@
+name: Language packs
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "typing-packs/**"
+      - "scripts/build-typing-packs.py"
+      - "app/src/main/assets/typing-packs.json"
+
+permissions:
+  contents: write
+
+jobs:
+  packs:
+    name: Build and publish language packs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Build typing packs
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 scripts/build-typing-packs.py
+
+      - name: Verify packs against bundled index
+        run: |
+          set -euo pipefail
+          python3 scripts/build-typing-packs.py --verify app/src/main/assets/typing-packs.json
+
+      - name: Create or update lang-packs-1 release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="lang-packs-1"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --title "Language packs 1"
+            gh release upload "$tag" dist/typing-packs/*.zip --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$tag" dist/typing-packs/*.zip \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "Language packs 1" \
+              --notes "Typing packs for Material Keyboard: Spanish, German, French, Italian, Norwegian and Portuguese. English is bundled in the app; the Settings download screen arrives in 0.1.14."
+          fi
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,name,assets \
+            --jq '.tagName + " " + .name + ": " + ([.assets[] | .name + "=" + (.size|tostring)] | join(", "))'

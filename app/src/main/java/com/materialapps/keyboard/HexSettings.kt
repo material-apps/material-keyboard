@@ -41,6 +41,7 @@ import com.materialapps.keyboard.keyboard.KeyboardHeight
 import com.materialapps.keyboard.typing.AdaptiveTouchModel
 import com.materialapps.keyboard.typing.AdaptiveTouchStore
 import com.materialapps.keyboard.typing.Spoken
+import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.TypingPreferences
 import com.materialapps.keyboard.typing.systemLocales
 import com.materialapps.keyboard.words.ImportedWordsRows
@@ -118,8 +119,12 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
         stores.forEach { it.registerOnSharedPreferenceChangeListener(changed) }
         onDispose { stores.forEach { it.unregisterOnSharedPreferenceChangeListener(changed) } }
     }
-    val automatic = remember(revision, LocalConfiguration.current) { Spoken.automatic(systemLocales(context).map { it.language }) }
-    val selectedLayout = remember(revision) { typing.layout?.takeIf { !it.labs || (it == Spoken.Arabic && typing.arabicLayout) } }
+    val automatic = remember(revision, LocalConfiguration.current) {
+        Spoken.automatic(systemLocales(context).map { it.language }) { TypingPacks.available(context, it) }
+    }
+    val selectedLayout = remember(revision) {
+        typing.layout?.takeIf { (!it.labs || (it == Spoken.Arabic && typing.arabicLayout)) && TypingPacks.available(context, it) }
+    }
     val height = remember(revision) { typing.height }
     val emojiSuggestions = remember(revision) { typing.emojiSuggestions }
     val emojiSearch = remember(revision) { typing.emojiSearch }
@@ -469,7 +474,8 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                     }
                     Page.Layout -> Card {
                         val choices: List<Triple<String?, Boolean, () -> Unit>> =
-                            (listOf(null) + Spoken.available(arabicLayout)).map { Triple(it?.label, it == selectedLayout, { typing.layout = it }) }
+                            (listOf(null) + Spoken.available(arabicLayout).filter { TypingPacks.available(context, it) })
+                                .map { Triple(it?.label, it == selectedLayout, { typing.layout = it }) }
                         choices.forEachIndexed { i, (label, chosen, pick) ->
                             if (i != 0) Rule()
                             Entry(label ?: stringResource(R.string.settings_automatic),
