@@ -105,7 +105,7 @@
     <string name="settings_one_handed_left">왼쪽 한 손 모드</string>
     <string name="settings_one_handed_left_detail">왼손 사용자를 위해 한 손 키보드를 왼쪽에 고정합니다. 끄면 오른쪽에 고정됩니다</string>
     <string name="local_currency">현지 통화</string>
-    <string name="local_currency_detail">?123 페이지와 d를 길게 누를 때 $ 대신 지역 통화를 사용합니다</string>
+    <string name="local_currency_detail">\?123 페이지와 d를 길게 누를 때 $ 대신 지역 통화를 사용합니다</string>
     <string name="keyboard_tools">키보드 도구</string>
     <string name="keyboard_tools_detail">추천 바에 이모지, 붙여넣기, 설정, 실행 취소를 표시합니다</string>
     <string name="tools_between_words">단어 사이의 키보드 도구</string>

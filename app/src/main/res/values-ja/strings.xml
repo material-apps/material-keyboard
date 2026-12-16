@@ -105,7 +105,7 @@
     <string name="settings_one_handed_left">片手モードを左に</string>
     <string name="settings_one_handed_left_detail">左利き用に片手キーボードを左側に固定します。オフにすると右側に固定されます</string>
     <string name="local_currency">地域の通貨</string>
-    <string name="local_currency_detail">?123 ページと d の長押し記号で $ の代わりに地域の通貨を使います</string>
+    <string name="local_currency_detail">\?123 ページと d の長押し記号で $ の代わりに地域の通貨を使います</string>
     <string name="keyboard_tools">キーボード ツール</string>
     <string name="keyboard_tools_detail">候補バーに絵文字、貼り付け、設定、元に戻すを表示します</string>
     <string name="tools_between_words">単語の間にキーボード ツール</string>
