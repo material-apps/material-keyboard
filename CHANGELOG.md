@@ -10,6 +10,17 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.28] - 2026-12-16
+
+### Added
+
+- Bundled privacy policy document (`app/src/main/assets/privacy-policy.txt`),
+  shown in the in-app privacy policy page instead of the fallback statement.
+
+### Changed
+
+- Completed theme and About translations for all 19 UI locales.
+
 ## [0.1.27] - 2026-12-16
 
 ### Added
