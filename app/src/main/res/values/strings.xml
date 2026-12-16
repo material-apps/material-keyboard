@@ -122,6 +122,34 @@
     <string name="settings_privacy_policy">Privacy policy</string>
     <string name="settings_licences">Open-source licences</string>
     <string name="settings_labs">Labs</string>
+    <!-- Theme -->
+    <string name="settings_theme">Theme</string>
+    <string name="theme_mode">Theme mode</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="dynamic_color_title">Material You</string>
+    <string name="dynamic_color_subtitle">Use adaptive colors from your wallpaper (Android 12+).</string>
+    <string name="dynamic_color_unavailable">Requires Android 12 or later</string>
+    <string name="theme_color_title">Theme color</string>
+    <string name="theme_color_subtitle">Used when Material You is off.</string>
+    <string name="theme_color_disabled">Turn off Material You to choose a color.</string>
+    <string name="color_red">Red</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_amber">Amber</string>
+    <string name="color_yellow">Yellow</string>
+    <string name="color_lime">Lime</string>
+    <string name="color_green">Green</string>
+    <string name="color_teal">Teal</string>
+    <string name="color_cyan">Cyan</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_pink">Pink</string>
+    <string name="color_monochrome">Monochrome</string>
+    <string name="theme_text_size_title">Text size</string>
+    <string name="theme_text_size_subtitle">Applies to Material Keyboard’s setup and settings screens.</string>
+    <string name="theme_text_size_value">%1$d%%</string>
+    <string name="theme_text_size_sample">Sample text at this size</string>
     <!-- Labs › Dictation › Faster English dictation. Never name a speech engine or model in these. %1$d: the download's
          size in MB (ModelStore.english). -->
 <!-- Dictation › Speech model, while Faster English dictation is on and downloaded. -->

@@ -1,12 +1,12 @@
 package com.materialapps.keyboard
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -39,8 +39,8 @@ internal fun DeleteWordsRows(typing: TypingPreferences, revision: Int) {
 @Composable
 private fun StepSlider(name: String, shown: String, value: Int, min: Int, max: Int, step: Int,
                        change: (Int) -> Unit, done: () -> Unit) {
-    val ink = colorResource(R.color.ink)
-    val track = colorResource(R.color.modifier)
+    val ink = MaterialTheme.colorScheme.primary
+    val track = MaterialTheme.colorScheme.surfaceVariant
     Label(name, size = 14, mod = Modifier.padding(start = 16.dp, end = 16.dp, top = 4.dp))
     Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {

@@ -16,8 +16,8 @@ val releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
 val allowUnsignedRelease = providers.gradleProperty("allowUnsignedRelease").orNull == "true"
 
 // Pre-1.0 0.1.x line. Bump both together; versionCode = 10000 + patch.
-val appVersionName = "0.1.25"
-val appVersionCode = 10025
+val appVersionName = "0.1.26"
+val appVersionCode = 10026
 
 val missingReleaseSigning = buildList {
     val keystore = releaseKeystoreFile
@@ -96,13 +96,21 @@ android {
     }
 }
 
-// Unmodified InterVariable.ttf from rsms/inter v4.1, stored locally for offline builds.
+// Unmodified InterVariable.ttf and static Inter Bold from rsms/inter v4.1, stored locally for offline builds.
 val verifyInter = tasks.register("verifyInter") {
-    val font = file("src/main/res/font/inter_variable.ttf")
-    inputs.file(font)
+    val fonts = mapOf(
+        "src/main/res/font/inter_variable.ttf" to
+            "4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf",
+        "src/main/res/font/inter_bold.ttf" to
+            "b37284b5701b6b168dfc770aa1a4ac492106422fd3ba76bc7641e37434e8019c",
+    )
+    inputs.files(fonts.keys.map { file(it) })
     doLast {
-        check(MessageDigest.getInstance("SHA-256").digest(font.readBytes()).joinToString("") { "%02x".format(it) }
-            == "4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf") { "Inter v4.1 checksum mismatch" }
+        for ((path, expected) in fonts) {
+            val font = file(path)
+            check(MessageDigest.getInstance("SHA-256").digest(font.readBytes()).joinToString("") { "%02x".format(it) }
+                == expected) { "Inter v4.1 checksum mismatch: ${font.name}" }
+        }
     }
 }
 // Pin the licensed MTKB files, both the English files bundled in the APK and every language pack
@@ -144,6 +152,8 @@ dependencies {
     // The style bundle Android's password managers require to render inline suggestions in the strip.
     implementation("androidx.autofill:autofill:1.1.0")
     implementation("androidx.compose.material3:material3")
+    // Official Material Color Utilities Kotlin port (HCT / SchemeTonalSpot), required by STYLE.md §0.
+    implementation("com.materialkolor:material-color-utilities:2.1.1")
     // The keyboard's emoji panel (Apache 2.0): categories, recents and skin tones, all kept on the device.
     implementation("androidx.emoji2:emoji2-emojipicker:1.7.0")
     testImplementation("junit:junit:4.13.2")

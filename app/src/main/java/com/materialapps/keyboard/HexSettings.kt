@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+
 package com.materialapps.keyboard
 
 import android.app.Activity
@@ -10,32 +12,50 @@ import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 import com.materialapps.keyboard.keyboard.KeyColor
 import com.materialapps.keyboard.keyboard.ClipboardHistory
 import com.materialapps.keyboard.keyboard.HoldDelay
@@ -59,7 +79,8 @@ private enum class Page(val title: Int) {
     Layout(R.string.settings_keyboard_layout), Height(R.string.settings_keyboard_height),
     Policy(R.string.settings_privacy_policy), Licences(R.string.settings_licences), Licence(R.string.settings_licences),
     KeyColors(R.string.key_color),
-    HoldDelays(R.string.hold_delay), Holds(R.string.hold_space);
+    HoldDelays(R.string.hold_delay), Holds(R.string.hold_space),
+    Theme(R.string.settings_theme);
     val parent get() = when (this) {
         KeyColors, HoldDelays, Holds -> Labs
         Layout, Height -> Keyboard
@@ -116,12 +137,14 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     }
     var licence by rememberSaveable { mutableStateOf("") }
     var practice by remember { mutableStateOf("") }
+    var showThemeSheet by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     // The activity and the IME write the same preferences.
     // Observe them even while trying the keyboard inside this page.
     var revision by remember { mutableIntStateOf(0) }
     DisposableEffect(context) {
-        val stores = listOf("speech", "typing", AdaptiveTouchStore.FILE).map { context.getSharedPreferences(it, Context.MODE_PRIVATE) }
+        val stores = listOf("speech", "typing", AdaptiveTouchStore.FILE, ThemePreferences.STORE)
+            .map { context.getSharedPreferences(it, Context.MODE_PRIVATE) }
         val changed = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> revision++ }
         stores.forEach { it.registerOnSharedPreferenceChangeListener(changed) }
         onDispose { stores.forEach { it.unregisterOnSharedPreferenceChangeListener(changed) } }
@@ -194,12 +217,16 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     val oneHandedLeft = remember(revision) { typing.oneHandedLeft }
     val localCurrency = remember(revision) { typing.localCurrency }
     val appLanguageTag = remember(revision) { AppLocale.selectedTag(context) }
+    val themeMode = remember(revision) { ThemePreferences.themeMode(context) }
+    val dynamicColor = remember(revision) { ThemePreferences.dynamicColor(context) }
+    val seedColor = remember(revision) { ThemePreferences.seedColor(context) }
+    val textScalePercent = remember(revision) { ThemePreferences.textScalePercent(context) }
     fun open(next: Page) {
         page = next
     }
     BackHandler(page != Page.Home) { open(page.parent) }
 
-    Box(Modifier.fillMaxSize().background(colorResource(R.color.page)).safeDrawingPadding(),
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).safeDrawingPadding(),
         contentAlignment = Alignment.TopCenter) {
         key(page) {
             Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().verticalScroll(rememberScrollState())
@@ -208,11 +235,11 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                 Column {
                     Row(Modifier.heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (page == Page.Home) Image(painterResource(R.drawable.ic_keyboard), null, Modifier.size(27.dp),
-                            colorFilter = ColorFilter.tint(colorResource(R.color.ink)))
+                            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface))
                         else Box(Modifier.size(44.dp).clickable(role = Role.Button) { open(page.parent) },
                             contentAlignment = Alignment.CenterStart) {
                             Image(painterResource(R.drawable.ic_back), stringResource(R.string.back), Modifier.size(24.dp),
-                                colorFilter = ColorFilter.tint(colorResource(R.color.ink)))
+                                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface))
                         }
                         if (page == Page.Home) Spacer(Modifier.width(10.dp))
                         Label(when {
@@ -230,7 +257,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                         Row((if (steps > 0) Modifier.clickable(role = Role.Button) { setupPage(1) } else Modifier)
                             .heightIn(min = if (steps > 0) 44.dp else 26.dp), verticalAlignment = Alignment.CenterVertically) {
                             if (steps == 0) Image(painterResource(R.drawable.ic_check), null, Modifier.size(16.dp),
-                                colorFilter = ColorFilter.tint(colorResource(R.color.quiet)))
+                                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurfaceVariant))
                             Spacer(Modifier.width(4.dp)); Label(status, muted = true, size = 14)
                             if (steps > 0) Label("  ›", muted = true)
                         }
@@ -241,7 +268,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                         if (testOnHome) PracticeCard(practice) { practice = it }
                         Card {
                             val entries = listOf(Page.Keyboard to null, Page.Languages to R.string.settings_languages_detail,
-                                Page.AppLanguage to languageNameRes(appLanguageTag),
+                                Page.AppLanguage to languageNameRes(appLanguageTag), Page.Theme to null,
                                 Page.Privacy to null, Page.Labs to null)
                             entries.forEachIndexed { i, (dest, note) ->
                                 if (i != 0) Rule()
@@ -279,11 +306,24 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                         // With Labs › Keyboard › Test keyboard on Home, the field is on Home instead.
                         if (!testOnHome) PracticeCard(practice) { practice = it }
                     }
+                    Page.Theme -> ThemePage(
+                        themeMode = themeMode,
+                        dynamicColor = dynamicColor,
+                        seedColor = seedColor,
+                        textScalePercent = textScalePercent,
+                        onThemeMode = { showThemeSheet = true },
+                        onDynamicColor = { ThemePreferences.setDynamicColor(context, it) },
+                        onSeedColor = {
+                            ThemePreferences.setSeedColor(context, it.toArgb())
+                            ThemePreferences.setDynamicColor(context, false)
+                        },
+                        onTextScale = { ThemePreferences.setTextScalePercent(context, it) },
+                    )
                     Page.Privacy -> {
                         // A statement, not rows that look tappable.
                         // The promise is never cut short: it wraps, with the lock beside its first line.
                         Row(verticalAlignment = Alignment.Top) {
-                            Image(painterResource(R.drawable.ic_lock), null, Modifier.padding(top = 3.dp).size(15.dp), colorFilter = ColorFilter.tint(colorResource(R.color.ink)))
+                            Image(painterResource(R.drawable.ic_lock), null, Modifier.padding(top = 3.dp).size(15.dp), colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface))
                             Spacer(Modifier.width(8.dp)); Label(stringResource(R.string.settings_privacy_line), weight = FontWeight.Medium, lines = Int.MAX_VALUE)
                         }
                         Label(stringResource(R.string.settings_privacy_detail), muted = true, size = 14, lines = Int.MAX_VALUE)
@@ -544,6 +584,36 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
             }
         }
     }
+
+    if (showThemeSheet) {
+        ModalBottomSheet(
+            onDismissRequest = { showThemeSheet = false },
+            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+            shape = MaterialTheme.shapes.sheetTop,
+            dragHandle = null,
+        ) {
+            Column(Modifier.fillMaxWidth().padding(bottom = 24.dp).selectableGroup()) {
+                Text(
+                    text = stringResource(R.string.theme_mode),
+                    style = MaterialTheme.typography.titleLarge,
+                    modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 12.dp),
+                )
+                listOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK).forEach { mode ->
+                    ListItem(
+                        modifier = Modifier.selectable(
+                            selected = themeMode == mode,
+                            role = Role.RadioButton,
+                        ) {
+                            ThemePreferences.setThemeMode(context, mode)
+                            showThemeSheet = false
+                        },
+                        headlineContent = { Text(stringResource(themeModeLabel(mode))) },
+                        trailingContent = { RadioButton(selected = themeMode == mode, onClick = null) },
+                    )
+                }
+            }
+        }
+    }
 }
 
 private data class LanguageOption(val tag: String, val nameRes: Int)
@@ -617,20 +687,203 @@ private fun LanguagePackRow(pack: PackInfo) {
         if (state is PackInstallState.Downloading) {
             val total = if (state.total > 0) state.total else pack.sizeBytes
             val fraction = (state.bytes.toFloat() / total).coerceIn(0f, 1f)
-            Box(Modifier.fillMaxWidth().height(4.dp).background(colorResource(R.color.rule), RoundedCornerShape(2.dp))) {
-                if (fraction > 0f) Box(Modifier.fillMaxWidth(fraction).height(4.dp)
-                    .background(colorResource(R.color.ink), RoundedCornerShape(2.dp)))
-            }
+            LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(6.dp))
         }
     }
 }
 
+private fun themeModeLabel(mode: ThemeMode): Int = when (mode) {
+    ThemeMode.SYSTEM -> R.string.theme_system
+    ThemeMode.LIGHT -> R.string.theme_light
+    ThemeMode.DARK -> R.string.theme_dark
+}
+
+@Composable
+private fun ThemePage(
+    themeMode: ThemeMode,
+    dynamicColor: Boolean,
+    seedColor: Int,
+    textScalePercent: Int,
+    onThemeMode: () -> Unit,
+    onDynamicColor: (Boolean) -> Unit,
+    onSeedColor: (Color) -> Unit,
+    onTextScale: (Int) -> Unit,
+) {
+    val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val colorEnabled = !dynamicAvailable || !dynamicColor
+    val supportingColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val disabledColor = MaterialTheme.colorScheme.outline
+    val textSizeTitle = stringResource(R.string.theme_text_size_title)
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text(
+            text = stringResource(R.string.settings_theme),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Card {
+            ListItem(
+                modifier = Modifier.clickable(role = Role.Button, onClick = onThemeMode),
+                headlineContent = { Text(stringResource(R.string.theme_mode)) },
+                supportingContent = { Text(stringResource(themeModeLabel(themeMode))) },
+                trailingContent = {
+                    Icon(painterResource(R.drawable.ic_chevron_right), null)
+                },
+            )
+        }
+        Card {
+            ListItem(
+                modifier = Modifier.toggleable(
+                    value = dynamicAvailable && dynamicColor,
+                    enabled = dynamicAvailable,
+                    role = Role.Switch,
+                ) { if (dynamicAvailable) onDynamicColor(it) },
+                headlineContent = {
+                    Text(
+                        text = stringResource(R.string.dynamic_color_title),
+                        color = if (dynamicAvailable) MaterialTheme.colorScheme.onSurface else disabledColor,
+                    )
+                },
+                supportingContent = {
+                    Text(
+                        text = stringResource(
+                            if (dynamicAvailable) R.string.dynamic_color_subtitle
+                            else R.string.dynamic_color_unavailable,
+                        ),
+                        color = if (dynamicAvailable) supportingColor else disabledColor,
+                    )
+                },
+                trailingContent = {
+                    Switch(
+                        checked = dynamicAvailable && dynamicColor,
+                        onCheckedChange = null,
+                        enabled = dynamicAvailable,
+                    )
+                },
+            )
+        }
+        Text(
+            text = stringResource(R.string.theme_color_title),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Card {
+            Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+                Text(
+                    text = stringResource(
+                        if (colorEnabled) R.string.theme_color_subtitle
+                        else R.string.theme_color_disabled,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (colorEnabled) supportingColor else disabledColor,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                )
+                Spacer(Modifier.height(12.dp))
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth().selectableGroup(),
+                    contentPadding = PaddingValues(horizontal = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    items(SeedColorOptions) { option ->
+                        SeedPreset(
+                            option = option,
+                            selected = seedColor == option.color.toArgb(),
+                            enabled = colorEnabled,
+                            onSelect = { onSeedColor(option.color) },
+                        )
+                    }
+                }
+            }
+        }
+        Text(
+            text = textSizeTitle,
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Card {
+            Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Slider(
+                        value = textScalePercent.toFloat(),
+                        onValueChange = { value ->
+                            val snapped = ((value / ThemePreferences.TEXT_SCALE_STEP).roundToInt() *
+                                ThemePreferences.TEXT_SCALE_STEP)
+                                .coerceIn(ThemePreferences.MIN_TEXT_SCALE, ThemePreferences.MAX_TEXT_SCALE)
+                            if (snapped != textScalePercent) onTextScale(snapped)
+                        },
+                        valueRange = ThemePreferences.MIN_TEXT_SCALE.toFloat()..
+                            ThemePreferences.MAX_TEXT_SCALE.toFloat(),
+                        steps = (ThemePreferences.MAX_TEXT_SCALE - ThemePreferences.MIN_TEXT_SCALE) /
+                            ThemePreferences.TEXT_SCALE_STEP - 1,
+                        modifier = Modifier.weight(1f).semantics { contentDescription = textSizeTitle },
+                    )
+                    Text(
+                        text = stringResource(R.string.theme_text_size_value, textScalePercent),
+                        style = MaterialTheme.typography.labelLarge,
+                    )
+                }
+                Text(
+                    text = stringResource(R.string.theme_text_size_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = supportingColor,
+                )
+                Text(
+                    text = stringResource(R.string.theme_text_size_sample),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SeedPreset(
+    option: SeedColorOption,
+    selected: Boolean,
+    enabled: Boolean,
+    onSelect: () -> Unit,
+) {
+    val labelColor = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.outline
+    Column(
+        modifier = Modifier
+            .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+            .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onSelect)
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier = Modifier.size(44.dp).then(
+                if (selected) {
+                    Modifier.border(2.dp, MaterialTheme.colorScheme.primary, CircleShape)
+                } else {
+                    Modifier
+                },
+            ),
+            contentAlignment = Alignment.Center,
+        ) {
+            SeedSwatch(option.color, 36.dp)
+        }
+        Text(
+            text = stringResource(option.nameRes),
+            style = MaterialTheme.typography.labelMedium,
+            color = labelColor,
+            textAlign = TextAlign.Center,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+}
+
 @Composable internal fun Label(text: String, size: Int = 16, weight: FontWeight = FontWeight.Normal,
                               muted: Boolean = false, inverted: Boolean = false, lines: Int = 1, mod: Modifier = Modifier) {
+    val color = when {
+        inverted -> MaterialTheme.colorScheme.onPrimary
+        muted -> MaterialTheme.colorScheme.onSurfaceVariant
+        else -> MaterialTheme.colorScheme.onSurface
+    }
     BasicText(text, mod, style = TextStyle(fontFamily = inter, fontWeight = weight, fontSize = size.sp,
-        lineHeight = (size + 5).sp, color = colorResource(if (inverted) R.color.page else if (muted) R.color.quiet else R.color.ink)),
-        maxLines = lines, overflow = TextOverflow.Ellipsis)
+        lineHeight = (size + 5).sp, color = color), maxLines = lines, overflow = TextOverflow.Ellipsis)
 }
 /** Plain text as paragraphs: hard-wrapped lines joined so they wrap to the screen, and a short first line
  * with no closing punctuation (the policy's section names) set as a heading. */
@@ -657,10 +910,10 @@ private fun reflow(lines: List<String>) = buildString {
         contentAlignment = Alignment.Center) { Label(text, weight = FontWeight.Medium, size = 15) }
 }
 @Composable internal fun Card(mod: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(mod.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(colorResource(R.color.sheet)), content = content)
+    androidx.compose.material3.Card(modifier = mod.fillMaxWidth(), content = content)
 }
 @Composable internal fun Rule() {
-    Spacer(Modifier.fillMaxWidth().padding(start = 16.dp).height(1.dp).background(colorResource(R.color.rule)))
+    HorizontalDivider(Modifier.padding(start = 16.dp))
 }
 @Composable private fun RowScope.RowTitle(title: String, note: String?, noteLines: Int = 2, titleLines: Int = 1) {
     Column(Modifier.weight(1f)) {
@@ -683,22 +936,22 @@ private fun reflow(lines: List<String>) = buildString {
         .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         RowTitle(title, note, noteLines)
-        Box(Modifier.size(38.dp, 23.dp).background(colorResource(if (on) R.color.ink else R.color.modifier), RoundedCornerShape(50))
-            .padding(3.dp), contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart) {
-            Spacer(Modifier.size(17.dp).background(colorResource(if (on) R.color.page else R.color.key), RoundedCornerShape(50)))
-        }
+        Switch(checked = on, onCheckedChange = null, enabled = enabled)
     }
 }
 
 /** The Test keyboard… field: Keyboard's practice field, or Home's with Labs › Keyboard › Test keyboard on Home. */
 @Composable
 private fun PracticeCard(practice: String, mod: Modifier = Modifier, change: (String) -> Unit) {
-    val ink = colorResource(R.color.ink)
     Card(mod) {
         BasicTextField(value = practice, onValueChange = change, maxLines = 4,
             modifier = Modifier.fillMaxWidth().padding(16.dp),
-            textStyle = TextStyle(color = ink, fontFamily = inter, fontSize = 16.sp),
-            cursorBrush = SolidColor(ink), decorationBox = { field ->
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                fontFamily = inter,
+                fontFeatureSettings = "tnum",
+                color = MaterialTheme.colorScheme.onSurface,
+            ),
+            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary), decorationBox = { field ->
                 Box { if (practice.isEmpty()) Label(stringResource(R.string.settings_test_keyboard), muted = true); field() }
             })
     }

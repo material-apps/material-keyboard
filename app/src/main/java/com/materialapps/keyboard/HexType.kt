@@ -13,13 +13,32 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 
+/**
+ * Inter Variable is bundled unmodified; the system fallback covers the scripts it does not cover
+ * (CJK, Arabic, Bengali, Hindi, Urdu, ...). Each weight entry selects a real instance through the
+ * `wght` axis instead of a synthetic bold.
+ */
 @OptIn(ExperimentalTextApi::class)
 internal val inter = FontFamily(*listOf(400, 500, 600, 700).map { w ->
     Font(R.font.inter_variable, weight = FontWeight(w),
         variationSettings = FontVariation.Settings(FontVariation.weight(w)))
 }.toTypedArray())
 
+/**
+ * Static 700-weight Inter for bold spans where the variable `wght` axis does not render bold
+ * reliably on every platform text stack.
+ */
+internal val interBold = FontFamily(
+    Font(R.font.inter_bold, weight = FontWeight.Bold),
+)
+
 private fun TextStyle.inInter() = copy(fontFamily = inter, fontFeatureSettings = "tnum")
+
+/**
+ * The full M3 type scale: 15 baseline styles plus the 15 Emphasized styles added in Material 3.5.
+ * Inter is mirrored into both halves while the baseline Material sizes, line heights, and
+ * weights stay untouched.
+ */
 internal val hexTypography = Typography().run {
     copy(
         displayLarge = displayLarge.inInter(),
@@ -37,6 +56,21 @@ internal val hexTypography = Typography().run {
         labelLarge = labelLarge.inInter(),
         labelMedium = labelMedium.inInter(),
         labelSmall = labelSmall.inInter(),
+        displayLargeEmphasized = displayLargeEmphasized.inInter(),
+        displayMediumEmphasized = displayMediumEmphasized.inInter(),
+        displaySmallEmphasized = displaySmallEmphasized.inInter(),
+        headlineLargeEmphasized = headlineLargeEmphasized.inInter(),
+        headlineMediumEmphasized = headlineMediumEmphasized.inInter(),
+        headlineSmallEmphasized = headlineSmallEmphasized.inInter(),
+        titleLargeEmphasized = titleLargeEmphasized.inInter(),
+        titleMediumEmphasized = titleMediumEmphasized.inInter(),
+        titleSmallEmphasized = titleSmallEmphasized.inInter(),
+        bodyLargeEmphasized = bodyLargeEmphasized.inInter(),
+        bodyMediumEmphasized = bodyMediumEmphasized.inInter(),
+        bodySmallEmphasized = bodySmallEmphasized.inInter(),
+        labelLargeEmphasized = labelLargeEmphasized.inInter(),
+        labelMediumEmphasized = labelMediumEmphasized.inInter(),
+        labelSmallEmphasized = labelSmallEmphasized.inInter(),
     )
 }
 

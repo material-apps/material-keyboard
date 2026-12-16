@@ -16,14 +16,15 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -46,7 +47,7 @@ private const val shownExamples = 3
  * text, no links), shortened and in its own direction-isolated run ([WordsText.shown]). */
 @Composable
 internal fun WordsSheet(model: WordsModel, done: () -> Unit) {
-    Box(Modifier.fillMaxSize().background(colorResource(R.color.page)).safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp).padding(top = 12.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             val state = model.state
@@ -172,11 +173,10 @@ private fun Review(model: WordsModel, review: WordsModel.State.Review, cancel: (
 @Composable private fun Buttons(primary: String, onPrimary: () -> Unit, secondary: String? = null, onSecondary: () -> Unit = {}) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
         verticalAlignment = Alignment.CenterVertically) {
-        if (secondary != null) Action(secondary, onSecondary)
-        Box(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp)).background(colorResource(R.color.ink))
-            .clickable(role = Role.Button, onClick = onPrimary).padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
-            Label(primary, inverted = true, weight = FontWeight.SemiBold)
+        if (secondary != null) {
+            TextButton(onClick = onSecondary) { Text(secondary) }
         }
+        Button(onClick = onPrimary) { Text(primary) }
     }
 }
 

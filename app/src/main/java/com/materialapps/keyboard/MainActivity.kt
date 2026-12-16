@@ -13,11 +13,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -30,14 +27,11 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import com.materialapps.keyboard.typing.PackInfo
 import com.materialapps.keyboard.typing.PackInstallState
@@ -142,18 +136,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-internal fun HexTheme(content: @Composable () -> Unit) {
-    val ink = colorResource(R.color.ink)
-    val page = colorResource(R.color.page)
-    val scheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()
-    MaterialTheme(typography = hexTypography, colorScheme = scheme.copy(primary = ink, onPrimary = page, surface = page,
-        background = page, onSurface = ink, onBackground = ink, onSurfaceVariant = colorResource(R.color.quiet),
-        surfaceVariant = colorResource(R.color.sheet), outline = colorResource(R.color.rule)), content = content)
-}
-
-@Composable
 private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, enable: () -> Unit, choose: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
     val context = LocalContext.current
     val suggestedPack = remember { suggestedLanguagePack(context) }
     var dismissedPack by rememberSaveable { mutableStateOf(false) }
@@ -162,13 +145,13 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, enable: () -
     Surface(Modifier.fillMaxSize()) {
         Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
             Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().fillMaxHeight().padding(horizontal = 24.dp)) {
-                Row(Modifier.fillMaxWidth().height(64.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (page == 2) IconButton(onClick = { go(1) }) {
-                        Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back), Modifier.size(22.dp))
+                        Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
                     } else {
-                        Icon(painterResource(R.drawable.ic_keyboard), null, Modifier.size(24.dp))
+                        Icon(painterResource(R.drawable.ic_keyboard), null)
                         Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
                     }
                 }
                 Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
@@ -183,11 +166,10 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, enable: () -
                         }
                         Spacer(Modifier.height(20.dp))
                         OnDevice()
-                        Spacer(Modifier.height(14.dp))
+                        Spacer(Modifier.height(16.dp))
                         Heading(stringResource(R.string.setup_welcome_title))
                         Spacer(Modifier.height(24.dp))
-                        Column(Modifier.fillMaxWidth().background(colors.surfaceVariant, RoundedCornerShape(16.dp))
-                            .padding(horizontal = 16.dp)) {
+                        Card {
                             SetupRow(stringResource(R.string.setup_keyboard), stringResource(when {
                                 setup.chosen -> R.string.setup_keyboard_chosen
                                 setup.enabled -> R.string.setup_keyboard_enabled
@@ -220,8 +202,8 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, enable: () -
                                 Next.Try -> go(2)
                             }
                         }
-                    }, shape = RoundedCornerShape(14.dp), modifier = Modifier.fillMaxWidth().height(52.dp)) {
-                        Text(stringResource(if (page == 2) R.string.setup_done else next.label), style = MaterialTheme.typography.titleMedium)
+                    }, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(if (page == 2) R.string.setup_done else next.label))
                     }
                 }
                 Spacer(Modifier.height(16.dp))
@@ -242,7 +224,7 @@ private fun Practice(text: String, change: (String) -> Unit, setup: Setup, choos
     OutlinedTextField(value = text, onValueChange = change,
         modifier = Modifier.fillMaxWidth().focusRequester(focus),
         placeholder = { Text(stringResource(R.string.setup_try_hint)) }, minLines = 2, maxLines = 4,
-        shape = RoundedCornerShape(12.dp), keyboardOptions = KeyboardOptions(
+        keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.None))
     val windowFocused = LocalWindowInfo.current.isWindowFocused
     LaunchedEffect(windowFocused) {
@@ -251,8 +233,8 @@ private fun Practice(text: String, change: (String) -> Unit, setup: Setup, choos
     if (!setup.chosen) TextButton(onClick = choose) { Text(stringResource(R.string.setup_choose_hex)) }
 }
 
-@Composable private fun Heading(text: String) = Text(text, fontSize = 34.sp, lineHeight = 39.sp,
-    letterSpacing = (-1).sp, fontWeight = FontWeight.SemiBold)
+@Composable private fun Heading(text: String) =
+    Text(text, style = MaterialTheme.typography.headlineLargeEmphasized)
 
 @Composable private fun Detail(text: String) {
     Spacer(Modifier.height(10.dp))
@@ -261,15 +243,19 @@ private fun Practice(text: String, change: (String) -> Unit, setup: Setup, choos
 
 @Composable
 private fun SetupRow(title: String, note: String, ready: Boolean) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 76.dp).padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(title, fontWeight = FontWeight.Medium)
-            Text(note, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-        }
-        if (ready) Text(stringResource(R.string.setup_ready), color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = 12.dp))
-    }
+    ListItem(
+        headlineContent = { Text(title) },
+        supportingContent = { Text(note) },
+        trailingContent = if (ready) {
+            {
+                Text(
+                    stringResource(R.string.setup_ready),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
+        } else null,
+    )
 }
 
 /** The first pack matching the phone's system languages, unless it is already installed. */
@@ -292,48 +278,52 @@ private fun LanguagePackSuggestion(pack: PackInfo, onDismiss: () -> Unit) {
     val state = TypingPackInstaller.state(context, pack.code)
     val name = Spoken.matching(pack.code)?.label ?: pack.name
     val size = Formatter.formatShortFileSize(context, pack.sizeBytes)
-    Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
-        .padding(16.dp)) {
-        if (state == PackInstallState.Installed) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(painterResource(R.drawable.ic_check), null, Modifier.size(16.dp))
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.setup_language_pack_installed, name), fontWeight = FontWeight.Medium)
-            }
-        } else {
-            Text(stringResource(R.string.setup_language_pack_title, name), fontWeight = FontWeight.Medium)
-            Spacer(Modifier.height(4.dp))
-            Text(stringResource(R.string.setup_language_pack_detail, size),
-                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-            if (state is PackInstallState.Downloading) {
-                val total = if (state.total > 0) state.total else pack.sizeBytes
-                val fraction = (state.bytes.toFloat() / total).coerceIn(0f, 1f)
-                Spacer(Modifier.height(10.dp))
-                Box(Modifier.fillMaxWidth().height(4.dp).background(MaterialTheme.colorScheme.outline, RoundedCornerShape(2.dp))) {
-                    if (fraction > 0f) Box(Modifier.fillMaxWidth(fraction).height(4.dp)
-                        .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(2.dp)))
-                }
-                Spacer(Modifier.height(4.dp))
-                val pct = ((state.bytes * 100) / total).toInt().coerceIn(0, 100)
-                Text(stringResource(R.string.languages_downloading, pct),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-            }
-            if (state is PackInstallState.Error) {
-                Spacer(Modifier.height(4.dp))
-                Text(stringResource(R.string.languages_download_failed),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-            }
-            Spacer(Modifier.height(8.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
-                if (state is PackInstallState.Downloading) {
-                    TextButton(onClick = { TypingPackInstaller.cancel(pack.code) }) {
-                        Text(stringResource(R.string.languages_cancel))
-                    }
-                } else {
-                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.setup_language_pack_not_now)) }
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+            if (state == PackInstallState.Installed) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(painterResource(R.drawable.ic_check), null)
                     Spacer(Modifier.width(8.dp))
-                    Button(onClick = { TypingPackInstaller.install(context, pack) }, shape = RoundedCornerShape(14.dp)) {
-                        Text(stringResource(if (state is PackInstallState.Error) R.string.languages_retry else R.string.languages_download))
+                    Text(stringResource(R.string.setup_language_pack_installed, name),
+                        style = MaterialTheme.typography.titleMedium)
+                }
+            } else {
+                Text(stringResource(R.string.setup_language_pack_title, name),
+                    style = MaterialTheme.typography.titleMedium)
+                Spacer(Modifier.height(4.dp))
+                Text(stringResource(R.string.setup_language_pack_detail, size),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium)
+                if (state is PackInstallState.Downloading) {
+                    val total = if (state.total > 0) state.total else pack.sizeBytes
+                    val fraction = (state.bytes.toFloat() / total).coerceIn(0f, 1f)
+                    Spacer(Modifier.height(10.dp))
+                    LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
+                    Spacer(Modifier.height(4.dp))
+                    val pct = ((state.bytes * 100) / total).toInt().coerceIn(0, 100)
+                    Text(stringResource(R.string.languages_downloading, pct),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodySmall)
+                }
+                if (state is PackInstallState.Error) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(stringResource(R.string.languages_download_failed),
+                        color = MaterialTheme.colorScheme.error,
+                        style = MaterialTheme.typography.bodySmall)
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically) {
+                    if (state is PackInstallState.Downloading) {
+                        TextButton(onClick = { TypingPackInstaller.cancel(pack.code) }) {
+                            Text(stringResource(R.string.languages_cancel))
+                        }
+                    } else {
+                        TextButton(onClick = onDismiss) { Text(stringResource(R.string.setup_language_pack_not_now)) }
+                        Spacer(Modifier.width(8.dp))
+                        Button(onClick = { TypingPackInstaller.install(context, pack) }) {
+                            Text(stringResource(if (state is PackInstallState.Error) R.string.languages_retry else R.string.languages_download))
+                        }
                     }
                 }
             }
@@ -343,10 +333,16 @@ private fun LanguagePackSuggestion(pack: PackInfo, onDismiss: () -> Unit) {
 
 /** "100% on device", as the welcome page had it. */
 @Composable private fun OnDevice() {
-    Row(Modifier.height(28.dp).background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(50))
-        .padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(painterResource(R.drawable.ic_lock), null, Modifier.size(13.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(stringResource(R.string.setup_on_device), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+    Surface(
+        shape = MaterialTheme.shapes.full,
+        color = MaterialTheme.colorScheme.secondaryContainer,
+        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+    ) {
+        Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Icon(painterResource(R.drawable.ic_lock), null, Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.setup_on_device), style = MaterialTheme.typography.labelMedium)
+        }
     }
 }

@@ -1,0 +1,335 @@
+package com.materialapps.keyboard
+
+import android.content.Context
+import android.content.SharedPreferences
+import android.graphics.Color as AndroidColor
+import android.os.Build
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.CornerBasedShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MotionScheme
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.materialkolor.dynamiccolor.DynamicColor
+import com.materialkolor.dynamiccolor.MaterialDynamicColors
+import com.materialkolor.hct.Hct
+import com.materialkolor.scheme.SchemeMonochrome
+import com.materialkolor.scheme.SchemeTonalSpot
+
+/** Theme mode preference: follow the system, or force light or dark. */
+internal enum class ThemeMode {
+    SYSTEM,
+    LIGHT,
+    DARK,
+}
+
+/**
+ * Theme preferences (own "theme" SharedPreferences file so the keyboard's typing and setup stores
+ * stay independent).
+ */
+internal object ThemePreferences {
+    private const val FILE = "theme"
+    private const val KEY_THEME = "theme_mode"
+    private const val KEY_DYNAMIC = "dynamic_color"
+    private const val KEY_SEED = "seed_color"
+    private const val KEY_TEXT_SCALE = "text_scale_percent"
+
+    const val DEFAULT_SEED_COLOR = 0xFFFFC107.toInt()
+    const val MONOCHROME_SEED_COLOR = 0xFF6F6B72.toInt()
+
+    const val MIN_TEXT_SCALE = 85
+    const val MAX_TEXT_SCALE = 130
+    const val DEFAULT_TEXT_SCALE = 100
+    const val TEXT_SCALE_STEP = 5
+
+    private fun prefs(context: Context): SharedPreferences =
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+
+    fun themeMode(context: Context): ThemeMode =
+        when (prefs(context).getString(KEY_THEME, null)) {
+            "light" -> ThemeMode.LIGHT
+            "dark" -> ThemeMode.DARK
+            else -> ThemeMode.SYSTEM
+        }
+
+    fun setThemeMode(context: Context, mode: ThemeMode) {
+        prefs(context).edit().putString(
+            KEY_THEME,
+            when (mode) {
+                ThemeMode.SYSTEM -> "system"
+                ThemeMode.LIGHT -> "light"
+                ThemeMode.DARK -> "dark"
+            },
+        ).apply()
+    }
+
+    /** Dynamic color defaults to on; it only takes effect on Android 12+ (API 31). */
+    fun dynamicColor(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_DYNAMIC, true)
+
+    fun setDynamicColor(context: Context, enabled: Boolean) {
+        prefs(context).edit().putBoolean(KEY_DYNAMIC, enabled).apply()
+    }
+
+    fun seedColor(context: Context): Int =
+        prefs(context).getInt(KEY_SEED, DEFAULT_SEED_COLOR)
+
+    fun setSeedColor(context: Context, color: Int) {
+        prefs(context).edit().putInt(KEY_SEED, color).apply()
+    }
+
+    fun textScalePercent(context: Context): Int =
+        prefs(context).getInt(KEY_TEXT_SCALE, DEFAULT_TEXT_SCALE)
+            .coerceIn(MIN_TEXT_SCALE, MAX_TEXT_SCALE)
+
+    fun setTextScalePercent(context: Context, percent: Int) {
+        prefs(context).edit().putInt(
+            KEY_TEXT_SCALE,
+            percent.coerceIn(MIN_TEXT_SCALE, MAX_TEXT_SCALE),
+        ).apply()
+    }
+
+    const val STORE = FILE
+}
+
+internal data class HexThemeState(
+    val mode: ThemeMode,
+    val dynamicColor: Boolean,
+    val seedColor: Int,
+    val textScalePercent: Int,
+) {
+    companion object {
+        fun load(context: Context) = HexThemeState(
+            mode = ThemePreferences.themeMode(context),
+            dynamicColor = ThemePreferences.dynamicColor(context),
+            seedColor = ThemePreferences.seedColor(context),
+            textScalePercent = ThemePreferences.textScalePercent(context),
+        )
+    }
+}
+
+/**
+ * Builds the app scheme from a seed with the official Material Color Utilities HCT engine.
+ *
+ * [SchemeTonalSpot] is the default Material You variant: calm, low-chroma accents around the
+ * seed hue. The monochrome seed (#6F6B72) uses [SchemeMonochrome], dropping chroma entirely.
+ * Contrast level is the standard 0.0 required by STYLE.md. Dynamic Color comes from the
+ * platform on Android 12+; this runs when Dynamic Color is off or unavailable.
+ */
+private fun schemeFromSeed(seed: Color, dark: Boolean): ColorScheme {
+    val seedArgb = seed.toArgb()
+    val scheme = if (seedArgb == ThemePreferences.MONOCHROME_SEED_COLOR) {
+        SchemeMonochrome(Hct.fromInt(seedArgb), dark, 0.0)
+    } else {
+        SchemeTonalSpot(Hct.fromInt(seedArgb), dark, 0.0)
+    }
+    val colors = MaterialDynamicColors()
+    fun role(color: DynamicColor): Color = Color(color.getArgb(scheme))
+
+    return (if (dark) darkColorScheme() else lightColorScheme()).copy(
+        primary = role(colors.primary()),
+        onPrimary = role(colors.onPrimary()),
+        primaryContainer = role(colors.primaryContainer()),
+        onPrimaryContainer = role(colors.onPrimaryContainer()),
+        inversePrimary = role(colors.inversePrimary()),
+        secondary = role(colors.secondary()),
+        onSecondary = role(colors.onSecondary()),
+        secondaryContainer = role(colors.secondaryContainer()),
+        onSecondaryContainer = role(colors.onSecondaryContainer()),
+        tertiary = role(colors.tertiary()),
+        onTertiary = role(colors.onTertiary()),
+        tertiaryContainer = role(colors.tertiaryContainer()),
+        onTertiaryContainer = role(colors.onTertiaryContainer()),
+        error = role(colors.error()),
+        onError = role(colors.onError()),
+        errorContainer = role(colors.errorContainer()),
+        onErrorContainer = role(colors.onErrorContainer()),
+        background = role(colors.background()),
+        onBackground = role(colors.onBackground()),
+        surface = role(colors.surface()),
+        onSurface = role(colors.onSurface()),
+        surfaceVariant = role(colors.surfaceVariant()),
+        onSurfaceVariant = role(colors.onSurfaceVariant()),
+        surfaceDim = role(colors.surfaceDim()),
+        surfaceBright = role(colors.surfaceBright()),
+        surfaceContainerLowest = role(colors.surfaceContainerLowest()),
+        surfaceContainerLow = role(colors.surfaceContainerLow()),
+        surfaceContainer = role(colors.surfaceContainer()),
+        surfaceContainerHigh = role(colors.surfaceContainerHigh()),
+        surfaceContainerHighest = role(colors.surfaceContainerHighest()),
+        outline = role(colors.outline()),
+        outlineVariant = role(colors.outlineVariant()),
+        inverseSurface = role(colors.inverseSurface()),
+        inverseOnSurface = role(colors.inverseOnSurface()),
+        scrim = role(colors.scrim()),
+        surfaceTint = role(colors.surfaceTint()),
+        primaryFixed = role(colors.primaryFixed()),
+        primaryFixedDim = role(colors.primaryFixedDim()),
+        onPrimaryFixed = role(colors.onPrimaryFixed()),
+        onPrimaryFixedVariant = role(colors.onPrimaryFixedVariant()),
+        secondaryFixed = role(colors.secondaryFixed()),
+        secondaryFixedDim = role(colors.secondaryFixedDim()),
+        onSecondaryFixed = role(colors.onSecondaryFixed()),
+        onSecondaryFixedVariant = role(colors.onSecondaryFixedVariant()),
+        tertiaryFixed = role(colors.tertiaryFixed()),
+        tertiaryFixedDim = role(colors.tertiaryFixedDim()),
+        onTertiaryFixed = role(colors.onTertiaryFixed()),
+        onTertiaryFixedVariant = role(colors.onTertiaryFixedVariant()),
+    )
+}
+
+/**
+ * M3 Expressive shape scale. Material3 1.5 omits `none` and `full`; the collection extension
+ * below exposes them until Material3 1.6 includes them natively.
+ */
+internal val hexShapes = Shapes(
+    extraSmall = RoundedCornerShape(4.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    largeIncreased = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+    extraLargeIncreased = RoundedCornerShape(32.dp),
+    extraExtraLarge = RoundedCornerShape(48.dp),
+)
+
+/** M3 shape token `full` (capsule) for Material3 1.5, which predates the slot. */
+val Shapes.full: CornerBasedShape
+    get() = CircleShape
+
+/** M3 shape token `none` (0dp rectangle) for Material3 1.5, which predates the slot. */
+val Shapes.none: CornerBasedShape
+    get() = RoundedCornerShape(0.dp)
+
+/** Bottom-sheet top corners use the 28dp extra-large step; the bottom edge stays flush. */
+val Shapes.sheetTop: CornerBasedShape
+    get() = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+
+/**
+ * App theme. Dynamic color follows the platform on Android 12+ when enabled; otherwise the
+ * seed scheme. Text size is applied to Compose surfaces only (keyboard Views keep their own).
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+internal fun HexTheme(content: @Composable () -> Unit) {
+    val context = LocalContext.current
+    var state by remember { mutableStateOf(HexThemeState.load(context)) }
+    DisposableEffect(context) {
+        val prefs = context.getSharedPreferences(ThemePreferences.STORE, Context.MODE_PRIVATE)
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ ->
+            state = HexThemeState.load(context)
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+
+    val dark = when (state.mode) {
+        ThemeMode.SYSTEM -> isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+
+    val colorScheme: ColorScheme = remember(state.dynamicColor, state.seedColor, dark) {
+        when {
+            state.dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
+                if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+
+            else -> schemeFromSeed(Color(state.seedColor), dark)
+        }
+    }
+
+    val activity = context as? ComponentActivity
+    SideEffect {
+        activity?.enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT) { dark },
+            navigationBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT) { dark },
+        )
+    }
+
+    val density = LocalDensity.current
+    val scaledDensity = Density(
+        density = density.density,
+        fontScale = density.fontScale * (state.textScalePercent / 100f),
+    )
+    CompositionLocalProvider(LocalDensity provides scaledDensity) {
+        MaterialExpressiveTheme(
+            colorScheme = colorScheme,
+            motionScheme = MotionScheme.expressive(),
+            shapes = hexShapes,
+            typography = hexTypography,
+            content = content,
+        )
+    }
+}
+
+/** True when the active scheme is dark, covering seed, monochrome, and Dynamic Color schemes. */
+@Composable
+internal fun isHexDarkScheme(): Boolean =
+    MaterialTheme.colorScheme.surface.luminance() < 0.5f
+
+internal data class SeedColorOption(val color: Color, @StringRes val nameRes: Int)
+
+/**
+ * Seed presets in STYLE.md spectrum order: red, orange, amber, yellow, lime, green, teal,
+ * cyan, blue, purple, pink, monochrome.
+ */
+internal val SeedColorOptions = listOf(
+    SeedColorOption(Color(0xFFF44336), R.string.color_red),
+    SeedColorOption(Color(0xFFFB8C00), R.string.color_orange),
+    SeedColorOption(Color(ThemePreferences.DEFAULT_SEED_COLOR), R.string.color_amber),
+    SeedColorOption(Color(0xFFFFEB3B), R.string.color_yellow),
+    SeedColorOption(Color(0xFFCDDC39), R.string.color_lime),
+    SeedColorOption(Color(0xFF4CAF50), R.string.color_green),
+    SeedColorOption(Color(0xFF009688), R.string.color_teal),
+    SeedColorOption(Color(0xFF00BCD4), R.string.color_cyan),
+    SeedColorOption(Color(0xFF2196F3), R.string.color_blue),
+    SeedColorOption(Color(0xFF9C27B0), R.string.color_purple),
+    SeedColorOption(Color(0xFFE91E63), R.string.color_pink),
+    SeedColorOption(Color(ThemePreferences.MONOCHROME_SEED_COLOR), R.string.color_monochrome),
+)
+
+/** A circular seed swatch ringed with the outline-variant role. */
+@Composable
+internal fun SeedSwatch(color: Color, size: Dp) {
+    Box(
+        modifier = Modifier
+            .size(size)
+            .clip(CircleShape)
+            .background(color, CircleShape)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+    )
+}

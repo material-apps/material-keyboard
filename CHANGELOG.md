@@ -10,6 +10,34 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.26] - 2026-12-16
+
+### Added
+
+- Material 3 Expressive theme foundation for setup and settings: HCT
+  schemes generated with Material Color Utilities (`SchemeTonalSpot`,
+  `SchemeMonochrome` for monochrome), light/dark/system theme mode,
+  Dynamic Color on Android 12+, 12 spectrum seed presets (default amber
+  `#FFC107`), and a text-size control with a live sample preview.
+- Settings › Theme page with a stock `ModalBottomSheet` theme-mode picker,
+  Material You switch, horizontally scrolling seed swatches, and text-size
+  slider. Selecting a seed turns Material You off; the seed row is disabled
+  while Material You is on.
+- Full M3 type scale with all 15 Emphasized variants on Inter, plus the
+  bundled static Inter Bold font (both fonts checksum-pinned by
+  `verifyInter`).
+
+### Changed
+
+- Setup screen restyled with stock Material 3 components and typography
+  tokens instead of custom 14dp-shape buttons and 34sp headings.
+- Settings, words-file sheet, and labs slider chrome use theme roles so the
+  dark and seed schemes apply across Compose surfaces.
+- Recorded the collection-required Material Color Utilities dependency in
+  `DESIGN.md`, and documented Material Keyboard's custom keyboard chrome,
+  key color palettes, and outlined icon set as deviations in `STYLE.md` §10
+  and `docs/style-notes.md`.
+
 ## [0.1.25] - 2026-12-16
 
 ### Added
