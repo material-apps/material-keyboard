@@ -75,4 +75,25 @@
     <string name="keyboard_off">Выкл.</string>
     <string name="settings_auto_capitalisation">Заглавные автоматически</string>
     <string name="settings_auto_capitalisation_detail">Начинает предложения с заглавной буквы</string>
+
+    <!-- New in 0.1.17 -->
+    <string name="keyboard_hint_hold">Введите или проведите</string>
+    <string name="keyboard_expand_actions">Развернуть действия</string>
+    <string name="keyboard_collapse_actions">Свернуть действия</string>
+    <string name="keyboard_action_undo">Отменить</string>
+    <string name="keyboard_action_redo">Повторить</string>
+    <string name="keyboard_action_select_all">Выделить всё</string>
+    <string name="keyboard_action_one_handed">Одноручный</string>
+    <string name="keyboard_one_handed_on">Одноручный режим включён. Нажмите, чтобы выключить, удерживайте, чтобы сменить сторону</string>
+    <string name="keyboard_one_handed_switch_side">Сменить сторону одноручного режима</string>
+    <string name="keyboard_one_handed_exit">Выйти из одноручного режима</string>
+    <string name="keyboard_mic_coming_soon">Голосовой ввод скоро появится</string>
+    <string name="keyboard_action_menu">Меню</string>
+    <string name="keyboard_menu_tools">Инструменты</string>
+    <string name="keyboard_tools_reset">Сбросить инструменты</string>
+    <string name="keyboard_move_up">Вверх</string>
+    <string name="keyboard_move_down">Вниз</string>
+    <string name="keyboard_tool_copy">Копировать</string>
+    <string name="clipboard_limit_note">Хранит до 20 недавних и 20 закреплённых элементов. Незакреплённые удаляются через 1 час.</string>
+    <string name="clipboard_image">Изображение</string>
 </resources>

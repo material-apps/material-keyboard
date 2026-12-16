@@ -260,4 +260,30 @@
     <string name="words_refused_not_hex_words">Material Keyboard 没有打开此文件：它不是 Material Keyboard 的词汇文件。</string>
     <string name="words_refused_bad_version">Material Keyboard 没有打开此文件：Material Keyboard 不认识它的版本。</string>
     <string name="words_refused_cant_open">Material Keyboard 无法打开该文件。</string>
-    </resources>
+    
+    <!-- New in 0.1.17 -->
+    <string name="setup_language_pack_title">添加 %1$s 键盘？</string>
+    <string name="setup_language_pack_detail">%1$s · 下载一次后就会留在这台手机上</string>
+    <string name="setup_language_pack_installed">已安装 %1$s 键盘</string>
+    <string name="setup_language_pack_not_now">以后再说</string>
+    <string name="settings_languages">语言</string>
+    <string name="settings_languages_detail">英语已内置；下载其他语言即可使用点按和滑行输入</string>
+    <string name="settings_app_language">应用语言</string>
+    <string name="settings_app_language_detail">选择 Material Keyboard 使用的语言。</string>
+    <string name="language_option_system">跟随系统</string>
+    <string name="languages_intro">英语已内置。下载其他语言可添加其输入模型、自动改正和滑行输入。语言包会留在这台手机上，可以在这里删除。</string>
+    <string name="languages_english_builtin">已内置 · 无需下载</string>
+    <string name="languages_download">下载</string>
+    <string name="languages_cancel">取消</string>
+    <string name="languages_delete">删除</string>
+    <string name="languages_installed">已安装</string>
+    <string name="languages_downloading">正在下载… %1$d%%</string>
+    <string name="languages_download_failed">下载失败</string>
+    <string name="languages_retry">重试</string>
+    <string name="settings_expand_left">展开按钮在左侧</string>
+    <string name="settings_expand_left_detail">将操作栏的展开按钮放在栏的左端，麦克风占位放在右端</string>
+    <string name="settings_one_handed">单手模式</string>
+    <string name="settings_one_handed_detail">将键盘收窄到一侧，更容易用单根拇指够到</string>
+    <string name="settings_one_handed_left">单手模式在左侧</string>
+    <string name="settings_one_handed_left_detail">将单手键盘固定在左侧，方便左手使用；关闭时固定在右侧</string>
+</resources>

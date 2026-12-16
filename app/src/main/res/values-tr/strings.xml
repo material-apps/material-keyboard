@@ -271,4 +271,30 @@
     <string name="words_refused_not_hex_words">Material Keyboard bu dosyayı açmadı: bir Material Keyboard kelime dosyası değil.</string>
     <string name="words_refused_bad_version">Material Keyboard bu dosyayı açmadı: sürümünü anlamıyor.</string>
     <string name="words_refused_cant_open">Material Keyboard bu dosyayı açamadı.</string>
-    </resources>
+    
+    <!-- New in 0.1.17 -->
+    <string name="setup_language_pack_title">%1$s klavyesi eklensin mi?</string>
+    <string name="setup_language_pack_detail">%1$s · bir kez indirilir ve bu telefonda kalır</string>
+    <string name="setup_language_pack_installed">%1$s klavyesi yüklendi</string>
+    <string name="setup_language_pack_not_now">Şimdi değil</string>
+    <string name="settings_languages">Diller</string>
+    <string name="settings_languages_detail">İngilizce yerleşiktir; dokunarak ve kaydırarak yazma için diğer dilleri indirin</string>
+    <string name="settings_app_language">Uygulama dili</string>
+    <string name="settings_app_language_detail">Material Keyboard\'ta kullanılan dili seçin.</string>
+    <string name="language_option_system">Sistem varsayılanı</string>
+    <string name="languages_intro">İngilizce yerleşiktir. Yazma modelini, otomatik düzeltmeyi ve kaydırarak yazmayı eklemek için başka bir dil indirin. Paketler bu telefonda kalır ve buradan silinebilir.</string>
+    <string name="languages_english_builtin">Yerleşik · indirmeye gerek yok</string>
+    <string name="languages_download">İndir</string>
+    <string name="languages_cancel">İptal</string>
+    <string name="languages_delete">Sil</string>
+    <string name="languages_installed">Yüklendi</string>
+    <string name="languages_downloading">İndiriliyor… %1$d%%</string>
+    <string name="languages_download_failed">İndirme başarısız</string>
+    <string name="languages_retry">Yeniden dene</string>
+    <string name="settings_expand_left">Genişletme düğmesi solda</string>
+    <string name="settings_expand_left_detail">İşlem çubuğu genişletme düğmesini şeridin sol ucuna, mikrofon yer tutucusunu sağa koyar</string>
+    <string name="settings_one_handed">Tek el modu</string>
+    <string name="settings_one_handed_detail">Klavyeyi bir yana daraltır, böylece tek başparmakla ulaşmak daha kolay olur</string>
+    <string name="settings_one_handed_left">Tek el solda</string>
+    <string name="settings_one_handed_left_detail">Tek el klavyesini sol elini kullananlar için sola sabitler; kapalıyken sağa sabitler</string>
+</resources>

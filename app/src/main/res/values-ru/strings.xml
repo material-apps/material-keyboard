@@ -294,4 +294,30 @@
     <string name="words_refused_not_hex_words">Material Keyboard не открыл этот файл: это не файл слов Material Keyboard.</string>
     <string name="words_refused_bad_version">Material Keyboard не открыл этот файл: Material Keyboard не понимает его версию.</string>
     <string name="words_refused_cant_open">Material Keyboard не смог открыть этот файл.</string>
-    </resources>
+    
+    <!-- New in 0.1.17 -->
+    <string name="setup_language_pack_title">Добавить клавиатуру %1$s?</string>
+    <string name="setup_language_pack_detail">%1$s · скачивается один раз и остаётся на этом телефоне</string>
+    <string name="setup_language_pack_installed">Клавиатура %1$s установлена</string>
+    <string name="setup_language_pack_not_now">Не сейчас</string>
+    <string name="settings_languages">Языки</string>
+    <string name="settings_languages_detail">Английский встроен; скачайте другие для ввода нажатиями и непрерывным вводом</string>
+    <string name="settings_app_language">Язык приложения</string>
+    <string name="settings_app_language_detail">Выберите язык, который использует Material Keyboard.</string>
+    <string name="language_option_system">Системный по умолчанию</string>
+    <string name="languages_intro">Английский встроен. Скачайте другой язык, чтобы добавить его модель ввода, автозамену и непрерывный ввод. Пакеты остаются на этом телефоне, и их можно удалить здесь.</string>
+    <string name="languages_english_builtin">Встроено · скачивать не нужно</string>
+    <string name="languages_download">Скачать</string>
+    <string name="languages_cancel">Отмена</string>
+    <string name="languages_delete">Удалить</string>
+    <string name="languages_installed">Установлено</string>
+    <string name="languages_downloading">Скачивание… %1$d%%</string>
+    <string name="languages_download_failed">Не удалось скачать</string>
+    <string name="languages_retry">Повторить</string>
+    <string name="settings_expand_left">Кнопка разворачивания слева</string>
+    <string name="settings_expand_left_detail">Ставит кнопку разворачивания панели действий к левому краю полосы, а место микрофона — справа</string>
+    <string name="settings_one_handed">Одноручный режим</string>
+    <string name="settings_one_handed_detail">Сужает клавиатуру к одной стороне, чтобы до неё было легче дотянуться большим пальцем</string>
+    <string name="settings_one_handed_left">Одноручный режим слева</string>
+    <string name="settings_one_handed_left_detail">Закрепляет одноручную клавиатуру слева для левшей; если выключено — справа</string>
+</resources>

@@ -74,4 +74,24 @@
     <string name="keyboard_off">关</string>
     <string name="settings_auto_capitalisation">自动大写</string>
     <string name="settings_auto_capitalisation_detail">句首字母自动大写</string>
+
+    <!-- New in 0.1.17 -->
+    <string name="keyboard_expand_actions">展开操作</string>
+    <string name="keyboard_collapse_actions">收起操作</string>
+    <string name="keyboard_action_undo">撤销</string>
+    <string name="keyboard_action_redo">重做</string>
+    <string name="keyboard_action_select_all">全选</string>
+    <string name="keyboard_action_one_handed">单手</string>
+    <string name="keyboard_one_handed_on">单手模式已开启。点按关闭，长按切换侧边</string>
+    <string name="keyboard_one_handed_switch_side">切换单手侧边</string>
+    <string name="keyboard_one_handed_exit">退出单手模式</string>
+    <string name="keyboard_mic_coming_soon">语音输入即将推出</string>
+    <string name="keyboard_action_menu">菜单</string>
+    <string name="keyboard_menu_tools">工具</string>
+    <string name="keyboard_tools_reset">重置工具</string>
+    <string name="keyboard_move_up">上移</string>
+    <string name="keyboard_move_down">下移</string>
+    <string name="keyboard_tool_copy">复制</string>
+    <string name="clipboard_limit_note">最多保留 20 条最近和 20 条已固定的内容。未固定的内容会在 1 小时后移除。</string>
+    <string name="clipboard_image">图片</string>
 </resources>

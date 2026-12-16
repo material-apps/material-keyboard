@@ -75,4 +75,24 @@
     <string name="keyboard_off">Kapalı</string>
     <string name="settings_auto_capitalisation">Otomatik büyük harf</string>
     <string name="settings_auto_capitalisation_detail">Cümle başlarını büyük harfle yazar</string>
+
+    <!-- New in 0.1.17 -->
+    <string name="keyboard_expand_actions">İşlemleri genişlet</string>
+    <string name="keyboard_collapse_actions">İşlemleri daralt</string>
+    <string name="keyboard_action_undo">Geri al</string>
+    <string name="keyboard_action_redo">Yinele</string>
+    <string name="keyboard_action_select_all">Tümünü seç</string>
+    <string name="keyboard_action_one_handed">Tek el</string>
+    <string name="keyboard_one_handed_on">Tek el modu açık. Kapatmak için dokunun, yanı değiştirmek için basılı tutun</string>
+    <string name="keyboard_one_handed_switch_side">Tek el yanını değiştir</string>
+    <string name="keyboard_one_handed_exit">Tek el modundan çık</string>
+    <string name="keyboard_mic_coming_soon">Sesle giriş yakında</string>
+    <string name="keyboard_action_menu">Menü</string>
+    <string name="keyboard_menu_tools">Araçlar</string>
+    <string name="keyboard_tools_reset">Araçları sıfırla</string>
+    <string name="keyboard_move_up">Yukarı taşı</string>
+    <string name="keyboard_move_down">Aşağı taşı</string>
+    <string name="keyboard_tool_copy">Kopyala</string>
+    <string name="clipboard_limit_note">En fazla 20 son ve 20 sabitlenmiş öğe tutar. Sabitlenmemiş öğeler 1 saat sonra kaldırılır.</string>
+    <string name="clipboard_image">Görsel</string>
 </resources>
