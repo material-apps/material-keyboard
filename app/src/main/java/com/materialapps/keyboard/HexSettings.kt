@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.provider.Settings
+import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -40,15 +41,18 @@ import com.materialapps.keyboard.keyboard.HoldSpace
 import com.materialapps.keyboard.keyboard.KeyboardHeight
 import com.materialapps.keyboard.typing.AdaptiveTouchModel
 import com.materialapps.keyboard.typing.AdaptiveTouchStore
+import com.materialapps.keyboard.typing.PackInfo
+import com.materialapps.keyboard.typing.PackInstallState
 import com.materialapps.keyboard.typing.Spoken
+import com.materialapps.keyboard.typing.TypingPackInstaller
 import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.TypingPreferences
 import com.materialapps.keyboard.typing.systemLocales
 import com.materialapps.keyboard.words.ImportedWordsRows
 
 private enum class Page(val title: Int) {
-    Home(R.string.app_name), Keyboard(R.string.settings_keyboard), Privacy(R.string.settings_privacy),
-    Labs(R.string.settings_labs),
+    Home(R.string.app_name), Keyboard(R.string.settings_keyboard), Languages(R.string.settings_languages),
+    Privacy(R.string.settings_privacy), Labs(R.string.settings_labs),
     Layout(R.string.settings_keyboard_layout), Height(R.string.settings_keyboard_height),
     Policy(R.string.settings_privacy_policy), Licences(R.string.settings_licences), Licence(R.string.settings_licences),
     KeyColors(R.string.key_color),
@@ -119,10 +123,18 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
         stores.forEach { it.registerOnSharedPreferenceChangeListener(changed) }
         onDispose { stores.forEach { it.unregisterOnSharedPreferenceChangeListener(changed) } }
     }
-    val automatic = remember(revision, LocalConfiguration.current) {
+    var packRevision by remember { mutableIntStateOf(0) }
+    DisposableEffect(Unit) {
+        val listener: (String, PackInstallState) -> Unit = { _, state ->
+            if (state !is PackInstallState.Downloading) packRevision++
+        }
+        TypingPackInstaller.addListener(listener)
+        onDispose { TypingPackInstaller.removeListener(listener) }
+    }
+    val automatic = remember(revision, packRevision, LocalConfiguration.current) {
         Spoken.automatic(systemLocales(context).map { it.language }) { TypingPacks.available(context, it) }
     }
-    val selectedLayout = remember(revision) {
+    val selectedLayout = remember(revision, packRevision) {
         typing.layout?.takeIf { (!it.labs || (it == Spoken.Arabic && typing.arabicLayout)) && TypingPacks.available(context, it) }
     }
     val height = remember(revision) { typing.height }
@@ -225,9 +237,11 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                     Page.Home -> {
                         if (testOnHome) PracticeCard(practice) { practice = it }
                         Card {
-                            listOf(Page.Keyboard, Page.Privacy, Page.Labs).forEachIndexed { i, dest ->
+                            val entries = listOf(Page.Keyboard to null, Page.Languages to R.string.settings_languages_detail,
+                                Page.Privacy to null, Page.Labs to null)
+                            entries.forEachIndexed { i, (dest, note) ->
                                 if (i != 0) Rule()
-                                Entry(stringResource(dest.title), action = { open(dest) })
+                                Entry(stringResource(dest.title), note?.let { stringResource(it) }, action = { open(dest) })
                             }
                         }
                         Card {
@@ -445,6 +459,19 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             }
                         }
                     }
+                    Page.Languages -> {
+                        Label(stringResource(R.string.languages_intro), muted = true, size = 14, lines = Int.MAX_VALUE)
+                        Card {
+                            Entry(Spoken.English.label, stringResource(R.string.languages_english_builtin))
+                        }
+                        Card {
+                            val packs = remember { TypingPacks.all(context) }
+                            packs.forEachIndexed { i, pack ->
+                                if (i != 0) Rule()
+                                LanguagePackRow(pack)
+                            }
+                        }
+                    }
                     // Gboard's list of heights, Normal in the middle; the keyboard changes the next time it opens.
                     Page.Height -> Card {
                         KeyboardHeight.entries.forEachIndexed { i, it ->
@@ -497,6 +524,52 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun LanguagePackRow(pack: PackInfo) {
+    val context = LocalContext.current
+    val state = TypingPackInstaller.state(context, pack.code)
+    val name = Spoken.matching(pack.code)?.label ?: pack.name
+    val size = Formatter.formatShortFileSize(context, pack.sizeBytes)
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.weight(1f)) {
+                Label(name, weight = FontWeight.Medium)
+                Label(size, size = 13, muted = true)
+                when (state) {
+                    PackInstallState.Installed -> Label(stringResource(R.string.languages_installed), size = 13, muted = true)
+                    is PackInstallState.Error -> Label(stringResource(R.string.languages_download_failed), size = 13, muted = true)
+                    is PackInstallState.Downloading -> {
+                        val total = if (state.total > 0) state.total else pack.sizeBytes
+                        val pct = ((state.bytes * 100) / total).toInt().coerceIn(0, 100)
+                        Label(stringResource(R.string.languages_downloading, pct), size = 13, muted = true)
+                    }
+                    PackInstallState.NotInstalled -> Unit
+                }
+            }
+            when (state) {
+                PackInstallState.NotInstalled ->
+                    Action(stringResource(R.string.languages_download)) { TypingPackInstaller.install(context, pack) }
+                is PackInstallState.Downloading ->
+                    Action(stringResource(R.string.languages_cancel)) { TypingPackInstaller.cancel(pack.code) }
+                PackInstallState.Installed ->
+                    Action(stringResource(R.string.languages_delete)) { TypingPackInstaller.delete(context, pack.code) }
+                is PackInstallState.Error ->
+                    Action(stringResource(R.string.languages_retry)) { TypingPackInstaller.install(context, pack) }
+            }
+        }
+        if (state is PackInstallState.Downloading) {
+            val total = if (state.total > 0) state.total else pack.sizeBytes
+            val fraction = (state.bytes.toFloat() / total).coerceIn(0f, 1f)
+            Box(Modifier.fillMaxWidth().height(4.dp).background(colorResource(R.color.rule), RoundedCornerShape(2.dp))) {
+                if (fraction > 0f) Box(Modifier.fillMaxWidth(fraction).height(4.dp)
+                    .background(colorResource(R.color.ink), RoundedCornerShape(2.dp)))
+            }
+            Spacer(Modifier.height(6.dp))
         }
     }
 }

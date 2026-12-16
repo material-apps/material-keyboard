@@ -22,7 +22,7 @@ input, no microphone permission, and no network use.
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 No analytics, ads, tracking or background network use are included.
 The `INTERNET` permission is declared only for user-initiated language
-pack downloads (the Settings download screen arrives in 0.1.14); all
+pack downloads in Settings › Languages (or the setup suggestion); all
 typing data, your words and clipboard history stay on the device.
 
 ## Language packs
@@ -31,14 +31,15 @@ English is bundled in the APK (about 8.3 MB). The other six languages are hosted
 GitHub Releases assets under the tag `lang-packs-1`
 (`https://github.com/material-apps/material-keyboard/releases/tag/lang-packs-1`,
 one `<code>.zip` per language) and listed in
-`app/src/main/assets/typing-packs.json`. Downloading a pack is strictly
-user-initiated; once installed, its files live in the app's private
+`app/src/main/assets/typing-packs.json`. Download packs from Settings ›
+Languages, or accept the suggestion shown on the setup screen when the
+phone's system language has a pack. Downloading is strictly
+user-initiated, verified against the index's size and SHA-256, and once
+installed the files live in the app's private
 `files/typing-packs/<code>/` directory and are loaded instead of bundled
-assets. The pack source files live in `typing-packs/<code>/` in this
-(GPLv3) repository, and `scripts/build-typing-packs.py` builds the
-deterministic zips. The Settings download screen for packs arrives in
-0.1.14; until then only English is bundled and other languages are
-unavailable in the layout picker.
+assets; deleting a pack removes it from the layout picker. The pack
+source files live in `typing-packs/<code>/` in this (GPLv3) repository,
+and `scripts/build-typing-packs.py` builds the deterministic zips.
 
 ## Build
 

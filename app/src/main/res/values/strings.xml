@@ -29,6 +29,10 @@
     <string name="setup_try_hint">Your words appear here</string>
     <string name="setup_try_done">That’s Hex. Hold the Hex key in any app.</string>
     <string name="setup_choose_hex">Choose Hex keyboard</string>
+    <string name="setup_language_pack_title">Add %1$s keyboard?</string>
+    <string name="setup_language_pack_detail">%1$s · downloads once and stays on this phone</string>
+    <string name="setup_language_pack_installed">%1$s keyboard installed</string>
+    <string name="setup_language_pack_not_now">Not now</string>
     <string name="setup_skip">Skip for now</string>
     <string name="setup_done">Done</string>
 
@@ -49,6 +53,17 @@
     <string name="settings_automatic">Automatic</string>
     <!-- Between language names in a list, each in its own language: "English, Español". -->
     <string name="language_list_separator">", "</string>
+    <string name="settings_languages">Languages</string>
+    <string name="settings_languages_detail">English is built in; download others for tap and swipe typing</string>
+    <string name="languages_intro">English is built in. Download another language to add its typing model, autocorrect and swipe typing. Packs stay on this phone and can be deleted here.</string>
+    <string name="languages_english_builtin">Built in · no download needed</string>
+    <string name="languages_download">Download</string>
+    <string name="languages_cancel">Cancel</string>
+    <string name="languages_delete">Delete</string>
+    <string name="languages_installed">Installed</string>
+    <string name="languages_downloading">Downloading… %1$d%%</string>
+    <string name="languages_download_failed">Download failed</string>
+    <string name="languages_retry">Retry</string>
     <string name="settings_keyboard_layout">Keyboard layout</string>
     <string name="settings_layout_follows">Follows dictation · %1$s</string>
     <string name="settings_layout_automatic_detail">Follows your dictation language</string>

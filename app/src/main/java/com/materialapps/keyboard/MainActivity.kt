@@ -1,11 +1,13 @@
 package com.materialapps.keyboard
 
+import android.content.Context
 import android.content.Intent
 import android.database.ContentObserver
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.text.format.Formatter
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -20,10 +22,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.colorResource
@@ -35,7 +39,13 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import com.materialapps.keyboard.typing.PackInfo
+import com.materialapps.keyboard.typing.PackInstallState
+import com.materialapps.keyboard.typing.Spoken
+import com.materialapps.keyboard.typing.TypingPackInstaller
+import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.TypingPreferences
+import com.materialapps.keyboard.typing.systemLocales
 
 internal data class Setup(val enabled: Boolean = false, val chosen: Boolean = false) {
     val ready get() = enabled && chosen
@@ -139,6 +149,9 @@ internal fun HexTheme(content: @Composable () -> Unit) {
 @Composable
 private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, enable: () -> Unit, choose: () -> Unit) {
     val colors = MaterialTheme.colorScheme
+    val context = LocalContext.current
+    val suggestedPack = remember { suggestedLanguagePack(context) }
+    var dismissedPack by rememberSaveable { mutableStateOf(false) }
     var text by remember(page) { mutableStateOf("") }
     val keyboard = LocalSoftwareKeyboardController.current
     Surface(Modifier.fillMaxSize()) {
@@ -178,6 +191,12 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, enable: () -
                         }
                         // Said before Android's own warning, which every keyboard gets, so it isn't a surprise.
                         if (setup.next == Next.Keyboard) Detail(stringResource(R.string.setup_keyboard_warning))
+                        suggestedPack?.let { pack ->
+                            if (!dismissedPack) {
+                                Spacer(Modifier.height(16.dp))
+                                LanguagePackSuggestion(pack) { dismissedPack = true }
+                            }
+                        }
                         Spacer(Modifier.height(16.dp))
                     }
                 }
@@ -245,6 +264,75 @@ private fun SetupRow(title: String, note: String, ready: Boolean) {
         }
         if (ready) Text(stringResource(R.string.setup_ready), color = MaterialTheme.colorScheme.onSurfaceVariant,
             style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(start = 12.dp))
+    }
+}
+
+/** The first pack matching the phone's system languages, unless it is already installed. */
+private fun suggestedLanguagePack(context: Context): PackInfo? {
+    for (locale in systemLocales(context)) {
+        val code = when (locale.language) {
+            "es", "de", "fr", "it", "pt" -> locale.language
+            "nb", "no", "nn" -> "nb"
+            else -> continue
+        }
+        val pack = TypingPacks.info(context, code) ?: continue
+        return pack.takeIf { !TypingPacks.isInstalled(context, it.code) }
+    }
+    return null
+}
+
+@Composable
+private fun LanguagePackSuggestion(pack: PackInfo, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val state = TypingPackInstaller.state(context, pack.code)
+    val name = Spoken.matching(pack.code)?.label ?: pack.name
+    val size = Formatter.formatShortFileSize(context, pack.sizeBytes)
+    Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
+        .padding(16.dp)) {
+        if (state == PackInstallState.Installed) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(painterResource(R.drawable.ic_check), null, Modifier.size(16.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.setup_language_pack_installed, name), fontWeight = FontWeight.Medium)
+            }
+        } else {
+            Text(stringResource(R.string.setup_language_pack_title, name), fontWeight = FontWeight.Medium)
+            Spacer(Modifier.height(4.dp))
+            Text(stringResource(R.string.setup_language_pack_detail, size),
+                color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+            if (state is PackInstallState.Downloading) {
+                val total = if (state.total > 0) state.total else pack.sizeBytes
+                val fraction = (state.bytes.toFloat() / total).coerceIn(0f, 1f)
+                Spacer(Modifier.height(10.dp))
+                Box(Modifier.fillMaxWidth().height(4.dp).background(MaterialTheme.colorScheme.outline, RoundedCornerShape(2.dp))) {
+                    if (fraction > 0f) Box(Modifier.fillMaxWidth(fraction).height(4.dp)
+                        .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(2.dp)))
+                }
+                Spacer(Modifier.height(4.dp))
+                val pct = ((state.bytes * 100) / total).toInt().coerceIn(0, 100)
+                Text(stringResource(R.string.languages_downloading, pct),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+            }
+            if (state is PackInstallState.Error) {
+                Spacer(Modifier.height(4.dp))
+                Text(stringResource(R.string.languages_download_failed),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
+            }
+            Spacer(Modifier.height(8.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                if (state is PackInstallState.Downloading) {
+                    TextButton(onClick = { TypingPackInstaller.cancel(pack.code) }) {
+                        Text(stringResource(R.string.languages_cancel))
+                    }
+                } else {
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.setup_language_pack_not_now)) }
+                    Spacer(Modifier.width(8.dp))
+                    Button(onClick = { TypingPackInstaller.install(context, pack) }, shape = RoundedCornerShape(14.dp)) {
+                        Text(stringResource(if (state is PackInstallState.Error) R.string.languages_retry else R.string.languages_download))
+                    }
+                }
+            }
+        }
     }
 }
 
