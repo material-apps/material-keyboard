@@ -2,7 +2,6 @@ import java.security.MessageDigest
 
 plugins {
     id("com.android.application")
-    kotlin("android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -12,6 +11,13 @@ val releaseKeystoreFile = System.getenv("ANDROID_KEYSTORE_FILE")
 val releaseKeystorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
 val releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
 val releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+// F-Droid builds from source and signs the APK itself, so its recipe passes
+// -PallowUnsignedRelease=true. CI never sets this; missing CI secrets still fail.
+val allowUnsignedRelease = providers.gradleProperty("allowUnsignedRelease").orNull == "true"
+
+// Pre-1.0 0.1.x line. Bump both together; versionCode = 10000 + patch.
+val appVersionName = "0.1.22"
+val appVersionCode = 10022
 
 val missingReleaseSigning = buildList {
     val keystore = releaseKeystoreFile
@@ -27,7 +33,7 @@ val missingReleaseSigning = buildList {
 
 // Never let a release build run without complete signing configuration.
 gradle.taskGraph.whenReady {
-    if (missingReleaseSigning.isNotEmpty() &&
+    if (!allowUnsignedRelease && missingReleaseSigning.isNotEmpty() &&
         gradle.taskGraph.allTasks.any { it.name.contains("Release") }
     ) {
         throw GradleException(
@@ -40,35 +46,46 @@ gradle.taskGraph.whenReady {
 
 android {
     namespace = "com.materialapps.keyboard"
-    compileSdk = 36
+    compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         applicationId = "com.materialapps.keyboard"
-        minSdk = 31
-        targetSdk = 36
-        versionCode = 10021
-        versionName = "0.1.21"
+        minSdk = 26
+        targetSdk = 37
+        versionCode = appVersionCode
+        versionName = appVersionName
         // Labs › Diagnostics: debug builds only (below), never the Play release.
         buildConfigField("boolean", "DIAGNOSTICS", "false")
     }
+
     signingConfigs {
-        create("release") {
-            releaseKeystoreFile?.let { storeFile = file(it) }
-            storePassword = releaseKeystorePassword
-            keyAlias = releaseKeyAlias
-            keyPassword = releaseKeyPassword
+        if (!allowUnsignedRelease) {
+            create("release") {
+                releaseKeystoreFile?.let { storeFile = file(it) }
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
         }
     }
+
     buildTypes {
         debug { buildConfigField("boolean", "DIAGNOSTICS", "true") }
         release {
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            if (!allowUnsignedRelease) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
+
     packaging.resources.excludes += "DebugProbesKt.bin"
     buildFeatures { compose = true; buildConfig = true }
     // TypingModel.asset maps each typing file through openFd, which fails on a compressed asset (TypingAssetsTest).
@@ -78,8 +95,6 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
-
-kotlin.compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) }
 
 // Unmodified InterVariable.ttf from rsms/inter v4.1, stored locally for offline builds.
 val verifyInter by tasks.registering {
@@ -121,10 +136,13 @@ val verifyTypingModels by tasks.registering {
 tasks.named("preBuild").configure { dependsOn(verifyInter, verifyTypingModels) }
 
 dependencies {
-    implementation("androidx.activity:activity-compose:1.10.1")
+    val composeBom = platform("androidx.compose:compose-bom:2026.11.01")
+    implementation(composeBom)
+
+    implementation("androidx.core:core-ktx:1.13.1")
+    implementation("androidx.activity:activity-compose:1.13.0")
     // The style bundle Android's password managers require to render inline suggestions in the strip.
     implementation("androidx.autofill:autofill:1.1.0")
-    implementation(platform("androidx.compose:compose-bom:2025.05.01"))
     implementation("androidx.compose.material3:material3")
     // The keyboard's emoji panel (Apache 2.0): categories, recents and skin tones, all kept on the device.
     implementation("androidx.emoji2:emoji2-emojipicker:1.7.0")

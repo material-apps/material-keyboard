@@ -250,8 +250,17 @@ class HexKeyboard : InputMethodService() {
         val w = window?.window ?: return
         @Suppress("DEPRECATION") // Still the colour Android draws under the IME's back and switcher buttons.
         w.navigationBarColor = getColor(R.color.keyboard)
-        val light = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-        w.insetsController?.setSystemBarsAppearance(if (resources.getBoolean(R.bool.light_bars)) light else 0, light)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val light = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            w.insetsController?.setSystemBarsAppearance(if (resources.getBoolean(R.bool.light_bars)) light else 0, light)
+        } else {
+            @Suppress("DEPRECATION")
+            val flags = w.decorView.systemUiVisibility
+            @Suppress("DEPRECATION")
+            w.decorView.systemUiVisibility = if (resources.getBoolean(R.bool.light_bars))
+                flags or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+            else flags and View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR.inv()
+        }
     }
     override fun onCreateInputView(): View = inputView()
 
@@ -348,6 +357,7 @@ class HexKeyboard : InputMethodService() {
         view?.inlineSuggestions(emptyList(), emptyList())
     }
     override fun onCreateInlineSuggestionsRequest(uiExtras: Bundle): InlineSuggestionsRequest? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
         if (!feedback.passwordManagerSuggestions) return null
         val density = resources.displayMetrics.density
         val strip = (if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
@@ -378,6 +388,7 @@ class HexKeyboard : InputMethodService() {
     /** The service's answer. A tap lets Android fill the field; Hex never reads a login, a code or
      * a card. The unpinned chips fill the scrolling row and the pinned ones sit at its edge. */
     override fun onInlineSuggestionsResponse(response: InlineSuggestionsResponse): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return false
         if (!feedback.passwordManagerSuggestions) return false
         val strip = view ?: return false
         val suggestions = response.inlineSuggestions

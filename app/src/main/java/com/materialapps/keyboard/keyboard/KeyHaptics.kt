@@ -31,12 +31,15 @@ internal enum class Tap(private val predefined: Int, private val millis: Long, v
         val amplitude = KeyVibration.amplitude(this, strength, vibrator.hasAmplitudeControl())
         if (amplitude != null) return VibrationEffect.createOneShot(millis, amplitude)
         return when (val play = plays(vibrator)) {
-            is TapPlay.Predefined -> VibrationEffect.createPredefined(play.effect)
+            is TapPlay.Predefined ->
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) VibrationEffect.createPredefined(play.effect)
+                else VibrationEffect.createOneShot(millis, VibrationEffect.DEFAULT_AMPLITUDE)
             is TapPlay.Pulse -> VibrationEffect.createOneShot(play.millis, play.amplitude)
         }
     }
 
-    fun plays(vibrator: Vibrator) = plays(vibrator.areAllEffectsSupported(predefined) == Vibrator.VIBRATION_EFFECT_SUPPORT_YES)
+    fun plays(vibrator: Vibrator) = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+        plays(vibrator.areAllEffectsSupported(predefined) == Vibrator.VIBRATION_EFFECT_SUPPORT_YES)
 
     /** What this tap plays on a vibrator that does or doesn't offer its predefined effect; also what Labs › Diagnostics
      * names. */
@@ -63,7 +66,9 @@ internal fun vibrates(haptics: Boolean) = haptics
  * system's touch vibration setting and Do Not Disturb apply to them as to Android's own. */
 internal fun tap(context: Context, haptics: Boolean, tap: Tap, strength: Int? = null) {
     if (!vibrates(haptics)) { TapCounts.stopped.incrementAndGet(); return }
-    val vibrator = context.getSystemService(VibratorManager::class.java)?.defaultVibrator ?: return
+    val vibrator = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+        context.getSystemService(VibratorManager::class.java)?.defaultVibrator
+    else @Suppress("DEPRECATION") context.getSystemService(Vibrator::class.java)) ?: return
     if (!vibrator.hasVibrator()) return
     val effect = tap.effect(vibrator, strength)
     TapCounts.asked.incrementAndGet()

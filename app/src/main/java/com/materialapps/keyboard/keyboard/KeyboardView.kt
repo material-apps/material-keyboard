@@ -6,6 +6,7 @@ import android.content.res.Configuration
 import android.graphics.Outline
 import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -63,9 +64,22 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         // as the caption bar inside systemBars (navigationBars alone is the 24 dp handle). Keys stay
         // above it. Where the window already ends above the navigation bar (Android 12) it is 0.
         setOnApplyWindowInsetsListener { _, insets ->
-            val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
-            if (baseLeft != bars.left || baseRight != bars.right || baseBottom != bars.bottom) {
-                baseLeft = bars.left; baseRight = bars.right; baseBottom = bars.bottom
+            val left: Int
+            val right: Int
+            val bottom: Int
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                val bars = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                left = bars.left; right = bars.right; bottom = bars.bottom
+            } else {
+                @Suppress("DEPRECATION")
+                left = insets.systemWindowInsetLeft
+                @Suppress("DEPRECATION")
+                right = insets.systemWindowInsetRight
+                @Suppress("DEPRECATION")
+                bottom = insets.systemWindowInsetBottom
+            }
+            if (baseLeft != left || baseRight != right || baseBottom != bottom) {
+                baseLeft = left; baseRight = right; baseBottom = bottom
                 applyPadding()
                 // Insets can arrive inside the layout pass that sized the window without them (a new view after
                 // a rotation): measure again after it, or the window keeps that height and clips the bottom row.
@@ -118,7 +132,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         resizeMenu()
         // What TalkBack names the keyboard as it appears, as Gboard's "English (US) (QWERTY)".
         val title = context.getString(R.string.keyboard_pane, page.language.label)
-        if (accessibilityPaneTitle != title) accessibilityPaneTitle = title
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && accessibilityPaneTitle != title) accessibilityPaneTitle = title
     }
     override fun shown(slots: List<Suggestion?>) = strip.suggestions(slots)
     override fun toolsChanged() = strip.update()

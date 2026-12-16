@@ -3,6 +3,7 @@ package com.materialapps.keyboard
 import android.graphics.Typeface
 import android.graphics.fonts.FontFamily as NativeFontFamily
 import android.graphics.fonts.Font as NativeFont
+import android.os.Build
 import android.widget.TextView
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.ExperimentalTextApi
@@ -45,9 +46,16 @@ internal val hexTypography = Typography().run {
 private val interWeights = HashMap<Int, Typeface>()
 internal fun TextView.useInter(weight: Int) {
     typeface = interWeights.getOrPut(weight) {
-        val font = NativeFont.Builder(resources, R.font.inter_variable).setWeight(weight)
-            .setFontVariationSettings("'wght' $weight, 'opsz' 14").build()
-        Typeface.CustomFallbackBuilder(NativeFontFamily.Builder(font).build()).setSystemFallback("sans-serif").build()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val font = NativeFont.Builder(resources, R.font.inter_variable).setWeight(weight)
+                .setFontVariationSettings("'wght' $weight, 'opsz' 14").build()
+            Typeface.CustomFallbackBuilder(NativeFontFamily.Builder(font).build()).setSystemFallback("sans-serif").build()
+        } else {
+            // Android 8.0-9: no CustomFallbackBuilder; use the bundled variable font with the platform's own fallback.
+            val base = resources.getFont(R.font.inter_variable)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Typeface.create(base, weight, false)
+            else Typeface.create(base, if (weight >= 600) Typeface.BOLD else Typeface.NORMAL)
+        }
     }
     fontFeatureSettings = "tnum"
 }

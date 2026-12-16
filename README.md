@@ -53,11 +53,33 @@ assets; deleting a pack removes it from the layout picker. The pack
 source files live in `typing-packs/<code>/` in this (GPLv3) repository,
 and `scripts/build-typing-packs.py` builds the deterministic zips.
 
+## Requirements
+
+Android 8.0 (API 26) or newer.
+
 ## Build
 
 Releases are built by GitHub Actions only (`.github/workflows/release.yml`,
-JDK 17, `./gradlew assembleRelease bundleRelease`). There is no local
-build step. Release signing uses CI secrets (`ANDROID_KEYSTORE_*`).
+JDK 17, AGP 9.4.1, compileSdk 37, Compose BOM 2026.11.01,
+`gradle assembleRelease bundleRelease`). This repository has no Gradle
+wrapper; CI provisions Gradle 9.6.1. There is no local release build step.
+Release signing uses CI secrets (`ANDROID_KEYSTORE_*`).
+
+## Versioning and releases
+
+Material Keyboard is pre-1.0 and uses the `0.1.x` version line. The version
+name and code live at the top of `app/build.gradle.kts` (`appVersionName` and
+`appVersionCode`); for `0.1.x`, `versionCode = 10000 + patch` (for example
+`0.1.22` is code `10022`).
+
+Pushing a `v0.1.x` tag (for example `v0.1.22`) runs the `Release` workflow,
+which builds the signed release APK and AAB, checks sizes and signatures,
+writes `SHA256SUMS`, and uploads them with the R8 mapping as the
+`material-keyboard-release` workflow artifact. A public GitHub Release is
+only created by manually dispatching the `Release` workflow from the tagged
+commit with `publish=true`; its assets are the APK and `SHA256SUMS`, with
+notes taken from `CHANGELOG.md`. The R8 mapping stays in the workflow
+artifact.
 
 ## License and upstream
 

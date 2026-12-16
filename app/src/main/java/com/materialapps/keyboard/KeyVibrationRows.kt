@@ -1,5 +1,7 @@
 package com.materialapps.keyboard
 
+import android.os.Build
+import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Slider
@@ -30,7 +32,10 @@ internal fun KeyVibrationRows(typing: TypingPreferences, revision: Int) {
     // Saved when the drag ends, so the settings listener doesn't recompose the page at every step.
     var percent by remember(revision) { mutableIntStateOf(typing.keyVibrationPercent) }
     val scales = remember {
-        context.getSystemService(VibratorManager::class.java)?.defaultVibrator?.hasAmplitudeControl() == true
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S)
+            context.getSystemService(VibratorManager::class.java)?.defaultVibrator
+        else @Suppress("DEPRECATION") context.getSystemService(Vibrator::class.java)
+        vibrator?.hasAmplitudeControl() == true
     }
     Toggle(stringResource(R.string.key_vibration), stringResource(R.string.key_vibration_detail), on) {
         typing.keyVibration = it

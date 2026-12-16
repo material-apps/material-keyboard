@@ -2,17 +2,32 @@ name: Release
 
 on:
   push:
-    branches:
-      - main
+    tags:
+      - "v*"
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version matching appVersionName (ignored when the ref is a tag)"
+        required: true
+        type: string
+      publish:
+        description: "Publish a GitHub Release. Run this workflow from the version tag."
+        required: false
+        default: false
+        type: boolean
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: Release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
     name: Build release APK
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Check out repository
@@ -23,6 +38,72 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+
+      - name: Set up Gradle 9.6
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: "9.6.1"
+          cache-provider: basic
+
+      - name: Determine version
+        id: version
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          INPUT_PUBLISH: ${{ github.event.inputs.publish }}
+        run: |
+          set -euo pipefail
+          is_tag=false
+          if [ "$REF_TYPE" = "tag" ]; then
+            is_tag=true
+            tag="$REF_NAME"
+            if [[ ! "$tag" =~ ^v0\.1\.([0-9]+)$ ]]; then
+              echo "::error title=Invalid tag::Tag '$tag' must match v0.1.PATCH (for example v0.1.22)."
+              exit 1
+            fi
+            version="${tag#v}"
+            patch="${BASH_REMATCH[1]}"
+          else
+            version="${INPUT_VERSION:-}"
+            version="${version#v}"
+            if [[ ! "$version" =~ ^0\.1\.([0-9]+)$ ]]; then
+              echo "::error title=Invalid version::workflow_dispatch requires a 0.1.x version input like 0.1.22."
+              exit 1
+            fi
+            patch="${BASH_REMATCH[1]}"
+            tag=""
+          fi
+          publish=false
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "${INPUT_PUBLISH:-false}" = "true" ]; then
+            if [ "$is_tag" != "true" ]; then
+              echo "::error title=Publish requires a tag::Run this workflow from the version tag to publish a release."
+              exit 1
+            fi
+            publish=true
+          fi
+          # 0.1.x policy: versionCode = 10000 + patch.
+          version_code=$((10000 + 10#${patch}))
+          build_version_name="$(sed -nE 's/^[[:space:]]*val appVersionName[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' app/build.gradle.kts | head -n 1)"
+          build_version_code="$(sed -nE 's/^[[:space:]]*val appVersionCode[[:space:]]*=[[:space:]]*([0-9]+).*/\1/p' app/build.gradle.kts | head -n 1)"
+          if [ -z "$build_version_name" ] || [ -z "$build_version_code" ]; then
+            echo "::error title=Version config::Could not read appVersionName and appVersionCode from app/build.gradle.kts."
+            exit 1
+          fi
+          if [ "$version" != "$build_version_name" ] || [ "$version_code" -ne "$build_version_code" ]; then
+            echo "::error title=Version mismatch::Resolved version v${version} (code ${version_code}) does not match app/build.gradle.kts appVersionName=${build_version_name} appVersionCode=${build_version_code}. Tag and bump them together."
+            exit 1
+          fi
+          echo "Version: ${version} (code ${version_code}); build.gradle.kts: ${build_version_name} (code ${build_version_code}); tag build: ${is_tag}; publish: ${publish}"
+          {
+            echo "name=${version}"
+            echo "code=${version_code}"
+            echo "is_tag=${is_tag}"
+            echo "publish=${publish}"
+            echo "tag=${tag}"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Decode signing keystore
         env:
@@ -41,7 +122,7 @@ jobs:
             exit 1
           fi
 
-      - name: Build release APK and AAB
+      - name: Build release APK and AAB with R8
         shell: bash
         env:
           ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/release.jks
@@ -56,7 +137,7 @@ jobs:
               exit 1
             fi
           done
-          ./gradlew assembleRelease bundleRelease --stacktrace
+          gradle assembleRelease bundleRelease --stacktrace
 
       - name: Check APK size
         run: |
@@ -66,10 +147,38 @@ jobs:
             echo "::error title=Missing APK::No release APK was produced."
             exit 1
           fi
-          bytes="$(stat -c '%s' "$apk")"
+
+          analyzer="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}/cmdline-tools/latest/bin/apkanalyzer"
+          if [ ! -x "$analyzer" ]; then
+            analyzer="$(command -v apkanalyzer || true)"
+          fi
+
+          if [ -n "$analyzer" ]; then
+            bytes="$("$analyzer" apk file-size "$apk" | tr -dc '0-9')"
+          else
+            echo "::warning title=apkanalyzer::apkanalyzer not found; falling back to file size."
+            bytes="$(stat -c '%s' "$apk")"
+          fi
+
+          if [ -z "$bytes" ]; then
+            echo "::error title=APK size::Could not determine the APK size."
+            exit 1
+          fi
+
           mb="$(awk -v b="$bytes" 'BEGIN { printf "%.2f", b / 1048576 }')"
           echo "APK: $apk"
           echo "Release APK size: ${mb} MB (${bytes} bytes)"
+          {
+            echo "### Release APK size"
+            echo ""
+            echo "- APK: \`$(basename "$apk")\`"
+            echo "- Size: **${mb} MB** (${bytes} bytes)"
+            echo "- Target: < 10 MB"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$bytes" -ge 10485760 ]; then
+            echo "::warning title=APK size::Release APK is ${mb} MB, above the 10 MB target."
+          fi
 
       - name: Check AAB and signatures
         shell: bash
@@ -80,24 +189,110 @@ jobs:
             echo "::error title=Missing AAB::No release AAB was produced."
             exit 1
           fi
+
+          bytes="$(stat -c '%s' "$aab")"
+          mb="$(awk -v b="$bytes" 'BEGIN { printf "%.2f", b / 1048576 }')"
+          echo "AAB: $aab"
+          echo "Release AAB size: ${mb} MB (${bytes} bytes)"
+          {
+            echo "### Release AAB size"
+            echo ""
+            echo "- AAB: \`$(basename "$aab")\`"
+            echo "- Size: **${mb} MB** (${bytes} bytes)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
           keytool -printcert -jarfile "$aab" >/dev/null
           echo "AAB signer verified."
 
+      - name: Verify APK signature
+        shell: bash
+        run: |
+          set -euo pipefail
           apk="$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)"
+          if [ -z "$apk" ]; then
+            echo "::error title=Missing APK::No release APK was produced."
+            exit 1
+          fi
+
           sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ -z "$sdk" ] || [ ! -d "$sdk/build-tools" ]; then
+            echo "::error title=apksigner::Android SDK build-tools directory not found."
+            exit 1
+          fi
+
           apksigner="$(find "$sdk/build-tools" -name apksigner -print | sort -V | tail -n 1)"
+          if [ -z "$apksigner" ] || [ ! -x "$apksigner" ]; then
+            echo "::error title=apksigner::apksigner not found in the Android SDK build-tools."
+            exit 1
+          fi
+
+          echo "Verifying signature with $apksigner"
           "$apksigner" verify --print-certs "$apk"
 
-      - name: Upload APK, AAB, and R8 mapping
+      - name: Generate SHA-256 checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)"
+          aab="$(find app/build/outputs/bundle/release -maxdepth 1 -name '*.aab' -print -quit)"
+          if [ -z "$apk" ] || [ -z "$aab" ]; then
+            echo "::error title=Missing artifacts::Release APK or AAB was not produced."
+            exit 1
+          fi
+          mkdir -p dist
+          cp "$apk" "$aab" dist/
+          (
+            cd dist
+            sha256sum "$(basename "$apk")" "$(basename "$aab")" | LC_ALL=C sort -k2 > SHA256SUMS
+          )
+          cat dist/SHA256SUMS
+
+      - name: Upload APK, AAB, SHA256SUMS, and R8 mapping
         uses: actions/upload-artifact@v4
         with:
           name: material-keyboard-release
           path: |
-            app/build/outputs/apk/release/*.apk
-            app/build/outputs/bundle/release/*.aab
+            dist/*.apk
+            dist/*.aab
             app/build/outputs/mapping/release/mapping.txt
+            dist/SHA256SUMS
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish GitHub Release
+        # Explicitly dispatched only, so incremental tag builds never publish on their own.
+        # The R8 mapping stays in the workflow artifact: it is only needed to de-obfuscate
+        # stack traces and does not belong in the public release assets.
+        if: success() && steps.version.outputs.publish == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.name }}
+        run: |
+          set -euo pipefail
+          apk="$(find dist -maxdepth 1 -name '*.apk' -print -quit)"
+          sums="dist/SHA256SUMS"
+          if [ -z "$apk" ] || [ ! -f "$sums" ]; then
+            echo "::error title=Missing release assets::Release APK or SHA256SUMS was not produced."
+            exit 1
+          fi
+          notes="$RUNNER_TEMP/release-notes.md"
+          awk -v ver="$VERSION" '
+            index($0, "## [" ver "]") == 1 { inside=1 }
+            inside && /^## \[/ && index($0, "## [" ver "]") != 1 { exit }
+            inside && /^\[[^]]+\]:/ { exit }
+            inside { print }
+          ' CHANGELOG.md > "$notes"
+          if [ ! -s "$notes" ]; then
+            echo "::error title=Missing release notes::No CHANGELOG.md section found for ${VERSION}."
+            exit 1
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$apk" "$sums" --clobber
+          else
+            gh release create "$TAG" "$apk" "$sums" --title "$TAG" --notes-file "$notes"
+          fi
 
       - name: Remove release keystore
         if: always()
