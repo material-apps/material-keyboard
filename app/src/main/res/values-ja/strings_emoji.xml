@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 絵文字ピッカーのセクション見出し。アプリの他と同じく文頭のみ大文字の表記です。 -->
+    <string name="emoji_category_recent" tools:override="true">最近使った絵文字</string>
+    <string name="emoji_category_emotions" tools:override="true">スマイリーと感情</string>
+    <string name="emoji_category_people" tools:override="true">人</string>
+    <string name="emoji_category_animals_nature" tools:override="true">動物と自然</string>
+    <string name="emoji_category_food_drink" tools:override="true">食べものと飲みもの</string>
+    <string name="emoji_category_travel_places" tools:override="true">旅行と場所</string>
+    <string name="emoji_category_activity" tools:override="true">アクティビティとイベント</string>
+    <string name="emoji_category_objects" tools:override="true">もの</string>
+    <string name="emoji_category_symbols" tools:override="true">記号</string>
+    <string name="emoji_category_flags" tools:override="true">旗</string>
+</resources>

@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 이모지 선택기의 섹션 제목으로, 앱의 나머지 부분처럼 문장식 대소문자를 사용합니다. -->
+    <string name="emoji_category_recent" tools:override="true">최근 사용</string>
+    <string name="emoji_category_emotions" tools:override="true">스마일리 및 감정</string>
+    <string name="emoji_category_people" tools:override="true">사람</string>
+    <string name="emoji_category_animals_nature" tools:override="true">동물 및 자연</string>
+    <string name="emoji_category_food_drink" tools:override="true">음식 및 음료</string>
+    <string name="emoji_category_travel_places" tools:override="true">여행 및 장소</string>
+    <string name="emoji_category_activity" tools:override="true">활동 및 이벤트</string>
+    <string name="emoji_category_objects" tools:override="true">사물</string>
+    <string name="emoji_category_symbols" tools:override="true">기호</string>
+    <string name="emoji_category_flags" tools:override="true">깃발</string>
+</resources>

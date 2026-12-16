@@ -1,0 +1,13 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 表情符號選擇器的分類標題，採句首大寫，與應用程式其他部分一致。 -->
+    <string name="emoji_category_recent" tools:override="true">最近使用過</string>
+    <string name="emoji_category_emotions" tools:override="true">笑臉與情緒</string>
+    <string name="emoji_category_people" tools:override="true">人物</string>
+    <string name="emoji_category_animals_nature" tools:override="true">動物與大自然</string>
+    <string name="emoji_category_food_drink" tools:override="true">食物與飲料</string>
+    <string name="emoji_category_travel_places" tools:override="true">旅遊與地點</string>
+    <string name="emoji_category_activity" tools:override="true">活動與節慶</string>
+    <string name="emoji_category_objects" tools:override="true">物品</string>
+    <string name="emoji_category_symbols" tools:override="true">符號</string>
+    <string name="emoji_category_flags" tools:override="true">旗幟</string>
+</resources>
