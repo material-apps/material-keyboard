@@ -326,7 +326,7 @@ internal class TypingModel private constructor(private val data: ByteBuffer, val
                 ?: throw java.io.FileNotFoundException("$dir/$language.hextm")
             return assets.open("typing/never-suggest.tsv").bufferedReader().use { list ->
                 open(read(model), language, optional(".valid"), list,
-                    optional(".capitals")?.let(::Capitals), optional(".spellings")?.let(::Spellings))
+                    optional(".capitals"), optional(".spellings"))
             }
         }
     }
