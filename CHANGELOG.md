@@ -10,6 +10,19 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.23] - 2026-12-16
+
+### Changed
+
+- Renamed the typing model format from HXTM v3 (`.hextm`) to MTKB v1
+  (`.mtkb`): magic `MTKB` and version 1, with the rest of the binary layout
+  unchanged. The reader accepts MTKB v1 only.
+- Rebuilt the six downloadable language packs as `<code>.mtkb` plus their
+  existing sidecar files, with new sizes and SHA-256 checksums in
+  `typing-packs.json` and refreshed `SHA256SUMS`.
+- The pack installer accepts model-only packs and requires `<code>.mtkb`;
+  missing `.valid`, `.capitals` and `.spellings` sidecars are optional.
+
 ## [0.1.22] - 2026-12-16
 
 ### Changed
@@ -32,5 +45,6 @@ No unreleased changes yet.
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.22...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.23...HEAD
+[0.1.23]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.23
 [0.1.22]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.22

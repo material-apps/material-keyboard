@@ -8,7 +8,7 @@ language pack downloads.
 ## Features
 
 - Tap typing with autocorrection and next-word predictions for English
-  (bundled HXTM word-pair model, memory-mapped from assets), with Spanish,
+  (bundled MTKB v1 word-pair model, memory-mapped from assets), with Spanish,
   German, French, Italian, Norwegian Bokmål and Portuguese available as
   optional language packs.
 - Swipe typing on the same models, with personal-dictionary words and
@@ -51,7 +51,8 @@ installed the files live in the app's private
 `files/typing-packs/<code>/` directory and are loaded instead of bundled
 assets; deleting a pack removes it from the layout picker. The pack
 source files live in `typing-packs/<code>/` in this (GPLv3) repository,
-and `scripts/build-typing-packs.py` builds the deterministic zips.
+and `scripts/build-typing-packs.py` builds the deterministic zips. Models use
+the Material Keyboard `.mtkb` format (MTKB v1, not AOSP-compatible).
 
 ## Requirements
 

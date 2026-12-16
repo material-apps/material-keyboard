@@ -130,7 +130,7 @@ class HardwareTypingTest {
     }
 
     private companion object {
-        val model: TypingModel by lazy { TypingModel.file(File("src/main/assets/typing/en.hextm"), "en") }
+        val model: TypingModel by lazy { TypingModel.file(File("src/main/assets/typing/en.mtkb"), "en") }
     }
 
     private class Harness(inputType: Int = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES,

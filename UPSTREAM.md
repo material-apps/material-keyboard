@@ -39,3 +39,9 @@ The full upstream MIT license text is included in
 `THIRD_PARTY_NOTICES.md` and copied to `licenses/hex-MIT.txt`.
 This port as a whole is distributed under GPLv3 (see `LICENSE`),
 with the retained third-party notices under `app/src/main/assets/licenses/`.
+
+## Model format
+
+The upstream HXTM v3 typing-model format (`.hextm`) has been renamed to
+the Material Keyboard format MTKB v1 (`.mtkb`): magic `MTKB` and version 1
+with the same layout. The app and language packs now use `.mtkb` only.

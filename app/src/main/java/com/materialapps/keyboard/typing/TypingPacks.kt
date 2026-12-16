@@ -39,10 +39,11 @@ internal object TypingPacks {
     /** Where an installed pack's files live: `filesDir/typing-packs/<code>`. */
     fun installedDir(context: Context, code: String): File = File(context.filesDir, "typing-packs/$code")
 
-    /** A pack is installed once its model and validity list are both in its directory. */
+    /** A pack is installed once its MTKB model is in its directory. Legacy v3-only
+     * directories from older installs are not installed, so the new pack is offered again. */
     fun isInstalled(context: Context, code: String): Boolean {
         val dir = installedDir(context, code)
-        return File(dir, "$code.hextm").isFile && File(dir, "$code.valid").isFile
+        return File(dir, "$code.mtkb").isFile
     }
 
     fun packFile(context: Context, code: String, name: String): File = File(installedDir(context, code), name)

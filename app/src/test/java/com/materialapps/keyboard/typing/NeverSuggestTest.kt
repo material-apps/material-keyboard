@@ -158,7 +158,7 @@ class NeverSuggestTest {
         assertFalse("packer" in w.suggestions())
         w.reset("a "); w.explicit("packer")
         assertTrue("packer" in w.suggestions())
-        w.reset("nig "); w.explicit("nog") // First word is outside HXTM.
+        w.reset("nig "); w.explicit("nog") // First word is outside MTKB.
         assertFalse("nog" in w.suggestions())
         val split = word()
         split.type("handjib", aimed = "handjob")

@@ -10,7 +10,7 @@ import org.junit.Test
  * key was meant. Only a spelling no dictionary knows is corrected, and only to a word one edit away that the word list
  * and the word before make clearly likelier; everything any list has stays exactly as typed. */
 class HardwareFixesTest {
-    private val model by lazy { TypingModel.file(File("src/main/assets/typing/en.hextm"), "en") }
+    private val model by lazy { TypingModel.file(File("src/main/assets/typing/en.mtkb"), "en") }
 
     private fun fix(typed: String, before: String = "", personal: PersonalWords? = null, blocked: (String) -> Boolean = { false }) =
         HardwareFixes.fix(model, personal, typed, before, false, blocked)

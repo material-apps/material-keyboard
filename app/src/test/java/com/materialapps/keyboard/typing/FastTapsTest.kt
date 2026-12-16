@@ -17,7 +17,7 @@ class FastTapsTest {
             centres[c] = KeyPoint(201 + (i - (letters.length - 1) / 2.0) * pitch, 66.5 + 56 * r)
         KeyGrid(centres, pitch, 56.0, KeyRect(64.76, 212.0, 303.1, 257.0))
     }
-    private val decoder by lazy { SpatialDecoder(TypingModel.file(File("src/main/assets/typing/en.hextm"), "en")) }
+    private val decoder by lazy { SpatialDecoder(TypingModel.file(File("src/main/assets/typing/en.mtkb"), "en")) }
 
     @Test fun aTapIsFastByTheGapSinceTheLastKey() {
         assertEquals(0.0, FastTaps.fast(350.0), 0.0)

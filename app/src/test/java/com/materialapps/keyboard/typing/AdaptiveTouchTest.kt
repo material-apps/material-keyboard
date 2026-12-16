@@ -235,7 +235,7 @@ class AdaptiveTouchTest {
 
     // The keyboard's own decoder, with and without Adaptive touch.
     private fun word(adaptive: AdaptiveTouch?): TypingWord {
-        val model = TypingModel.file(File("src/main/assets/typing/en.hextm"), "en")
+        val model = TypingModel.file(File("src/main/assets/typing/en.mtkb"), "en")
         return TypingWord(SpatialDecoder(model), spatial = true).also { it.adaptive = adaptive }
     }
     // Each word typed with [jitter] pt of noise per tap, finished with a space: the strip, then what space did.

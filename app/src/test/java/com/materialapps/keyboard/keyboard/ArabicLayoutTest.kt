@@ -78,7 +78,7 @@ class ArabicLayoutTest {
     }
 
     @Test fun theArabicKeysTypeTheirOwnLettersAndNothingCorrectsThem() {
-        val model = TypingModel.file(File("src/main/assets/typing/en.hextm"), "en")
+        val model = TypingModel.file(File("src/main/assets/typing/en.mtkb"), "en")
         // The layout has no model of its own, so Hex's engine reads the keys literally (configureTyping's
         // literalLayout): nothing is suggested, corrected or completed, exactly as on Русский.
         val decoder = SpatialDecoder(model).also { it.personal = PersonalWords(model, emptyList(), emptyMap()) }

@@ -257,7 +257,7 @@ internal object TypingPackInstaller {
 
     private fun extract(job: Job) {
         val code = job.pack.code
-        val allowed = setOf("$code.hextm", "$code.valid", "$code.capitals", "$code.spellings")
+        val allowed = setOf("$code.mtkb", "$code.valid", "$code.capitals", "$code.spellings")
         ZipFile(job.part).use { zip ->
             val entries = ArrayList<Pair<String, Long>>()
             val seen = HashSet<String>()
@@ -275,7 +275,7 @@ internal object TypingPackInstaller {
                 if (total > MAX_TOTAL_BYTES) throw IOException("ZIP too large")
                 entries.add(name to size)
             }
-            if ("$code.hextm" !in seen || "$code.valid" !in seen) throw IOException("Missing pack files")
+            if ("$code.mtkb" !in seen) throw IOException("Missing pack files")
             checkCancelled(job)
             if (job.tmp.exists() && !job.tmp.deleteRecursively()) throw IOException("Cannot clear temp")
             if (!job.tmp.mkdirs()) throw IOException("Cannot create temp")
@@ -307,6 +307,7 @@ internal object TypingPackInstaller {
             val target = TypingPacks.installedDir(job.context, code)
             synchronized(job) {
                 checkCancelled(job)
+                // Replacing the directory also removes legacy v3 model files from older installs.
                 if (target.exists() && !target.deleteRecursively()) throw IOException("Cannot replace pack")
                 if (!job.tmp.renameTo(target)) throw IOException("Cannot install pack")
             }

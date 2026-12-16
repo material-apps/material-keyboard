@@ -6,7 +6,7 @@ import java.io.Reader
  * beam search and completion scans check a byte without decoding every spelling. */
 internal class NeverSuggest(model: TypingModel, source: Reader) {
     private val wordFlags = ByteArray(model.words)
-    private val spellings = HashMap<String, Byte>() // Also protects literals outside HXTM.
+    private val spellings = HashMap<String, Byte>() // Also protects literals outside MTKB.
     private class Following {
         val ids = HashMap<Int, Byte>()
         val spellings = HashMap<String, Byte>()
@@ -45,7 +45,7 @@ internal class NeverSuggest(model: TypingModel, source: Reader) {
         }
     }
 
-    // Negative IDs still use HXTM's unknown-word probability, including a typed
+    // Negative IDs still use MTKB's unknown-word probability, including a typed
     // phrase starter outside the model. Most previous words share the same prefix cache.
     fun context(spelling: String, id: Int) = if (id >= 0) id else unknownStarts[spelling] ?: -1
     fun restrictedContext(previous: Int) = if (previous in following) previous else -1

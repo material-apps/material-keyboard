@@ -2,7 +2,8 @@
 """Build deterministic language-pack zips from typing-packs/<code>/.
 
 Writes dist/typing-packs/<code>.zip with stored (uncompressed) entries named by
-basename and fixed zip metadata, so repeat runs produce identical bytes.
+basename (<code>.mtkb model plus optional sidecars) and fixed zip metadata,
+so repeat runs produce identical bytes.
 """
 
 import hashlib
@@ -31,6 +32,13 @@ def pack_dirs(root: Path):
         files = sorted(p for p in (source / code).iterdir() if p.is_file())
         if not files:
             raise SystemExit(f"empty pack directory: {source / code}")
+        allowed = {f"{code}.mtkb", f"{code}.valid", f"{code}.capitals", f"{code}.spellings"}
+        names = {p.name for p in files}
+        unknown = sorted(names - allowed)
+        if unknown:
+            raise SystemExit(f"unexpected files in {source / code}: {', '.join(unknown)}")
+        if f"{code}.mtkb" not in names:
+            raise SystemExit(f"missing model {code}.mtkb in {source / code}")
         yield code, files
 
 

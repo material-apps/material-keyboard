@@ -13,12 +13,12 @@ Creative Commons Attribution 4.0 International: https://creativecommons.org/lice
 Full licence: cc-by-4.0.txt. Hex lowercased and classified the entries, omitted ordinary,
 medical and search-only terms, and added common slurs, inflections and spelling variants.
 
-English, Spanish, German, French and Italian keyboard language models (.hextm): derived from Google Books Ngram
+English, Spanish, German, French and Italian keyboard language models (.mtkb): derived from Google Books Ngram
 Viewer, version 3 (2020-02-17), by Google and the Google Books Ngram contributors.
 https://storage.googleapis.com/books/ngrams/books/datasetsv3.html
 Creative Commons Attribution 3.0 Unported: https://creativecommons.org/licenses/by/3.0/
 Changes: lowercased and summed word and word-pair counts for 1980–2019, filtered
-spellings, selected informative pairs, and quantized probabilities into HXTM v3.
+spellings, selected informative pairs, and quantized probabilities into MTKB v1.
 The English, Spanish, German, French and Italian capitalization lists (.capitals) come from the same corpus's
 word counts for 1980–2019: the share of each word written with a capital first letter.
 The Spanish, German, French and Italian validity lists (.valid) come from the same word counts:
@@ -31,7 +31,7 @@ English literal validity also uses SCOWL words, proper names, uppercase forms an
 outside the frequency model, lowercased and sorted; these spellings carry no word probabilities.
 English spellings: SCOWL 2020.12.07, sizes through 70; Kevin Atkinson and contributors.
 Permission and individual source notices: scowl.txt. https://wordlist.aspell.net/
-English words newer than the books and their spellings (en.hextm, en.spellings): word counts and
+English words newer than the books and their spellings (en.mtkb, en.spellings): word counts and
 spellings from the Leipzig Corpora Collection's downloadable English news corpora (eng_news_2023_1M,
 eng_news_2024_1M and eng_news_2025_1M), Leipzig University and the Saxon Academy of Sciences and
 Humanities in Leipzig: D. Goldhahn, T. Eckart and U. Quasthoff, Building Large Monolingual
@@ -54,11 +54,11 @@ Spelling filter: Norsk ordbank – bokmål 2005, 1 February 2022, University of 
 Nasjonalbiblioteket. CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
 https://data.norge.no/en/datasets/f0db926d-a154-3a12-82b8-6573b57f6dbb/norsk-ordbank-norwegian-bokmal-2005
 Changes: normalized and lowercased word forms, filtered the book counts to attested
-Bokmål spellings, selected informative pairs and quantized probabilities into HXTM v3.
+Bokmål spellings, selected informative pairs and quantized probabilities into MTKB v1.
 The Bokmål validity list (nb.valid) is the Norsk ordbank standard full forms outside the model
 that the same book counts use at least 1,000 times, with each word's count quantized to a cost.
 
-Portuguese (Brazil) keyboard language model (pt.hextm), capitalization list (pt.capitals) and
+Portuguese (Brazil) keyboard language model (pt.mtkb), capitalization list (pt.capitals) and
 validity list (pt.valid): word and word-pair counts from the Leipzig Corpora Collection's
 downloadable Portuguese corpora (por-br_newscrawl_2011, por_news_2019 to 2024, por_newscrawl_2011
 to 2020, por-pt_newscrawl_2011 and por-pt_web_2014 and 2015, 1M sentences each), Leipzig University
@@ -75,7 +75,7 @@ Changes: gave each news sentence to Brazil or Portugal by the site it came from,
 counted words (Brazil's speeches from 2009, Portugal's from 1995, each news use counted ten times a
 speech's) and word pairs (news only), left out spellings the 1990 spelling agreement retired and
 plain spellings of a much commoner accented word, selected informative pairs and quantized
-probabilities into HXTM v3. The capitalization list is the share of
+probabilities into MTKB v1. The capitalization list is the share of
 each word the Brazilian counts write with a capital first letter. The validity list holds Brazil's
 spellings outside the model and Portugal's own spellings from the Portuguese counts, each word's
 count quantized to a cost. Hex's own chat words (such as vc, pra and tá) were written for Hex.
