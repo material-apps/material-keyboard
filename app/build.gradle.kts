@@ -97,7 +97,7 @@ android {
 }
 
 // Unmodified InterVariable.ttf from rsms/inter v4.1, stored locally for offline builds.
-val verifyInter by tasks.registering {
+val verifyInter = tasks.register("verifyInter") {
     val font = file("src/main/res/font/inter_variable.ttf")
     inputs.file(font)
     doLast {
@@ -107,7 +107,7 @@ val verifyInter by tasks.registering {
 }
 // Pin the licensed HXTM files, both the English files bundled in the APK and every language pack
 // source under typing-packs/. An older prototype word-pair list cannot slip into an APK or a pack.
-val verifyTypingModels by tasks.registering {
+val verifyTypingModels = tasks.register("verifyTypingModels") {
     val dir = file("src/main/assets/typing")
     val packs = rootProject.file("typing-packs")
     fun pack(code: String) = packs.resolve(code)

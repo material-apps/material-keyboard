@@ -38,8 +38,8 @@ internal enum class Tap(private val predefined: Int, private val millis: Long, v
         }
     }
 
-    fun plays(vibrator: Vibrator) = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
-        plays(vibrator.areAllEffectsSupported(predefined) == Vibrator.VIBRATION_EFFECT_SUPPORT_YES)
+    fun plays(vibrator: Vibrator): TapPlay = plays(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+        vibrator.areAllEffectsSupported(predefined) == Vibrator.VIBRATION_EFFECT_SUPPORT_YES)
 
     /** What this tap plays on a vibrator that does or doesn't offer its predefined effect; also what Labs › Diagnostics
      * names. */
