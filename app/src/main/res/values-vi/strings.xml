@@ -313,6 +313,16 @@
     <string name="color_purple">Tím</string>
     <string name="color_pink">Hồng</string>
     <string name="color_monochrome">Đơn sắc</string>
+    <string name="color_sepia">Sepia</string>
+    <string name="color_olive">Ô liu</string>
+    <string name="color_ocean">Đại dương</string>
+    <string name="color_rose">Hồng đậm</string>
+    <string name="color_lavender">Oải hương</string>
+    <string name="color_paper">Giấy</string>
+    <string name="color_moss">Rêu</string>
+    <string name="color_slate">Xám đá phiến</string>
+    <string name="color_wisteria">Tử đằng</string>
+    <string name="color_sand">Cát</string>
     <string name="theme_text_size_title">Cỡ chữ</string>
     <string name="theme_text_size_subtitle">Áp dụng cho các màn hình thiết lập và cài đặt của Material Keyboard.</string>
     <string name="theme_text_size_value">%1$d%%</string>

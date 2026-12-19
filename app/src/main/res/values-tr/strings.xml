@@ -322,6 +322,16 @@
     <string name="color_purple">Mor</string>
     <string name="color_pink">Pembe</string>
     <string name="color_monochrome">Tek renkli</string>
+    <string name="color_sepia">Sepya</string>
+    <string name="color_olive">Zeytin</string>
+    <string name="color_ocean">Okyanus</string>
+    <string name="color_rose">Gül kurusu</string>
+    <string name="color_lavender">Lavanta</string>
+    <string name="color_paper">Kağıt</string>
+    <string name="color_moss">Yosun</string>
+    <string name="color_slate">Arduvaz</string>
+    <string name="color_wisteria">Mor salkım</string>
+    <string name="color_sand">Kum</string>
     <string name="theme_text_size_title">Metin boyutu</string>
     <string name="theme_text_size_subtitle">Material Keyboard kurulum ve ayarlar ekranlarında geçerlidir.</string>
     <string name="theme_text_size_value">%1$d%%</string>

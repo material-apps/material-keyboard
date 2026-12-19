@@ -313,6 +313,16 @@
     <string name="color_purple">パープル</string>
     <string name="color_pink">ピンク</string>
     <string name="color_monochrome">モノクロ</string>
+    <string name="color_sepia">セピア</string>
+    <string name="color_olive">オリーブ</string>
+    <string name="color_ocean">オーシャン</string>
+    <string name="color_rose">ローズ</string>
+    <string name="color_lavender">ラベンダー</string>
+    <string name="color_paper">ペーパー</string>
+    <string name="color_moss">モス</string>
+    <string name="color_slate">スレート</string>
+    <string name="color_wisteria">ウィステリア</string>
+    <string name="color_sand">サンド</string>
     <string name="theme_text_size_title">文字サイズ</string>
     <string name="theme_text_size_subtitle">Material Keyboard のセットアップ画面と設定画面に適用されます。</string>
     <string name="theme_text_size_value">%1$d%%</string>

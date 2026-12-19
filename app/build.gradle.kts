@@ -16,8 +16,8 @@ val releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
 val allowUnsignedRelease = providers.gradleProperty("allowUnsignedRelease").orNull == "true"
 
 // Pre-1.0 0.1.x line. Bump both together; versionCode = 10000 + patch.
-val appVersionName = "0.1.28"
-val appVersionCode = 10028
+val appVersionName = "0.1.29"
+val appVersionCode = 10029
 
 val missingReleaseSigning = buildList {
     val keystore = releaseKeystoreFile
@@ -46,8 +46,11 @@ gradle.taskGraph.whenReady {
 
 android {
     namespace = "com.materialapps.keyboard"
-    compileSdk = 37
-    compileSdkMinor = 2
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.materialapps.keyboard"
@@ -96,20 +99,23 @@ android {
     }
 }
 
-// Unmodified InterVariable.ttf and static Inter Bold from rsms/inter v4.1, stored locally for offline builds.
+// Unmodified InterVariable.ttf and static Inter Bold from rsms/inter v4.1, plus Unbounded
+// Variable from google/fonts, stored locally for offline builds.
 val verifyInter = tasks.register("verifyInter") {
     val fonts = mapOf(
         "src/main/res/font/inter_variable.ttf" to
             "4989b125924991b90d05b2d16e0e388c48f7d5bb8b30539bbf9c755278d0ccaf",
         "src/main/res/font/inter_bold.ttf" to
             "b37284b5701b6b168dfc770aa1a4ac492106422fd3ba76bc7641e37434e8019c",
+        "src/main/res/font/unbounded_variable.ttf" to
+            "323b511be380c8d474ef030686b71aedde501f8d9cd46da558b7c40454372c3f",
     )
     inputs.files(fonts.keys.map { file(it) })
     doLast {
         for ((path, expected) in fonts) {
             val font = file(path)
             check(MessageDigest.getInstance("SHA-256").digest(font.readBytes()).joinToString("") { "%02x".format(it) }
-                == expected) { "Inter v4.1 checksum mismatch: ${font.name}" }
+                == expected) { "Bundled font checksum mismatch: ${font.name}" }
         }
     }
 }

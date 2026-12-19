@@ -313,6 +313,16 @@
     <string name="color_purple">보라</string>
     <string name="color_pink">분홍</string>
     <string name="color_monochrome">모노크롬</string>
+    <string name="color_sepia">세피아</string>
+    <string name="color_olive">올리브</string>
+    <string name="color_ocean">바다색</string>
+    <string name="color_rose">로즈</string>
+    <string name="color_lavender">라벤더</string>
+    <string name="color_paper">종이색</string>
+    <string name="color_moss">모스</string>
+    <string name="color_slate">슬레이트</string>
+    <string name="color_wisteria">위스테리아</string>
+    <string name="color_sand">모래색</string>
     <string name="theme_text_size_title">텍스트 크기</string>
     <string name="theme_text_size_subtitle">Material Keyboard의 초기 설정과 설정 화면에 적용됩니다.</string>
     <string name="theme_text_size_value">%1$d%%</string>

@@ -313,6 +313,16 @@
     <string name="color_purple">Ungu</string>
     <string name="color_pink">Merah muda</string>
     <string name="color_monochrome">Monokrom</string>
+    <string name="color_sepia">Sepia</string>
+    <string name="color_olive">Zaitun</string>
+    <string name="color_ocean">Biru laut</string>
+    <string name="color_rose">Merah muda tua</string>
+    <string name="color_lavender">Lavender</string>
+    <string name="color_paper">Kertas</string>
+    <string name="color_moss">Lumut</string>
+    <string name="color_slate">Abu kebiruan</string>
+    <string name="color_wisteria">Wisteria</string>
+    <string name="color_sand">Pasir</string>
     <string name="theme_text_size_title">Ukuran teks</string>
     <string name="theme_text_size_subtitle">Berlaku untuk layar penyiapan dan setelan Material Keyboard.</string>
     <string name="theme_text_size_value">%1$d%%</string>

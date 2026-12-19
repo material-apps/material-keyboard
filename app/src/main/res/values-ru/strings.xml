@@ -345,6 +345,16 @@
     <string name="color_purple">Фиолетовый</string>
     <string name="color_pink">Розовый</string>
     <string name="color_monochrome">Монохромный</string>
+    <string name="color_sepia">Сепия</string>
+    <string name="color_olive">Оливковый</string>
+    <string name="color_ocean">Океан</string>
+    <string name="color_rose">Роза</string>
+    <string name="color_lavender">Лаванда</string>
+    <string name="color_paper">Бумага</string>
+    <string name="color_moss">Мох</string>
+    <string name="color_slate">Сланец</string>
+    <string name="color_wisteria">Глициния</string>
+    <string name="color_sand">Песок</string>
     <string name="theme_text_size_title">Размер текста</string>
     <string name="theme_text_size_subtitle">Применяется к экранам настройки и параметров Material Keyboard.</string>
     <string name="theme_text_size_value">%1$d%%</string>

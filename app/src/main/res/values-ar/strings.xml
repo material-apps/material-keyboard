@@ -368,6 +368,16 @@
     <string name="color_purple">بنفسجي</string>
     <string name="color_pink">وردي</string>
     <string name="color_monochrome">أحادي اللون</string>
+    <string name="color_sepia">بني داكن</string>
+    <string name="color_olive">زيتوني</string>
+    <string name="color_ocean">أزرق محيطي</string>
+    <string name="color_rose">وردي غامق</string>
+    <string name="color_lavender">خزامي</string>
+    <string name="color_paper">ورقي</string>
+    <string name="color_moss">أخضر طحلبي</string>
+    <string name="color_slate">أردوازي</string>
+    <string name="color_wisteria">أرجواني فاتح</string>
+    <string name="color_sand">رملي</string>
     <string name="theme_text_size_title">حجم النص</string>
     <string name="theme_text_size_subtitle">يُطبَّق على شاشات الإعداد والإعدادات في Material Keyboard.</string>
     <string name="theme_text_size_value">%1$d%%</string>

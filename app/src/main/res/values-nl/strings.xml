@@ -324,6 +324,16 @@
     <string name="color_purple">Paars</string>
     <string name="color_pink">Roze</string>
     <string name="color_monochrome">Monochroom</string>
+    <string name="color_sepia">Sepia</string>
+    <string name="color_olive">Olijf</string>
+    <string name="color_ocean">Oceaan</string>
+    <string name="color_rose">Rosé</string>
+    <string name="color_lavender">Lavendel</string>
+    <string name="color_paper">Papier</string>
+    <string name="color_moss">Mosgroen</string>
+    <string name="color_slate">Leisteen</string>
+    <string name="color_wisteria">Blauweregen</string>
+    <string name="color_sand">Zand</string>
     <string name="theme_text_size_title">Tekstgrootte</string>
     <string name="theme_text_size_subtitle">Van toepassing op de installatie- en instellingenschermen van Material Keyboard.</string>
     <string name="theme_text_size_value">%1$d%%</string>

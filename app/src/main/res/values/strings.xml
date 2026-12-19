@@ -146,6 +146,16 @@
     <string name="color_purple">Purple</string>
     <string name="color_pink">Pink</string>
     <string name="color_monochrome">Monochrome</string>
+    <string name="color_sepia">Sepia</string>
+    <string name="color_olive">Olive</string>
+    <string name="color_ocean">Ocean</string>
+    <string name="color_rose">Rose</string>
+    <string name="color_lavender">Lavender</string>
+    <string name="color_paper">Paper</string>
+    <string name="color_moss">Moss</string>
+    <string name="color_slate">Slate</string>
+    <string name="color_wisteria">Wisteria</string>
+    <string name="color_sand">Sand</string>
     <string name="theme_text_size_title">Text size</string>
     <string name="theme_text_size_subtitle">Applies to Material Keyboard’s setup and settings screens.</string>
     <string name="theme_text_size_value">%1$d%%</string>

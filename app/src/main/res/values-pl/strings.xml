@@ -346,6 +346,16 @@
     <string name="color_purple">Fioletowy</string>
     <string name="color_pink">Różowy</string>
     <string name="color_monochrome">Monochromatyczny</string>
+    <string name="color_sepia">Sepia</string>
+    <string name="color_olive">Oliwkowy</string>
+    <string name="color_ocean">Oceaniczny</string>
+    <string name="color_rose">Różany</string>
+    <string name="color_lavender">Lawendowy</string>
+    <string name="color_paper">Papierowy</string>
+    <string name="color_moss">Mchowy</string>
+    <string name="color_slate">Łupkowy</string>
+    <string name="color_wisteria">Glicynia</string>
+    <string name="color_sand">Piaskowy</string>
     <string name="theme_text_size_title">Rozmiar tekstu</string>
     <string name="theme_text_size_subtitle">Dotyczy ekranów konfiguracji i ustawień Material Keyboard.</string>
     <string name="theme_text_size_value">%1$d%%</string>

@@ -304,21 +304,32 @@ internal fun isHexDarkScheme(): Boolean =
 internal data class SeedColorOption(val color: Color, @StringRes val nameRes: Int)
 
 /**
- * Seed presets in STYLE.md spectrum order: red, orange, amber, yellow, lime, green, teal,
- * cyan, blue, purple, pink, monochrome.
+ * Seed presets in STYLE.md / Material Notes spectrum order: lime, yellow, amber, orange, cyan,
+ * green, blue, teal, red, pink, purple, sepia, olive, ocean, rose, lavender, paper, moss, slate,
+ * wisteria, sand, monochrome.
  */
 internal val SeedColorOptions = listOf(
-    SeedColorOption(Color(0xFFF44336), R.string.color_red),
-    SeedColorOption(Color(0xFFFB8C00), R.string.color_orange),
-    SeedColorOption(Color(ThemePreferences.DEFAULT_SEED_COLOR), R.string.color_amber),
-    SeedColorOption(Color(0xFFFFEB3B), R.string.color_yellow),
     SeedColorOption(Color(0xFFCDDC39), R.string.color_lime),
-    SeedColorOption(Color(0xFF4CAF50), R.string.color_green),
-    SeedColorOption(Color(0xFF009688), R.string.color_teal),
+    SeedColorOption(Color(ThemePreferences.DEFAULT_SEED_COLOR), R.string.color_yellow),
+    SeedColorOption(Color(0xFFFFB300), R.string.color_amber),
+    SeedColorOption(Color(0xFFFB8C00), R.string.color_orange),
     SeedColorOption(Color(0xFF00BCD4), R.string.color_cyan),
+    SeedColorOption(Color(0xFF4CAF50), R.string.color_green),
     SeedColorOption(Color(0xFF2196F3), R.string.color_blue),
-    SeedColorOption(Color(0xFF9C27B0), R.string.color_purple),
+    SeedColorOption(Color(0xFF009688), R.string.color_teal),
+    SeedColorOption(Color(0xFFF44336), R.string.color_red),
     SeedColorOption(Color(0xFFE91E63), R.string.color_pink),
+    SeedColorOption(Color(0xFF9C27B0), R.string.color_purple),
+    SeedColorOption(Color(0xFF9C6644), R.string.color_sepia),
+    SeedColorOption(Color(0xFF6B7F3C), R.string.color_olive),
+    SeedColorOption(Color(0xFF2F6690), R.string.color_ocean),
+    SeedColorOption(Color(0xFFA34462), R.string.color_rose),
+    SeedColorOption(Color(0xFF7156A8), R.string.color_lavender),
+    SeedColorOption(Color(0xFFC9A26B), R.string.color_paper),
+    SeedColorOption(Color(0xFF8A9A5B), R.string.color_moss),
+    SeedColorOption(Color(0xFF607D8B), R.string.color_slate),
+    SeedColorOption(Color(0xFF9C8AC4), R.string.color_wisteria),
+    SeedColorOption(Color(0xFFC2A878), R.string.color_sand),
     SeedColorOption(Color(ThemePreferences.MONOCHROME_SEED_COLOR), R.string.color_monochrome),
 )
 

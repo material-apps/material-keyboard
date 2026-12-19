@@ -324,6 +324,16 @@
     <string name="color_purple">جامنی</string>
     <string name="color_pink">گلابی</string>
     <string name="color_monochrome">یک رنگ</string>
+    <string name="color_sepia">سیپیا</string>
+    <string name="color_olive">زیتونی</string>
+    <string name="color_ocean">سمندری نیلا</string>
+    <string name="color_rose">گلاب</string>
+    <string name="color_lavender">لیونڈر</string>
+    <string name="color_paper">کاغذی</string>
+    <string name="color_moss">کائی</string>
+    <string name="color_slate">سلیٹ</string>
+    <string name="color_wisteria">وسٹیریا</string>
+    <string name="color_sand">ریتلا</string>
     <string name="theme_text_size_title">متن کا سائز</string>
     <string name="theme_text_size_subtitle">Material Keyboard کی سیٹ اپ اور سیٹنگز اسکرینوں پر لاگو ہوتا ہے۔</string>
     <string name="theme_text_size_value">%1$d%%</string>

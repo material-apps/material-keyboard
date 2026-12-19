@@ -4,10 +4,10 @@ App-specific supplement to the collection `STYLE.md`. Shared tokens, shapes, typ
 
 ## Theme and color
 
-- Theme preferences live in their own `theme` SharedPreferences file: `theme_mode` (system/light/dark), `dynamic_color` (default on), `seed_color` (default `#FFC107` amber), and `text_scale_percent` (85–130, default 100).
+- Theme preferences live in their own `theme` SharedPreferences file: `theme_mode` (system/light/dark), `dynamic_color` (default on), `seed_color` (default `#FFC107` yellow), and `text_scale_percent` (85–130, default 100).
 - Schemes are built with Material Color Utilities HCT: `SchemeTonalSpot` for all seeds except the monochrome seed `#6F6B72`, which uses `SchemeMonochrome`; contrast level is standard 0.0. Light and dark schemes derive from the same seed.
 - Dynamic Color is Android 12+ only and uses `dynamicLightColorScheme`/`dynamicDarkColorScheme`. Below Android 12 the Material You switch is shown disabled with a reason, and the seed scheme is used.
-- The theme picker lives under Settings › Theme: theme mode in the shared stock `ModalBottomSheet` choice sheet (no drag handle, `shapes.sheetTop`), the Material You switch, a horizontal row of the 12 spectrum seed presets (red, orange, amber, yellow, lime, green, teal, cyan, blue, purple, pink, monochrome), and a text-size slider with a live sample preview. Selecting a seed forces `dynamic_color=false`; the seed row is disabled while Material You is on.
+- The theme picker lives under Settings › Theme: theme mode in the shared stock `ModalBottomSheet` choice sheet (no drag handle, `shapes.sheetTop`), the Material You switch, a horizontal row of the 22 spectrum seed presets (lime, yellow, amber, orange, cyan, green, blue, teal, red, pink, purple, sepia, olive, ocean, rose, lavender, paper, moss, slate, wisteria, sand, monochrome), and a text-size slider with a live sample preview. Selecting a seed forces `dynamic_color=false`; the seed row is disabled while Material You is on. The preset names are translated in all 20 locales; monochrome stays last and yellow `#FFC107` is the default.
 - Text size applies to Compose UI (setup and settings) through `LocalDensity` font scale; the keyboard's custom Views keep their own sizing.
 
 ## Settings and About
@@ -24,11 +24,24 @@ App-specific supplement to the collection `STYLE.md`. Shared tokens, shapes, typ
 - Labs › Key colors offers keyboard-specific `KeyColors` palettes (Automatic, Black, White, Navy, Forest, Ember, Burgundy) independent of the app theme roles.
 - Keyboard and settings icons are custom outlined-stroke vectors (`app/src/main/res/drawable/ic_*.xml`); a Material Symbols Rounded swap is possible later.
 
+## Icons
+
+Custom outlined-stroke 24dp vectors (transparent fill, round stroke; `STYLE.md` §10 Material Keyboard row):
+
+- Keyboard chrome and settings: `ic_action_done`, `ic_action_go`, `ic_action_next`, `ic_action_previous`, `ic_action_search`, `ic_action_send`, `ic_back`, `ic_cancel`, `ic_caps_lock`, `ic_check`, `ic_chevron_right`, `ic_clipboard`, `ic_copy`, `ic_delete`, `ic_emoji`, `ic_enter`, `ic_keyboard`, `ic_lock`, `ic_menu`, `ic_mic`, `ic_one_handed`, `ic_paste`, `ic_select_all`, `ic_settings`, `ic_shift`, `ic_shift_on`, `ic_space`, `ic_tools`, `ic_undo`, and `autofill_chip`.
+
+Other drawables:
+
+- About brand/contact marks (custom monochrome filled glyphs, tinted at the call site): `ic_bmc`, `ic_github`, `ic_x`, `ic_discord`.
+- About utility glyphs (stock Material glyph shapes): `ic_code`, `ic_menu_book`, `ic_open_in_new`, `ic_star`, `ic_mail`.
+- About Material Apps mark: `drawable-nodpi/ic_material_apps.png`.
+- Launcher: adaptive icon `mipmap-anydpi-v26/ic_launcher.xml` with foreground vector `drawable/ic_launcher_foreground.xml`.
+
 ## Fonts
 
-- Latin text uses Inter Variable for Compose typography and native keyboard text; Arabic, Bengali, Hindi, Urdu, CJK, and Korean fall back to system Noto sans. No CJK font is bundled.
-- Both bundled fonts are checksum-pinned in the `verifyInter` Gradle task: `inter_variable.ttf` (`4989…ccaf`) and `inter_bold.ttf` (`b372…019c`). Compose typography uses the variable font's real weight instances; the static Inter Bold file remains bundled and pinned, and the unused `interBold` font-family val was removed until a bold span needs it.
+- Unbounded Variable is the style/chrome typeface for Compose typography's displayLarge/Medium/Small, headlineLarge/Medium/Small, and titleLarge slots plus their `*Emphasized` counterparts (14 slots). Inter Variable is the readability typeface for the remaining Compose slots (titleMedium/titleSmall, bodyLarge/Medium/Small, labelLarge/Medium/Small, and their `*Emphasized` counterparts) and for the native keyboard chrome (`useInter()` remains Inter). Static Inter Bold stays bundled for future bold spans where variable weight is unavailable. Both variable fonts are bundled unmodified and select weights via `FontVariation`; Arabic, Bengali, Hindi, Urdu, CJK, and Korean (and Unbounded headings without Greek) fall back to system Noto sans. No CJK font is bundled.
+- All three bundled fonts are checksum-pinned in the `verifyInter` Gradle task: `inter_variable.ttf` (`4989…ccaf`), `inter_bold.ttf` (`b372…019c`), and `unbounded_variable.ttf` (`323b…2c3f`). Compose typography uses the variable fonts' real weight instances.
 
 ## Strings
 
-- Theme, About, and settings strings were added to the default English `res/values/strings.xml`; other locales fall back to English until translations follow. About URLs are non-translatable string resources.
+- Theme, About, settings, and the 22 seed preset names are present in the default English `res/values/strings.xml` and all 19 locale files; missing strings fall back to English. About URLs are non-translatable string resources.

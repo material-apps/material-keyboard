@@ -324,6 +324,16 @@
     <string name="color_purple">Lila</string>
     <string name="color_pink">Rosa</string>
     <string name="color_monochrome">Einfarbig</string>
+    <string name="color_sepia">Sepia</string>
+    <string name="color_olive">Oliv</string>
+    <string name="color_ocean">Ozeanblau</string>
+    <string name="color_rose">Rosé</string>
+    <string name="color_lavender">Lavendel</string>
+    <string name="color_paper">Papier</string>
+    <string name="color_moss">Moos</string>
+    <string name="color_slate">Schiefer</string>
+    <string name="color_wisteria">Glyzinie</string>
+    <string name="color_sand">Sand</string>
     <string name="theme_text_size_title">Textgröße</string>
     <string name="theme_text_size_subtitle">Gilt für die Einrichtungs- und Einstellungsbildschirme von Material Keyboard.</string>
     <string name="theme_text_size_value">%1$d%%</string>

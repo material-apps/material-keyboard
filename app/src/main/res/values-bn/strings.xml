@@ -324,6 +324,16 @@
     <string name="color_purple">বেগুনি</string>
     <string name="color_pink">গোলাপি</string>
     <string name="color_monochrome">একরঙা</string>
+    <string name="color_sepia">সেপিয়া</string>
+    <string name="color_olive">অলিভ</string>
+    <string name="color_ocean">ওশান</string>
+    <string name="color_rose">রোজ</string>
+    <string name="color_lavender">ল্যাভেন্ডার</string>
+    <string name="color_paper">কাগজ</string>
+    <string name="color_moss">শ্যাওলা</string>
+    <string name="color_slate">স্লেট</string>
+    <string name="color_wisteria">উইস্টেরিয়া</string>
+    <string name="color_sand">বালি</string>
     <string name="theme_text_size_title">লেখার আকার</string>
     <string name="theme_text_size_subtitle">Material Keyboard-এর সেটআপ ও সেটিংস স্ক্রিনে প্রযোজ্য।</string>
     <string name="theme_text_size_value">%1$d%%</string>

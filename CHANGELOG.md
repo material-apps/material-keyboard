@@ -10,6 +10,23 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.29] - 2026-12-20
+
+### Added
+
+- Unbounded Variable typography for display, headline, and titleLarge slots
+  (and their Emphasized counterparts); Inter remains for titleMedium/titleSmall,
+  body, and label slots, and native keyboard chrome stays Inter.
+- Ten new theme seed presets (sepia, olive, ocean, rose, lavender, paper,
+  moss, slate, wisteria, sand), bringing the picker to the collection's 22
+  presets; yellow is the default `#FFC107` seed and amber `#FFB300`.
+- Translated names for all 22 seed presets in all 19 UI locales.
+
+### Changed
+
+- `compileSdk` uses the AGP 9 DSL (`release(37)` with minor API level 1).
+- Docs: icon inventory, Unbounded/Inter typography, and 22 seed presets.
+
 ## [0.1.28] - 2026-12-16
 
 ### Added

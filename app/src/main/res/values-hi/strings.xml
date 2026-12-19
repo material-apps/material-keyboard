@@ -324,6 +324,16 @@
     <string name="color_purple">बैंगनी</string>
     <string name="color_pink">गुलाबी</string>
     <string name="color_monochrome">मोनोक्रोम</string>
+    <string name="color_sepia">सीपिया</string>
+    <string name="color_olive">ऑलिव</string>
+    <string name="color_ocean">ओशन</string>
+    <string name="color_rose">गहरा गुलाबी</string>
+    <string name="color_lavender">लैवेंडर</string>
+    <string name="color_paper">कागज़ी</string>
+    <string name="color_moss">मॉस</string>
+    <string name="color_slate">स्लेटी</string>
+    <string name="color_wisteria">विस्टेरिया</string>
+    <string name="color_sand">रेतीला</string>
     <string name="theme_text_size_title">टेक्स्ट आकार</string>
     <string name="theme_text_size_subtitle">Material Keyboard की सेटअप और सेटिंग्स स्क्रीन पर लागू होता है।</string>
     <string name="theme_text_size_value">%1$d%%</string>

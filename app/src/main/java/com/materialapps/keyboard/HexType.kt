@@ -24,25 +24,39 @@ internal val inter = FontFamily(*listOf(400, 500, 600, 700).map { w ->
         variationSettings = FontVariation.Settings(FontVariation.weight(w)))
 }.toTypedArray())
 
+/**
+ * Unbounded Variable is the style/chrome family, bundled unmodified. Each weight entry selects a
+ * real instance through the `wght` axis. Scripts it does not cover (Greek, Arabic, Bengali,
+ * Hindi, Urdu, CJK, Korean) fall back to system Noto sans.
+ */
+@OptIn(ExperimentalTextApi::class)
+internal val unbounded = FontFamily(*listOf(400, 500, 600, 700).map { w ->
+    Font(R.font.unbounded_variable, weight = FontWeight(w),
+        variationSettings = FontVariation.Settings(FontVariation.weight(w)))
+}.toTypedArray())
+
 // The static Inter Bold file stays bundled and checksum-pinned by verifyInter for future bold spans;
 // Compose typography currently uses the variable font's real weight instances.
 
 private fun TextStyle.inInter() = copy(fontFamily = inter, fontFeatureSettings = "tnum")
 
+private fun TextStyle.inUnbounded() = copy(fontFamily = unbounded)
+
 /**
  * The full M3 type scale: 15 baseline styles plus the 15 Emphasized styles added in Material 3.5.
- * Inter is mirrored into both halves while the baseline Material sizes, line heights, and
- * weights stay untouched.
+ * Unbounded carries the display, headline, and titleLarge slots (and their Emphasized
+ * counterparts); Inter carries titleMedium/titleSmall, body, and label readability slots. The
+ * baseline Material sizes, line heights, and weights stay untouched.
  */
 internal val hexTypography = Typography().run {
     copy(
-        displayLarge = displayLarge.inInter(),
-        displayMedium = displayMedium.inInter(),
-        displaySmall = displaySmall.inInter(),
-        headlineLarge = headlineLarge.inInter(),
-        headlineMedium = headlineMedium.inInter(),
-        headlineSmall = headlineSmall.inInter(),
-        titleLarge = titleLarge.inInter(),
+        displayLarge = displayLarge.inUnbounded(),
+        displayMedium = displayMedium.inUnbounded(),
+        displaySmall = displaySmall.inUnbounded(),
+        headlineLarge = headlineLarge.inUnbounded(),
+        headlineMedium = headlineMedium.inUnbounded(),
+        headlineSmall = headlineSmall.inUnbounded(),
+        titleLarge = titleLarge.inUnbounded(),
         titleMedium = titleMedium.inInter(),
         titleSmall = titleSmall.inInter(),
         bodyLarge = bodyLarge.inInter(),
@@ -51,13 +65,13 @@ internal val hexTypography = Typography().run {
         labelLarge = labelLarge.inInter(),
         labelMedium = labelMedium.inInter(),
         labelSmall = labelSmall.inInter(),
-        displayLargeEmphasized = displayLargeEmphasized.inInter(),
-        displayMediumEmphasized = displayMediumEmphasized.inInter(),
-        displaySmallEmphasized = displaySmallEmphasized.inInter(),
-        headlineLargeEmphasized = headlineLargeEmphasized.inInter(),
-        headlineMediumEmphasized = headlineMediumEmphasized.inInter(),
-        headlineSmallEmphasized = headlineSmallEmphasized.inInter(),
-        titleLargeEmphasized = titleLargeEmphasized.inInter(),
+        displayLargeEmphasized = displayLargeEmphasized.inUnbounded(),
+        displayMediumEmphasized = displayMediumEmphasized.inUnbounded(),
+        displaySmallEmphasized = displaySmallEmphasized.inUnbounded(),
+        headlineLargeEmphasized = headlineLargeEmphasized.inUnbounded(),
+        headlineMediumEmphasized = headlineMediumEmphasized.inUnbounded(),
+        headlineSmallEmphasized = headlineSmallEmphasized.inUnbounded(),
+        titleLargeEmphasized = titleLargeEmphasized.inUnbounded(),
         titleMediumEmphasized = titleMediumEmphasized.inInter(),
         titleSmallEmphasized = titleSmallEmphasized.inInter(),
         bodyLargeEmphasized = bodyLargeEmphasized.inInter(),
