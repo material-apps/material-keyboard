@@ -261,11 +261,8 @@ private fun SetupRow(title: String, note: String, ready: Boolean) {
 /** The first pack matching the phone's system languages, unless it is already installed. */
 private fun suggestedLanguagePack(context: Context): PackInfo? {
     for (locale in systemLocales(context)) {
-        val code = when (locale.language) {
-            "es", "de", "fr", "it", "pt", "id", "nl", "pl", "vi", "ru", "tr", "ar", "hi", "bn", "ur" -> locale.language
-            "nb", "no", "nn" -> "nb"
-            else -> continue
-        }
+        // Spoken.matching resolves legacy codes too ("in" for Indonesian, "nb"/"no"/"nn" for Norwegian).
+        val code = Spoken.matching(locale.language)?.layoutCode ?: continue
         val pack = TypingPacks.info(context, code) ?: continue
         return pack.takeIf { !TypingPacks.isInstalled(context, it.code) }
     }

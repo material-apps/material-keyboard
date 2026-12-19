@@ -78,8 +78,8 @@ internal object ImportedWords {
     /** The word as Hex keeps it (a curly apostrophe made straight), or null when it isn't a single word. */
     fun word(text: String): String? {
         val w = text.replace('\u2019', '\'')
-        if (w.length !in 2..TypingWord.MAX_LENGTH || w.any { !it.isLetter() && it != '\'' }) return null
-        return w.takeIf { it.count(Char::isLetter) >= 2 }
+        if (w.length !in 2..TypingWord.MAX_LENGTH || w.any { !WordChars.isWordChar(it) && it != '\'' }) return null
+        return w.takeIf { it.count { c -> WordChars.isWordChar(c) } >= 2 }
     }
 
     /** [incoming] added to [existing], which stays as it is: one copy of each word whatever its case, a

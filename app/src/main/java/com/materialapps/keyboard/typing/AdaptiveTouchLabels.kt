@@ -75,7 +75,7 @@ internal class AdaptiveTouchSpans {
     /** Delete is about to remove the last character of [before]. */
     fun willDelete(before: String?) {
         val last = before?.lastOrNull() ?: return forget()
-        if (last.isLetter()) {
+        if (WordChars.isWordChar(last)) {
             if (word.isEmpty()) return forget()
             if (eraseBase < 0) eraseBase = word.size
             var tap = word.removeAt(word.size - 1)
@@ -150,7 +150,7 @@ internal class AdaptiveTouchSpans {
             if (letters.contentEquals(typed)) {
                 if (overCorrection) outcome = Outcome.Kept
             } else {
-                if (letters.size != typed.size || !letters.all { it.isLetter() } ||
+                if (letters.size != typed.size || !letters.all { WordChars.isWordChar(it) } ||
                     letters.indices.count { letters[it] != typed[it] } > CHANGED_LETTER_LIMIT) return null
                 outcome = Outcome.Picked
                 labels = letters
@@ -176,16 +176,16 @@ internal class AdaptiveTouchSpans {
 
         /** [text] without the word it ends with, and the spaces and marks before that word. */
         fun withoutLastWord(text: String): String =
-            trailingSeparatorsRemoved(text.trimEnd { it.isLetter() || it == '\'' || it == '\u2019' })
+            trailingSeparatorsRemoved(text.trimEnd { WordChars.isWordChar(it) || it == '\'' || it == '\u2019' })
 
-        fun trailingSeparatorsRemoved(text: String) = text.trimEnd { !it.isLetter() }
+        fun trailingSeparatorsRemoved(text: String) = text.trimEnd { !WordChars.isWordChar(it) }
 
         /** Whether [text] ends with the word [letters] (ignoring case), standing alone. */
         fun endsWithWord(text: String, letters: CharArray): Boolean {
             if (letters.isEmpty() || text.length < letters.size) return false
             val tail = text.takeLast(letters.size).lowercase()
             if (tail.length != letters.size || !tail.indices.all { tail[it] == letters[it] }) return false
-            return text.length == letters.size || !text[text.length - letters.size - 1].isLetter()
+            return text.length == letters.size || !WordChars.isWordChar(text[text.length - letters.size - 1])
         }
     }
 }

@@ -54,6 +54,7 @@ import com.materialapps.keyboard.typing.SpatialDecoder
 import com.materialapps.keyboard.typing.TypingModel
 import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.TypingPreferences
+import com.materialapps.keyboard.typing.WordChars
 
 /** The input method: the editor's lifecycle, the views and typing. Typing lives in [KeyboardEngine]. */
 class HexKeyboard : InputMethodService() {
@@ -102,6 +103,7 @@ class HexKeyboard : InputMethodService() {
         if (key == TypingPreferences.SUGGEST_SWEAR_WORDS) engine.swearWordsChanged()
         if (key == TypingPreferences.KEY_COLORS || key == TypingPreferences.KEY_COLOR) recolor()
         if (key == TypingPreferences.NUMBER_ROW) engine.numberRowChanged()
+        if (key == TypingPreferences.LAYOUT) layoutChanged()
         if (key == TypingPreferences.ACTION_BAR_LEFT) view?.refreshStripSides()
         if (key == TypingPreferences.ONE_HANDED || key == TypingPreferences.ONE_HANDED_LEFT) view?.applyOneHanded()
         if (key == TypingPreferences.ACTION_UNDO || key == TypingPreferences.ACTION_REDO ||
@@ -472,6 +474,14 @@ class HexKeyboard : InputMethodService() {
         .putExtra(MainActivity.EXTRA_PAGE, MainActivity.PAGE_KEYBOARD)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
 
+    /** Settings › Keyboard › Keyboard layout changed: the keys' language, rows and suggestions follow at once
+     * while the keyboard is showing, as they do when a field opens. */
+    private fun layoutChanged() {
+        if (!isInputViewShown) return
+        engine.configureTyping()
+        view?.status(idleHint())
+    }
+
     /** Settings › Keyboard › Height changed: the keys are built again at the new size, at once unless a
      * right away. */
     private fun resize() {
@@ -550,7 +560,7 @@ class HexKeyboard : InputMethodService() {
                 HardwareKeyboard.Action.Type -> if (typesHardwareKeys()) {
                     val char = event.unicodeChar.toChar()
                     val typed = when {
-                        char.isLetter() -> engine.hardwareLetter(char.toString())
+                        WordChars.isWordChar(char) -> engine.hardwareLetter(char.toString())
                         // A quote inside a word joins it, as the keys' own quote does.
                         char == '\'' || char == '"' -> { engine.quote(char); true }
                         else -> { engine.type(char.toString()); true }

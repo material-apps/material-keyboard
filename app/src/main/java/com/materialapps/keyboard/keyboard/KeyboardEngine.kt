@@ -23,6 +23,7 @@ import com.materialapps.keyboard.typing.SwipeReader
 import com.materialapps.keyboard.typing.TypingModel
 import com.materialapps.keyboard.typing.TypingPreferences
 import com.materialapps.keyboard.typing.TypingWord
+import com.materialapps.keyboard.typing.WordChars
 
 /** What the engine shows: the keys' page and the strip's slots. */
 internal interface KeyboardSurface {
@@ -614,7 +615,7 @@ internal class KeyboardEngine(
         return afterText
     }
     private fun canEndWord() = !secure && (afterOnce()?.firstOrNull()?.let {
-        !it.isLetterOrDigit() && it !in "'’_/@#"
+        !WordChars.isWordCharOrDigit(it) && it !in "'’_/@#"
     } ?: true)
     private fun inputDone() {
         val was = shift.uppercase
@@ -671,7 +672,7 @@ internal class KeyboardEngine(
         val speed = keyIn()
         edited(); kept.drop()
         val w = word
-        if (w == null || symbols || !text.single().isLetter()) { type(text); return }
+        if (w == null || symbols || !WordChars.isWordChar(text.single())) { type(text); return }
         undo = null
         if (w.token.isEmpty()) {
             val b = takeHeldSpace(before())
@@ -701,7 +702,7 @@ internal class KeyboardEngine(
      * and space or a mark puts one in. False when Hex must not type it — no model, no editor, or a caret inside a word
      * Hex didn't start — and the app's own key handling types it as it always did. */
     fun hardwareLetter(text: String): Boolean {
-        if (!hardwareTyping || text.length != 1 || !text[0].isLetter()) return false
+        if (!hardwareTyping || text.length != 1 || !WordChars.isWordChar(text[0])) return false
         val w = word ?: return false
         var b = ""
         if (w.token.isEmpty()) {
@@ -1053,8 +1054,8 @@ internal class KeyboardEngine(
                 }
             }
         }
-        // A mark, digit or Return ends the word as typed; a letter outside a word, or an emoji, is nothing to follow.
-        if (value.length == 1 && !value[0].isLetter()) teachEnd(text) else adaptive?.forget()
+        // A mark, digit or Return ends the word as typed; a letter or combining mark outside a word, or an emoji, is nothing to follow.
+        if (value.length == 1 && !WordChars.isWordChar(value[0])) teachEnd(text) else adaptive?.forget()
         if (mark) learnKept(b)
         resetTyping()
         val ok = commitToTarget(value)

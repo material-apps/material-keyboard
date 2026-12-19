@@ -34,6 +34,7 @@ import com.materialapps.keyboard.typing.KeyPoint
 import com.materialapps.keyboard.typing.KeyRect
 import com.materialapps.keyboard.typing.TouchPlane
 import com.materialapps.keyboard.typing.TypingWord
+import com.materialapps.keyboard.typing.WordChars
 import com.materialapps.keyboard.useInter
 import kotlin.math.roundToInt
 
@@ -523,7 +524,7 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
                     val g = if (symbols) null else geometry()
                     typeFromKey(cased(c), g, p, aimed = false)
                 }
-                typesOnLift(k, preview = { if (tab) null else cased(c) }, holds = { LetterFeedback.holdRows(holds()) }, swipes = !symbols && c.isLetter(),
+                typesOnLift(k, preview = { if (tab) null else cased(c) }, holds = { LetterFeedback.holdRows(holds()) }, swipes = !symbols && WordChars.isWordChar(c),
                     down = { e ->
                         downText = cased(c)
                         touch = KeyPoint((k.left + e.getX(e.actionIndex)).toDouble(), (row.top + e.getY(e.actionIndex)).toDouble())
@@ -1215,7 +1216,7 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
         val rows = KeyboardLetters.rows((current ?: return null).letterLayout)
         val first = letters[rows[0][0]] ?: return null; val next = letters[rows[0][1]] ?: return null; val below = letters[rows[1][0]] ?: return null
         if (first.width == 0 || next.left == first.left) return null
-        val centres = letters.filterKeys { it.isLetter() }.mapValues { (_, cap) -> capCentre(cap) }
+        val centres = letters.filterKeys { WordChars.isWordChar(it) }.mapValues { (_, cap) -> capCentre(cap) }
         val pitchX = capCentre(next).x - capCentre(first).x; val pitchY = capCentre(below).y - capCentre(first).y
         return KeyGrid(centres, pitchX, pitchY, spaceRect(), plane(rows, pitchX, pitchY)).also { grid = it }
     }
@@ -1223,7 +1224,7 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
      * plane is the keyboard's width in 10 dp steps, its orientation and the number row, so a phone, an unfolded
      * foldable, split screen and landscape each learn their own. */
     private fun plane(lines: List<String>, pitchX: Double, pitchY: Double): TouchPlane {
-        val keys = letters.entries.filter { it.key.isLetter() }
+        val keys = letters.entries.filter { WordChars.isWordChar(it.key) }
         val caps = keys.map { (_, cap) ->
             val top = (cap.parent as View).top
             KeyRect((cap.left + cap.paddingLeft).toDouble(), (top + cap.top + cap.paddingTop).toDouble(),

@@ -10,6 +10,29 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.30] - 2026-12-20
+
+### Fixed
+
+- Combining marks (Devanagari, Bengali and Urdu vowel signs, nukta, halant,
+  anusvara and other Mn/Mc/Me marks) now count as word characters in typing
+  tokens, key gating, predictions, autocorrect, previous-word context,
+  delete-slide boundaries, adaptive-touch labels, personal/imported word
+  lists and hardware typing, so normal words no longer reset the word or
+  lose suggestions. Digits keep their previous word-boundary behavior.
+- Indonesian's legacy system locale code `in` is now aliased to `id` in the
+  automatic layout and the setup language-pack suggestion.
+- Deleting the installed language pack that is pinned as the keyboard
+  layout now clears the layout preference back to Automatic.
+- Changing Keyboard › Keyboard layout now reconfigures the visible keyboard
+  rows, language and suggestions immediately instead of waiting for refocus.
+
+### Changed
+
+- Corrected changelog and style notes to match Material You behavior: the
+  seed row is disabled while Material You (dynamic color) is on, so a seed
+  can only be selected with Material You off and keeps it off.
+
 ## [0.1.29] - 2026-12-20
 
 ### Added
@@ -78,8 +101,8 @@ No unreleased changes yet.
   `#FFC107`), and a text-size control with a live sample preview.
 - Settings › Theme page with a stock `ModalBottomSheet` theme-mode picker,
   Material You switch, horizontally scrolling seed swatches, and text-size
-  slider. Selecting a seed turns Material You off; the seed row is disabled
-  while Material You is on.
+  slider. The seed row is disabled while Material You is on; selecting a
+  seed (possible only with Material You off) keeps Material You off.
 - Full M3 type scale with all 15 Emphasized variants on Inter, plus the
   bundled static Inter Bold font (both fonts checksum-pinned by
   `verifyInter`).

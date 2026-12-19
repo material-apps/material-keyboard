@@ -28,6 +28,8 @@ internal enum class Spoken(val code: String, val label: String, val hasModel: Bo
     companion object {
         fun matching(code: String?): Spoken? = when (code) {
             "no", "nb", "nn" -> Norwegian
+            // Android/Java reports Indonesian's language as the legacy "in" code.
+            "in" -> Indonesian
             else -> entries.firstOrNull { it.code == code }
         }
         /** The layouts Keyboard › Keyboard layout offers. */

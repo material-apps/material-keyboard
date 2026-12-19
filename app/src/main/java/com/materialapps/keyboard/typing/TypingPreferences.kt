@@ -35,8 +35,13 @@ internal object ActionOrder {
 internal class TypingPreferences(private val prefs: SharedPreferences) {
     constructor(context: Context) : this(context.getSharedPreferences("typing", Context.MODE_PRIVATE))
     var layout: Spoken?
-        get() = Spoken.matching(prefs.getString("layout", null))
-        set(value) { prefs.edit().putString("layout", value?.layoutCode).apply() }
+        get() = Spoken.matching(prefs.getString(LAYOUT, null))
+        set(value) { prefs.edit().putString(LAYOUT, value?.layoutCode).apply() }
+    /** Clears a pinned Keyboard › Keyboard layout back to Automatic when it names the deleted pack [code]. */
+    fun clearLayoutIf(code: String) {
+        val match = Spoken.matching(code) ?: return
+        if (layout == match) prefs.edit().remove(LAYOUT).apply()
+    }
     /** Settings › Keyboard › Auto-capitalisation: shift comes on where the field asks for a capital. On by default. */
     var autoCapitalize: Boolean
         get() = prefs.getBoolean("autoCapitalize", true)
@@ -346,6 +351,7 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     }
     companion object {
         const val SUGGEST_SWEAR_WORDS = "suggestSwearWords"
+        const val LAYOUT = "layout"
         const val NUMBER_ROW = "numberRow"
         const val ACTION_BAR_LEFT = "actionBarLeft"
         const val ACTION_UNDO = "actionUndo"

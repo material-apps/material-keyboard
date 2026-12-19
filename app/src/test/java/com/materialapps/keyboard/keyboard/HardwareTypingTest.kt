@@ -241,6 +241,13 @@ class HardwareTypingTest {
         assertEquals("woudl1", h.editor.text.toString())
     }
 
+    @Test fun combiningMarkIsTypedThroughHardwareWordModel() {
+        val h = Harness()
+        assertTrue(h.engine.hardwareLetter("ि"))
+        assertEquals("ि", h.editor.text.toString())
+        assertEquals("ि", h.editor.composed.last())
+    }
+
     @Test fun fieldsHexMustNotCorrectKeepTheirKeys() {
         val fields = listOf(
             InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD,

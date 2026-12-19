@@ -31,7 +31,7 @@ internal class PersonalWords(private val model: TypingModel, words: Collection<S
         val byCodes = LinkedHashMap<String, Entry>()
         for (word in words) {
             val lower = word.lowercase()
-            if (lower.length !in 2..TypingWord.MAX_LENGTH || lower.any { !it.isLetter() && it != '\'' }) continue
+            if (lower.length !in 2..TypingWord.MAX_LENGTH || lower.any { !WordChars.isWordChar(it) && it != '\'' }) continue
             val encoded = ByteArray(lower.length)
             var ok = true
             for ((i, c) in lower.withIndex()) { val code = model.code(c); if (code == 0) { ok = false; break }; encoded[i] = code.toByte() }
@@ -119,7 +119,7 @@ internal class PersonalWords(private val model: TypingModel, words: Collection<S
     fun replacement(before: String): Correction? {
         if (shortcuts.isEmpty() || before.lastOrNull()?.isWhitespace() != false) return null
         val chunk = before.takeLast(64).takeLastWhile { !it.isWhitespace() }
-        fun joins(c: Char) = c.isLetterOrDigit() || c == '\'' || c == '\u2019'
+        fun joins(c: Char) = WordChars.isWordCharOrDigit(c) || c == '\'' || c == '\u2019'
         for (start in chunk.indices) {
             if (start > 0 && joins(chunk[start - 1]) && joins(chunk[start])) continue
             val typed = chunk.substring(start)

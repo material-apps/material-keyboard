@@ -30,7 +30,7 @@ internal object HardwareFixes {
      * word before can say which of two candidates was meant; [blocked] is a correction turned down before. */
     fun fix(model: TypingModel, personal: PersonalWords?, typed: String, before: String?, swears: Boolean,
             blocked: (String) -> Boolean = { false }): String? {
-        if (typed.length !in SHORTEST..LONGEST || typed.any { !it.isLetter() }) return null
+        if (typed.length !in SHORTEST..LONGEST || typed.any { !WordChars.isWordChar(it) }) return null
         // A spelling a dictionary, a list or your own words has is what was meant: never changed.
         if (model.index(typed) >= 0 || model.known(typed) || (personal?.index(typed) ?: -1) >= 0) return null
         val previous = model.context(before.orEmpty())

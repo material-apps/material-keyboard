@@ -13,6 +13,15 @@ class SpokenTest {
         assertEquals(Spoken.English, Spoken.automatic(listOf("en", "de")))
     }
 
+    @Test fun indonesianLegacyLanguageCodeResolvesToIndonesian() {
+        // Android/Java report Indonesian's language subtag as the legacy "in" code.
+        assertEquals(Spoken.Indonesian, Spoken.matching("in"))
+        assertEquals(Spoken.Indonesian, Spoken.matching("id"))
+        assertEquals(Spoken.Indonesian, Spoken.automatic(listOf("in")))
+        assertEquals(Spoken.Indonesian, Spoken.automatic(listOf("in", "en")))
+        assertEquals("id", Spoken.matching("in")?.layoutCode)
+    }
+
     @Test fun automaticFollowsThePhonesFirstLanguageWithALayout() {
         assertEquals(Spoken.German, Spoken.automatic(listOf("de", "en")))
         assertEquals(Spoken.Spanish, Spoken.automatic(listOf("es")))

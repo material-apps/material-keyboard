@@ -23,9 +23,9 @@ internal object LearnedWords {
     fun candidate(typed: String, before: String, spells: (Char) -> Boolean, knows: (String) -> Boolean,
                   blocked: (String) -> Boolean = { false }): String? {
         val word = typed.replace('\u2019', '\'')
-        if (word.length !in 2..TypingWord.MAX_LENGTH || word.any { !it.isLetter() && it != '\'' }) return null
+        if (word.length !in 2..TypingWord.MAX_LENGTH || word.any { !WordChars.isWordChar(it) && it != '\'' }) return null
         if (word.lowercase().any { !spells(it) }) return null
-        if (!word.first().isLetter() || !word.last().isLetter() || blocked(word.lowercase()) || knows(word)) return null
+        if (!WordChars.isWordChar(word.first()) || !WordChars.isWordChar(word.last()) || blocked(word.lowercase()) || knows(word)) return null
         val onlyStart = word.first().isUpperCase() && word.drop(1).none { it.isUpperCase() } && TypingWord.startsSentence(before)
         return if (onlyStart) word.replaceFirstChar { it.lowercaseChar() } else word
     }

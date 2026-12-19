@@ -370,7 +370,7 @@ internal class TypingWord(val decoder: SpatialDecoder, val spatial: Boolean) {
     fun likelierKey(before: String, hit: Char, near: Map<Char, Double>, keys: Collection<Char>): Char {
         if (standIn || near.isEmpty()) return hit
         val token = currentToken(before)
-        if (token == null && before.lastOrNull()?.let { it.isLetterOrDigit() || it == '\'' || it == '\u2019' } == true) return hit
+        if (token == null && before.lastOrNull()?.let { WordChars.isWordCharOrDigit(it) || it == '\'' || it == '\u2019' } == true) return hit
         return likelierKey(token, if (token == null) before else before.dropLast(token.length), hit, near, keys)
     }
     /** [likelierKey]'s letter from the word this keyboard is already typing ([token]) and the text before it ([before],
@@ -380,7 +380,7 @@ internal class TypingWord(val decoder: SpatialDecoder, val spatial: Boolean) {
     fun likelierKey(hit: Char, near: Map<Char, Double>, keys: Collection<Char>): Char {
         if (standIn || near.isEmpty()) return hit
         val typed = token.takeIf { it.isNotEmpty() }
-        if (typed == null && before.lastOrNull()?.let { it.isLetterOrDigit() || it == '\'' || it == '\u2019' } == true) return hit
+        if (typed == null && before.lastOrNull()?.let { WordChars.isWordCharOrDigit(it) || it == '\'' || it == '\u2019' } == true) return hit
         return likelierKey(typed, before, hit, near, keys)
     }
     // [token] is the word right before the cursor, or null; [rest] is the text before it.
@@ -415,9 +415,9 @@ internal class TypingWord(val decoder: SpatialDecoder, val spatial: Boolean) {
         val last = before.lastOrNull()
         if (last == '\'' || last == '\u2019') {
             val prev = before.getOrNull(before.length - 2)
-            if (prev == null || !prev.isLetterOrDigit()) return true
+            if (prev == null || !WordChars.isWordCharOrDigit(prev)) return true
             val elisions = ELISIONS[model.language] ?: return false
-            val prefix = before.dropLast(1).takeLastWhile { it.isLetter() }.lowercase(Locale.ROOT)
+            val prefix = before.dropLast(1).takeLastWhile { WordChars.isWordChar(it) }.lowercase(Locale.ROOT)
             return prefix in elisions && before.dropLast(1 + prefix.length).lastOrNull().let { boundary(it) }
         }
         return boundary(last)
@@ -600,7 +600,7 @@ internal class TypingWord(val decoder: SpatialDecoder, val spatial: Boolean) {
     private fun remember(result: Correction?, space: KeyPoint?, grid: KeyGrid?) {
         val full = before + token
         val after = (if (result == null) full else full.dropLast(result.original.length) + result.replacement) + " "
-        val text = after.dropLast(1).takeLastWhile { it.isLetter() || it == '\'' || it == '\u2019' }
+        val text = after.dropLast(1).takeLastWhile { WordChars.isWordChar(it) || it == '\'' || it == '\u2019' }
         if (text.isEmpty()) return
         val sameLetters = text.count { it != '\'' && it != '\u2019' } == token.length
         val wordTaps = if (sameLetters && spatial && !literalOnly && drawn.size == token.length) ArrayList(drawn) else null
@@ -644,12 +644,12 @@ internal class TypingWord(val decoder: SpatialDecoder, val spatial: Boolean) {
             var start = before.length
             while (start > 0) {
                 val c = before[start - 1]
-                if (c.isLetter() || ((c == '\'' || c == '\u2019') && start < before.length && start >= 2 &&
-                        before[start - 2].isLetter())) start-- else break
+                if (WordChars.isWordChar(c) || ((c == '\'' || c == '\u2019') && start < before.length && start >= 2 &&
+                        WordChars.isWordChar(before[start - 2]))) start-- else break
             }
             if (start == before.length) return null
             if (start > 0 && before[start - 1].let { it in "@/.#_-:" || it.isDigit() }) return null
-            return before.substring(start).takeIf { it.first().isLetter() }
+            return before.substring(start).takeIf { WordChars.isWordChar(it.first()) }
         }
         /** Marks that close a word and correct it as space does. */
         fun endsWord(c: Char) = c in ",.!?;:)\"\u201D"
@@ -690,7 +690,7 @@ internal class TypingWord(val decoder: SpatialDecoder, val spatial: Boolean) {
          * a word typed with ’ completes and corrects as the same word typed with '. */
         private fun lookup(text: String) = text.replace('\u2019', '\'')
         // The word before the cursor, lowercase; an elided one without its apostrophe ("l'" as "l").
-        fun previousWord(before: String) = before.trimEnd().takeLastWhile { it.isLetter() || it == '\'' || it == '\u2019' }
+        fun previousWord(before: String) = before.trimEnd().takeLastWhile { WordChars.isWordChar(it) || it == '\'' || it == '\u2019' }
             .lowercase(Locale.ROOT).replace('\u2019', '\'').trimEnd('\'')
         // The remainder of an elision must be one of the model's reasonably common words: its unigram
         // cost in eighths of a nat at most this. "uva" (93) and "insalata" (98) fit; the junk report's
@@ -716,6 +716,6 @@ internal class TypingWord(val decoder: SpatialDecoder, val spatial: Boolean) {
         fun boundary(c: Char?) = c == null || c.isWhitespace() || c in "([{“‘'«‹„¿¡\",;!?—–"
         /** Whether [before] ends in a word with no space after it yet ("up to", "you'll"): next words
          * follow it as if the space were typed, and a next word picked there puts that space in first. */
-        fun endsBareWord(before: String) = before.lastOrNull()?.let { it.isLetter() || it == '\'' || it == '\u2019' } == true
+        fun endsBareWord(before: String) = before.lastOrNull()?.let { WordChars.isWordChar(it) || it == '\'' || it == '\u2019' } == true
     }
 }

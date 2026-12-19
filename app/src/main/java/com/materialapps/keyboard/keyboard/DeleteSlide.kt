@@ -1,5 +1,7 @@
 package com.materialapps.keyboard.keyboard
 
+import com.materialapps.keyboard.typing.WordChars
+
 /** A slide left from delete, as on Gboard (black box, Pixel 8 emulator, API 36): past [start] the
  * word before the cursor is selected, one more every [step]; sliding back selects fewer, and lifting
  * deletes what is selected, or nothing. A press that moved more than [cancel] left types no delete. */
@@ -58,11 +60,11 @@ internal class DeleteSlide(private val target: KeyboardTextTarget, cursor: Int, 
             return out.toIntArray()
         }
         private fun previous(text: String, i: Int) = if (i >= 2 && Character.isLowSurrogate(text[i - 1]) && Character.isHighSurrogate(text[i - 2])) i - 2 else i - 1
-        /** Letters, digits, emoji and the apostrophe inside "don't" belong to a word. */
+        /** Letters, combining marks, digits, emoji and the apostrophe inside "don't" belong to a word. */
         private fun isWordCharacter(text: String, end: Int): Boolean {
             val c = text.codePointBefore(end)
-            return Character.isLetterOrDigit(c) || c == '_'.code || c == '\''.code || c == '’'.code ||
-                Character.getType(c) == Character.OTHER_SYMBOL.toInt() || Character.getType(c) == Character.NON_SPACING_MARK.toInt()
+            return WordChars.isWordCharOrDigit(c) || c == '_'.code || c == '\''.code || c == '’'.code ||
+                Character.getType(c) == Character.OTHER_SYMBOL.toInt()
         }
     }
 }

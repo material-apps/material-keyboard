@@ -1,5 +1,7 @@
 package com.materialapps.keyboard.keyboard
 
+import com.materialapps.keyboard.typing.WordChars
+
 /** Where spaces go, as Gboard puts them (black box, Pixel 8 emulator, API 36), and iPhone Hex where
  * Gboard differs for the worse. */
 internal object SpaceRules {
@@ -38,9 +40,9 @@ internal object SpaceRules {
         return paragraph.count { it == '"' } % 2 == 1 || paragraph.count { it == '“' } > paragraph.count { it == '”' }
     }
 
-    /** Whether ". " may replace the space that ends [before]: it follows a letter or a digit. */
+    /** Whether ". " may replace the space that ends [before]: it follows a letter, combining mark or a digit. */
     fun periodFits(before: String) = before.length >= 2 && before.last() == ' ' &&
-        before[before.length - 2].let { it.isLetterOrDigit() }
+        before[before.length - 2].let { WordChars.isWordCharOrDigit(it) }
 
     /** Whether the text after the cursor already separates the word before it from what follows: a
      * space (not a line break) or a closing mark. A picked word then holds its space (iPhone Hex
