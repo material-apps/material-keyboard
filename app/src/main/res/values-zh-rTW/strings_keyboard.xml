@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- 鍵盤自己的字串（繁體中文，台灣），與應用程式的分開。 -->
     <string name="keyboard_hint_hold">輸入或滑動</string>
-    <string name="keyboard_hint_password">密碼欄位中停用聽寫</string>
+    <string name="keyboard_hint_password">密碼欄位中停用建議</string>
     <string name="keyboard_hint_hardware">已連接實體鍵盤</string>
     <string name="keyboard_note_swipe">%1$s 尚未支援滑動輸入</string>
     <string name="keyboard_note_dismiss">關閉</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">已啟用大寫鎖定</string>
     <string name="keyboard_more_characters">顯示更多字元</string>
     <string name="keyboard_type_held">輸入 %1$s</string>
-    <string name="keyboard_space_language_action">聽寫語言，%1$s</string>
+    <string name="keyboard_space_language_action">語言，%1$s</string>
     <string name="keyboard_keep">保留 %1$s</string>
     <string name="keyboard_suggest">建議 %1$s</string>
     <string name="keyboard_suggest_emoji">建議表情符號 %1$s</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">重做</string>
     <string name="keyboard_action_select_all">全選</string>
     <string name="keyboard_action_one_handed">單手</string>
-    <string name="keyboard_one_handed_coming_soon">單手模式</string>
+    <string name="keyboard_one_handed_coming_soon">單手模式。點一下即可開啟</string>
     <string name="keyboard_one_handed_on">已開啟單手模式。點一下關閉，長按切換側邊</string>
     <string name="keyboard_one_handed_switch_side">切換單手側邊</string>
     <string name="keyboard_one_handed_exit">結束單手模式</string>
@@ -92,4 +92,7 @@
     <string name="keyboard_off">關</string>
     <string name="settings_auto_capitalisation">自動大寫</string>
     <string name="settings_auto_capitalisation_detail">句首字母自動大寫</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">已選取</string>
 </resources>

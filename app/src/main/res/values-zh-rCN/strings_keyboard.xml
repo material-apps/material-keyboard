@@ -1,8 +1,8 @@
 <resources>
-    <string name="keyboard_one_handed_coming_soon">单手模式</string>
+    <string name="keyboard_one_handed_coming_soon">单手模式。点按开启</string>
     <!-- 键盘自己的字符串（简体中文），与应用的分开。 -->
     <string name="keyboard_hint_hold">输入或滑动</string>
-    <string name="keyboard_hint_password">密码框中不能听写</string>
+    <string name="keyboard_hint_password">密码框中停用建议</string>
     <!-- Labs › Keyboard › Hardware keyboard: 连接蓝牙或 USB 键盘时的不带按键的条。 -->
     <string name="keyboard_hint_hardware">已连接物理键盘</string>
     <string name="keyboard_note_swipe">%1$s 暂不支持滑行输入</string>
@@ -13,7 +13,7 @@
     <string name="keyboard_caps_lock_on">已启用大写锁定</string>
     <string name="keyboard_more_characters">显示更多字符</string>
     <string name="keyboard_type_held">输入 %1$s</string>
-    <string name="keyboard_space_language_action">听写语言，%1$s</string>
+    <string name="keyboard_space_language_action">语言，%1$s</string>
     <string name="keyboard_keep">保留 %1$s</string>
     <string name="keyboard_suggest">建议 %1$s</string>
     <string name="keyboard_suggest_emoji">建议表情符号 %1$s</string>
@@ -94,4 +94,7 @@
     <string name="keyboard_tool_copy">复制</string>
     <string name="clipboard_limit_note">最多保留 20 条最近和 20 条已固定的内容。未固定的内容会在 1 小时后移除。</string>
     <string name="clipboard_image">图片</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">已选择</string>
 </resources>

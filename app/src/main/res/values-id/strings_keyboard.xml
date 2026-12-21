@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- String keyboard sendiri (Indonesia), terpisah dari string aplikasi. -->
     <string name="keyboard_hint_hold">Ketik atau geser</string>
-    <string name="keyboard_hint_password">Dikte mati di kolom sandi</string>
+    <string name="keyboard_hint_password">Saran mati di kolom sandi</string>
     <string name="keyboard_hint_hardware">Keyboard perangkat keras tersambung</string>
     <string name="keyboard_note_swipe">Ketik geser belum tersedia dalam %1$s</string>
     <string name="keyboard_note_dismiss">Tutup</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Caps lock aktif</string>
     <string name="keyboard_more_characters">Tampilkan lebih banyak karakter</string>
     <string name="keyboard_type_held">Ketik %1$s</string>
-    <string name="keyboard_space_language_action">Bahasa dikte, %1$s</string>
+    <string name="keyboard_space_language_action">Bahasa, %1$s</string>
     <string name="keyboard_keep">Pertahankan %1$s</string>
     <string name="keyboard_suggest">Sarankan %1$s</string>
     <string name="keyboard_suggest_emoji">Sarankan emoji %1$s</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">Ulangi</string>
     <string name="keyboard_action_select_all">Pilih semua</string>
     <string name="keyboard_action_one_handed">Satu tangan</string>
-    <string name="keyboard_one_handed_coming_soon">Mode satu tangan</string>
+    <string name="keyboard_one_handed_coming_soon">Mode satu tangan. Ketuk untuk mengaktifkan</string>
     <string name="keyboard_one_handed_on">Mode satu tangan aktif. Ketuk untuk mematikan, tahan untuk pindah sisi</string>
     <string name="keyboard_one_handed_switch_side">Ganti sisi satu tangan</string>
     <string name="keyboard_one_handed_exit">Keluar dari mode satu tangan</string>
@@ -92,4 +92,7 @@
     <string name="keyboard_off">Mati</string>
     <string name="settings_auto_capitalisation">Kapitalisasi otomatis</string>
     <string name="settings_auto_capitalisation_detail">Mengapitalkan awal kalimat</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">Dipilih</string>
 </resources>

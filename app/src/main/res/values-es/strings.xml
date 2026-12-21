@@ -20,10 +20,6 @@
     <string name="setup_try_detail">Mantén pulsada la tecla del micrófono, di unas palabras y suelta.</string>
     <string name="setup_try_hint">Tus palabras aparecerán aquí</string>
     <string name="setup_choose_hex">Elegir Material Keyboard</string>
-    <string name="setup_language_pack_title">¿Añadir el teclado de %1$s?</string>
-    <string name="setup_language_pack_detail">%1$s · se descarga una vez y se queda en este teléfono</string>
-    <string name="setup_language_pack_installed">Teclado de %1$s instalado</string>
-    <string name="setup_language_pack_not_now">Ahora no</string>
     <string name="setup_skip">Saltar por ahora</string>
     <string name="setup_done">Hecho</string>
 
@@ -41,22 +37,11 @@
     <string name="settings_privacy">Privacidad</string>
     <string name="settings_automatic">Automático</string>
     <string name="settings_languages">Idiomas</string>
-    <string name="settings_languages_detail">El inglés viene incluido; descarga otros para escribir tocando y deslizando</string>
     <string name="settings_app_language">Idioma de la app</string>
     <string name="settings_app_language_detail">Elige el idioma que usa Material Keyboard.</string>
     <string name="language_option_system">Predeterminado del sistema</string>
-    <string name="languages_intro">El inglés viene incluido. Descarga otro idioma para añadir su modelo de escritura, autocorrección y escritura deslizando. Los paquetes se quedan en este teléfono y se pueden borrar aquí.</string>
-    <string name="languages_english_builtin">Incluido · no hace falta descargar</string>
-    <string name="languages_download">Descargar</string>
-    <string name="languages_cancel">Cancelar</string>
-    <string name="languages_delete">Borrar</string>
-    <string name="languages_installed">Instalado</string>
-    <string name="languages_downloading">Descargando… %1$d%%</string>
-    <string name="languages_download_failed">Error al descargar</string>
-    <string name="languages_retry">Reintentar</string>
     <string name="settings_keyboard_layout">Diseño del teclado</string>
-    <string name="settings_layout_follows">Sigue al dictado · %1$s</string>
-    <string name="settings_layout_automatic_detail">Sigue el idioma de tu dictado</string>
+    <string name="settings_layout_follows">Sigue a tu teléfono · %1$s</string>
     <string name="settings_keyboard_height">Altura</string>
     <string name="keyboard_height_extra_short">Muy baja</string>
     <string name="keyboard_height_short">Baja</string>
@@ -118,7 +103,7 @@
     <string name="hold_space">Mantener la barra espaciadora</string>
     <string name="hold_space_detail">Qué hace mantener quieta la barra espaciadora; luego deslizar mueve el cursor como antes</string>
     <string name="hold_space_languages">Cambiar de idioma</string>
-    <string name="hold_space_languages_detail">La lista de idiomas de dictado se abre al mantenerla, como antes</string>
+    <string name="hold_space_languages_detail">La lista de idiomas se abre al mantenerla, como antes</string>
     <string name="hold_space_cursor_choice">Mover el cursor</string>
     <string name="hold_space_cursor_detail_choice">La tecla es un panel táctil mientras la mantienes. Cambia el idioma desde el menú del teclado</string>
     <string name="hold_delay">Retardo de pulsación</string>
@@ -204,7 +189,7 @@
     <string name="password_manager_suggestions">Sugerencias del gestor de contraseñas</string>
     <string name="password_manager_suggestions_detail">Muestra inicios de sesión, códigos y tarjetas de tu servicio de autocompletar en la barra de sugerencias</string>
     <string name="hardware_keyboard">Teclado físico</string>
-    <string name="hardware_keyboard_detail">Con un teclado Bluetooth o USB conectado, mantiene una franja con el micrófono y sugerencias en lugar de ocultar el teclado, y corrige lo que escribes en él. Ctrl+Space dicta</string>
+    <string name="hardware_keyboard_detail">Con un teclado Bluetooth o USB conectado, mantiene una franja con el micrófono y sugerencias en lugar de ocultar el teclado, y corrige lo que escribes en él</string>
     <string name="volume_in_menu">Volumen en el menú del teclado</string>
     <string name="volume_in_menu_detail">Añade Volumen al menú del teclado, que abre los controles de volumen del teléfono</string>
     <string name="key_click_volume">Volumen del clic de tecla</string>
@@ -372,4 +357,12 @@
     <string name="settings_enabled_languages">Idiomas en este teclado</string>
     <string name="settings_enabled_languages_detail">Activa idiomas aquí y, luego, mantén pulsada la barra espaciadora para cambiar entre ellos.</string>
     <string name="settings_last_language_hint">Al menos un idioma permanece activado</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">Diseño</string>
+    <string name="settings_section_typing">Escritura</string>
+    <string name="settings_section_keys">Teclas y respuesta</string>
+    <string name="settings_action_bar_mode">Posición de la barra de acciones</string>
+    <string name="settings_action_bar_mode_row">Encima del teclado</string>
+    <string name="settings_action_bar_mode_overlay">Sobre las sugerencias</string>
 </resources>

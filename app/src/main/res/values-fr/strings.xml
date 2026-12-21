@@ -20,10 +20,6 @@
     <string name="setup_try_detail">Maintenez la touche du micro, dites quelques mots, puis relâchez.</string>
     <string name="setup_try_hint">Vos mots apparaissent ici</string>
     <string name="setup_choose_hex">Choisir Material Keyboard</string>
-    <string name="setup_language_pack_title">Ajouter le clavier %1$s ?</string>
-    <string name="setup_language_pack_detail">%1$s · téléchargé une fois et conservé sur ce téléphone</string>
-    <string name="setup_language_pack_installed">Clavier %1$s installé</string>
-    <string name="setup_language_pack_not_now">Pas maintenant</string>
     <string name="setup_skip">Passer pour l’instant</string>
     <string name="setup_done">Terminé</string>
 
@@ -41,22 +37,11 @@
     <string name="settings_privacy">Confidentialité</string>
     <string name="settings_automatic">Automatique</string>
     <string name="settings_languages">Langues</string>
-    <string name="settings_languages_detail">L’anglais est inclus ; téléchargez d’autres langues pour la saisie au toucher et glissée</string>
     <string name="settings_app_language">Langue de l’app</string>
     <string name="settings_app_language_detail">Choisissez la langue utilisée dans Material Keyboard.</string>
     <string name="language_option_system">Langue par défaut du système</string>
-    <string name="languages_intro">L’anglais est inclus. Téléchargez une autre langue pour ajouter son modèle de saisie, sa correction automatique et sa saisie glissée. Les packs restent sur ce téléphone et peuvent être supprimés ici.</string>
-    <string name="languages_english_builtin">Inclus · aucun téléchargement nécessaire</string>
-    <string name="languages_download">Télécharger</string>
-    <string name="languages_cancel">Annuler</string>
-    <string name="languages_delete">Supprimer</string>
-    <string name="languages_installed">Installé</string>
-    <string name="languages_downloading">Téléchargement… %1$d%%</string>
-    <string name="languages_download_failed">Échec du téléchargement</string>
-    <string name="languages_retry">Réessayer</string>
     <string name="settings_keyboard_layout">Disposition du clavier</string>
-    <string name="settings_layout_follows">Suit la dictée · %1$s</string>
-    <string name="settings_layout_automatic_detail">Suit la langue de votre dictée</string>
+    <string name="settings_layout_follows">Suit votre téléphone · %1$s</string>
     <string name="settings_keyboard_height">Hauteur</string>
     <string name="keyboard_height_extra_short">Très bas</string>
     <string name="keyboard_height_short">Bas</string>
@@ -118,7 +103,7 @@
     <string name="hold_space">Maintenir espace</string>
     <string name="hold_space_detail">Ce que fait un maintien immobile de la barre d’espace ; glisser ensuite déplace le curseur comme avant</string>
     <string name="hold_space_languages">Changer de langue</string>
-    <string name="hold_space_languages_detail">La liste des langues de dictée s’ouvre pendant le maintien, comme avant</string>
+    <string name="hold_space_languages_detail">La liste des langues s’ouvre pendant le maintien, comme avant</string>
     <string name="hold_space_cursor_choice">Déplacer le curseur</string>
     <string name="hold_space_cursor_detail_choice">La touche devient un pavé tactile pendant le maintien. Changez de langue depuis le menu du clavier</string>
     <string name="hold_delay">Délai de maintien</string>
@@ -204,7 +189,7 @@
     <string name="password_manager_suggestions">Suggestions du gestionnaire de mots de passe</string>
     <string name="password_manager_suggestions_detail">Affiche les identifiants, codes et cartes de votre service de remplissage automatique dans le bandeau de suggestions</string>
     <string name="hardware_keyboard">Clavier physique</string>
-    <string name="hardware_keyboard_detail">Avec un clavier Bluetooth ou USB connecté, garde une bande avec le micro et des suggestions au lieu de masquer le clavier, et corrige ce que vous tapez dessus. Ctrl+Space dicte</string>
+    <string name="hardware_keyboard_detail">Avec un clavier Bluetooth ou USB connecté, garde une bande avec le micro et des suggestions au lieu de masquer le clavier, et corrige ce que vous tapez dessus</string>
     <string name="volume_in_menu">Volume dans le menu du clavier</string>
     <string name="volume_in_menu_detail">Ajoute Volume au menu du clavier, qui ouvre les contrôles du volume du téléphone</string>
     <string name="key_click_volume">Volume du clic de touche</string>
@@ -372,4 +357,12 @@
     <string name="settings_enabled_languages">Langues de ce clavier</string>
     <string name="settings_enabled_languages_detail">Activez des langues ici, puis maintenez la barre d’espace enfoncée pour passer de l’une à l’autre.</string>
     <string name="settings_last_language_hint">Une langue au moins reste activée</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">Disposition</string>
+    <string name="settings_section_typing">Saisie</string>
+    <string name="settings_section_keys">Touches et retours</string>
+    <string name="settings_action_bar_mode">Position de la barre d’actions</string>
+    <string name="settings_action_bar_mode_row">Au-dessus du clavier</string>
+    <string name="settings_action_bar_mode_overlay">Par-dessus les suggestions</string>
 </resources>

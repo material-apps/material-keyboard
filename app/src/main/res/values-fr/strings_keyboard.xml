@@ -2,7 +2,7 @@
 <resources>
     <!-- Les chaînes propres au clavier (français), séparées de celles de l’app. -->
     <string name="keyboard_hint_hold">Touchez ou glissez</string>
-    <string name="keyboard_hint_password">Dictée désactivée dans les champs de mot de passe</string>
+    <string name="keyboard_hint_password">Suggestions désactivées dans les champs de mot de passe</string>
     <string name="keyboard_hint_hardware">Clavier physique connecté</string>
     <string name="keyboard_note_swipe">La saisie glissée n’est pas encore disponible en %1$s</string>
     <string name="keyboard_note_dismiss">Fermer</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Verrouillage majuscule activé</string>
     <string name="keyboard_more_characters">Afficher plus de caractères</string>
     <string name="keyboard_type_held">Taper %1$s</string>
-    <string name="keyboard_space_language_action">Langue de dictée, %1$s</string>
+    <string name="keyboard_space_language_action">Langue, %1$s</string>
     <string name="keyboard_keep">Garder %1$s</string>
     <string name="keyboard_suggest">Suggérer %1$s</string>
     <string name="keyboard_suggest_emoji">Suggérer l’emoji %1$s</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">Rétablir</string>
     <string name="keyboard_action_select_all">Tout sélectionner</string>
     <string name="keyboard_action_one_handed">Une main</string>
-    <string name="keyboard_one_handed_coming_soon">Mode à une main</string>
+    <string name="keyboard_one_handed_coming_soon">Mode à une main. Touchez pour activer</string>
     <string name="keyboard_one_handed_on">Mode une main activé. Touchez pour désactiver, maintenez pour changer de côté</string>
     <string name="keyboard_one_handed_switch_side">Changer de côté en mode une main</string>
     <string name="keyboard_one_handed_exit">Quitter le mode une main</string>
@@ -93,4 +93,7 @@
     <string name="keyboard_off">Désactivé</string>
     <string name="settings_auto_capitalisation">Majuscule automatique</string>
     <string name="settings_auto_capitalisation_detail">Met une majuscule au début des phrases</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">Sélectionné</string>
 </resources>

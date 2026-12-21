@@ -20,10 +20,6 @@
     <string name="setup_try_detail">माइक्रोफ़ोन कुंजी को दबाकर रखें, कुछ शब्द बोलें, फिर छोड़ दें।</string>
     <string name="setup_try_hint">आपके शब्द यहाँ दिखाई देंगे</string>
     <string name="setup_choose_hex">Material Keyboard चुनें</string>
-    <string name="setup_language_pack_title">%1$s कीबोर्ड जोड़ें?</string>
-    <string name="setup_language_pack_detail">%1$s · एक बार डाउनलोड होता है और इसी फ़ोन पर रहता है</string>
-    <string name="setup_language_pack_installed">%1$s कीबोर्ड इंस्टॉल हो गया</string>
-    <string name="setup_language_pack_not_now">अभी नहीं</string>
     <string name="setup_skip">अभी छोड़ें</string>
     <string name="setup_done">हो गया</string>
 
@@ -41,22 +37,11 @@
     <string name="settings_privacy">गोपनीयता</string>
     <string name="settings_automatic">स्वचालित</string>
     <string name="settings_languages">भाषाएँ</string>
-    <string name="settings_languages_detail">अंग्रेज़ी अंतर्निहित है; टैप और स्वाइप टाइपिंग के लिए अन्य भाषाएँ डाउनलोड करें</string>
     <string name="settings_app_language">ऐप की भाषा</string>
     <string name="settings_app_language_detail">Material Keyboard में इस्तेमाल की जाने वाली भाषा चुनें।</string>
     <string name="language_option_system">सिस्टम डिफ़ॉल्ट</string>
-    <string name="languages_intro">अंग्रेज़ी अंतर्निहित है। दूसरी भाषा डाउनलोड करके उसका टाइपिंग मॉडल, ऑटोकरेक्ट और स्वाइप टाइपिंग जोड़ें। पैक इसी फ़ोन पर रहते हैं और यहाँ हटाए जा सकते हैं।</string>
-    <string name="languages_english_builtin">अंतर्निहित · डाउनलोड की ज़रूरत नहीं</string>
-    <string name="languages_download">डाउनलोड करें</string>
-    <string name="languages_cancel">रद्द करें</string>
-    <string name="languages_delete">हटाएँ</string>
-    <string name="languages_installed">इंस्टॉल किया गया</string>
-    <string name="languages_downloading">डाउनलोड हो रहा है… %1$d%%</string>
-    <string name="languages_download_failed">डाउनलोड विफल</string>
-    <string name="languages_retry">फिर से कोशिश करें</string>
     <string name="settings_keyboard_layout">कीबोर्ड लेआउट</string>
-    <string name="settings_layout_follows">डिक्टेशन का अनुसरण करता है · %1$s</string>
-    <string name="settings_layout_automatic_detail">आपकी डिक्टेशन भाषा का अनुसरण करता है</string>
+    <string name="settings_layout_follows">आपके फ़ोन का अनुसरण करता है · %1$s</string>
     <string name="settings_keyboard_height">ऊँचाई</string>
     <string name="keyboard_height_extra_short">बहुत कम</string>
     <string name="keyboard_height_short">कम</string>
@@ -118,7 +103,7 @@
     <string name="hold_space">स्पेस दबाकर रखें</string>
     <string name="hold_space_detail">स्पेस बार को स्थिर दबाकर रखने पर क्या होता है; फिर स्लाइड करने से कर्सर पहले की तरह चलता है</string>
     <string name="hold_space_languages">भाषा बदलें</string>
-    <string name="hold_space_languages_detail">दबाकर रखने पर डिक्टेशन भाषाओं की सूची पहले की तरह खुलती है</string>
+    <string name="hold_space_languages_detail">दबाकर रखने पर भाषाओं की सूची पहले की तरह खुलती है</string>
     <string name="hold_space_cursor_choice">कर्सर ले जाएँ</string>
     <string name="hold_space_cursor_detail_choice">दबाकर रखने के दौरान कुंजी टचपैड बन जाती है। कीबोर्ड मेन्यू से भाषा बदलें</string>
     <string name="hold_delay">दबाकर रखने में देरी</string>
@@ -204,7 +189,7 @@
     <string name="password_manager_suggestions">पासवर्ड मैनेजर सुझाव</string>
     <string name="password_manager_suggestions_detail">आपकी ऑटोफ़िल सेवा के लॉगिन, कोड और कार्ड सुझाव पट्टी में दिखाएँ</string>
     <string name="hardware_keyboard">हार्डवेयर कीबोर्ड</string>
-    <string name="hardware_keyboard_detail">Bluetooth या USB कीबोर्ड कनेक्ट होने पर, कीबोर्ड छिपाने के बजाय माइक्रोफ़ोन और सुझावों वाली पट्टी रखता है, और उस पर आपके टाइप किए गए को सुधारता है। डिक्टेशन के लिए Ctrl+Space</string>
+    <string name="hardware_keyboard_detail">Bluetooth या USB कीबोर्ड कनेक्ट होने पर, कीबोर्ड छिपाने के बजाय माइक्रोफ़ोन और सुझावों वाली पट्टी रखता है, और उस पर आपके टाइप किए गए को सुधारता है</string>
     <string name="volume_in_menu">कीबोर्ड मेन्यू में वॉल्यूम</string>
     <string name="volume_in_menu_detail">कीबोर्ड मेन्यू में वॉल्यूम जोड़ता है, जो फ़ोन के वॉल्यूम नियंत्रण खोलता है</string>
     <string name="key_click_volume">कुंजी क्लिक की वॉल्यूम</string>
@@ -372,4 +357,12 @@
     <string name="settings_enabled_languages">इस कीबोर्ड की भाषाएँ</string>
     <string name="settings_enabled_languages_detail">यहाँ भाषाएँ चालू करें, फिर उनके बीच बदलने के लिए स्पेस बार दबाकर रखें।</string>
     <string name="settings_last_language_hint">कम से कम एक भाषा चालू रहती है</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">लेआउट</string>
+    <string name="settings_section_typing">टाइपिंग</string>
+    <string name="settings_section_keys">कुंजियाँ और फ़ीडबैक</string>
+    <string name="settings_action_bar_mode">ऐक्शन बार की स्थिति</string>
+    <string name="settings_action_bar_mode_row">कीबोर्ड के ऊपर</string>
+    <string name="settings_action_bar_mode_overlay">सुझावों के ऊपर</string>
 </resources>

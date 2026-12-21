@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- De eigen strings van het toetsenbord (Nederlands), apart van die van de app. -->
     <string name="keyboard_hint_hold">Typen of vegen</string>
-    <string name="keyboard_hint_password">Dicteren uit in wachtwoordvelden</string>
+    <string name="keyboard_hint_password">Suggesties uit in wachtwoordvelden</string>
     <string name="keyboard_hint_hardware">Fysiek toetsenbord verbonden</string>
     <string name="keyboard_note_swipe">Veegtypen is nog niet beschikbaar in %1$s</string>
     <string name="keyboard_note_dismiss">Sluiten</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Caps lock ingeschakeld</string>
     <string name="keyboard_more_characters">Meer tekens tonen</string>
     <string name="keyboard_type_held">%1$s typen</string>
-    <string name="keyboard_space_language_action">Dicteertaal, %1$s</string>
+    <string name="keyboard_space_language_action">Taal, %1$s</string>
     <string name="keyboard_keep">%1$s houden</string>
     <string name="keyboard_suggest">%1$s voorstellen</string>
     <string name="keyboard_suggest_emoji">Emoji %1$s voorstellen</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">Opnieuw</string>
     <string name="keyboard_action_select_all">Alles selecteren</string>
     <string name="keyboard_action_one_handed">Eén hand</string>
-    <string name="keyboard_one_handed_coming_soon">Eenhandsmodus</string>
+    <string name="keyboard_one_handed_coming_soon">Eenhandsmodus. Tik om aan te zetten</string>
     <string name="keyboard_one_handed_on">Eenhandsmodus aan. Tik om uit te zetten, houd ingedrukt om van kant te wisselen</string>
     <string name="keyboard_one_handed_switch_side">Kant van één hand wisselen</string>
     <string name="keyboard_one_handed_exit">Eenhandsmodus afsluiten</string>
@@ -93,4 +93,7 @@
     <string name="keyboard_off">Uit</string>
     <string name="settings_auto_capitalisation">Automatische hoofdletters</string>
     <string name="settings_auto_capitalisation_detail">Zet aan het begin van zinnen een hoofdletter</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">Geselecteerd</string>
 </resources>

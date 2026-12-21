@@ -2,7 +2,7 @@
 <resources>
     <!-- Die eigenen Strings der Tastatur (Deutsch), getrennt von denen der App. -->
     <string name="keyboard_hint_hold">Tippen oder wischen</string>
-    <string name="keyboard_hint_password">Diktieren in Passwortfeldern aus</string>
+    <string name="keyboard_hint_password">Vorschläge in Passwortfeldern aus</string>
     <string name="keyboard_hint_hardware">Hardwaretastatur verbunden</string>
     <string name="keyboard_note_swipe">Wischen ist in %1$s noch nicht verfügbar</string>
     <string name="keyboard_note_dismiss">Schließen</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Feststelltaste aktiv</string>
     <string name="keyboard_more_characters">Mehr Zeichen zeigen</string>
     <string name="keyboard_type_held">%1$s tippen</string>
-    <string name="keyboard_space_language_action">Diktiersprache, %1$s</string>
+    <string name="keyboard_space_language_action">Sprache, %1$s</string>
     <string name="keyboard_keep">%1$s behalten</string>
     <string name="keyboard_suggest">%1$s vorschlagen</string>
     <string name="keyboard_suggest_emoji">Emoji %1$s vorschlagen</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">Wiederholen</string>
     <string name="keyboard_action_select_all">Alles auswählen</string>
     <string name="keyboard_action_one_handed">Einhand</string>
-    <string name="keyboard_one_handed_coming_soon">Einhandmodus</string>
+    <string name="keyboard_one_handed_coming_soon">Einhandmodus. Zum Einschalten tippen</string>
     <string name="keyboard_one_handed_on">Einhandmodus an. Tippen zum Ausschalten, halten für Seitenwechsel</string>
     <string name="keyboard_one_handed_switch_side">Einhandseite wechseln</string>
     <string name="keyboard_one_handed_exit">Einhandmodus beenden</string>
@@ -93,4 +93,7 @@
     <string name="keyboard_off">Aus</string>
     <string name="settings_auto_capitalisation">Automatische Großschreibung</string>
     <string name="settings_auto_capitalisation_detail">Schreibt Satzanfänge groß</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">Ausgewählt</string>
 </resources>

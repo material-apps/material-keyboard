@@ -1,8 +1,8 @@
 <resources>
-    <string name="keyboard_one_handed_coming_soon">Tek el modu</string>
+    <string name="keyboard_one_handed_coming_soon">Tek el modu. Açmak için dokunun</string>
     <!-- Klavyenin kendi dizeleri (Türkçe), uygulamanınkilerden ayrı. -->
     <string name="keyboard_hint_hold">Yazın veya kaydırın</string>
-    <string name="keyboard_hint_password">Parola alanlarında dikte kapalı</string>
+    <string name="keyboard_hint_password">Parola alanlarında öneriler kapalı</string>
     <!-- Labs › Keyboard › Hardware keyboard: Bluetooth veya USB klavye bağlıyken tuşsuz şerit. -->
     <string name="keyboard_hint_hardware">Fiziksel klavye bağlı</string>
     <string name="keyboard_note_swipe">Kaydırarak yazma şu dilde henüz kullanılamıyor: %1$s</string>
@@ -13,7 +13,7 @@
     <string name="keyboard_caps_lock_on">Caps Lock etkin</string>
     <string name="keyboard_more_characters">Daha fazla karakter göster</string>
     <string name="keyboard_type_held">Yaz: %1$s</string>
-    <string name="keyboard_space_language_action">Dikte dili, %1$s</string>
+    <string name="keyboard_space_language_action">Dil, %1$s</string>
     <string name="keyboard_keep">Koru: %1$s</string>
     <string name="keyboard_suggest">Öner: %1$s</string>
     <string name="keyboard_suggest_emoji">Emoji öner: %1$s</string>
@@ -95,4 +95,7 @@
     <string name="keyboard_tool_copy">Kopyala</string>
     <string name="clipboard_limit_note">En fazla 20 son ve 20 sabitlenmiş öğe tutar. Sabitlenmemiş öğeler 1 saat sonra kaldırılır.</string>
     <string name="clipboard_image">Görsel</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">Seçildi</string>
 </resources>

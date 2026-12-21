@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- نصوص لوحة المفاتيح نفسها (العربية)، منفصلة عن نصوص التطبيق. -->
     <string name="keyboard_hint_hold">اكتب أو اسحب</string>
-    <string name="keyboard_hint_password">الإملاء متوقف في حقول كلمات المرور</string>
+    <string name="keyboard_hint_password">الاقتراحات متوقفة في حقول كلمات المرور</string>
     <string name="keyboard_hint_hardware">تم توصيل لوحة مفاتيح فعلية</string>
     <string name="keyboard_note_swipe">الكتابة بالسحب غير متاحة في %1$s بعد</string>
     <string name="keyboard_note_dismiss">إغلاق</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Caps Lock مفعّل</string>
     <string name="keyboard_more_characters">إظهار مزيد من الأحرف</string>
     <string name="keyboard_type_held">كتابة %1$s</string>
-    <string name="keyboard_space_language_action">لغة الإملاء، %1$s</string>
+    <string name="keyboard_space_language_action">اللغة، %1$s</string>
     <string name="keyboard_keep">الإبقاء على %1$s</string>
     <string name="keyboard_suggest">اقتراح %1$s</string>
     <string name="keyboard_suggest_emoji">اقتراح الرمز التعبيري %1$s</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">إعادة</string>
     <string name="keyboard_action_select_all">تحديد الكل</string>
     <string name="keyboard_action_one_handed">يد واحدة</string>
-    <string name="keyboard_one_handed_coming_soon">وضع اليد الواحدة</string>
+    <string name="keyboard_one_handed_coming_soon">وضع اليد الواحدة. انقر للتشغيل</string>
     <string name="keyboard_one_handed_on">وضع اليد الواحدة مفعّل. انقر للإيقاف، واضغط مطولًا لتبديل الجهة</string>
     <string name="keyboard_one_handed_switch_side">تبديل جهة اليد الواحدة</string>
     <string name="keyboard_one_handed_exit">الخروج من وضع اليد الواحدة</string>
@@ -97,4 +97,7 @@
     <string name="keyboard_off">إيقاف</string>
     <string name="settings_auto_capitalisation">كتابة الأحرف الكبيرة تلقائيًا</string>
     <string name="settings_auto_capitalisation_detail">يكتب بداية الجمل بأحرف كبيرة</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">محدد</string>
 </resources>

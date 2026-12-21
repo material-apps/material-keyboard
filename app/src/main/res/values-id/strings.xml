@@ -20,10 +20,6 @@
     <string name="setup_try_detail">Tahan tombol mikrofon, ucapkan beberapa kata, lalu lepaskan.</string>
     <string name="setup_try_hint">Kata-kata Anda muncul di sini</string>
     <string name="setup_choose_hex">Pilih Material Keyboard</string>
-    <string name="setup_language_pack_title">Tambahkan keyboard %1$s?</string>
-    <string name="setup_language_pack_detail">%1$s · diunduh sekali dan tetap di ponsel ini</string>
-    <string name="setup_language_pack_installed">Keyboard %1$s terpasang</string>
-    <string name="setup_language_pack_not_now">Nanti saja</string>
     <string name="setup_skip">Lewati untuk sekarang</string>
     <string name="setup_done">Selesai</string>
 
@@ -40,22 +36,11 @@
     <string name="settings_privacy">Privasi</string>
     <string name="settings_automatic">Otomatis</string>
     <string name="settings_languages">Bahasa</string>
-    <string name="settings_languages_detail">Bahasa Inggris sudah bawaan; unduh bahasa lain untuk mengetik ketuk dan geser</string>
     <string name="settings_app_language">Bahasa aplikasi</string>
     <string name="settings_app_language_detail">Pilih bahasa yang digunakan di Material Keyboard.</string>
     <string name="language_option_system">Bawaan sistem</string>
-    <string name="languages_intro">Bahasa Inggris sudah bawaan. Unduh bahasa lain untuk menambahkan model mengetik, koreksi otomatis, dan ketik geser. Paket tetap di ponsel ini dan dapat dihapus di sini.</string>
-    <string name="languages_english_builtin">Bawaan · tidak perlu diunduh</string>
-    <string name="languages_download">Unduh</string>
-    <string name="languages_cancel">Batal</string>
-    <string name="languages_delete">Hapus</string>
-    <string name="languages_installed">Terpasang</string>
-    <string name="languages_downloading">Mengunduh… %1$d%%</string>
-    <string name="languages_download_failed">Unduhan gagal</string>
-    <string name="languages_retry">Coba lagi</string>
     <string name="settings_keyboard_layout">Tata letak keyboard</string>
-    <string name="settings_layout_follows">Mengikuti dikte · %1$s</string>
-    <string name="settings_layout_automatic_detail">Mengikuti bahasa dikte Anda</string>
+    <string name="settings_layout_follows">Mengikuti ponsel Anda · %1$s</string>
     <string name="settings_keyboard_height">Tinggi</string>
     <string name="keyboard_height_extra_short">Sangat pendek</string>
     <string name="keyboard_height_short">Pendek</string>
@@ -117,7 +102,7 @@
     <string name="hold_space">Tahan spasi</string>
     <string name="hold_space_detail">Apa yang dilakukan tombol spasi saat ditahan diam, lalu geser untuk memindahkan kursor seperti sebelumnya</string>
     <string name="hold_space_languages">Ganti bahasa</string>
-    <string name="hold_space_languages_detail">Daftar bahasa dikte terbuka saat Anda menahan, seperti sebelumnya</string>
+    <string name="hold_space_languages_detail">Daftar bahasa terbuka saat Anda menahan, seperti sebelumnya</string>
     <string name="hold_space_cursor_choice">Pindahkan kursor</string>
     <string name="hold_space_cursor_detail_choice">Tombol berfungsi sebagai touchpad selama ditahan. Ganti bahasa dari menu keyboard</string>
     <string name="hold_delay">Jeda tahan</string>
@@ -199,7 +184,7 @@
     <string name="password_manager_suggestions">Saran pengelola sandi</string>
     <string name="password_manager_suggestions_detail">Menampilkan login, kode, dan kartu dari layanan isi otomatis Anda di bilah saran</string>
     <string name="hardware_keyboard">Keyboard perangkat keras</string>
-    <string name="hardware_keyboard_detail">Saat keyboard Bluetooth atau USB tersambung, tetap menyimpan strip dengan mikrofon dan saran alih-alih menyembunyikan keyboard, serta mengoreksi apa yang Anda ketik di keyboard itu. Ctrl+Space untuk dikte</string>
+    <string name="hardware_keyboard_detail">Saat keyboard Bluetooth atau USB tersambung, tetap menyimpan strip dengan mikrofon dan saran alih-alih menyembunyikan keyboard, serta mengoreksi apa yang Anda ketik di keyboard itu</string>
     <string name="volume_in_menu">Volume di menu keyboard</string>
     <string name="volume_in_menu_detail">Menambahkan Volume ke menu keyboard, yang membuka kontrol volume ponsel</string>
     <string name="key_click_volume">Volume klik tombol</string>
@@ -361,4 +346,12 @@
     <string name="settings_enabled_languages">Bahasa di keyboard ini</string>
     <string name="settings_enabled_languages_detail">Aktifkan bahasa di sini, lalu tahan tombol spasi untuk beralih di antaranya.</string>
     <string name="settings_last_language_hint">Setidaknya satu bahasa tetap aktif</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">Tata letak</string>
+    <string name="settings_section_typing">Mengetik</string>
+    <string name="settings_section_keys">Tombol &amp; umpan balik</string>
+    <string name="settings_action_bar_mode">Posisi bilah tindakan</string>
+    <string name="settings_action_bar_mode_row">Di atas keyboard</string>
+    <string name="settings_action_bar_mode_overlay">Di atas saran</string>
 </resources>

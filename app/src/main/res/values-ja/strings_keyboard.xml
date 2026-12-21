@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- キーボード自体の文字列 (日本語)。アプリの文字列とは別です。 -->
     <string name="keyboard_hint_hold">入力またはスワイプ</string>
-    <string name="keyboard_hint_password">パスワード欄では音声入力オフ</string>
+    <string name="keyboard_hint_password">パスワード欄では候補オフ</string>
     <string name="keyboard_hint_hardware">ハードウェア キーボードが接続されています</string>
     <string name="keyboard_note_swipe">%1$s のスワイプ入力はまだ利用できません</string>
     <string name="keyboard_note_dismiss">閉じる</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Caps Lock オン</string>
     <string name="keyboard_more_characters">その他の文字を表示</string>
     <string name="keyboard_type_held">%1$s を入力</string>
-    <string name="keyboard_space_language_action">音声入力の言語、%1$s</string>
+    <string name="keyboard_space_language_action">言語、%1$s</string>
     <string name="keyboard_keep">%1$s を保持</string>
     <string name="keyboard_suggest">%1$s を候補に表示</string>
     <string name="keyboard_suggest_emoji">絵文字 %1$s を候補に表示</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">やり直す</string>
     <string name="keyboard_action_select_all">すべて選択</string>
     <string name="keyboard_action_one_handed">片手</string>
-    <string name="keyboard_one_handed_coming_soon">片手モード</string>
+    <string name="keyboard_one_handed_coming_soon">片手モード。タップしてオンにします</string>
     <string name="keyboard_one_handed_on">片手モードがオンです。タップでオフ、長押しで左右を切り替え</string>
     <string name="keyboard_one_handed_switch_side">片手モードの左右を切り替え</string>
     <string name="keyboard_one_handed_exit">片手モードを終了</string>
@@ -92,4 +92,7 @@
     <string name="keyboard_off">オフ</string>
     <string name="settings_auto_capitalisation">自動大文字化</string>
     <string name="settings_auto_capitalisation_detail">文の先頭を大文字にします</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">選択済み</string>
 </resources>

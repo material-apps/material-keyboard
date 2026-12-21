@@ -36,8 +36,7 @@
     <string name="settings_privacy">Конфиденциальность</string>
     <string name="settings_automatic">Автоматически</string>
     <string name="settings_keyboard_layout">Раскладка клавиатуры</string>
-    <string name="settings_layout_follows">Как у диктовки · %1$s</string>
-    <string name="settings_layout_automatic_detail">Следует за языком диктовки</string>
+    <string name="settings_layout_follows">Как на телефоне · %1$s</string>
     <string name="settings_keyboard_height">Высота</string>
     <string name="keyboard_height_extra_short">Очень низкая</string>
     <string name="keyboard_height_short">Низкая</string>
@@ -93,7 +92,7 @@
     <string name="hold_space">Удержание пробела</string>
     <string name="hold_space_detail">Что делает неподвижное удержание пробела; сдвиг пальца по-прежнему перемещает курсор</string>
     <string name="hold_space_languages">Сменить язык</string>
-    <string name="hold_space_languages_detail">При удержании открывается список языков диктовки, как раньше</string>
+    <string name="hold_space_languages_detail">При удержании открывается список языков, как раньше</string>
     <string name="hold_space_cursor_choice">Перемещать курсор</string>
     <string name="hold_space_cursor_detail_choice">Пока вы удерживаете клавишу, она работает как тачпад. Язык меняется в меню клавиатуры</string>
     <string name="hold_delay">Задержка удержания</string>
@@ -187,7 +186,7 @@
     <string name="password_manager_suggestions">Подсказки менеджера паролей</string>
     <string name="password_manager_suggestions_detail">Показывает логины, коды и карты из сервиса автозаполнения в панели подсказок</string>
     <string name="hardware_keyboard">Физическая клавиатура</string>
-    <string name="hardware_keyboard_detail">Когда подключена клавиатура Bluetooth или USB, оставляет панель с микрофоном и подсказками вместо того, чтобы скрывать клавиатуру, и исправляет то, что вы на ней печатаете. Ctrl+Space — диктовка</string>
+    <string name="hardware_keyboard_detail">Когда подключена клавиатура Bluetooth или USB, оставляет панель с микрофоном и подсказками вместо того, чтобы скрывать клавиатуру, и исправляет то, что вы на ней печатаете</string>
 <string name="volume_in_menu">Громкость в меню клавиатуры</string>
     <string name="volume_in_menu_detail">Добавляет в меню клавиатуры пункт «Громкость», который открывает регуляторы громкости телефона</string>
     <string name="key_click_volume">Громкость щелчка клавиш</string>
@@ -296,24 +295,10 @@
     <string name="words_refused_cant_open">Material Keyboard не смог открыть этот файл.</string>
     
     <!-- New in 0.1.17 -->
-    <string name="setup_language_pack_title">Добавить клавиатуру %1$s?</string>
-    <string name="setup_language_pack_detail">%1$s · скачивается один раз и остаётся на этом телефоне</string>
-    <string name="setup_language_pack_installed">Клавиатура %1$s установлена</string>
-    <string name="setup_language_pack_not_now">Не сейчас</string>
     <string name="settings_languages">Языки</string>
-    <string name="settings_languages_detail">Английский встроен; скачайте другие для ввода нажатиями и непрерывным вводом</string>
     <string name="settings_app_language">Язык приложения</string>
     <string name="settings_app_language_detail">Выберите язык, который использует Material Keyboard.</string>
     <string name="language_option_system">Системный по умолчанию</string>
-    <string name="languages_intro">Английский встроен. Скачайте другой язык, чтобы добавить его модель ввода, автозамену и непрерывный ввод. Пакеты остаются на этом телефоне, и их можно удалить здесь.</string>
-    <string name="languages_english_builtin">Встроено · скачивать не нужно</string>
-    <string name="languages_download">Скачать</string>
-    <string name="languages_cancel">Отмена</string>
-    <string name="languages_delete">Удалить</string>
-    <string name="languages_installed">Установлено</string>
-    <string name="languages_downloading">Скачивание… %1$d%%</string>
-    <string name="languages_download_failed">Не удалось скачать</string>
-    <string name="languages_retry">Повторить</string>
     <string name="settings_expand_left">Кнопка разворачивания слева</string>
     <string name="settings_expand_left_detail">Ставит кнопку разворачивания панели действий к левому краю полосы, а место микрофона — справа</string>
     <string name="settings_one_handed">Одноручный режим</string>
@@ -393,4 +378,12 @@
     <string name="settings_enabled_languages">Языки этой клавиатуры</string>
     <string name="settings_enabled_languages_detail">Включите языки здесь, затем удерживайте пробел, чтобы переключаться между ними.</string>
     <string name="settings_last_language_hint">Хотя бы один язык остаётся включённым</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">Раскладка</string>
+    <string name="settings_section_typing">Ввод</string>
+    <string name="settings_section_keys">Клавиши и отклик</string>
+    <string name="settings_action_bar_mode">Положение панели действий</string>
+    <string name="settings_action_bar_mode_row">Над клавиатурой</string>
+    <string name="settings_action_bar_mode_overlay">Поверх подсказок</string>
 </resources>

@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- कीबोर्ड के अपने स्ट्रिंग (हिन्दी), ऐप के स्ट्रिंग से अलग। -->
     <string name="keyboard_hint_hold">टाइप करें या स्वाइप करें</string>
-    <string name="keyboard_hint_password">पासवर्ड फ़ील्ड में डिक्टेशन बंद</string>
+    <string name="keyboard_hint_password">पासवर्ड फ़ील्ड में सुझाव बंद</string>
     <string name="keyboard_hint_hardware">हार्डवेयर कीबोर्ड कनेक्ट है</string>
     <string name="keyboard_note_swipe">%1$s में स्वाइप टाइपिंग अभी उपलब्ध नहीं है</string>
     <string name="keyboard_note_dismiss">खारिज करें</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Caps Lock चालू</string>
     <string name="keyboard_more_characters">और अक्षर दिखाएँ</string>
     <string name="keyboard_type_held">%1$s टाइप करें</string>
-    <string name="keyboard_space_language_action">डिक्टेशन भाषा, %1$s</string>
+    <string name="keyboard_space_language_action">भाषा, %1$s</string>
     <string name="keyboard_keep">%1$s रखें</string>
     <string name="keyboard_suggest">%1$s सुझाएँ</string>
     <string name="keyboard_suggest_emoji">इमोजी %1$s सुझाएँ</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">फिर से करें</string>
     <string name="keyboard_action_select_all">सब चुनें</string>
     <string name="keyboard_action_one_handed">एक हाथ</string>
-    <string name="keyboard_one_handed_coming_soon">एक हाथ का मोड</string>
+    <string name="keyboard_one_handed_coming_soon">एक हाथ का मोड। चालू करने के लिए टैप करें</string>
     <string name="keyboard_one_handed_on">एक हाथ का मोड चालू है। बंद करने के लिए टैप करें, ओर बदलने के लिए दबाकर रखें</string>
     <string name="keyboard_one_handed_switch_side">एक हाथ की ओर बदलें</string>
     <string name="keyboard_one_handed_exit">एक हाथ के मोड से बाहर निकलें</string>
@@ -93,4 +93,7 @@
     <string name="keyboard_off">बंद</string>
     <string name="settings_auto_capitalisation">स्वतः बड़े अक्षर</string>
     <string name="settings_auto_capitalisation_detail">वाक्यों की शुरुआत बड़े अक्षर से करता है</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">चयनित</string>
 </resources>

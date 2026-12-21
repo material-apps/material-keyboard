@@ -1,7 +1,7 @@
 <resources>
-    <string name="keyboard_one_handed_coming_soon">Одноручный режим</string>
+    <string name="keyboard_one_handed_coming_soon">Одноручный режим. Нажмите, чтобы включить</string>
     <!-- The keyboard's own strings (Russian), apart from the app's. -->
-<string name="keyboard_hint_password">В полях пароля диктовка выключена</string>
+<string name="keyboard_hint_password">В полях пароля подсказки выключены</string>
     <string name="keyboard_hint_hardware">Подключена физическая клавиатура</string>
     <string name="keyboard_note_swipe">Непрерывный ввод пока недоступен для языка %1$s</string>
     <string name="keyboard_note_dismiss">Закрыть</string>
@@ -11,7 +11,7 @@
     <string name="keyboard_caps_lock_on">Caps Lock включён</string>
     <string name="keyboard_more_characters">Показать другие символы</string>
     <string name="keyboard_type_held">Ввести %1$s</string>
-    <string name="keyboard_space_language_action">Язык диктовки, %1$s</string>
+    <string name="keyboard_space_language_action">Язык, %1$s</string>
     <string name="keyboard_keep">Оставить %1$s</string>
     <string name="keyboard_suggest">Подсказка %1$s</string>
     <string name="keyboard_suggest_emoji">Подсказка эмодзи %1$s</string>
@@ -96,4 +96,7 @@
     <string name="keyboard_tool_copy">Копировать</string>
     <string name="clipboard_limit_note">Хранит до 20 недавних и 20 закреплённых элементов. Незакреплённые удаляются через 1 час.</string>
     <string name="clipboard_image">Изображение</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">Выбрано</string>
 </resources>

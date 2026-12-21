@@ -20,10 +20,6 @@
     <string name="setup_try_detail">Tieni premuto il tasto del microfono, di’ qualche parola, poi lascia.</string>
     <string name="setup_try_hint">Le tue parole appaiono qui</string>
     <string name="setup_choose_hex">Scegli Material Keyboard</string>
-    <string name="setup_language_pack_title">Aggiungere la tastiera %1$s?</string>
-    <string name="setup_language_pack_detail">%1$s · si scarica una volta e resta su questo telefono</string>
-    <string name="setup_language_pack_installed">Tastiera %1$s installata</string>
-    <string name="setup_language_pack_not_now">Non ora</string>
     <string name="setup_skip">Salta per ora</string>
     <string name="setup_done">Fatto</string>
 
@@ -41,22 +37,11 @@
     <string name="settings_privacy">Privacy</string>
     <string name="settings_automatic">Automatico</string>
     <string name="settings_languages">Lingue</string>
-    <string name="settings_languages_detail">L’inglese è incluso; scarica altre lingue per scrivere toccando e scorrendo</string>
     <string name="settings_app_language">Lingua dell’app</string>
     <string name="settings_app_language_detail">Scegli la lingua usata in Material Keyboard.</string>
     <string name="language_option_system">Predefinita del sistema</string>
-    <string name="languages_intro">L’inglese è incluso. Scarica un’altra lingua per aggiungere il suo modello di scrittura, la correzione automatica e la digitazione continua. I pacchetti restano su questo telefono e possono essere eliminati qui.</string>
-    <string name="languages_english_builtin">Incluso · nessun download necessario</string>
-    <string name="languages_download">Scarica</string>
-    <string name="languages_cancel">Annulla</string>
-    <string name="languages_delete">Elimina</string>
-    <string name="languages_installed">Installato</string>
-    <string name="languages_downloading">Download… %1$d%%</string>
-    <string name="languages_download_failed">Download non riuscito</string>
-    <string name="languages_retry">Riprova</string>
     <string name="settings_keyboard_layout">Layout tastiera</string>
-    <string name="settings_layout_follows">Segue la dettatura · %1$s</string>
-    <string name="settings_layout_automatic_detail">Segue la lingua della dettatura</string>
+    <string name="settings_layout_follows">Segue il tuo telefono · %1$s</string>
     <string name="settings_keyboard_height">Altezza</string>
     <string name="keyboard_height_extra_short">Molto bassa</string>
     <string name="keyboard_height_short">Bassa</string>
@@ -118,7 +103,7 @@
     <string name="hold_space">Tieni premuto spazio</string>
     <string name="hold_space_detail">Cosa fa tenere ferma la barra spaziatrice; poi scorrendo si sposta il cursore come prima</string>
     <string name="hold_space_languages">Cambia lingua</string>
-    <string name="hold_space_languages_detail">L’elenco delle lingue di dettatura si apre tenendo premuto, come prima</string>
+    <string name="hold_space_languages_detail">L’elenco delle lingue si apre tenendo premuto, come prima</string>
     <string name="hold_space_cursor_choice">Sposta il cursore</string>
     <string name="hold_space_cursor_detail_choice">Mentre lo tieni premuto il tasto è un touchpad. Cambia lingua dal menu della tastiera</string>
     <string name="hold_delay">Ritardo pressione</string>
@@ -204,7 +189,7 @@
     <string name="password_manager_suggestions">Suggerimenti gestore di password</string>
     <string name="password_manager_suggestions_detail">Mostra accessi, codici e carte del tuo servizio di compilazione automatica nella barra dei suggerimenti</string>
     <string name="hardware_keyboard">Tastiera fisica</string>
-    <string name="hardware_keyboard_detail">Con una tastiera Bluetooth o USB collegata, mantiene una striscia con il microfono e i suggerimenti invece di nascondere la tastiera, e corregge ciò che scrivi su di essa. Ctrl+Space detta</string>
+    <string name="hardware_keyboard_detail">Con una tastiera Bluetooth o USB collegata, mantiene una striscia con il microfono e i suggerimenti invece di nascondere la tastiera, e corregge ciò che scrivi su di essa</string>
     <string name="volume_in_menu">Volume nel menu della tastiera</string>
     <string name="volume_in_menu_detail">Aggiunge Volume al menu della tastiera, che apre i controlli del volume del telefono</string>
     <string name="key_click_volume">Volume del clic dei tasti</string>
@@ -372,4 +357,12 @@
     <string name="settings_enabled_languages">Lingue su questa tastiera</string>
     <string name="settings_enabled_languages_detail">Attiva le lingue qui, poi tieni premuta la barra spaziatrice per passare dall’una all’altra.</string>
     <string name="settings_last_language_hint">Almeno una lingua resta attiva</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">Layout</string>
+    <string name="settings_section_typing">Digitazione</string>
+    <string name="settings_section_keys">Tasti e feedback</string>
+    <string name="settings_action_bar_mode">Posizione della barra azioni</string>
+    <string name="settings_action_bar_mode_row">Sopra la tastiera</string>
+    <string name="settings_action_bar_mode_overlay">Sopra i suggerimenti</string>
 </resources>

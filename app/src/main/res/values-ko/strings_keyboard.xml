@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- 키보드 자체의 문자열(한국어)로, 앱의 문자열과 분리되어 있습니다. -->
     <string name="keyboard_hint_hold">입력 또는 스와이프</string>
-    <string name="keyboard_hint_password">비밀번호 필드에서는 받아쓰기 꺼짐</string>
+    <string name="keyboard_hint_password">비밀번호 필드에서는 추천 꺼짐</string>
     <string name="keyboard_hint_hardware">하드웨어 키보드 연결됨</string>
     <string name="keyboard_note_swipe">%1$s에서는 아직 스와이프 입력을 사용할 수 없습니다</string>
     <string name="keyboard_note_dismiss">닫기</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Caps Lock 사용</string>
     <string name="keyboard_more_characters">더 많은 문자 표시</string>
     <string name="keyboard_type_held">%1$s 입력</string>
-    <string name="keyboard_space_language_action">받아쓰기 언어, %1$s</string>
+    <string name="keyboard_space_language_action">언어, %1$s</string>
     <string name="keyboard_keep">%1$s 유지</string>
     <string name="keyboard_suggest">%1$s 추천</string>
     <string name="keyboard_suggest_emoji">이모지 %1$s 추천</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">다시 실행</string>
     <string name="keyboard_action_select_all">모두 선택</string>
     <string name="keyboard_action_one_handed">한 손</string>
-    <string name="keyboard_one_handed_coming_soon">한 손 모드</string>
+    <string name="keyboard_one_handed_coming_soon">한 손 모드. 탭하여 켜세요</string>
     <string name="keyboard_one_handed_on">한 손 모드가 켜짐. 탭하여 끄고 길게 눌러 방향 전환</string>
     <string name="keyboard_one_handed_switch_side">한 손 방향 전환</string>
     <string name="keyboard_one_handed_exit">한 손 모드 종료</string>
@@ -92,4 +92,7 @@
     <string name="keyboard_off">꺼짐</string>
     <string name="settings_auto_capitalisation">자동 대문자</string>
     <string name="settings_auto_capitalisation_detail">문장을 대문자로 시작합니다</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">선택됨</string>
 </resources>

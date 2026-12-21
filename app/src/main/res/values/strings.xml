@@ -26,10 +26,6 @@
     <string name="setup_try_detail">Hold the microphone key, say a few words, then let go.</string>
     <string name="setup_try_hint">Your words appear here</string>
     <string name="setup_choose_hex">Choose Material Keyboard</string>
-    <string name="setup_language_pack_title">Add %1$s keyboard?</string>
-    <string name="setup_language_pack_detail">%1$s · downloads once and stays on this phone</string>
-    <string name="setup_language_pack_installed">%1$s keyboard installed</string>
-    <string name="setup_language_pack_not_now">Not now</string>
     <string name="setup_skip">Skip for now</string>
     <string name="setup_done">Done</string>
 
@@ -50,7 +46,6 @@
     <string name="settings_automatic">Automatic</string>
     <!-- Between language names in a list, each in its own language: "English, Español". -->
     <string name="settings_languages">Languages</string>
-    <string name="settings_languages_detail">English is built in; download others for tap and swipe typing</string>
     <string name="settings_app_language">App language</string>
     <string name="settings_app_language_detail">Choose the language used in Material Keyboard.</string>
     <string name="language_option_system">System default</string>
@@ -76,15 +71,6 @@
     <string name="language_option_tr" translatable="false">Türkçe</string>
     <string name="language_option_ur" translatable="false">اردو</string>
     <string name="language_option_vi" translatable="false">Tiếng Việt</string>
-    <string name="languages_intro">English is built in. Download another language to add its typing model, autocorrect and swipe typing. Packs stay on this phone and can be deleted here.</string>
-    <string name="languages_english_builtin">Built in · no download needed</string>
-    <string name="languages_download">Download</string>
-    <string name="languages_cancel">Cancel</string>
-    <string name="languages_delete">Delete</string>
-    <string name="languages_installed">Installed</string>
-    <string name="languages_downloading">Downloading… %1$d%%</string>
-    <string name="languages_download_failed">Download failed</string>
-    <string name="languages_retry">Retry</string>
     <string name="settings_keyboard_layout">Keyboard layout</string>
     <string name="settings_keyboard_languages">Keyboard languages</string>
     <string name="settings_active_language">Active language</string>
@@ -92,7 +78,6 @@
     <string name="settings_enabled_languages_detail">Turn languages on here, then hold the space bar to switch between them.</string>
     <string name="settings_last_language_hint">At least one language stays on</string>
     <string name="settings_layout_follows">Follows your phone · %1$s</string>
-    <string name="settings_layout_automatic_detail">Follows your dictation language</string>
     <string name="settings_keyboard_height">Height</string>
     <string name="keyboard_height_extra_short">Extra short</string>
     <string name="keyboard_height_short">Short</string>

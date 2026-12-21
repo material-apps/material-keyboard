@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Chuỗi riêng của bàn phím (tiếng Việt), tách khỏi chuỗi của ứng dụng. -->
     <string name="keyboard_hint_hold">Gõ hoặc vuốt</string>
-    <string name="keyboard_hint_password">Tắt đọc chính tả trong trường mật khẩu</string>
+    <string name="keyboard_hint_password">Tắt gợi ý trong trường mật khẩu</string>
     <string name="keyboard_hint_hardware">Đã kết nối bàn phím vật lý</string>
     <string name="keyboard_note_swipe">Gõ bằng cách vuốt chưa có sẵn bằng %1$s</string>
     <string name="keyboard_note_dismiss">Bỏ qua</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Đã bật Caps Lock</string>
     <string name="keyboard_more_characters">Hiển thị thêm ký tự</string>
     <string name="keyboard_type_held">Gõ %1$s</string>
-    <string name="keyboard_space_language_action">Ngôn ngữ đọc chính tả, %1$s</string>
+    <string name="keyboard_space_language_action">Ngôn ngữ, %1$s</string>
     <string name="keyboard_keep">Giữ %1$s</string>
     <string name="keyboard_suggest">Gợi ý %1$s</string>
     <string name="keyboard_suggest_emoji">Gợi ý emoji %1$s</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">Làm lại</string>
     <string name="keyboard_action_select_all">Chọn tất cả</string>
     <string name="keyboard_action_one_handed">Một tay</string>
-    <string name="keyboard_one_handed_coming_soon">Chế độ một tay</string>
+    <string name="keyboard_one_handed_coming_soon">Chế độ một tay. Nhấn để bật</string>
     <string name="keyboard_one_handed_on">Đã bật chế độ một tay. Nhấn để tắt, giữ để chuyển bên</string>
     <string name="keyboard_one_handed_switch_side">Chuyển bên một tay</string>
     <string name="keyboard_one_handed_exit">Thoát chế độ một tay</string>
@@ -92,4 +92,7 @@
     <string name="keyboard_off">Tắt</string>
     <string name="settings_auto_capitalisation">Tự động viết hoa</string>
     <string name="settings_auto_capitalisation_detail">Viết hoa đầu câu</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">Đã chọn</string>
 </resources>

@@ -20,10 +20,6 @@
     <string name="setup_try_detail">마이크 키를 길게 누른 채 몇 마디 말한 다음 손을 떼세요.</string>
     <string name="setup_try_hint">말한 내용이 여기에 표시됩니다</string>
     <string name="setup_choose_hex">Material Keyboard 선택</string>
-    <string name="setup_language_pack_title">%1$s 키보드를 추가할까요?</string>
-    <string name="setup_language_pack_detail">%1$s · 한 번 다운로드하면 이 휴대전화에 유지됩니다</string>
-    <string name="setup_language_pack_installed">%1$s 키보드 설치됨</string>
-    <string name="setup_language_pack_not_now">나중에</string>
     <string name="setup_skip">지금은 건너뛰기</string>
     <string name="setup_done">완료</string>
 
@@ -40,22 +36,11 @@
     <string name="settings_privacy">개인정보 보호</string>
     <string name="settings_automatic">자동</string>
     <string name="settings_languages">언어</string>
-    <string name="settings_languages_detail">영어는 내장되어 있습니다. 탭 및 스와이프 입력을 위해 다른 언어를 다운로드하세요</string>
     <string name="settings_app_language">앱 언어</string>
     <string name="settings_app_language_detail">Material Keyboard에서 사용할 언어를 선택합니다.</string>
     <string name="language_option_system">시스템 기본값</string>
-    <string name="languages_intro">영어는 내장되어 있습니다. 다른 언어를 다운로드하면 해당 언어의 입력 모델, 자동 수정, 스와이프 입력이 추가됩니다. 언어 팩은 이 휴대전화에 유지되며 여기서 삭제할 수 있습니다.</string>
-    <string name="languages_english_builtin">내장됨 · 다운로드 불필요</string>
-    <string name="languages_download">다운로드</string>
-    <string name="languages_cancel">취소</string>
-    <string name="languages_delete">삭제</string>
-    <string name="languages_installed">설치됨</string>
-    <string name="languages_downloading">다운로드 중… %1$d%%</string>
-    <string name="languages_download_failed">다운로드 실패</string>
-    <string name="languages_retry">다시 시도</string>
     <string name="settings_keyboard_layout">키보드 레이아웃</string>
-    <string name="settings_layout_follows">받아쓰기 따름 · %1$s</string>
-    <string name="settings_layout_automatic_detail">받아쓰기 언어를 따릅니다</string>
+    <string name="settings_layout_follows">휴대전화 설정을 따름 · %1$s</string>
     <string name="settings_keyboard_height">높이</string>
     <string name="keyboard_height_extra_short">매우 낮음</string>
     <string name="keyboard_height_short">낮음</string>
@@ -117,7 +102,7 @@
     <string name="hold_space">스페이스 길게 누르기</string>
     <string name="hold_space_detail">스페이스 바를 가만히 길게 누를 때의 동작을 선택합니다. 이후 미는 동작으로 커서를 옮기는 것은 그대로입니다</string>
     <string name="hold_space_languages">언어 전환</string>
-    <string name="hold_space_languages_detail">길게 누르면 이전처럼 받아쓰기 언어 목록이 열립니다</string>
+    <string name="hold_space_languages_detail">길게 누르면 이전처럼 언어 목록이 열립니다</string>
     <string name="hold_space_cursor_choice">커서 이동</string>
     <string name="hold_space_cursor_detail_choice">누르고 있는 동안 키가 터치패드로 동작합니다. 언어는 키보드 메뉴에서 전환하세요</string>
     <string name="hold_delay">길게 누르기 지연</string>
@@ -199,7 +184,7 @@
     <string name="password_manager_suggestions">비밀번호 관리자 추천</string>
     <string name="password_manager_suggestions_detail">자동 완성 서비스의 로그인, 코드, 카드를 추천 바에 표시합니다</string>
     <string name="hardware_keyboard">하드웨어 키보드</string>
-    <string name="hardware_keyboard_detail">Bluetooth 또는 USB 키보드가 연결되어 있으면 키보드를 숨기는 대신 마이크와 추천이 있는 스트립을 유지하고, 키보드로 입력한 내용을 수정합니다. Ctrl+Space로 받아쓰기</string>
+    <string name="hardware_keyboard_detail">Bluetooth 또는 USB 키보드가 연결되어 있으면 키보드를 숨기는 대신 마이크와 추천이 있는 스트립을 유지하고, 키보드로 입력한 내용을 수정합니다</string>
     <string name="volume_in_menu">키보드 메뉴의 볼륨</string>
     <string name="volume_in_menu_detail">키보드 메뉴에 휴대전화의 볼륨 컨트롤을 여는 볼륨을 추가합니다</string>
     <string name="key_click_volume">키 클릭 볼륨</string>
@@ -361,4 +346,12 @@
     <string name="settings_enabled_languages">이 키보드의 언어</string>
     <string name="settings_enabled_languages_detail">여기에서 언어를 켠 다음, 스페이스 바를 길게 눌러 언어를 전환하세요.</string>
     <string name="settings_last_language_hint">언어가 하나 이상은 항상 켜져 있습니다</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">레이아웃</string>
+    <string name="settings_section_typing">입력</string>
+    <string name="settings_section_keys">키 및 피드백</string>
+    <string name="settings_action_bar_mode">작업 표시줄 위치</string>
+    <string name="settings_action_bar_mode_row">키보드 위</string>
+    <string name="settings_action_bar_mode_overlay">추천 위에 겹쳐서</string>
 </resources>

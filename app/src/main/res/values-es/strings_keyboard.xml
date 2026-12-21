@@ -2,7 +2,7 @@
 <resources>
     <!-- Los strings propios del teclado (español), separados de los de la app. -->
     <string name="keyboard_hint_hold">Escribe o desliza</string>
-    <string name="keyboard_hint_password">Dictado desactivado en campos de contraseña</string>
+    <string name="keyboard_hint_password">Sugerencias desactivadas en campos de contraseña</string>
     <string name="keyboard_hint_hardware">Teclado físico conectado</string>
     <string name="keyboard_note_swipe">La escritura deslizando aún no está disponible en %1$s</string>
     <string name="keyboard_note_dismiss">Descartar</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Bloq Mayús activado</string>
     <string name="keyboard_more_characters">Mostrar más caracteres</string>
     <string name="keyboard_type_held">Escribir %1$s</string>
-    <string name="keyboard_space_language_action">Idioma de dictado, %1$s</string>
+    <string name="keyboard_space_language_action">Idioma, %1$s</string>
     <string name="keyboard_keep">Conservar %1$s</string>
     <string name="keyboard_suggest">Sugerir %1$s</string>
     <string name="keyboard_suggest_emoji">Sugerir emoji %1$s</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">Rehacer</string>
     <string name="keyboard_action_select_all">Seleccionar todo</string>
     <string name="keyboard_action_one_handed">Una mano</string>
-    <string name="keyboard_one_handed_coming_soon">Modo con una mano</string>
+    <string name="keyboard_one_handed_coming_soon">Modo con una mano. Toca para activarlo</string>
     <string name="keyboard_one_handed_on">Modo de una mano activado. Toca para desactivar, mantén para cambiar de lado</string>
     <string name="keyboard_one_handed_switch_side">Cambiar lado de una mano</string>
     <string name="keyboard_one_handed_exit">Salir del modo de una mano</string>
@@ -93,4 +93,7 @@
     <string name="keyboard_off">Desactivado</string>
     <string name="settings_auto_capitalisation">Mayúsculas automáticas</string>
     <string name="settings_auto_capitalisation_detail">Pone en mayúscula el inicio de las frases</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">Seleccionado</string>
 </resources>

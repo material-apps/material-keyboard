@@ -20,10 +20,6 @@
     <string name="setup_try_detail">Giữ phím micrô, nói vài từ rồi thả ra.</string>
     <string name="setup_try_hint">Các từ của bạn sẽ xuất hiện ở đây</string>
     <string name="setup_choose_hex">Chọn Material Keyboard</string>
-    <string name="setup_language_pack_title">Thêm bàn phím %1$s?</string>
-    <string name="setup_language_pack_detail">%1$s · tải một lần và ở lại trên điện thoại này</string>
-    <string name="setup_language_pack_installed">Đã cài bàn phím %1$s</string>
-    <string name="setup_language_pack_not_now">Để sau</string>
     <string name="setup_skip">Bỏ qua lúc này</string>
     <string name="setup_done">Xong</string>
 
@@ -40,22 +36,11 @@
     <string name="settings_privacy">Quyền riêng tư</string>
     <string name="settings_automatic">Tự động</string>
     <string name="settings_languages">Ngôn ngữ</string>
-    <string name="settings_languages_detail">Tiếng Anh được tích hợp sẵn; tải ngôn ngữ khác để gõ bằng cách nhấn và vuốt</string>
     <string name="settings_app_language">Ngôn ngữ ứng dụng</string>
     <string name="settings_app_language_detail">Chọn ngôn ngữ dùng trong Material Keyboard.</string>
     <string name="language_option_system">Mặc định hệ thống</string>
-    <string name="languages_intro">Tiếng Anh được tích hợp sẵn. Tải ngôn ngữ khác để thêm mô hình gõ, tự động sửa lỗi và gõ bằng cách vuốt. Các gói được giữ trên điện thoại này và có thể xóa tại đây.</string>
-    <string name="languages_english_builtin">Tích hợp sẵn · không cần tải</string>
-    <string name="languages_download">Tải xuống</string>
-    <string name="languages_cancel">Hủy</string>
-    <string name="languages_delete">Xóa</string>
-    <string name="languages_installed">Đã cài đặt</string>
-    <string name="languages_downloading">Đang tải xuống… %1$d%%</string>
-    <string name="languages_download_failed">Tải xuống thất bại</string>
-    <string name="languages_retry">Thử lại</string>
     <string name="settings_keyboard_layout">Bố cục bàn phím</string>
-    <string name="settings_layout_follows">Theo đọc chính tả · %1$s</string>
-    <string name="settings_layout_automatic_detail">Theo ngôn ngữ đọc chính tả của bạn</string>
+    <string name="settings_layout_follows">Theo điện thoại của bạn · %1$s</string>
     <string name="settings_keyboard_height">Chiều cao</string>
     <string name="keyboard_height_extra_short">Rất thấp</string>
     <string name="keyboard_height_short">Thấp</string>
@@ -117,7 +102,7 @@
     <string name="hold_space">Giữ phím cách</string>
     <string name="hold_space_detail">Hành động khi giữ yên phím cách; sau đó vuốt vẫn di chuyển con trỏ như trước</string>
     <string name="hold_space_languages">Đổi ngôn ngữ</string>
-    <string name="hold_space_languages_detail">Danh sách ngôn ngữ đọc chính tả mở ra khi bạn giữ, như trước</string>
+    <string name="hold_space_languages_detail">Danh sách ngôn ngữ mở ra khi bạn giữ, như trước</string>
     <string name="hold_space_cursor_choice">Di chuyển con trỏ</string>
     <string name="hold_space_cursor_detail_choice">Phím hoạt động như bàn di chuột khi bạn giữ. Đổi ngôn ngữ từ menu bàn phím</string>
     <string name="hold_delay">Độ trễ khi giữ</string>
@@ -199,7 +184,7 @@
     <string name="password_manager_suggestions">Gợi ý trình quản lý mật khẩu</string>
     <string name="password_manager_suggestions_detail">Hiển thị thông tin đăng nhập, mã và thẻ từ dịch vụ tự động điền của bạn trong thanh gợi ý</string>
     <string name="hardware_keyboard">Bàn phím vật lý</string>
-    <string name="hardware_keyboard_detail">Khi có bàn phím Bluetooth hoặc USB được kết nối, giữ một dải có micrô và gợi ý thay vì ẩn bàn phím, và sửa những gì bạn gõ trên đó. Ctrl+Space để đọc chính tả</string>
+    <string name="hardware_keyboard_detail">Khi có bàn phím Bluetooth hoặc USB được kết nối, giữ một dải có micrô và gợi ý thay vì ẩn bàn phím, và sửa những gì bạn gõ trên đó</string>
     <string name="volume_in_menu">Âm lượng trong menu bàn phím</string>
     <string name="volume_in_menu_detail">Thêm Âm lượng vào menu bàn phím, mở bảng điều khiển âm lượng của điện thoại</string>
     <string name="key_click_volume">Âm lượng tiếng nhấp phím</string>
@@ -361,4 +346,12 @@
     <string name="settings_enabled_languages">Ngôn ngữ trên bàn phím này</string>
     <string name="settings_enabled_languages_detail">Bật ngôn ngữ tại đây, sau đó giữ phím cách để chuyển đổi giữa chúng.</string>
     <string name="settings_last_language_hint">Ít nhất một ngôn ngữ luôn được bật</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">Bố cục</string>
+    <string name="settings_section_typing">Gõ</string>
+    <string name="settings_section_keys">Phím và phản hồi</string>
+    <string name="settings_action_bar_mode">Vị trí thanh tác vụ</string>
+    <string name="settings_action_bar_mode_row">Phía trên bàn phím</string>
+    <string name="settings_action_bar_mode_overlay">Đè lên gợi ý</string>
 </resources>

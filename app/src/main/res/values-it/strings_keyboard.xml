@@ -2,7 +2,7 @@
 <resources>
     <!-- Le stringhe proprie della tastiera (italiano), separate da quelle dell’app. -->
     <string name="keyboard_hint_hold">Tocca o scorri</string>
-    <string name="keyboard_hint_password">Dettatura disattivata nei campi password</string>
+    <string name="keyboard_hint_password">Suggerimenti disattivati nei campi password</string>
     <string name="keyboard_hint_hardware">Tastiera fisica collegata</string>
     <string name="keyboard_note_swipe">La digitazione continua non è ancora disponibile in %1$s</string>
     <string name="keyboard_note_dismiss">Chiudi</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Bloc maiuscolo attivo</string>
     <string name="keyboard_more_characters">Mostra altri caratteri</string>
     <string name="keyboard_type_held">Scrivi %1$s</string>
-    <string name="keyboard_space_language_action">Lingua di dettatura, %1$s</string>
+    <string name="keyboard_space_language_action">Lingua, %1$s</string>
     <string name="keyboard_keep">Tieni %1$s</string>
     <string name="keyboard_suggest">Suggerisci %1$s</string>
     <string name="keyboard_suggest_emoji">Suggerisci emoji %1$s</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">Ripeti</string>
     <string name="keyboard_action_select_all">Seleziona tutto</string>
     <string name="keyboard_action_one_handed">Una mano</string>
-    <string name="keyboard_one_handed_coming_soon">Modalità a una mano</string>
+    <string name="keyboard_one_handed_coming_soon">Modalità a una mano. Tocca per attivare</string>
     <string name="keyboard_one_handed_on">Modalità a una mano attiva. Tocca per disattivare, tieni premuto per cambiare lato</string>
     <string name="keyboard_one_handed_switch_side">Cambia lato una mano</string>
     <string name="keyboard_one_handed_exit">Esci dalla modalità a una mano</string>
@@ -93,4 +93,7 @@
     <string name="keyboard_off">Disattivo</string>
     <string name="settings_auto_capitalisation">Maiuscola automatica</string>
     <string name="settings_auto_capitalisation_detail">Mette la maiuscola all’inizio delle frasi</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">Selezionato</string>
 </resources>

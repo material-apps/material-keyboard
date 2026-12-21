@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- کی بورڈ کے اپنے متن (اردو)، ایپ کے متن سے الگ۔ -->
     <string name="keyboard_hint_hold">ٹائپ کریں یا سوائپ کریں</string>
-    <string name="keyboard_hint_password">پاس ورڈ فیلڈز میں ڈکٹیشن بند</string>
+    <string name="keyboard_hint_password">پاس ورڈ فیلڈز میں تجاویز بند</string>
     <string name="keyboard_hint_hardware">ہارڈ ویئر کی بورڈ منسلک ہے</string>
     <string name="keyboard_note_swipe">%1$s میں سوائپ ٹائپنگ ابھی دستیاب نہیں</string>
     <string name="keyboard_note_dismiss">بند کریں</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Caps Lock فعال</string>
     <string name="keyboard_more_characters">مزید حروف دکھائیں</string>
     <string name="keyboard_type_held">%1$s ٹائپ کریں</string>
-    <string name="keyboard_space_language_action">ڈکٹیشن زبان، %1$s</string>
+    <string name="keyboard_space_language_action">زبان، %1$s</string>
     <string name="keyboard_keep">%1$s رکھیں</string>
     <string name="keyboard_suggest">%1$s تجویز کریں</string>
     <string name="keyboard_suggest_emoji">ایموجی %1$s تجویز کریں</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">دوبارہ کریں</string>
     <string name="keyboard_action_select_all">سب منتخب کریں</string>
     <string name="keyboard_action_one_handed">ایک ہاتھ</string>
-    <string name="keyboard_one_handed_coming_soon">ایک ہاتھ کا موڈ</string>
+    <string name="keyboard_one_handed_coming_soon">ایک ہاتھ کا موڈ۔ آن کرنے کے لیے ٹیپ کریں</string>
     <string name="keyboard_one_handed_on">ایک ہاتھ کا موڈ آن ہے۔ بند کرنے کے لیے ٹیپ کریں، طرف بدلنے کے لیے دبائے رکھیں</string>
     <string name="keyboard_one_handed_switch_side">ایک ہاتھ کی طرف بدلیں</string>
     <string name="keyboard_one_handed_exit">ایک ہاتھ کے موڈ سے نکلیں</string>
@@ -93,4 +93,7 @@
     <string name="keyboard_off">آف</string>
     <string name="settings_auto_capitalisation">خودکار بڑے حروف</string>
     <string name="settings_auto_capitalisation_detail">جملوں کے آغاز کو بڑے حرف سے لکھتا ہے</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">منتخب</string>
 </resources>

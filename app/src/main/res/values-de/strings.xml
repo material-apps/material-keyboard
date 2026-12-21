@@ -20,10 +20,6 @@
     <string name="setup_try_detail">Halte die Mikrofontaste gedrückt, sag ein paar Wörter und lass dann los.</string>
     <string name="setup_try_hint">Deine Wörter erscheinen hier</string>
     <string name="setup_choose_hex">Material Keyboard auswählen</string>
-    <string name="setup_language_pack_title">Tastatur %1$s hinzufügen?</string>
-    <string name="setup_language_pack_detail">%1$s · wird einmal heruntergeladen und bleibt auf diesem Telefon</string>
-    <string name="setup_language_pack_installed">Tastatur %1$s installiert</string>
-    <string name="setup_language_pack_not_now">Nicht jetzt</string>
     <string name="setup_skip">Vorerst überspringen</string>
     <string name="setup_done">Fertig</string>
 
@@ -41,22 +37,11 @@
     <string name="settings_privacy">Datenschutz</string>
     <string name="settings_automatic">Automatisch</string>
     <string name="settings_languages">Sprachen</string>
-    <string name="settings_languages_detail">Englisch ist enthalten; lade weitere für Tippen und Wischen herunter</string>
     <string name="settings_app_language">App-Sprache</string>
     <string name="settings_app_language_detail">Wähle die Sprache, die Material Keyboard verwendet.</string>
     <string name="language_option_system">Systemstandard</string>
-    <string name="languages_intro">Englisch ist enthalten. Lade eine weitere Sprache herunter, um ihr Tippmodell, Autokorrektur und Wischen hinzuzufügen. Sprachpakete bleiben auf diesem Telefon und können hier gelöscht werden.</string>
-    <string name="languages_english_builtin">Enthalten · kein Download nötig</string>
-    <string name="languages_download">Herunterladen</string>
-    <string name="languages_cancel">Abbrechen</string>
-    <string name="languages_delete">Löschen</string>
-    <string name="languages_installed">Installiert</string>
-    <string name="languages_downloading">Wird heruntergeladen… %1$d%%</string>
-    <string name="languages_download_failed">Download fehlgeschlagen</string>
-    <string name="languages_retry">Erneut versuchen</string>
     <string name="settings_keyboard_layout">Tastaturlayout</string>
-    <string name="settings_layout_follows">Folgt dem Diktat · %1$s</string>
-    <string name="settings_layout_automatic_detail">Folgt deiner Diktiersprache</string>
+    <string name="settings_layout_follows">Folgt deinem Telefon · %1$s</string>
     <string name="settings_keyboard_height">Höhe</string>
     <string name="keyboard_height_extra_short">Sehr niedrig</string>
     <string name="keyboard_height_short">Niedrig</string>
@@ -118,7 +103,7 @@
     <string name="hold_space">Leertaste halten</string>
     <string name="hold_space_detail">Was das ruhige Halten der Leertaste tut; danach schieben bewegt den Cursor wie bisher</string>
     <string name="hold_space_languages">Sprache wechseln</string>
-    <string name="hold_space_languages_detail">Die Liste der Diktiersprachen öffnet sich beim Halten wie bisher</string>
+    <string name="hold_space_languages_detail">Die Sprachenliste öffnet sich beim Halten wie bisher</string>
     <string name="hold_space_cursor_choice">Cursor bewegen</string>
     <string name="hold_space_cursor_detail_choice">Die Taste ist beim Halten ein Touchpad. Wechsle die Sprache über das Tastaturmenü</string>
     <string name="hold_delay">Halteverzögerung</string>
@@ -204,7 +189,7 @@
     <string name="password_manager_suggestions">Passwortmanager-Vorschläge</string>
     <string name="password_manager_suggestions_detail">Zeigt Anmeldungen, Codes und Karten deines Autofill-Dienstes in der Vorschlagsleiste</string>
     <string name="hardware_keyboard">Hardwaretastatur</string>
-    <string name="hardware_keyboard_detail">Bei einer verbundenen Bluetooth- oder USB-Tastatur bleibt eine Leiste mit Mikrofon und Vorschlägen, statt die Tastatur zu verbergen, und das Getippte wird korrigiert. Ctrl+Space diktiert</string>
+    <string name="hardware_keyboard_detail">Bei einer verbundenen Bluetooth- oder USB-Tastatur bleibt eine Leiste mit Mikrofon und Vorschlägen, statt die Tastatur zu verbergen, und das Getippte wird korrigiert</string>
     <string name="volume_in_menu">Lautstärke im Tastaturmenü</string>
     <string name="volume_in_menu_detail">Fügt dem Tastaturmenü „Lautstärke“ hinzu, das die Lautstärkeregler des Telefons öffnet</string>
     <string name="key_click_volume">Tastenklick-Lautstärke</string>
@@ -372,4 +357,12 @@
     <string name="settings_enabled_languages">Sprachen auf dieser Tastatur</string>
     <string name="settings_enabled_languages_detail">Aktiviere Sprachen hier und halte dann die Leertaste gedrückt, um zwischen ihnen zu wechseln.</string>
     <string name="settings_last_language_hint">Mindestens eine Sprache bleibt eingeschaltet</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">Layout</string>
+    <string name="settings_section_typing">Tippen</string>
+    <string name="settings_section_keys">Tasten &amp; Feedback</string>
+    <string name="settings_action_bar_mode">Position der Aktionsleiste</string>
+    <string name="settings_action_bar_mode_row">Über der Tastatur</string>
+    <string name="settings_action_bar_mode_overlay">Über den Vorschlägen</string>
 </resources>

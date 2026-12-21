@@ -20,10 +20,6 @@
     <string name="setup_try_detail">মাইক্রোফোন কী চেপে ধরে কয়েকটি শব্দ বলুন, তারপর ছেড়ে দিন।</string>
     <string name="setup_try_hint">আপনার শব্দ এখানে দেখা যাবে</string>
     <string name="setup_choose_hex">Material Keyboard বেছে নিন</string>
-    <string name="setup_language_pack_title">%1$s কীবোর্ড যোগ করবেন?</string>
-    <string name="setup_language_pack_detail">%1$s · একবার ডাউনলোড হয় এবং এই ফোনেই থাকে</string>
-    <string name="setup_language_pack_installed">%1$s কীবোর্ড ইনস্টল হয়েছে</string>
-    <string name="setup_language_pack_not_now">এখন নয়</string>
     <string name="setup_skip">এখন এড়িয়ে যান</string>
     <string name="setup_done">হয়ে গেছে</string>
 
@@ -41,22 +37,11 @@
     <string name="settings_privacy">গোপনীয়তা</string>
     <string name="settings_automatic">স্বয়ংক্রিয়</string>
     <string name="settings_languages">ভাষা</string>
-    <string name="settings_languages_detail">ইংরেজি অন্তর্ভুক্ত আছে; ট্যাপ ও সোয়াইপ টাইপিংয়ের জন্য অন্য ভাষা ডাউনলোড করুন</string>
     <string name="settings_app_language">অ্যাপের ভাষা</string>
     <string name="settings_app_language_detail">Material Keyboard-এ ব্যবহৃত ভাষা বেছে নিন।</string>
     <string name="language_option_system">সিস্টেম ডিফল্ট</string>
-    <string name="languages_intro">ইংরেজি অন্তর্ভুক্ত আছে। অন্য ভাষা ডাউনলোড করলে তার টাইপিং মডেল, স্বয়ংক্রিয় সংশোধন ও সোয়াইপ টাইপিং যোগ হয়। প্যাকগুলো এই ফোনেই থাকে এবং এখান থেকে মুছে ফেলা যায়।</string>
-    <string name="languages_english_builtin">অন্তর্ভুক্ত · ডাউনলোডের দরকার নেই</string>
-    <string name="languages_download">ডাউনলোড করুন</string>
-    <string name="languages_cancel">বাতিল করুন</string>
-    <string name="languages_delete">মুছুন</string>
-    <string name="languages_installed">ইনস্টল করা হয়েছে</string>
-    <string name="languages_downloading">ডাউনলোড হচ্ছে… %1$d%%</string>
-    <string name="languages_download_failed">ডাউনলোড ব্যর্থ হয়েছে</string>
-    <string name="languages_retry">আবার চেষ্টা করুন</string>
     <string name="settings_keyboard_layout">কীবোর্ড লেআউট</string>
-    <string name="settings_layout_follows">ডিক্টেশন অনুসরণ করে · %1$s</string>
-    <string name="settings_layout_automatic_detail">আপনার ডিক্টেশনের ভাষা অনুসরণ করে</string>
+    <string name="settings_layout_follows">আপনার ফোন অনুসরণ করে · %1$s</string>
     <string name="settings_keyboard_height">উচ্চতা</string>
     <string name="keyboard_height_extra_short">খুব কম</string>
     <string name="keyboard_height_short">কম</string>
@@ -118,7 +103,7 @@
     <string name="hold_space">স্পেস চেপে ধরে রাখুন</string>
     <string name="hold_space_detail">স্পেস বার স্থিরভাবে চেপে ধরে রাখলে কী হয়; তারপর স্লাইড করলে আগের মতোই কার্সর সরে</string>
     <string name="hold_space_languages">ভাষা বদলান</string>
-    <string name="hold_space_languages_detail">চেপে ধরে রাখলে আগের মতোই ডিক্টেশনের ভাষার তালিকা খোলে</string>
+    <string name="hold_space_languages_detail">চেপে ধরে রাখলে আগের মতোই ভাষার তালিকা খোলে</string>
     <string name="hold_space_cursor_choice">কার্সর সরান</string>
     <string name="hold_space_cursor_detail_choice">চেপে ধরে রাখার সময় কী-টি টাচপ্যাড হিসেবে কাজ করে। কীবোর্ড মেনু থেকে ভাষা বদলান</string>
     <string name="hold_delay">চেপে ধরে রাখার বিলম্ব</string>
@@ -204,7 +189,7 @@
     <string name="password_manager_suggestions">পাসওয়ার্ড ম্যানেজার প্রস্তাব</string>
     <string name="password_manager_suggestions_detail">আপনার অটোফিল পরিষেবার লগইন, কোড ও কার্ড পরামর্শ বারে দেখায়</string>
     <string name="hardware_keyboard">হার্ডওয়্যার কীবোর্ড</string>
-    <string name="hardware_keyboard_detail">Bluetooth বা USB কীবোর্ড সংযুক্ত থাকলে কীবোর্ড লুকানোর বদলে মাইক্রোফোন ও পরামর্শসহ একটি স্ট্রিপ রাখে, আর তাতে আপনি যা টাইপ করেন তা সংশোধন করে। ডিক্টেশনের জন্য Ctrl+Space</string>
+    <string name="hardware_keyboard_detail">Bluetooth বা USB কীবোর্ড সংযুক্ত থাকলে কীবোর্ড লুকানোর বদলে মাইক্রোফোন ও পরামর্শসহ একটি স্ট্রিপ রাখে, আর তাতে আপনি যা টাইপ করেন তা সংশোধন করে</string>
     <string name="volume_in_menu">কীবোর্ড মেনুতে ভলিউম</string>
     <string name="volume_in_menu_detail">কীবোর্ড মেনুতে ভলিউম যোগ করে, যা ফোনের ভলিউম নিয়ন্ত্রণ খোলে</string>
     <string name="key_click_volume">কী ক্লিকের ভলিউম</string>
@@ -372,4 +357,12 @@
     <string name="settings_enabled_languages">এই কীবোর্ডের ভাষাগুলো</string>
     <string name="settings_enabled_languages_detail">এখানে ভাষা চালু করুন, তারপর সেগুলোর মধ্যে বদলাতে স্পেস বার চেপে ধরে রাখুন।</string>
     <string name="settings_last_language_hint">অন্তত একটি ভাষা চালু থাকে</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">লেআউট</string>
+    <string name="settings_section_typing">টাইপিং</string>
+    <string name="settings_section_keys">কী ও ফিডব্যাক</string>
+    <string name="settings_action_bar_mode">অ্যাকশন বারের অবস্থান</string>
+    <string name="settings_action_bar_mode_row">কীবোর্ডের ওপরে</string>
+    <string name="settings_action_bar_mode_overlay">পরামর্শের ওপরে</string>
 </resources>

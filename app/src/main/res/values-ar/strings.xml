@@ -20,10 +20,6 @@
     <string name="setup_try_detail">اضغط مطولًا على مفتاح الميكروفون، قل بضع كلمات ثم ارفع إصبعك.</string>
     <string name="setup_try_hint">ستظهر كلماتك هنا</string>
     <string name="setup_choose_hex">اختيار Material Keyboard</string>
-    <string name="setup_language_pack_title">إضافة لوحة مفاتيح %1$s؟</string>
-    <string name="setup_language_pack_detail">%1$s · يُنزَّل مرة واحدة ويبقى على هذا الهاتف</string>
-    <string name="setup_language_pack_installed">تم تثبيت لوحة مفاتيح %1$s</string>
-    <string name="setup_language_pack_not_now">ليس الآن</string>
     <string name="setup_skip">تخطٍ الآن</string>
     <string name="setup_done">تم</string>
 
@@ -45,22 +41,11 @@
     <string name="settings_privacy">الخصوصية</string>
     <string name="settings_automatic">تلقائي</string>
     <string name="settings_languages">اللغات</string>
-    <string name="settings_languages_detail">الإنجليزية مدمجة؛ نزّل لغات أخرى للكتابة بالنقر والسحب</string>
     <string name="settings_app_language">لغة التطبيق</string>
     <string name="settings_app_language_detail">اختر اللغة المستخدمة في Material Keyboard.</string>
     <string name="language_option_system">افتراضي النظام</string>
-    <string name="languages_intro">الإنجليزية مدمجة. نزّل لغة أخرى لإضافة نموذج الكتابة والتصحيح التلقائي والكتابة بالسحب. تبقى الحزم على هذا الهاتف ويمكن حذفها هنا.</string>
-    <string name="languages_english_builtin">مدمجة · لا حاجة إلى تنزيل</string>
-    <string name="languages_download">تنزيل</string>
-    <string name="languages_cancel">إلغاء</string>
-    <string name="languages_delete">حذف</string>
-    <string name="languages_installed">مثبّتة</string>
-    <string name="languages_downloading">جارٍ التنزيل… %1$d%%</string>
-    <string name="languages_download_failed">فشل التنزيل</string>
-    <string name="languages_retry">إعادة المحاولة</string>
     <string name="settings_keyboard_layout">تخطيط لوحة المفاتيح</string>
-    <string name="settings_layout_follows">يتبع الإملاء · %1$s</string>
-    <string name="settings_layout_automatic_detail">يتبع لغة الإملاء</string>
+    <string name="settings_layout_follows">يتبع هاتفك · %1$s</string>
     <string name="settings_keyboard_height">الارتفاع</string>
     <string name="keyboard_height_extra_short">منخفض جدًا</string>
     <string name="keyboard_height_short">منخفض</string>
@@ -122,7 +107,7 @@
     <string name="hold_space">الضغط المطول على المسافة</string>
     <string name="hold_space_detail">ما يفعله الضغط المطول الثابت على شريط المسافة؛ ثم يؤدي السحب إلى تحريك المؤشر كما كان</string>
     <string name="hold_space_languages">تغيير اللغة</string>
-    <string name="hold_space_languages_detail">تفتح قائمة لغات الإملاء عند الضغط المطول، كما كان</string>
+    <string name="hold_space_languages_detail">تفتح قائمة اللغات عند الضغط المطول، كما كان</string>
     <string name="hold_space_cursor_choice">تحريك المؤشر</string>
     <string name="hold_space_cursor_detail_choice">يعمل المفتاح كلوحة لمس أثناء ضغطه. غيّر اللغة من قائمة لوحة المفاتيح</string>
     <string name="hold_delay">تأخير الضغط المطول</string>
@@ -224,7 +209,7 @@
     <string name="password_manager_suggestions">اقتراحات مدير كلمات المرور</string>
     <string name="password_manager_suggestions_detail">يعرض تسجيلات الدخول والرموز والبطاقات من خدمة الملء التلقائي في شريط الاقتراحات</string>
     <string name="hardware_keyboard">لوحة مفاتيح فعلية</string>
-    <string name="hardware_keyboard_detail">عند توصيل لوحة مفاتيح Bluetooth أو USB، يُبقي شريطًا بالميكروفون والاقتراحات بدلًا من إخفاء لوحة المفاتيح، ويصحّح ما تكتبه عليها. Ctrl+Space للإملاء</string>
+    <string name="hardware_keyboard_detail">عند توصيل لوحة مفاتيح Bluetooth أو USB، يُبقي شريطًا بالميكروفون والاقتراحات بدلًا من إخفاء لوحة المفاتيح، ويصحّح ما تكتبه عليها</string>
     <string name="volume_in_menu">مستوى الصوت في قائمة لوحة المفاتيح</string>
     <string name="volume_in_menu_detail">يضيف مستوى الصوت إلى قائمة لوحة المفاتيح، ما يفتح عناصر التحكم في صوت الهاتف</string>
     <string name="key_click_volume">مستوى صوت نقرة المفاتيح</string>
@@ -416,4 +401,12 @@
     <string name="settings_enabled_languages">اللغات على لوحة المفاتيح هذه</string>
     <string name="settings_enabled_languages_detail">شغّل اللغات من هنا، ثم اضغط مطولًا على شريط المسافة للتبديل بينها.</string>
     <string name="settings_last_language_hint">تبقى لغة واحدة على الأقل مفعّلة</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">التخطيط</string>
+    <string name="settings_section_typing">الكتابة</string>
+    <string name="settings_section_keys">المفاتيح والتغذية الراجعة</string>
+    <string name="settings_action_bar_mode">موضع شريط الإجراءات</string>
+    <string name="settings_action_bar_mode_row">فوق لوحة المفاتيح</string>
+    <string name="settings_action_bar_mode_overlay">فوق الاقتراحات</string>
 </resources>

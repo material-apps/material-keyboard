@@ -32,8 +32,7 @@
     <string name="settings_privacy">Gizlilik</string>
     <string name="settings_automatic">Otomatik</string>
     <string name="settings_keyboard_layout">Klavye düzeni</string>
-    <string name="settings_layout_follows">Dikteyi izler · %1$s</string>
-    <string name="settings_layout_automatic_detail">Dikte dilinizi izler</string>
+    <string name="settings_layout_follows">Telefonunuzu izler · %1$s</string>
     <string name="settings_keyboard_height">Yükseklik</string>
     <string name="keyboard_height_extra_short">Çok kısa</string>
     <string name="keyboard_height_short">Kısa</string>
@@ -89,7 +88,7 @@
     <string name="hold_space">Boşluk tuşunu basılı tutma</string>
     <string name="hold_space_detail">Boşluk tuşunu basılı tutunca ne olacağını seçin; imleci kaydırarak taşımak yine aynı</string>
     <string name="hold_space_languages">Dili değiştir</string>
-    <string name="hold_space_languages_detail">Basılı tutunca dikte dili listesi açılır, eskisi gibi</string>
+    <string name="hold_space_languages_detail">Basılı tutunca dil listesi açılır, eskisi gibi</string>
     <string name="hold_space_cursor_choice">İmleci taşı</string>
     <string name="hold_space_cursor_detail_choice">Tuş basılıyken dokunmatik yüzey gibi çalışır. Dili klavye menüsünden değiştirin</string>
     <string name="hold_delay">Basılı tutma gecikmesi</string>
@@ -175,7 +174,7 @@
     <string name="password_manager_suggestions">Parola yöneticisi önerileri</string>
     <string name="password_manager_suggestions_detail">Otomatik doldurma hizmetinizdeki girişleri, kodları ve kartları öneri şeridinde gösterir</string>
     <string name="hardware_keyboard">Fiziksel klavye</string>
-    <string name="hardware_keyboard_detail">Bluetooth veya USB klavye bağlıyken klavyeyi gizlemek yerine mikrofonlu ve önerili bir şerit tutar ve klavyede yazdıklarınızı düzeltir. Dikte için Ctrl+Space</string>
+    <string name="hardware_keyboard_detail">Bluetooth veya USB klavye bağlıyken klavyeyi gizlemek yerine mikrofonlu ve önerili bir şerit tutar ve klavyede yazdıklarınızı düzeltir</string>
 <string name="volume_in_menu">Klavye menüsünde ses düzeyi</string>
     <string name="volume_in_menu_detail">Klavye menüsüne, telefonun ses düzeyi denetimlerini açan “Ses düzeyi” öğesini ekler</string>
     <string name="key_click_volume">Tuş tıklama ses düzeyi</string>
@@ -273,24 +272,10 @@
     <string name="words_refused_cant_open">Material Keyboard bu dosyayı açamadı.</string>
     
     <!-- New in 0.1.17 -->
-    <string name="setup_language_pack_title">%1$s klavyesi eklensin mi?</string>
-    <string name="setup_language_pack_detail">%1$s · bir kez indirilir ve bu telefonda kalır</string>
-    <string name="setup_language_pack_installed">%1$s klavyesi yüklendi</string>
-    <string name="setup_language_pack_not_now">Şimdi değil</string>
     <string name="settings_languages">Diller</string>
-    <string name="settings_languages_detail">İngilizce yerleşiktir; dokunarak ve kaydırarak yazma için diğer dilleri indirin</string>
     <string name="settings_app_language">Uygulama dili</string>
     <string name="settings_app_language_detail">Material Keyboard\'ta kullanılan dili seçin.</string>
     <string name="language_option_system">Sistem varsayılanı</string>
-    <string name="languages_intro">İngilizce yerleşiktir. Yazma modelini, otomatik düzeltmeyi ve kaydırarak yazmayı eklemek için başka bir dil indirin. Paketler bu telefonda kalır ve buradan silinebilir.</string>
-    <string name="languages_english_builtin">Yerleşik · indirmeye gerek yok</string>
-    <string name="languages_download">İndir</string>
-    <string name="languages_cancel">İptal</string>
-    <string name="languages_delete">Sil</string>
-    <string name="languages_installed">Yüklendi</string>
-    <string name="languages_downloading">İndiriliyor… %1$d%%</string>
-    <string name="languages_download_failed">İndirme başarısız</string>
-    <string name="languages_retry">Yeniden dene</string>
     <string name="settings_expand_left">Genişletme düğmesi solda</string>
     <string name="settings_expand_left_detail">İşlem çubuğu genişletme düğmesini şeridin sol ucuna, mikrofon yer tutucusunu sağa koyar</string>
     <string name="settings_one_handed">Tek el modu</string>
@@ -370,4 +355,12 @@
     <string name="settings_enabled_languages">Bu klavyedeki diller</string>
     <string name="settings_enabled_languages_detail">Dilleri burada açın, ardından aralarında geçiş yapmak için boşluk çubuğunu basılı tutun.</string>
     <string name="settings_last_language_hint">En az bir dil açık kalır</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">Düzen</string>
+    <string name="settings_section_typing">Yazma</string>
+    <string name="settings_section_keys">Tuşlar ve geri bildirim</string>
+    <string name="settings_action_bar_mode">İşlem çubuğu konumu</string>
+    <string name="settings_action_bar_mode_row">Klavyenin üstünde</string>
+    <string name="settings_action_bar_mode_overlay">Önerilerin üzerinde</string>
 </resources>

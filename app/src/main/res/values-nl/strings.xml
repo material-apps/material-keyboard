@@ -20,10 +20,6 @@
     <string name="setup_try_detail">Houd de microfoontoets ingedrukt, zeg een paar woorden en laat dan los.</string>
     <string name="setup_try_hint">Je woorden verschijnen hier</string>
     <string name="setup_choose_hex">Material Keyboard kiezen</string>
-    <string name="setup_language_pack_title">Toetsenbord %1$s toevoegen?</string>
-    <string name="setup_language_pack_detail">%1$s · wordt één keer gedownload en blijft op deze telefoon</string>
-    <string name="setup_language_pack_installed">Toetsenbord %1$s geïnstalleerd</string>
-    <string name="setup_language_pack_not_now">Niet nu</string>
     <string name="setup_skip">Nu overslaan</string>
     <string name="setup_done">Klaar</string>
 
@@ -41,22 +37,11 @@
     <string name="settings_privacy">Privacy</string>
     <string name="settings_automatic">Automatisch</string>
     <string name="settings_languages">Talen</string>
-    <string name="settings_languages_detail">Engels is ingebouwd; download andere talen voor tikken en vegen</string>
     <string name="settings_app_language">App-taal</string>
     <string name="settings_app_language_detail">Kies de taal die Material Keyboard gebruikt.</string>
     <string name="language_option_system">Systeemstandaard</string>
-    <string name="languages_intro">Engels is ingebouwd. Download een andere taal om het typemodel, automatische correctie en veegtypen toe te voegen. Pakketten blijven op deze telefoon en kunnen hier worden verwijderd.</string>
-    <string name="languages_english_builtin">Ingebouwd · geen download nodig</string>
-    <string name="languages_download">Downloaden</string>
-    <string name="languages_cancel">Annuleren</string>
-    <string name="languages_delete">Verwijderen</string>
-    <string name="languages_installed">Geïnstalleerd</string>
-    <string name="languages_downloading">Downloaden… %1$d%%</string>
-    <string name="languages_download_failed">Downloaden mislukt</string>
-    <string name="languages_retry">Opnieuw proberen</string>
     <string name="settings_keyboard_layout">Toetsenbordindeling</string>
-    <string name="settings_layout_follows">Volgt dicteren · %1$s</string>
-    <string name="settings_layout_automatic_detail">Volgt je dicteertaal</string>
+    <string name="settings_layout_follows">Volgt je telefoon · %1$s</string>
     <string name="settings_keyboard_height">Hoogte</string>
     <string name="keyboard_height_extra_short">Extra laag</string>
     <string name="keyboard_height_short">Laag</string>
@@ -118,7 +103,7 @@
     <string name="hold_space">Spatie vasthouden</string>
     <string name="hold_space_detail">Wat stil vasthouden van de spatiebalk doet; daarna vegen beweegt de cursor zoals voorheen</string>
     <string name="hold_space_languages">Taal wisselen</string>
-    <string name="hold_space_languages_detail">De lijst met dicteertalen opent terwijl je vasthoudt, zoals voorheen</string>
+    <string name="hold_space_languages_detail">De lijst met talen opent terwijl je vasthoudt, zoals voorheen</string>
     <string name="hold_space_cursor_choice">Cursor verplaatsen</string>
     <string name="hold_space_cursor_detail_choice">De toets is een touchpad terwijl je hem vasthoudt. Wissel van taal via het toetsenbordmenu</string>
     <string name="hold_delay">Vasthoudvertraging</string>
@@ -204,7 +189,7 @@
     <string name="password_manager_suggestions">Wachtwoordmanager-voorstellen</string>
     <string name="password_manager_suggestions_detail">Toont aanmeldingen, codes en kaarten van je autofill-service in de suggestiestrook</string>
     <string name="hardware_keyboard">Fysiek toetsenbord</string>
-    <string name="hardware_keyboard_detail">Met een verbonden Bluetooth- of USB-toetsenbord blijft een strook met de microfoon en voorstellen staan in plaats van het toetsenbord te verbergen, en corrigeert wat je erop typt. Ctrl+Space dicteert</string>
+    <string name="hardware_keyboard_detail">Met een verbonden Bluetooth- of USB-toetsenbord blijft een strook met de microfoon en voorstellen staan in plaats van het toetsenbord te verbergen, en corrigeert wat je erop typt</string>
     <string name="volume_in_menu">Volume in het toetsenbordmenu</string>
     <string name="volume_in_menu_detail">Voegt Volume toe aan het toetsenbordmenu, dat de volumeregelaars van de telefoon opent</string>
     <string name="key_click_volume">Volumeklik toetsen</string>
@@ -372,4 +357,12 @@
     <string name="settings_enabled_languages">Talen op dit toetsenbord</string>
     <string name="settings_enabled_languages_detail">Zet hier talen aan en houd dan de spatiebalk ingedrukt om tussen talen te wisselen.</string>
     <string name="settings_last_language_hint">Er blijft altijd minstens één taal aan</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">Indeling</string>
+    <string name="settings_section_typing">Typen</string>
+    <string name="settings_section_keys">Toetsen en feedback</string>
+    <string name="settings_action_bar_mode">Positie van actiebalk</string>
+    <string name="settings_action_bar_mode_row">Boven het toetsenbord</string>
+    <string name="settings_action_bar_mode_overlay">Over de suggesties</string>
 </resources>

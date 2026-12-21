@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Własne napisy klawiatury (polski), oddzielone od napisów aplikacji. -->
     <string name="keyboard_hint_hold">Pisz lub przesuwaj</string>
-    <string name="keyboard_hint_password">Dyktowanie wyłączone w polach haseł</string>
+    <string name="keyboard_hint_password">Sugestie wyłączone w polach haseł</string>
     <string name="keyboard_hint_hardware">Podłączono klawiaturę fizyczną</string>
     <string name="keyboard_note_swipe">Pisanie przez przesuwanie nie jest jeszcze dostępne w języku %1$s</string>
     <string name="keyboard_note_dismiss">Zamknij</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Caps Lock włączony</string>
     <string name="keyboard_more_characters">Pokaż więcej znaków</string>
     <string name="keyboard_type_held">Wpisz %1$s</string>
-    <string name="keyboard_space_language_action">Język dyktowania, %1$s</string>
+    <string name="keyboard_space_language_action">Język, %1$s</string>
     <string name="keyboard_keep">Zachowaj %1$s</string>
     <string name="keyboard_suggest">Sugeruj %1$s</string>
     <string name="keyboard_suggest_emoji">Sugeruj emoji %1$s</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">Ponów</string>
     <string name="keyboard_action_select_all">Zaznacz wszystko</string>
     <string name="keyboard_action_one_handed">Jedna ręka</string>
-    <string name="keyboard_one_handed_coming_soon">Tryb jednej ręki</string>
+    <string name="keyboard_one_handed_coming_soon">Tryb jednej ręki. Stuknij, aby włączyć</string>
     <string name="keyboard_one_handed_on">Tryb jednej ręki włączony. Stuknij, aby wyłączyć, przytrzymaj, aby zmienić stronę</string>
     <string name="keyboard_one_handed_switch_side">Przełącz stronę jednej ręki</string>
     <string name="keyboard_one_handed_exit">Wyjdź z trybu jednej ręki</string>
@@ -95,4 +95,7 @@
     <string name="keyboard_off">Wył.</string>
     <string name="settings_auto_capitalisation">Automatyczne wielkie litery</string>
     <string name="settings_auto_capitalisation_detail">Zaczyna zdania wielką literą</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">Wybrano</string>
 </resources>

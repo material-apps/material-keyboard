@@ -20,10 +20,6 @@
     <string name="setup_try_detail">مائیکروفون کی کو دبائے رکھیں، چند الفاظ بولیں، پھر چھوڑ دیں۔</string>
     <string name="setup_try_hint">آپ کے الفاظ یہاں ظاہر ہوں گے</string>
     <string name="setup_choose_hex">Material Keyboard منتخب کریں</string>
-    <string name="setup_language_pack_title">%1$s کی بورڈ شامل کریں؟</string>
-    <string name="setup_language_pack_detail">%1$s · ایک بار ڈاؤن لوڈ ہوتا ہے اور اسی فون پر رہتا ہے</string>
-    <string name="setup_language_pack_installed">%1$s کی بورڈ انسٹال ہو گیا</string>
-    <string name="setup_language_pack_not_now">ابھی نہیں</string>
     <string name="setup_skip">فی الحال چھوڑ دیں</string>
     <string name="setup_done">ہو گیا</string>
 
@@ -41,22 +37,11 @@
     <string name="settings_privacy">رازداری</string>
     <string name="settings_automatic">خودکار</string>
     <string name="settings_languages">زبانیں</string>
-    <string name="settings_languages_detail">انگریزی بلٹ ان ہے؛ ٹیپ اور سوائپ ٹائپنگ کے لیے دوسری زبانیں ڈاؤن لوڈ کریں</string>
     <string name="settings_app_language">ایپ کی زبان</string>
     <string name="settings_app_language_detail">Material Keyboard میں استعمال ہونے والی زبان منتخب کریں۔</string>
     <string name="language_option_system">سسٹم ڈیفالٹ</string>
-    <string name="languages_intro">انگریزی بلٹ ان ہے۔ دوسری زبان ڈاؤن لوڈ کریں تاکہ اس کا ٹائپنگ ماڈل، خودکار تصحیح اور سوائپ ٹائپنگ شامل ہو۔ پیکس اسی فون پر رہتے ہیں اور یہاں حذف کیے جا سکتے ہیں۔</string>
-    <string name="languages_english_builtin">بلٹ ان · ڈاؤن لوڈ کی ضرورت نہیں</string>
-    <string name="languages_download">ڈاؤن لوڈ کریں</string>
-    <string name="languages_cancel">منسوخ کریں</string>
-    <string name="languages_delete">حذف کریں</string>
-    <string name="languages_installed">انسٹال شدہ</string>
-    <string name="languages_downloading">ڈاؤن لوڈ ہو رہا ہے… %1$d%%</string>
-    <string name="languages_download_failed">ڈاؤن لوڈ ناکام</string>
-    <string name="languages_retry">دوبارہ کوشش کریں</string>
     <string name="settings_keyboard_layout">کی بورڈ لے آؤٹ</string>
-    <string name="settings_layout_follows">ڈکٹیشن کے مطابق · %1$s</string>
-    <string name="settings_layout_automatic_detail">آپ کی ڈکٹیشن زبان کے مطابق</string>
+    <string name="settings_layout_follows">آپ کے فون کے مطابق · %1$s</string>
     <string name="settings_keyboard_height">اونچائی</string>
     <string name="keyboard_height_extra_short">بہت کم</string>
     <string name="keyboard_height_short">کم</string>
@@ -118,7 +103,7 @@
     <string name="hold_space">اسپیس دبائے رکھیں</string>
     <string name="hold_space_detail">اسپیس بار کو خاموشی سے دبائے رکھنے سے کیا ہوتا ہے؛ پھر سلائیڈ کرنے سے کرسر پہلے کی طرح حرکت کرتا ہے</string>
     <string name="hold_space_languages">زبان بدلیں</string>
-    <string name="hold_space_languages_detail">دبائے رکھنے پر ڈکٹیشن زبانوں کی فہرست پہلے کی طرح کھلتی ہے</string>
+    <string name="hold_space_languages_detail">دبائے رکھنے پر زبانوں کی فہرست پہلے کی طرح کھلتی ہے</string>
     <string name="hold_space_cursor_choice">کرسر حرکت دیں</string>
     <string name="hold_space_cursor_detail_choice">دبائے رکھنے کے دوران کی ٹچ پیڈ ہوتی ہے۔ زبان کی بورڈ مینو سے بدلیں</string>
     <string name="hold_delay">دبائے رکھنے کی تاخیر</string>
@@ -204,7 +189,7 @@
     <string name="password_manager_suggestions">پاس ورڈ مینیجر کی تجاویز</string>
     <string name="password_manager_suggestions_detail">آپ کی آٹو فل سروس سے لاگ انز، کوڈز اور کارڈز تجاویز کی پٹی میں دکھائیں</string>
     <string name="hardware_keyboard">ہارڈ ویئر کی بورڈ</string>
-    <string name="hardware_keyboard_detail">Bluetooth یا USB کی بورڈ منسلک ہونے پر، کی بورڈ چھپانے کی بجائے مائیکروفون اور تجاویز والی پٹی رکھتا ہے، اور اس پر آپ کی ٹائپ کردہ چیزیں درست کرتا ہے۔ ڈکٹیشن کے لیے Ctrl+Space</string>
+    <string name="hardware_keyboard_detail">Bluetooth یا USB کی بورڈ منسلک ہونے پر، کی بورڈ چھپانے کی بجائے مائیکروفون اور تجاویز والی پٹی رکھتا ہے، اور اس پر آپ کی ٹائپ کردہ چیزیں درست کرتا ہے</string>
     <string name="volume_in_menu">کی بورڈ مینو میں آواز</string>
     <string name="volume_in_menu_detail">کی بورڈ مینو میں آواز شامل کرتا ہے، جو فون کے والیوم کنٹرولز کھولتی ہے</string>
     <string name="key_click_volume">کی کلک کی آواز</string>
@@ -372,4 +357,12 @@
     <string name="settings_enabled_languages">اس کی بورڈ کی زبانیں</string>
     <string name="settings_enabled_languages_detail">یہاں زبانیں آن کریں، پھر ان کے درمیان بدلنے کے لیے اسپیس بار دبائے رکھیں۔</string>
     <string name="settings_last_language_hint">کم از کم ایک زبان آن رہتی ہے</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">لے آؤٹ</string>
+    <string name="settings_section_typing">ٹائپنگ</string>
+    <string name="settings_section_keys">کیز اور فیڈبیک</string>
+    <string name="settings_action_bar_mode">ایکشن بار کی جگہ</string>
+    <string name="settings_action_bar_mode_row">کی بورڈ کے اوپر</string>
+    <string name="settings_action_bar_mode_overlay">تجاویز کے اوپر</string>
 </resources>

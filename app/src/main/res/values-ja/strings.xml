@@ -20,10 +20,6 @@
     <string name="setup_try_detail">マイクキーを押したまま、いくつか話してから離します。</string>
     <string name="setup_try_hint">話した言葉がここに表示されます</string>
     <string name="setup_choose_hex">Material Keyboard を選択</string>
-    <string name="setup_language_pack_title">%1$s キーボードを追加しますか？</string>
-    <string name="setup_language_pack_detail">%1$s · 一度ダウンロードすると、このスマートフォンに保持されます</string>
-    <string name="setup_language_pack_installed">%1$s キーボードをインストールしました</string>
-    <string name="setup_language_pack_not_now">今はしない</string>
     <string name="setup_skip">今はスキップ</string>
     <string name="setup_done">完了</string>
 
@@ -40,22 +36,11 @@
     <string name="settings_privacy">プライバシー</string>
     <string name="settings_automatic">自動</string>
     <string name="settings_languages">言語</string>
-    <string name="settings_languages_detail">英語は組み込みです。他の言語をダウンロードすると、タップ入力とスワイプ入力ができます</string>
     <string name="settings_app_language">アプリの言語</string>
     <string name="settings_app_language_detail">Material Keyboard で使用する言語を選択します。</string>
     <string name="language_option_system">システムの既定</string>
-    <string name="languages_intro">英語は組み込みです。別の言語をダウンロードすると、その入力モデル、自動修正、スワイプ入力が追加されます。パックはこのスマートフォンに保持され、ここで削除できます。</string>
-    <string name="languages_english_builtin">組み込み · ダウンロード不要</string>
-    <string name="languages_download">ダウンロード</string>
-    <string name="languages_cancel">キャンセル</string>
-    <string name="languages_delete">削除</string>
-    <string name="languages_installed">インストール済み</string>
-    <string name="languages_downloading">ダウンロード中… %1$d%%</string>
-    <string name="languages_download_failed">ダウンロードに失敗しました</string>
-    <string name="languages_retry">再試行</string>
     <string name="settings_keyboard_layout">キーボードのレイアウト</string>
-    <string name="settings_layout_follows">音声入力に追従 · %1$s</string>
-    <string name="settings_layout_automatic_detail">音声入力の言語に追従します</string>
+    <string name="settings_layout_follows">スマートフォンに追従 · %1$s</string>
     <string name="settings_keyboard_height">高さ</string>
     <string name="keyboard_height_extra_short">最小</string>
     <string name="keyboard_height_short">小</string>
@@ -117,7 +102,7 @@
     <string name="hold_space">スペースの長押し</string>
     <string name="hold_space_detail">スペースバーを止めたまま長押ししたときの動作を選びます。その後はこれまでどおりスライドでカーソルを移動できます</string>
     <string name="hold_space_languages">言語を切り替える</string>
-    <string name="hold_space_languages_detail">長押しするとこれまでどおり音声入力の言語リストが開きます</string>
+    <string name="hold_space_languages_detail">長押しするとこれまでどおり言語リストが開きます</string>
     <string name="hold_space_cursor_choice">カーソルを移動</string>
     <string name="hold_space_cursor_detail_choice">押している間キーはトラックパッドとして動きます。言語はキーボード メニューから切り替えます</string>
     <string name="hold_delay">長押しの遅延</string>
@@ -199,7 +184,7 @@
     <string name="password_manager_suggestions">パスワード マネージャーの候補</string>
     <string name="password_manager_suggestions_detail">自動入力サービスのログイン、コード、カードを候補バーに表示します</string>
     <string name="hardware_keyboard">ハードウェア キーボード</string>
-    <string name="hardware_keyboard_detail">Bluetooth または USB キーボードが接続されているとき、キーボードを隠す代わりにマイクと候補のバーを残し、キーボードで入力した内容を修正します。Ctrl+Space で音声入力</string>
+    <string name="hardware_keyboard_detail">Bluetooth または USB キーボードが接続されているとき、キーボードを隠す代わりにマイクと候補のバーを残し、キーボードで入力した内容を修正します</string>
     <string name="volume_in_menu">キーボード メニューの音量</string>
     <string name="volume_in_menu_detail">キーボード メニューに音量を追加し、スマートフォンの音量コントロールを開きます</string>
     <string name="key_click_volume">キー クリックの音量</string>
@@ -361,4 +346,12 @@
     <string name="settings_enabled_languages">このキーボードの言語</string>
     <string name="settings_enabled_languages_detail">ここで言語をオンにしてから、スペースバーを長押しして言語を切り替えます。</string>
     <string name="settings_last_language_hint">少なくとも 1 つの言語はオンのままになります</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">レイアウト</string>
+    <string name="settings_section_typing">入力</string>
+    <string name="settings_section_keys">キーとフィードバック</string>
+    <string name="settings_action_bar_mode">アクションバーの位置</string>
+    <string name="settings_action_bar_mode_row">キーボードの上</string>
+    <string name="settings_action_bar_mode_overlay">候補の上に重ねて表示</string>
 </resources>

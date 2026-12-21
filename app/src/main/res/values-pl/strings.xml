@@ -20,10 +20,6 @@
     <string name="setup_try_detail">Przytrzymaj klawisz mikrofonu, powiedz kilka słów i puść.</string>
     <string name="setup_try_hint">Twoje słowa pojawią się tutaj</string>
     <string name="setup_choose_hex">Wybierz Material Keyboard</string>
-    <string name="setup_language_pack_title">Dodać klawiaturę %1$s?</string>
-    <string name="setup_language_pack_detail">%1$s · pobiera się raz i zostaje na tym telefonie</string>
-    <string name="setup_language_pack_installed">Zainstalowano klawiaturę %1$s</string>
-    <string name="setup_language_pack_not_now">Nie teraz</string>
     <string name="setup_skip">Na razie pomiń</string>
     <string name="setup_done">Gotowe</string>
 
@@ -43,22 +39,11 @@
     <string name="settings_privacy">Prywatność</string>
     <string name="settings_automatic">Automatycznie</string>
     <string name="settings_languages">Języki</string>
-    <string name="settings_languages_detail">Angielski jest wbudowany; pobierz inne języki, aby pisać dotykiem i przez przesuwanie</string>
     <string name="settings_app_language">Język aplikacji</string>
     <string name="settings_app_language_detail">Wybierz język używany w Material Keyboard.</string>
     <string name="language_option_system">Domyślny systemowy</string>
-    <string name="languages_intro">Angielski jest wbudowany. Pobierz inny język, aby dodać jego model pisania, autokorektę i pisanie przez przesuwanie. Pakiety zostają na tym telefonie i można je tutaj usunąć.</string>
-    <string name="languages_english_builtin">Wbudowany · bez pobierania</string>
-    <string name="languages_download">Pobierz</string>
-    <string name="languages_cancel">Anuluj</string>
-    <string name="languages_delete">Usuń</string>
-    <string name="languages_installed">Zainstalowany</string>
-    <string name="languages_downloading">Pobieranie… %1$d%%</string>
-    <string name="languages_download_failed">Pobieranie nie powiodło się</string>
-    <string name="languages_retry">Spróbuj ponownie</string>
     <string name="settings_keyboard_layout">Układ klawiatury</string>
-    <string name="settings_layout_follows">Zgodny z dyktowaniem · %1$s</string>
-    <string name="settings_layout_automatic_detail">Zgodny z językiem dyktowania</string>
+    <string name="settings_layout_follows">Zgodny z telefonem · %1$s</string>
     <string name="settings_keyboard_height">Wysokość</string>
     <string name="keyboard_height_extra_short">Bardzo niska</string>
     <string name="keyboard_height_short">Niska</string>
@@ -120,7 +105,7 @@
     <string name="hold_space">Przytrzymanie spacji</string>
     <string name="hold_space_detail">Co robi nieruchome przytrzymanie spacji; następnie przesuwanie nadal przesuwa kursor</string>
     <string name="hold_space_languages">Zmień język</string>
-    <string name="hold_space_languages_detail">Lista języków dyktowania otwiera się przy przytrzymaniu, jak wcześniej</string>
+    <string name="hold_space_languages_detail">Lista języków otwiera się przy przytrzymaniu, jak wcześniej</string>
     <string name="hold_space_cursor_choice">Przesuwaj kursor</string>
     <string name="hold_space_cursor_detail_choice">Klawisz działa jak touchpad, dopóki go przytrzymujesz. Zmień język w menu klawiatury</string>
     <string name="hold_delay">Opóźnienie przytrzymania</string>
@@ -214,7 +199,7 @@
     <string name="password_manager_suggestions">Sugestie menedżera haseł</string>
     <string name="password_manager_suggestions_detail">Pokazuje loginy, kody i karty z usługi autouzupełniania na pasku sugestii</string>
     <string name="hardware_keyboard">Klawiatura fizyczna</string>
-    <string name="hardware_keyboard_detail">Po podłączeniu klawiatury Bluetooth lub USB zostawia pasek z mikrofonem i sugestiami zamiast ukrywać klawiaturę i poprawia to, co na niej piszesz. Ctrl+Space dyktuje</string>
+    <string name="hardware_keyboard_detail">Po podłączeniu klawiatury Bluetooth lub USB zostawia pasek z mikrofonem i sugestiami zamiast ukrywać klawiaturę i poprawia to, co na niej piszesz</string>
     <string name="volume_in_menu">Głośność w menu klawiatury</string>
     <string name="volume_in_menu_detail">Dodaje Głośność do menu klawiatury, które otwiera regulatory głośności telefonu</string>
     <string name="key_click_volume">Głośność kliknięć klawiszy</string>
@@ -394,4 +379,12 @@
     <string name="settings_enabled_languages">Języki na tej klawiaturze</string>
     <string name="settings_enabled_languages_detail">Włącz tutaj języki, a następnie przytrzymaj spację, aby przełączać się między nimi.</string>
     <string name="settings_last_language_hint">Co najmniej jeden język pozostaje włączony</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">Układ</string>
+    <string name="settings_section_typing">Pisanie</string>
+    <string name="settings_section_keys">Klawisze i informacja zwrotna</string>
+    <string name="settings_action_bar_mode">Położenie paska akcji</string>
+    <string name="settings_action_bar_mode_row">Nad klawiaturą</string>
+    <string name="settings_action_bar_mode_overlay">Nad sugestiami</string>
 </resources>

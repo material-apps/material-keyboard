@@ -2,7 +2,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- কীবোর্ডের নিজস্ব স্ট্রিং (বাংলা), অ্যাপের স্ট্রিং থেকে আলাদা। -->
     <string name="keyboard_hint_hold">টাইপ করুন বা সোয়াইপ করুন</string>
-    <string name="keyboard_hint_password">পাসওয়ার্ড ফিল্ডে ডিক্টেশন বন্ধ</string>
+    <string name="keyboard_hint_password">পাসওয়ার্ড ফিল্ডে পরামর্শ বন্ধ</string>
     <string name="keyboard_hint_hardware">হার্ডওয়্যার কীবোর্ড সংযুক্ত</string>
     <string name="keyboard_note_swipe">%1$s-এ সোয়াইপ টাইপিং এখনো উপলব্ধ নয়</string>
     <string name="keyboard_note_dismiss">বন্ধ করুন</string>
@@ -12,7 +12,7 @@
     <string name="keyboard_caps_lock_on">Caps Lock চালু</string>
     <string name="keyboard_more_characters">আরও অক্ষর দেখান</string>
     <string name="keyboard_type_held">%1$s টাইপ করুন</string>
-    <string name="keyboard_space_language_action">ডিক্টেশনের ভাষা, %1$s</string>
+    <string name="keyboard_space_language_action">ভাষা, %1$s</string>
     <string name="keyboard_keep">%1$s রাখুন</string>
     <string name="keyboard_suggest">%1$s প্রস্তাব করুন</string>
     <string name="keyboard_suggest_emoji">ইমোজি %1$s প্রস্তাব করুন</string>
@@ -24,7 +24,7 @@
     <string name="keyboard_action_redo">পুনরায় করুন</string>
     <string name="keyboard_action_select_all">সব নির্বাচন করুন</string>
     <string name="keyboard_action_one_handed">এক হাত</string>
-    <string name="keyboard_one_handed_coming_soon">এক হাতের মোড</string>
+    <string name="keyboard_one_handed_coming_soon">এক হাতের মোড। চালু করতে ট্যাপ করুন</string>
     <string name="keyboard_one_handed_on">এক হাতের মোড চালু। বন্ধ করতে ট্যাপ করুন, দিক বদলাতে চেপে ধরে রাখুন</string>
     <string name="keyboard_one_handed_switch_side">এক হাতের দিক বদলান</string>
     <string name="keyboard_one_handed_exit">এক হাতের মোড থেকে বেরোন</string>
@@ -93,4 +93,7 @@
     <string name="keyboard_off">বন্ধ</string>
     <string name="settings_auto_capitalisation">স্বয়ংক্রিয় বড় হাতের অক্ষর</string>
     <string name="settings_auto_capitalisation_detail">বাক্যের শুরু বড় হাতের অক্ষরে লেখে</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="keyboard_selected">নির্বাচিত</string>
 </resources>

@@ -31,8 +31,7 @@
     <string name="settings_privacy">隐私</string>
     <string name="settings_automatic">自动</string>
     <string name="settings_keyboard_layout">键盘布局</string>
-    <string name="settings_layout_follows">跟随听写 · %1$s</string>
-    <string name="settings_layout_automatic_detail">跟随你的听写语言</string>
+    <string name="settings_layout_follows">跟随手机 · %1$s</string>
     <string name="settings_keyboard_height">高度</string>
     <string name="keyboard_height_extra_short">特矮</string>
     <string name="keyboard_height_short">矮</string>
@@ -88,7 +87,7 @@
     <string name="hold_space">按住空格键</string>
     <string name="hold_space_detail">选择按住空格键时的操作；按住后滑动移动光标的方式不变</string>
     <string name="hold_space_languages">切换语言</string>
-    <string name="hold_space_languages_detail">按住时打开听写语言列表，与之前相同</string>
+    <string name="hold_space_languages_detail">按住时打开语言列表，与之前相同</string>
     <string name="hold_space_cursor_choice">移动光标</string>
     <string name="hold_space_cursor_detail_choice">按住时按键变成触控板。在键盘菜单中切换语言</string>
     <string name="hold_delay">长按延迟</string>
@@ -170,7 +169,7 @@
     <string name="password_manager_suggestions">密码管理器建议</string>
     <string name="password_manager_suggestions_detail">在建议栏中显示自动填充服务提供的登录信息、验证码和卡片</string>
     <string name="hardware_keyboard">实体键盘</string>
-    <string name="hardware_keyboard_detail">连接蓝牙或 USB 键盘时，保留带麦克风和建议的条，而不是隐藏键盘，并修正你在键盘上输入的内容。Ctrl+Space 开始听写</string>
+    <string name="hardware_keyboard_detail">连接蓝牙或 USB 键盘时，保留带麦克风和建议的条，而不是隐藏键盘，并修正你在键盘上输入的内容</string>
 <string name="volume_in_menu">键盘菜单中的音量</string>
     <string name="volume_in_menu_detail">在键盘菜单中添加“音量”，用于打开手机的音量控制</string>
     <string name="key_click_volume">按键音量</string>
@@ -262,24 +261,10 @@
     <string name="words_refused_cant_open">Material Keyboard 无法打开该文件。</string>
     
     <!-- New in 0.1.17 -->
-    <string name="setup_language_pack_title">添加 %1$s 键盘？</string>
-    <string name="setup_language_pack_detail">%1$s · 下载一次后就会留在这台手机上</string>
-    <string name="setup_language_pack_installed">已安装 %1$s 键盘</string>
-    <string name="setup_language_pack_not_now">以后再说</string>
     <string name="settings_languages">语言</string>
-    <string name="settings_languages_detail">英语已内置；下载其他语言即可使用点按和滑行输入</string>
     <string name="settings_app_language">应用语言</string>
     <string name="settings_app_language_detail">选择 Material Keyboard 使用的语言。</string>
     <string name="language_option_system">跟随系统</string>
-    <string name="languages_intro">英语已内置。下载其他语言可添加其输入模型、自动改正和滑行输入。语言包会留在这台手机上，可以在这里删除。</string>
-    <string name="languages_english_builtin">已内置 · 无需下载</string>
-    <string name="languages_download">下载</string>
-    <string name="languages_cancel">取消</string>
-    <string name="languages_delete">删除</string>
-    <string name="languages_installed">已安装</string>
-    <string name="languages_downloading">正在下载… %1$d%%</string>
-    <string name="languages_download_failed">下载失败</string>
-    <string name="languages_retry">重试</string>
     <string name="settings_expand_left">展开按钮在左侧</string>
     <string name="settings_expand_left_detail">将操作栏的展开按钮放在栏的左端，麦克风占位放在右端</string>
     <string name="settings_one_handed">单手模式</string>
@@ -359,4 +344,12 @@
     <string name="settings_enabled_languages">此键盘上的语言</string>
     <string name="settings_enabled_languages_detail">在此开启语言，然后长按空格键即可在它们之间切换。</string>
     <string name="settings_last_language_hint">至少会保留一种语言开启</string>
+
+    <!-- UI/action bar (0.1.31) -->
+    <string name="settings_section_layout">布局</string>
+    <string name="settings_section_typing">输入</string>
+    <string name="settings_section_keys">按键与反馈</string>
+    <string name="settings_action_bar_mode">操作栏位置</string>
+    <string name="settings_action_bar_mode_row">键盘上方</string>
+    <string name="settings_action_bar_mode_overlay">覆盖在建议栏上</string>
 </resources>
