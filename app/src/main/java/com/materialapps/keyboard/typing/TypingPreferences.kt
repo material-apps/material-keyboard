@@ -42,6 +42,77 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         val match = Spoken.matching(code) ?: return
         if (layout == match) prefs.edit().remove(LAYOUT).apply()
     }
+    /** Keyboard › Keyboard languages: the languages enabled on the keyboard, in order; null when the person
+     * has never edited the list (see [effectiveEnabledLayouts]). */
+    var enabledLayouts: List<Spoken>?
+        get() = if (prefs.contains(ENABLED_LAYOUTS)) parseEnabled(prefs.getString(ENABLED_LAYOUTS, null)) else null
+        set(value) {
+            if (value == null) prefs.edit().remove(ENABLED_LAYOUTS).apply()
+            else prefs.edit().putString(ENABLED_LAYOUTS, canonicalEnabled(value)).apply()
+        }
+    /** The languages the keyboard really has enabled: the explicit list when there is one, else a legacy
+     * pinned [layout] (sole enabled), else every [available] language (legacy Automatic). Never crashes on
+     * stale codes; unavailable codes are filtered by the layout resolver. */
+    fun effectiveEnabledLayouts(available: List<Spoken>): List<Spoken> {
+        enabledLayouts?.let { return it }
+        layout?.let { return listOf(it) }
+        return available
+    }
+    /** Writes the implicit enabled list into the preference so later edits (add/remove) start from it. */
+    fun materializeEnabledLayouts(available: List<Spoken>): List<Spoken> {
+        enabledLayouts?.let { return it }
+        val derived = effectiveEnabledLayouts(available)
+        enabledLayouts = derived
+        return derived
+    }
+    /** Enables [language], materialising the implicit list first; keeps the existing order. */
+    fun addEnabledLayout(language: Spoken, available: List<Spoken>): List<Spoken> {
+        val next = materializeEnabledLayouts(available).toMutableList()
+        if (language !in next) next.add(language)
+        enabledLayouts = next
+        return next
+    }
+    /** Disables [language], materialising the implicit list first. */
+    fun removeEnabledLayout(language: Spoken, available: List<Spoken>): List<Spoken> {
+        val next = materializeEnabledLayouts(available).filter { it != language }
+        enabledLayouts = next
+        return next
+    }
+    /** A pack was deleted: drop its language from an explicit enabled list. An implicit list (legacy
+     * Automatic = all available) follows the installed packs on its own and is left unset. */
+    fun removeFromEnabledIf(code: String) {
+        val match = Spoken.matching(code) ?: return
+        val list = enabledLayouts ?: return
+        if (match !in list) return
+        enabledLayouts = list.filter { it != match }
+    }
+    /** A pack was deleted: clear a pinned layout naming [code] and drop it from an explicit enabled list. */
+    fun pruneLayout(code: String) {
+        clearLayoutIf(code)
+        removeFromEnabledIf(code)
+    }
+    /** Pins [language] (null = Automatic) without narrowing the enabled languages: pinning from the legacy
+     * Automatic list materialises that list first, so the other languages stay enabled. */
+    fun selectLayout(language: Spoken?, available: List<Spoken>) {
+        val editor = prefs.edit()
+        if (language != null && !prefs.contains(ENABLED_LAYOUTS)) {
+            editor.putString(ENABLED_LAYOUTS, canonicalEnabled(effectiveEnabledLayouts(available)))
+        }
+        if (language == null) editor.remove(LAYOUT) else editor.putString(LAYOUT, language.layoutCode)
+        editor.apply()
+    }
+    private fun parseEnabled(raw: String?): List<Spoken> {
+        if (raw.isNullOrBlank()) return emptyList()
+        val layouts = LinkedHashSet<Spoken>()
+        for (part in raw.split(',')) {
+            val code = part.trim()
+            if (code.isEmpty()) continue
+            Spoken.matching(code)?.let(layouts::add)
+        }
+        return layouts.toList()
+    }
+    private fun canonicalEnabled(layouts: List<Spoken>) =
+        layouts.distinct().joinToString(",") { it.layoutCode }
     /** Settings › Keyboard › Auto-capitalisation: shift comes on where the field asks for a capital. On by default. */
     var autoCapitalize: Boolean
         get() = prefs.getBoolean("autoCapitalize", true)
@@ -352,6 +423,7 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     companion object {
         const val SUGGEST_SWEAR_WORDS = "suggestSwearWords"
         const val LAYOUT = "layout"
+        const val ENABLED_LAYOUTS = "enabled_layouts"
         const val NUMBER_ROW = "numberRow"
         const val ACTION_BAR_LEFT = "actionBarLeft"
         const val ACTION_UNDO = "actionUndo"

@@ -152,8 +152,8 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
     private var shiftIcon: ImageView? = null
     // The Labs letter-symbol setting the keys were drawn with, so a change draws them when next shown.
     private var letterSymbolsDrawn = false
-    /** The space bar held still, which Labs › Keyboard › Hold space decides ([HoldSpace]): the settings
-     * language list, or the trackpad (with a click to say so). */
+    /** The space bar held still, which Labs › Keyboard › Hold space decides ([HoldSpace]): the language
+     * chooser, or the trackpad (with a click to say so). */
     private val holdSpace = Runnable {
         // Not while the emoji search is open: its keys type into the search, and a hold there is a space.
         if (!spaceKey.isPressed || !spaceGesture.still || searching) return@Runnable
@@ -241,10 +241,10 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
         }
         spaceKey.sound = AudioManager.FX_KEYPRESS_SPACEBAR
         spaceKey.label?.setTextColor(quiet)
-        // TalkBack's long click is one action, not a hold: it opens the keyboard settings, where the
-        // layout language is chosen (as the Hold space language list does).
+        // TalkBack's long click is one action, not a hold: it opens the language chooser over the keys
+        // (as a Hold space language list does). The keyboard settings stay in the Action Bar and Hex menu.
         spaceKey.setOnLongClickListener {
-            ime.openKeyboardSettings()
+            host.openLanguageChooser()
             true
         }
         // A press that leaves the key still types its space on lifting: a quick tap that drifts must
@@ -1250,7 +1250,7 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
     fun refreshSpace() {
         val label = ime.layoutLanguage.label
         spaceKey.contentDescription = context.getString(R.string.keyboard_space)
-        // TalkBack's long click opens the keyboard settings (the Hold space language choice does the same).
+        // TalkBack's long click opens the language chooser (the Hold space language choice does the same).
         spaceKey.longClickLabel = context.getString(R.string.keyboard_space_language_action, label)
         spaceKey.label?.text = label
         spaceKey.labelSize = 14f

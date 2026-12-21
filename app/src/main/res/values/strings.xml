@@ -86,6 +86,11 @@
     <string name="languages_download_failed">Download failed</string>
     <string name="languages_retry">Retry</string>
     <string name="settings_keyboard_layout">Keyboard layout</string>
+    <string name="settings_keyboard_languages">Keyboard languages</string>
+    <string name="settings_active_language">Active language</string>
+    <string name="settings_enabled_languages">Languages on this keyboard</string>
+    <string name="settings_enabled_languages_detail">Turn languages on here, then hold the space bar to switch between them.</string>
+    <string name="settings_last_language_hint">At least one language stays on</string>
     <string name="settings_layout_follows">Follows dictation · %1$s</string>
     <string name="settings_layout_automatic_detail">Follows your dictation language</string>
     <string name="settings_keyboard_height">Height</string>

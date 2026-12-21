@@ -106,14 +106,14 @@ internal object TypingPackInstaller {
         update(code, if (installed) PackInstallState.Installed else PackInstallState.NotInstalled)
     }
 
-    /** Deletes an installed pack, evicting its cached model, clearing a pinned layout that named it, and refreshing a live keyboard. */
+    /** Deletes an installed pack, evicting its cached model, clearing a pinned layout and enabled entry that named it, and refreshing a live keyboard. */
     fun delete(context: Context, code: String) {
         val app = context.applicationContext
         cancel(code)
         TypingPacks.deleteDir(app, code)
         cleanupPaths(app, code)
         TypingModel.evictInstalled(TypingPacks.installedDir(app, code))
-        TypingPreferences(app).clearLayoutIf(code)
+        TypingPreferences(app).pruneLayout(code)
         HexKeyboard.languagePacksChanged(code)
         update(code, PackInstallState.NotInstalled)
     }

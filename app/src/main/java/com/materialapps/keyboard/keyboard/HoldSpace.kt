@@ -4,7 +4,7 @@ package com.materialapps.keyboard.keyboard
  * a press types, are the same in every choice; only the still hold differs. [Languages] is what a hold has always done,
  * and what no choice keeps. */
 internal enum class HoldSpace(val key: String, val hold: Hold) {
-    /** The keyboard settings open over the key, where the layout language is chosen. */
+    /** The language chooser opens over the key, where the active language is picked. */
     Languages("languages", Hold.LanguageList),
     /** The key is a trackpad while it is held: no list opens, and nothing types. */
     Cursor("cursor", Hold.Trackpad);

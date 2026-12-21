@@ -42,6 +42,7 @@ import com.materialapps.keyboard.AppLocale
 import com.materialapps.keyboard.MainActivity
 import com.materialapps.keyboard.R
 import com.materialapps.keyboard.typing.Spoken
+import com.materialapps.keyboard.typing.resolveLayout
 import com.materialapps.keyboard.typing.swipeUnreadableIn
 import com.materialapps.keyboard.typing.systemLocales
 import com.materialapps.keyboard.typing.typingLayout
@@ -60,18 +61,22 @@ import com.materialapps.keyboard.typing.WordChars
 class HexKeyboard : InputMethodService() {
     private var view: KeyboardView? = null
     internal val feedback by lazy { TypingPreferences(this) }
-    /** The layout the keys draw: the pinned one unless its language pack is not installed (it falls
-     * back to Automatic, which only picks installed languages), else the automatic layout's own, else English's. */
-    internal val layoutLanguage get() = feedback.layout?.takeIf { TypingPacks.available(this, it) }
-        ?: Spoken.automatic(systemLocales(this).map { it.language }) {
-            TypingPacks.available(this, it)
-        }
+    /** The layout the keys draw, resolved among the enabled languages ([resolveLayout]): the pinned one
+     * when it is enabled and installed, else the phone's first enabled installed language, else the first
+     * enabled installed one, else English. */
+    internal val layoutLanguage: Spoken
+        get() = resolveLayout(
+            systemLocales(this).map { it.language },
+            feedback.layout,
+            feedback.effectiveEnabledLayouts(Spoken.entries.filter { TypingPacks.available(this, it) }),
+        ) { TypingPacks.available(this, it) }
     /** The keys' typing model, or none when the layout has no model of its own yet: its letters type as tapped,
      * with no next words or autocorrections for its text. */
     internal val typingLanguage get() = typingLayout(layoutLanguage)?.layoutCode
     /** A pack was installed or deleted: drop the cached decoder and redraw if the keyboard is showing. */
     private fun onLanguagePacksChanged(code: String) {
         engine.languagePackChanged(code)
+        view?.languageChooserChanged()
         if (isInputViewShown) { engine.configureTyping(); view?.status(idleHint()) }
     }
     // Android's personal dictionary is read off the main thread, and again whenever it changes.
@@ -103,7 +108,7 @@ class HexKeyboard : InputMethodService() {
         if (key == TypingPreferences.SUGGEST_SWEAR_WORDS) engine.swearWordsChanged()
         if (key == TypingPreferences.KEY_COLORS || key == TypingPreferences.KEY_COLOR) recolor()
         if (key == TypingPreferences.NUMBER_ROW) engine.numberRowChanged()
-        if (key == TypingPreferences.LAYOUT) layoutChanged()
+        if (key == TypingPreferences.LAYOUT || key == TypingPreferences.ENABLED_LAYOUTS) layoutChanged()
         if (key == TypingPreferences.ACTION_BAR_LEFT) view?.refreshStripSides()
         if (key == TypingPreferences.ONE_HANDED || key == TypingPreferences.ONE_HANDED_LEFT) view?.applyOneHanded()
         if (key == TypingPreferences.ACTION_UNDO || key == TypingPreferences.ACTION_REDO ||
@@ -474,12 +479,19 @@ class HexKeyboard : InputMethodService() {
         .putExtra(MainActivity.EXTRA_PAGE, MainActivity.PAGE_KEYBOARD)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
 
-    /** Settings › Keyboard › Keyboard layout changed: the keys' language, rows and suggestions follow at once
-     * while the keyboard is showing, as they do when a field opens. */
-    private fun layoutChanged() {
-        if (!isInputViewShown) return
+    /** Settings › Keyboard › Keyboard layout or languages changed: the keys' language, rows and suggestions
+     * follow at once while the keyboard is showing, as they do when a field opens. [force]: the in-keyboard
+     * language chooser picked a language, so reconfigure even if the guard cannot see the view as shown. */
+    private fun layoutChanged(force: Boolean = false) {
+        if (!force && !isInputViewShown) return
         engine.configureTyping()
         view?.status(idleHint())
+    }
+    /** The in-keyboard language chooser picked [language] (null = Automatic): pin it, configure the new keys
+     * and refresh the space bar and hint at once. */
+    internal fun chooseLayout(language: Spoken?, available: List<Spoken>) {
+        feedback.selectLayout(language, available)
+        layoutChanged(force = true)
     }
 
     /** Settings › Keyboard › Height changed: the keys are built again at the new size, at once unless a

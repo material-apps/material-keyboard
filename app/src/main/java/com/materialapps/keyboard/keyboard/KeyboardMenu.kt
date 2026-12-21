@@ -10,20 +10,25 @@ import android.widget.ScrollView
 import android.widget.TextView
 import com.materialapps.keyboard.R
 import com.materialapps.keyboard.typing.ActionOrder
+import com.materialapps.keyboard.typing.Spoken
+import com.materialapps.keyboard.typing.TypingPacks
+import com.materialapps.keyboard.typing.resolveLayout
+import com.materialapps.keyboard.typing.systemLocales
 import com.materialapps.keyboard.useInter
 import kotlin.math.roundToInt
 
 /** Stays inside the IME window; opening a choice never changes the active editor. */
 internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
-                          private val title: (String) -> Unit, private val close: () -> Unit) : ScrollView(context) {
+                          private val title: (String) -> Unit, private val close: (Boolean) -> Unit) : ScrollView(context) {
     private enum class Page(val title: Int) {
         Tools(R.string.keyboard_menu_tools), Feedback(R.string.keyboard_menu_feedback),
         Accents(R.string.keyboard_menu_accents), Clipboard(R.string.keyboard_menu_clipboard),
+        Languages(R.string.settings_keyboard_languages),
     }
     private val body = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private var page = Page.Tools
     /** Clipboard history's page; [direct]: opened from the strip's tool, so going back leaves the menu. */
-    private val clipboard = ClipboardPage(context, body, paste = { close(); ime.pasteCopied(it) }, redraw = { show(Page.Clipboard) }, current = { ime.currentClipboardText() }, pasteImage = { close(); ime.pasteImage(ClipboardHistory.contentUri(context, it)) })
+    private val clipboard = ClipboardPage(context, body, paste = { close(true); ime.pasteCopied(it) }, redraw = { show(Page.Clipboard) }, current = { ime.currentClipboardText() }, pasteImage = { close(true); ime.pasteImage(ClipboardHistory.contentUri(context, it)) })
     private var direct = false
     init { addView(body); isFillViewport = true }
     private fun dp(n: Int) = (resources.displayMetrics.density * n).roundToInt()
@@ -53,10 +58,14 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         body.addView(line)
     }
     /** More characters came from a key, so going back leaves the menu. */
-    fun back() { if (page == Page.Tools || page == Page.Accents || page == Page.Clipboard && direct) close() else tools() }
+    fun back() { if (page == Page.Tools || page == Page.Accents || page == Page.Languages || page == Page.Clipboard && direct) close(true) else tools() }
     fun clipboardPage(direct: Boolean) {
         this.direct = direct; clipboard.holding = null; clipboard.clearing = false; show(Page.Clipboard)
     }
+    /** The language chooser: the active language (Automatic or a pinned one) among the enabled languages. */
+    fun languagesPage() { show(Page.Languages) }
+    /** A pack changed while the chooser is open: draw its list again; closed, nothing to do. */
+    fun languagePacksChanged() { if (visibility == VISIBLE && page == Page.Languages) show(Page.Languages) }
 
     private fun show(next: Page) {
         // The Clipboard page redraws in place after a hold, Pin or Clear: it keeps its scroll.
@@ -98,6 +107,28 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
             }
             Page.Accents -> Unit
             Page.Clipboard -> clipboard.fill()
+            Page.Languages -> {
+                val f = ime.feedback
+                val available = Spoken.entries.filter { TypingPacks.available(context, it) }
+                val enabled = f.effectiveEnabledLayouts(available).filter { it in available }
+                val pin = f.layout
+                val activePinned = pin?.takeIf { it in enabled }
+                // Automatic shows the language it currently resolves to; a pinned language is checked itself.
+                val automatic = resolveLayout(systemLocales(context).map { it.language }, null, enabled) {
+                    TypingPacks.available(context, it)
+                }
+                row(s(R.string.settings_automatic), if (activePinned == null) automatic.label else "",
+                    checked = activePinned == null) {
+                    ime.chooseLayout(null, available)
+                    close(false)
+                }
+                enabled.forEach { language ->
+                    row(language.label, "", checked = activePinned == language) {
+                        ime.chooseLayout(language, available)
+                        close(false)
+                    }
+                }
+            }
         }
     }
 
@@ -188,7 +219,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         setOnClickListener { click() }
     }
 
-    private fun row(label: String, value: String, click: () -> Unit) {
+    private fun row(label: String, value: String, checked: Boolean = false, click: () -> Unit) {
         val line = LinearLayout(context).apply {
             gravity = Gravity.CENTER_VERTICAL; setPadding(dp(16), dp(4), dp(16), dp(4))
             minimumHeight = dp(44); isFocusable = true
@@ -201,6 +232,11 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         }
         line.addView(text(label, 500, R.color.ink), LinearLayout.LayoutParams(0, -2, 1f))
         line.addView(text(value, 450, R.color.quiet))
+        if (checked) line.addView(ImageView(context).apply {
+            setImageResource(R.drawable.ic_check)
+            imageTintList = android.content.res.ColorStateList.valueOf(context.getColor(R.color.ink))
+            importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginStart = dp(6) })
         body.addView(line)
     }
 }

@@ -55,16 +55,19 @@ import com.materialapps.keyboard.typing.Spoken
 import com.materialapps.keyboard.typing.TypingPackInstaller
 import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.TypingPreferences
+import com.materialapps.keyboard.typing.resolveLayout
 import com.materialapps.keyboard.typing.systemLocales
 import com.materialapps.keyboard.words.ImportedWordsRows
 
 private enum class Page(val title: Int) {
-    Home(R.string.app_name), Keyboard(R.string.settings_keyboard), Languages(R.string.settings_languages),
+    Home(R.string.app_name), Keyboard(R.string.settings_keyboard), KeyboardLanguages(R.string.settings_keyboard_languages),
+    Languages(R.string.settings_languages),
     AppLanguage(R.string.settings_app_language),
     Privacy(R.string.settings_privacy), Labs(R.string.settings_labs),
     Policy(R.string.settings_privacy_policy), Licences(R.string.settings_licences), Licence(R.string.settings_licences),
     Theme(R.string.settings_theme), About(R.string.about);
     val parent get() = when (this) {
+        KeyboardLanguages -> Keyboard
         Policy, Licences -> Privacy
         Licence -> Licences
         else -> Home
@@ -200,11 +203,23 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
         TypingPackInstaller.addListener(listener)
         onDispose { TypingPackInstaller.removeListener(listener) }
     }
-    val automatic = remember(revision, packRevision, LocalConfiguration.current) {
-        Spoken.automatic(systemLocales(context).map { it.language }) { TypingPacks.available(context, it) }
+    val availableLayouts = remember(revision, packRevision) {
+        Spoken.entries.filter { TypingPacks.available(context, it) }
     }
-    val selectedLayout = remember(revision, packRevision) {
-        typing.layout?.takeIf { TypingPacks.available(context, it) }
+    val enabledLayouts = remember(revision, packRevision) {
+        typing.effectiveEnabledLayouts(availableLayouts)
+    }
+    val enabledAvailable = remember(enabledLayouts, availableLayouts) {
+        availableLayouts.filter { it in enabledLayouts }
+    }
+    val automatic = remember(revision, packRevision, LocalConfiguration.current, enabledLayouts) {
+        resolveLayout(systemLocales(context).map { it.language }, null, enabledLayouts) {
+            TypingPacks.available(context, it)
+        }
+    }
+    // The active pinned language, only when the resolver can actually pick it (enabled and installed).
+    val selectedLayout = remember(revision, packRevision, enabledAvailable) {
+        typing.layout?.takeIf { it in enabledAvailable }
     }
     val height = remember(revision) { typing.height }
     val emojiSuggestions = remember(revision) { typing.emojiSuggestions }
@@ -395,7 +410,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                     null
                                 }
                                 ListItem(
-                                    modifier = Modifier.clickable(role = Role.Button) { sheet = "layout" },
+                                    modifier = Modifier.clickable(role = Role.Button) { open(Page.KeyboardLanguages) },
                                     headlineContent = { Text(stringResource(R.string.settings_keyboard_layout)) },
                                     supportingContent = layoutSupporting,
                                     trailingContent = {
@@ -521,6 +536,96 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             }
                             // With Labs › Keyboard › Test keyboard on Home, the field is on Home instead.
                             if (!testOnHome) PracticeField(practice) { practice = it }
+                        }
+                        Page.KeyboardLanguages -> {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    text = stringResource(R.string.settings_active_language),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(start = 4.dp),
+                                )
+                                Card(Modifier.fillMaxWidth()) {
+                                    val options: List<Spoken?> = listOf<Spoken?>(null) + enabledAvailable
+                                    options.forEachIndexed { i, option ->
+                                        if (i != 0) HorizontalDivider(Modifier.padding(start = 16.dp))
+                                        val chosen = selectedLayout == option
+                                        val supporting: (@Composable () -> Unit)? = if (option == null) {
+                                            { Text(stringResource(R.string.settings_layout_follows, automatic.label)) }
+                                        } else {
+                                            null
+                                        }
+                                        ListItem(
+                                            modifier = Modifier.selectable(
+                                                selected = chosen,
+                                                role = Role.RadioButton,
+                                            ) {
+                                                if (!chosen) typing.selectLayout(option, availableLayouts)
+                                            },
+                                            headlineContent = {
+                                                Text(
+                                                    text = option?.label ?: stringResource(R.string.settings_automatic),
+                                                    style = if (chosen) MaterialTheme.typography.bodyLargeEmphasized
+                                                    else MaterialTheme.typography.bodyLarge,
+                                                )
+                                            },
+                                            supportingContent = supporting,
+                                            trailingContent = { RadioButton(selected = chosen, onClick = null) },
+                                        )
+                                    }
+                                }
+                            }
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text(
+                                    text = stringResource(R.string.settings_enabled_languages),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(start = 4.dp),
+                                )
+                                Text(
+                                    text = stringResource(R.string.settings_enabled_languages_detail),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(start = 4.dp),
+                                )
+                                Card(Modifier.fillMaxWidth()) {
+                                    availableLayouts.forEachIndexed { i, language ->
+                                        if (i != 0) HorizontalDivider(Modifier.padding(start = 16.dp))
+                                        val checked = language in enabledAvailable
+                                        val lastEnabled = checked && enabledAvailable.size <= 1
+                                        val supporting: (@Composable () -> Unit)? = if (lastEnabled) {
+                                            { Text(stringResource(R.string.settings_last_language_hint)) }
+                                        } else {
+                                            null
+                                        }
+                                        ListItem(
+                                            modifier = Modifier.toggleable(
+                                                value = checked,
+                                                enabled = !lastEnabled,
+                                                role = Role.Checkbox,
+                                            ) {
+                                                if (checked) {
+                                                    typing.removeEnabledLayout(language, availableLayouts)
+                                                    if (typing.layout == language) typing.layout = null
+                                                } else {
+                                                    typing.addEnabledLayout(language, availableLayouts)
+                                                }
+                                            },
+                                            headlineContent = {
+                                                Text(
+                                                    text = language.label,
+                                                    color = if (lastEnabled) MaterialTheme.colorScheme.outline
+                                                    else MaterialTheme.colorScheme.onSurface,
+                                                )
+                                            },
+                                            supportingContent = supporting,
+                                            trailingContent = {
+                                                Checkbox(checked = checked, onCheckedChange = null, enabled = !lastEnabled)
+                                            },
+                                        )
+                                    }
+                                }
+                            }
                         }
                         Page.Theme -> ThemePage(
                             themeMode = themeMode,
@@ -989,20 +1094,6 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
             selected = themeMode,
             onSelect = {
                 ThemePreferences.setThemeMode(context, it)
-                sheet = ""
-            },
-            onDismiss = { sheet = "" },
-        )
-        "layout" -> ChoiceSheet(
-            title = stringResource(R.string.settings_keyboard_layout),
-            options = listOf(
-                ChoiceOption<Spoken?>(null, stringResource(R.string.settings_automatic),
-                    stringResource(R.string.settings_layout_automatic_detail)),
-            ) + Spoken.available().filter { TypingPacks.available(context, it) }
-                .map { ChoiceOption<Spoken?>(it, it.label) },
-            selected = selectedLayout,
-            onSelect = {
-                typing.layout = it
                 sheet = ""
             },
             onDismiss = { sheet = "" },
