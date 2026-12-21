@@ -387,4 +387,11 @@
     <string name="contact_discord">Discord</string>
     <string name="contact_mail">E-mail</string>
     <string name="document_unavailable">Ten dokument jest niedostępny.</string>
+
+    <!-- Keyboard languages (0.1.31) -->
+    <string name="settings_keyboard_languages">Języki klawiatury</string>
+    <string name="settings_active_language">Aktywny język</string>
+    <string name="settings_enabled_languages">Języki na tej klawiaturze</string>
+    <string name="settings_enabled_languages_detail">Włącz tutaj języki, a następnie przytrzymaj spację, aby przełączać się między nimi.</string>
+    <string name="settings_last_language_hint">Co najmniej jeden język pozostaje włączony</string>
 </resources>

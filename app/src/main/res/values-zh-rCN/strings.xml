@@ -352,4 +352,11 @@
     <string name="contact_discord">Discord</string>
     <string name="contact_mail">邮件</string>
     <string name="document_unavailable">此文档不可用。</string>
+
+    <!-- Keyboard languages (0.1.31) -->
+    <string name="settings_keyboard_languages">键盘语言</string>
+    <string name="settings_active_language">当前语言</string>
+    <string name="settings_enabled_languages">此键盘上的语言</string>
+    <string name="settings_enabled_languages_detail">在此开启语言，然后长按空格键即可在它们之间切换。</string>
+    <string name="settings_last_language_hint">至少会保留一种语言开启</string>
 </resources>

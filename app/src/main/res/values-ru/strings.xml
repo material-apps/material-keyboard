@@ -386,4 +386,11 @@
     <string name="contact_discord">Discord</string>
     <string name="contact_mail">Почта</string>
     <string name="document_unavailable">Этот документ недоступен.</string>
+
+    <!-- Keyboard languages (0.1.31) -->
+    <string name="settings_keyboard_languages">Языки клавиатуры</string>
+    <string name="settings_active_language">Активный язык</string>
+    <string name="settings_enabled_languages">Языки этой клавиатуры</string>
+    <string name="settings_enabled_languages_detail">Включите языки здесь, затем удерживайте пробел, чтобы переключаться между ними.</string>
+    <string name="settings_last_language_hint">Хотя бы один язык остаётся включённым</string>
 </resources>

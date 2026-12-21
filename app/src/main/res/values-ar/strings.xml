@@ -409,4 +409,11 @@
     <string name="contact_discord">Discord</string>
     <string name="contact_mail">البريد</string>
     <string name="document_unavailable">هذا المستند غير متاح.</string>
+
+    <!-- Keyboard languages (0.1.31) -->
+    <string name="settings_keyboard_languages">لغات لوحة المفاتيح</string>
+    <string name="settings_active_language">اللغة النشطة</string>
+    <string name="settings_enabled_languages">اللغات على لوحة المفاتيح هذه</string>
+    <string name="settings_enabled_languages_detail">شغّل اللغات من هنا، ثم اضغط مطولًا على شريط المسافة للتبديل بينها.</string>
+    <string name="settings_last_language_hint">تبقى لغة واحدة على الأقل مفعّلة</string>
 </resources>

@@ -363,4 +363,11 @@
     <string name="contact_discord">Discord</string>
     <string name="contact_mail">E-posta</string>
     <string name="document_unavailable">Bu belge kullanılamıyor.</string>
+
+    <!-- Keyboard languages (0.1.31) -->
+    <string name="settings_keyboard_languages">Klavye dilleri</string>
+    <string name="settings_active_language">Etkin dil</string>
+    <string name="settings_enabled_languages">Bu klavyedeki diller</string>
+    <string name="settings_enabled_languages_detail">Dilleri burada açın, ardından aralarında geçiş yapmak için boşluk çubuğunu basılı tutun.</string>
+    <string name="settings_last_language_hint">En az bir dil açık kalır</string>
 </resources>

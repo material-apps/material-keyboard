@@ -354,4 +354,11 @@
     <string name="contact_discord">Discord</string>
     <string name="contact_mail">Email</string>
     <string name="document_unavailable">Dokumen ini tidak tersedia.</string>
+
+    <!-- Keyboard languages (0.1.31) -->
+    <string name="settings_keyboard_languages">Bahasa keyboard</string>
+    <string name="settings_active_language">Bahasa aktif</string>
+    <string name="settings_enabled_languages">Bahasa di keyboard ini</string>
+    <string name="settings_enabled_languages_detail">Aktifkan bahasa di sini, lalu tahan tombol spasi untuk beralih di antaranya.</string>
+    <string name="settings_last_language_hint">Setidaknya satu bahasa tetap aktif</string>
 </resources>

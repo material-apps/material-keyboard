@@ -365,4 +365,11 @@
     <string name="contact_discord">Discord</string>
     <string name="contact_mail">ای میل</string>
     <string name="document_unavailable">یہ دستاویز دستیاب نہیں ہے۔</string>
+
+    <!-- Keyboard languages (0.1.31) -->
+    <string name="settings_keyboard_languages">کی بورڈ کی زبانیں</string>
+    <string name="settings_active_language">فعال زبان</string>
+    <string name="settings_enabled_languages">اس کی بورڈ کی زبانیں</string>
+    <string name="settings_enabled_languages_detail">یہاں زبانیں آن کریں، پھر ان کے درمیان بدلنے کے لیے اسپیس بار دبائے رکھیں۔</string>
+    <string name="settings_last_language_hint">کم از کم ایک زبان آن رہتی ہے</string>
 </resources>

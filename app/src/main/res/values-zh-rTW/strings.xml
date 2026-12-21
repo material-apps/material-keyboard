@@ -354,4 +354,11 @@
     <string name="contact_discord">Discord</string>
     <string name="contact_mail">郵件</string>
     <string name="document_unavailable">此文件無法使用。</string>
+
+    <!-- Keyboard languages (0.1.31) -->
+    <string name="settings_keyboard_languages">鍵盤語言</string>
+    <string name="settings_active_language">目前語言</string>
+    <string name="settings_enabled_languages">此鍵盤的語言</string>
+    <string name="settings_enabled_languages_detail">在此開啟語言，然後長按空白鍵即可在其間切換。</string>
+    <string name="settings_last_language_hint">至少會有一種語言保持開啟</string>
 </resources>

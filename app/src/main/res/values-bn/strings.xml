@@ -365,4 +365,11 @@
     <string name="contact_discord">Discord</string>
     <string name="contact_mail">মেইল</string>
     <string name="document_unavailable">এই নথিটি উপলব্ধ নয়।</string>
+
+    <!-- Keyboard languages (0.1.31) -->
+    <string name="settings_keyboard_languages">কীবোর্ডের ভাষা</string>
+    <string name="settings_active_language">সক্রিয় ভাষা</string>
+    <string name="settings_enabled_languages">এই কীবোর্ডের ভাষাগুলো</string>
+    <string name="settings_enabled_languages_detail">এখানে ভাষা চালু করুন, তারপর সেগুলোর মধ্যে বদলাতে স্পেস বার চেপে ধরে রাখুন।</string>
+    <string name="settings_last_language_hint">অন্তত একটি ভাষা চালু থাকে</string>
 </resources>

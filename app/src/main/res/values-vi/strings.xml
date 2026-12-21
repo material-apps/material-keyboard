@@ -354,4 +354,11 @@
     <string name="contact_discord">Discord</string>
     <string name="contact_mail">Email</string>
     <string name="document_unavailable">Tài liệu này không có sẵn.</string>
+
+    <!-- Keyboard languages (0.1.31) -->
+    <string name="settings_keyboard_languages">Ngôn ngữ bàn phím</string>
+    <string name="settings_active_language">Ngôn ngữ đang dùng</string>
+    <string name="settings_enabled_languages">Ngôn ngữ trên bàn phím này</string>
+    <string name="settings_enabled_languages_detail">Bật ngôn ngữ tại đây, sau đó giữ phím cách để chuyển đổi giữa chúng.</string>
+    <string name="settings_last_language_hint">Ít nhất một ngôn ngữ luôn được bật</string>
 </resources>

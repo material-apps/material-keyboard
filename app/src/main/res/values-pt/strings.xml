@@ -365,4 +365,11 @@
     <string name="contact_discord">Discord</string>
     <string name="contact_mail">E-mail</string>
     <string name="document_unavailable">Este documento não está disponível.</string>
+
+    <!-- Keyboard languages (0.1.31) -->
+    <string name="settings_keyboard_languages">Idiomas do teclado</string>
+    <string name="settings_active_language">Idioma ativo</string>
+    <string name="settings_enabled_languages">Idiomas neste teclado</string>
+    <string name="settings_enabled_languages_detail">Ative idiomas aqui e depois segure a barra de espaço para alternar entre eles.</string>
+    <string name="settings_last_language_hint">Pelo menos um idioma permanece ativado</string>
 </resources>
