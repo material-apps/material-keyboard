@@ -27,9 +27,9 @@ class TypingFallbackTest {
         val m = model()
         assertEquals(listOf("I", "the", "I'm"), TypingWord.starters("en", sentence = true, m, swears = false))
         assertEquals(listOf("I", "but", "and"), TypingWord.starters("en", sentence = false, m, swears = false))
-        // No built-in table for Hindi (or any newer model language): the model's commonest allowed words.
-        assertEquals(listOf("the", "of", "and"), TypingWord.starters("hi", sentence = true, m, swears = false))
-        assertEquals(listOf("the", "of", "and"), TypingWord.starters("hi", sentence = false, m, swears = false))
+        // No built-in table for a layout-only language: the model's commonest allowed words.
+        assertEquals(listOf("the", "of", "and"), TypingWord.starters("ru", sentence = true, m, swears = false))
+        assertEquals(listOf("the", "of", "and"), TypingWord.starters("ru", sentence = false, m, swears = false))
     }
 
     @Test fun unknownPreviousFallsBackToFrequentUnigrams() {

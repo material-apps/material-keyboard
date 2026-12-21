@@ -2,14 +2,14 @@ Material Keyboard Privacy Policy
 Effective date: 2026-12-16
 
 Overview
-Material Keyboard is a private, typing-only Android keyboard. It does not collect, transmit, sell, or share personal data. There are no analytics, advertising, accounts, or tracking, and the app sends no data to any server except the request needed when you choose to download a language pack.
+Material Keyboard is a private, typing-only Android keyboard. It does not collect, transmit, sell, or share personal data. There are no analytics, advertising, accounts, or tracking, and the app has no network access and sends no data to any server.
 
 Permissions
 VIBRATE: used only for key haptics and vibration feedback, which you can control in Settings.
-INTERNET: used only when you initiate a language-pack download from GitHub Releases. The app sends no personal data in that request. GitHub may log standard request data such as your IP address and user agent under GitHub's own privacy policy.
+The app declares no other permissions, so it cannot access the network.
 
 Data stored on your device
-All preferences, personal-dictionary entries, imported words, adaptive touch averages, clipboard history, and downloaded language packs are stored only on this device. Downloaded language packs remain on the device until you delete them in Settings › Languages, uninstall the app, or clear its app data.
+All preferences, personal-dictionary entries, imported words, adaptive touch averages, and clipboard history are stored only on this device. Typing models and other bundled data are read from the app itself; nothing is downloaded.
 
 Clipboard history
 Clipboard history is off by default and must be turned on in Labs. When enabled, it reads what you copy and keeps up to 20 recent texts, plus any you pin, on this device only. It skips text that an app marks as sensitive and anything copied while a password field is open. Turning it off deletes the saved texts.

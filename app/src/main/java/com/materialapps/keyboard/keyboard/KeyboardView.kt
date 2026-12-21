@@ -175,8 +175,8 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     /** The language chooser over the keys: a held space bar (Hold space) and TalkBack's space long click
      * open it; picking a language closes it and configures the keys at once. */
     fun openLanguageChooser() { openMenu(); if (menu.visibility == VISIBLE) menu.languagesPage() }
-    /** A language pack was installed or deleted: an open language chooser lists the packs again. */
-    fun languageChooserChanged() = menu.languagePacksChanged()
+    /** The enabled languages or Labs Arabic layout changed: an open language chooser lists them again. */
+    fun languageChooserChanged() = menu.languageChooserChanged()
     fun openAccents(accents: List<String>, from: View) {
         openMenu(); if (menu.visibility != VISIBLE) return
         heldAt = IntArray(2).also(from::getLocationInWindow).let { intArrayOf(it[0] + from.width / 2, it[1] + from.height / 2) }

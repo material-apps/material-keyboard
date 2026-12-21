@@ -9,7 +9,7 @@ import java.nio.ByteOrder
 import java.nio.channels.FileChannel
 import java.util.concurrent.ConcurrentHashMap
 
-/** MTKB v1: sorted letter-code spellings, quantized unigram costs and CSR bigram rows.
+/** HXTM v3: sorted letter-code spellings, quantized unigram costs and CSR bigram rows.
  * All large tables stay in the read-only file mapping, including when mapped inside the APK. */
 internal class TypingModel private constructor(private val data: ByteBuffer, val language: String,
                                               private val validWords: ByteBuffer?, list: Reader,
@@ -33,7 +33,7 @@ internal class TypingModel private constructor(private val data: ByteBuffer, val
     fun code(c: Char) = codes[c] ?: 0
     fun character(code: Int) = chars[code]
     init {
-        require(int(0) == 0x424B544D && int(4) == 1 && words in 1..250000 && pairs in 0..2000000 &&
+        require(int(0) == 0x4d545848 && int(4) == 3 && words in 1..250000 && pairs in 0..2000000 &&
             blobBytes > 0 && blob.toLong() + blobBytes == data.limit().toLong())
         val lang = (24..27).map { u8(it) }.filter { it != 0 }.map { it.toChar() }.joinToString("")
         require(lang == language && int(starts) == 0 && int(starts + 4 * words) == blobBytes &&
@@ -324,7 +324,7 @@ internal class TypingModel private constructor(private val data: ByteBuffer, val
             val valid = if (language + ".valid" in names) read(language + ".valid") else null
             val spellings = if (language + ".spellings" in names) read(language + ".spellings") else null
             return assets.open("typing/never-suggest.tsv").bufferedReader().use { list ->
-                open(read(language + ".mtkb"), language, valid, list, capitals, spellings)
+                open(read(language + ".hextm"), language, valid, list, capitals, spellings)
             }
         }
         fun file(file: File, language: String): TypingModel {
@@ -334,23 +334,6 @@ internal class TypingModel private constructor(private val data: ByteBuffer, val
             val spellings = File(file.parentFile, language + ".spellings").takeIf { it.isFile }?.let(::read)
             return File(file.parentFile, "never-suggest.tsv").bufferedReader().use { list ->
                 open(read(file), language, valid, list, capitals, spellings)
-            }
-        }
-        private val sharedPacks = HashMap<String, TypingModel>()
-        /** Process-shared model read from an installed pack directory (`filesDir/typing-packs/<code>/`);
-         * its never-suggest list stays bundled in the APK's assets. */
-        @Synchronized fun sharedInstalled(assets: AssetManager, dir: File, language: String): TypingModel =
-            sharedPacks.getOrPut(dir.absolutePath) { installed(assets, dir, language) }
-        /** Drops the shared pack model for [dir] so a fresh install or a delete is read next time. */
-        @Synchronized fun evictInstalled(dir: File) { sharedPacks.remove(dir.absolutePath) }
-        fun installed(assets: AssetManager, dir: File, language: String): TypingModel {
-            fun read(f: File) = FileInputStream(f).use { mapped(it.channel, 0, f.length()) }
-            fun optional(name: String) = File(dir, language + name).takeIf { it.isFile }?.let(::read)
-            val model = File(dir, language + ".mtkb").takeIf { it.isFile }
-                ?: throw java.io.FileNotFoundException("$dir/$language.mtkb")
-            return assets.open("typing/never-suggest.tsv").bufferedReader().use { list ->
-                open(read(model), language, optional(".valid"), list,
-                    optional(".capitals"), optional(".spellings"))
             }
         }
     }

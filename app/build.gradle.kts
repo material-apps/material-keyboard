@@ -92,7 +92,7 @@ android {
     packaging.resources.excludes += "DebugProbesKt.bin"
     buildFeatures { compose = true; buildConfig = true }
     // TypingModel.asset maps each typing file through openFd, which fails on a compressed asset (TypingAssetsTest).
-    androidResources { noCompress += listOf("bin", "mtkb", "valid", "capitals", "spellings") }
+    androidResources { noCompress += listOf("bin", "hextm", "valid", "capitals", "spellings") }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -119,30 +119,19 @@ val verifyInter = tasks.register("verifyInter") {
         }
     }
 }
-// Pin the licensed MTKB files, both the English files bundled in the APK and every language pack
-// source under typing-packs/. An older prototype word-pair list cannot slip into an APK or a pack.
+// Pin the licensed HXTM files bundled in the APK. An older prototype word-pair list cannot slip into an APK.
 val verifyTypingModels = tasks.register("verifyTypingModels") {
     val dir = file("src/main/assets/typing")
-    val packs = rootProject.file("typing-packs")
-    fun pack(code: String) = packs.resolve(code)
-    // Every SHA256SUMS entry with the directory its file now lives in.
-    val files = listOf(
-        "en.mtkb" to dir, "en.valid" to dir, "en.capitals" to dir, "en.spellings" to dir,
-        "es.mtkb" to pack("es"), "es.valid" to pack("es"), "es.capitals" to pack("es"),
-        "de.mtkb" to pack("de"), "de.valid" to pack("de"), "de.capitals" to pack("de"),
-        "fr.mtkb" to pack("fr"), "fr.valid" to pack("fr"), "fr.capitals" to pack("fr"),
-        "it.mtkb" to pack("it"), "it.valid" to pack("it"), "it.capitals" to pack("it"),
-        "nb.mtkb" to pack("nb"), "nb.valid" to pack("nb"),
-        "pt.mtkb" to pack("pt"), "pt.valid" to pack("pt"), "pt.capitals" to pack("pt"))
+    val names = listOf("en.hextm", "es.hextm", "de.hextm", "nb.hextm", "fr.hextm", "it.hextm", "pt.hextm", "en.valid",
+        "es.valid", "de.valid", "nb.valid", "fr.valid", "it.valid", "pt.valid",
+        "en.capitals", "es.capitals", "de.capitals", "fr.capitals", "it.capitals", "pt.capitals", "en.spellings")
     val manifest = dir.resolve("SHA256SUMS")
-    inputs.files(files.map { (name, d) -> d.resolve(name) } + manifest)
+    inputs.files(names.map(dir::resolve) + manifest)
     doLast {
         val entries = manifest.readLines().map { it.trim().split(Regex("\\s+")) }.associate { it.last() to it.first() }
-        check(entries.keys == files.map { it.first }.toSet())
-        for ((name, d) in files) {
-            val file = d.resolve(name)
-            check(file.isFile) { "Missing typing model: $name" }
-            val actual = MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
+        check(entries.keys == names.toSet())
+        for (name in names) {
+            val actual = MessageDigest.getInstance("SHA-256").digest(dir.resolve(name).readBytes()).joinToString("") { "%02x".format(it) }
             check(entries[name] == actual) { "Unverified typing model: $name" }
         }
     }

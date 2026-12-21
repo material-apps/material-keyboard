@@ -1,8 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- Only for user-initiated language pack downloads (Settings download screen arrives in 0.1.14). -->
-    <uses-permission android:name="android.permission.INTERNET" />
     <!-- The keyboard registers no non-exported dynamic receivers through ContextCompat (below Android 13 they need this
          permission); register them directly instead. -->
     <permission android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" tools:node="remove" />

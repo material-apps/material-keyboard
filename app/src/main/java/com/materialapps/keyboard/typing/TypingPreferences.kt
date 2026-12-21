@@ -37,11 +37,6 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var layout: Spoken?
         get() = Spoken.matching(prefs.getString(LAYOUT, null))
         set(value) { prefs.edit().putString(LAYOUT, value?.layoutCode).apply() }
-    /** Clears a pinned Keyboard › Keyboard layout back to Automatic when it names the deleted pack [code]. */
-    fun clearLayoutIf(code: String) {
-        val match = Spoken.matching(code) ?: return
-        if (layout == match) prefs.edit().remove(LAYOUT).apply()
-    }
     /** Keyboard › Keyboard languages: the languages enabled on the keyboard, in order; null when the person
      * has never edited the list (see [effectiveEnabledLayouts]). */
     var enabledLayouts: List<Spoken>?
@@ -77,19 +72,6 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         val next = materializeEnabledLayouts(available).filter { it != language }
         enabledLayouts = next
         return next
-    }
-    /** A pack was deleted: drop its language from an explicit enabled list. An implicit list (legacy
-     * Automatic = all available) follows the installed packs on its own and is left unset. */
-    fun removeFromEnabledIf(code: String) {
-        val match = Spoken.matching(code) ?: return
-        val list = enabledLayouts ?: return
-        if (match !in list) return
-        enabledLayouts = list.filter { it != match }
-    }
-    /** A pack was deleted: clear a pinned layout naming [code] and drop it from an explicit enabled list. */
-    fun pruneLayout(code: String) {
-        clearLayoutIf(code)
-        removeFromEnabledIf(code)
     }
     /** Pins [language] (null = Automatic) without narrowing the enabled languages: pinning from the legacy
      * Automatic list materialises that list first, so the other languages stay enabled. */
@@ -140,9 +122,9 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var letterSymbols: Boolean
         get() = prefs.getBoolean("letterSymbols", false)
         set(value) { prefs.edit().putBoolean("letterSymbols", value).apply() }
-    /** Keyboard › Number row: the digits above the letters. On by default. */
+    /** Keyboard › Number row: the digits above the letters. Off by default. */
     var numberRow: Boolean
-        get() = prefs.getBoolean(NUMBER_ROW, true)
+        get() = prefs.getBoolean(NUMBER_ROW, false)
         set(value) { prefs.edit().putBoolean(NUMBER_ROW, value).apply() }
     /** Keyboard › Expand button on the left: the strip's expand chevron at the left end (the mic placeholder
      * at the right), off puts the chevron at the right and the mic at the left. On by default. */
@@ -248,6 +230,11 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
      * someone who turned it on keeps the trackpad. The choice below has its row now. */
     private val legacyHoldSpaceCursor: Boolean
         get() = prefs.getBoolean(SPACE_HOLD_CURSOR, false)
+    /** Labs › Keyboard › Arabic layout: العربية's keys join Keyboard › Keyboard layout (Arabic types as tapped, with
+     * no typing model, as Русский does). Off by default; the chosen layout is kept while it is off. */
+    var arabicLayout: Boolean
+        get() = prefs.getBoolean(ARABIC_LAYOUT, false)
+        set(value) { prefs.edit().putBoolean(ARABIC_LAYOUT, value).apply() }
     /** Labs › Keyboard › SwiftKey words: the words imported from another keyboard's export ([ImportedWords])
      * join your own words in suggestions. Off by default; the imported list stays on the phone while off. */
     var importedWords: Boolean
@@ -458,6 +445,7 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         const val SWIFTKEY_LAYOUT = "swiftKeyLayout"
         const val COMPACT_GERMAN = "compactGerman"
         const val HUNGARIAN_QWERTY = "hungarianQwerty"
+        const val ARABIC_LAYOUT = "arabicLayout"
         const val LEARN_WORDS = "learnWords"
         const val ADAPTIVE_TOUCH = "adaptiveTouch"
         const val FAST_TAPS = "fastTaps"

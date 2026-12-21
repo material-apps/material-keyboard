@@ -17,7 +17,7 @@ import com.materialapps.keyboard.typing.TypingWord
  * Русский): your personal dictionary and its replacements stay, English's words do not. */
 class StandInTypingTest {
     private fun word(standIn: Boolean = false): TypingWord {
-        val model = TypingModel.file(File("src/main/assets/typing/en.mtkb"), "en")
+        val model = TypingModel.file(File("src/main/assets/typing/en.hextm"), "en")
         return TypingWord(SpatialDecoder(model), spatial = true).also {
             it.decoder.personal = PersonalWords(model, listOf("Zorbex"), mapOf("myem" to "my@email.com"))
             it.standIn = standIn

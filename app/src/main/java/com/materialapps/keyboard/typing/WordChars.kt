@@ -1,9 +1,9 @@
 package com.materialapps.keyboard.typing
 
 /** The characters that make up a word when typing, tokenizing text before the cursor, predicting,
- * correcting and deleting words: letters and the combining marks that attach to them (Devanagari,
- * Bengali and Urdu vowel signs, nukta, halant, anusvara and other spacing, non-spacing and
- * enclosing marks). Digits and apostrophes stay separate: callers that already treated digits as
+ * correcting and deleting words: letters and the combining marks that attach to them (vowel signs,
+ * nukta, halant, anusvara and other spacing, non-spacing and enclosing marks). Digits and
+ * apostrophes stay separate: callers that already treated digits as
  * word characters use [isWordCharOrDigit], and apostrophe handling remains at each call site. */
 internal object WordChars {
     private fun isMark(type: Int) =

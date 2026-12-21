@@ -11,7 +11,6 @@ import android.widget.TextView
 import com.materialapps.keyboard.R
 import com.materialapps.keyboard.typing.ActionOrder
 import com.materialapps.keyboard.typing.Spoken
-import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.resolveLayout
 import com.materialapps.keyboard.typing.systemLocales
 import com.materialapps.keyboard.useInter
@@ -64,8 +63,9 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
     }
     /** The language chooser: the active language (Automatic or a pinned one) among the enabled languages. */
     fun languagesPage() { show(Page.Languages) }
-    /** A pack changed while the chooser is open: draw its list again; closed, nothing to do. */
-    fun languagePacksChanged() { if (visibility == VISIBLE && page == Page.Languages) show(Page.Languages) }
+    /** The enabled languages or the Labs Arabic layout changed while the chooser is open: draw its list again;
+     * closed, nothing to do. */
+    fun languageChooserChanged() { if (visibility == VISIBLE && page == Page.Languages) show(Page.Languages) }
 
     private fun show(next: Page) {
         // The Clipboard page redraws in place after a hold, Pin or Clear: it keeps its scroll.
@@ -109,14 +109,12 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
             Page.Clipboard -> clipboard.fill()
             Page.Languages -> {
                 val f = ime.feedback
-                val available = Spoken.entries.filter { TypingPacks.available(context, it) }
+                val available = Spoken.available(f.arabicLayout)
                 val enabled = f.effectiveEnabledLayouts(available).filter { it in available }
                 val pin = f.layout
                 val activePinned = pin?.takeIf { it in enabled }
                 // Automatic shows the language it currently resolves to; a pinned language is checked itself.
-                val automatic = resolveLayout(systemLocales(context).map { it.language }, null, enabled) {
-                    TypingPacks.available(context, it)
-                }
+                val automatic = resolveLayout(systemLocales(context).map { it.language }, null, enabled) { it in available }
                 row(s(R.string.settings_automatic), if (activePinned == null) automatic.label else "",
                     checked = activePinned == null) {
                     ime.chooseLayout(null, available)

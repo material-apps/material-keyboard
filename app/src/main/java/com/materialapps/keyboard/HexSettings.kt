@@ -8,7 +8,6 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Build
 import android.provider.Settings
-import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -49,11 +48,7 @@ import com.materialapps.keyboard.keyboard.HoldSpace
 import com.materialapps.keyboard.keyboard.KeyboardHeight
 import com.materialapps.keyboard.typing.AdaptiveTouchModel
 import com.materialapps.keyboard.typing.AdaptiveTouchStore
-import com.materialapps.keyboard.typing.PackInfo
-import com.materialapps.keyboard.typing.PackInstallState
 import com.materialapps.keyboard.typing.Spoken
-import com.materialapps.keyboard.typing.TypingPackInstaller
-import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.TypingPreferences
 import com.materialapps.keyboard.typing.resolveLayout
 import com.materialapps.keyboard.typing.systemLocales
@@ -195,30 +190,21 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
         stores.forEach { it.registerOnSharedPreferenceChangeListener(changed) }
         onDispose { stores.forEach { it.unregisterOnSharedPreferenceChangeListener(changed) } }
     }
-    var packRevision by remember { mutableIntStateOf(0) }
-    DisposableEffect(Unit) {
-        val listener: (String, PackInstallState) -> Unit = { _, state ->
-            if (state !is PackInstallState.Downloading) packRevision++
-        }
-        TypingPackInstaller.addListener(listener)
-        onDispose { TypingPackInstaller.removeListener(listener) }
+    val arabicLayout = remember(revision) { typing.arabicLayout }
+    val availableLayouts = remember(revision, arabicLayout) {
+        Spoken.available(arabicLayout)
     }
-    val availableLayouts = remember(revision, packRevision) {
-        Spoken.entries.filter { TypingPacks.available(context, it) }
-    }
-    val enabledLayouts = remember(revision, packRevision) {
+    val enabledLayouts = remember(revision, availableLayouts) {
         typing.effectiveEnabledLayouts(availableLayouts)
     }
     val enabledAvailable = remember(enabledLayouts, availableLayouts) {
         availableLayouts.filter { it in enabledLayouts }
     }
-    val automatic = remember(revision, packRevision, LocalConfiguration.current, enabledLayouts) {
-        resolveLayout(systemLocales(context).map { it.language }, null, enabledLayouts) {
-            TypingPacks.available(context, it)
-        }
+    val automatic = remember(revision, LocalConfiguration.current, enabledLayouts, availableLayouts) {
+        resolveLayout(systemLocales(context).map { it.language }, null, enabledLayouts) { it in availableLayouts }
     }
-    // The active pinned language, only when the resolver can actually pick it (enabled and installed).
-    val selectedLayout = remember(revision, packRevision, enabledAvailable) {
+    // The active pinned language, only when the resolver can actually pick it (enabled and available).
+    val selectedLayout = remember(revision, enabledAvailable) {
         typing.layout?.takeIf { it in enabledAvailable }
     }
     val height = remember(revision) { typing.height }
@@ -355,7 +341,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                         Page.Home -> {
                             if (testOnHome) PracticeField(practice) { practice = it }
                             Card(Modifier.fillMaxWidth()) {
-                                val entries = listOf(Page.Keyboard to null, Page.Languages to R.string.settings_languages_detail,
+                                val entries = listOf(Page.Keyboard to null,
                                     Page.AppLanguage to languageNameRes(appLanguageTag), Page.Theme to null,
                                     Page.Privacy to null, Page.Labs to null, Page.About to null)
                                 entries.forEachIndexed { i, (dest, note) ->
@@ -840,6 +826,15 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                         trailingContent = { Switch(checked = hungarianQwerty, onCheckedChange = null) },
                                     )
                                     HorizontalDivider(Modifier.padding(start = 16.dp))
+                                    // Labs › Keyboard › Arabic layout: off, العربية is not listed in Keyboard › Keyboard layout,
+                                    // and a layout chosen before is kept until the lab is on again.
+                                    ListItem(
+                                        modifier = Modifier.toggleable(value = arabicLayout, role = Role.Switch) { typing.arabicLayout = it },
+                                        headlineContent = { Text(stringResource(R.string.arabic_layout)) },
+                                        supportingContent = { Text(stringResource(R.string.arabic_layout_detail)) },
+                                        trailingContent = { Switch(checked = arabicLayout, onCheckedChange = null) },
+                                    )
+                                    HorizontalDivider(Modifier.padding(start = 16.dp))
                                     ListItem(
                                         modifier = Modifier.toggleable(value = learnWords, role = Role.Switch) { typing.learnWords = it },
                                         headlineContent = { Text(stringResource(R.string.learn_words)) },
@@ -1003,24 +998,6 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 }
                             }
                         }
-                        Page.Languages -> {
-                            Text(stringResource(R.string.languages_intro),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Card(Modifier.fillMaxWidth()) {
-                                ListItem(
-                                    headlineContent = { Text(Spoken.English.label) },
-                                    supportingContent = { Text(stringResource(R.string.languages_english_builtin)) },
-                                )
-                            }
-                            Card(Modifier.fillMaxWidth()) {
-                                val packs = remember { TypingPacks.all(context) }
-                                packs.forEachIndexed { i, pack ->
-                                    if (i != 0) HorizontalDivider(Modifier.padding(start = 16.dp))
-                                    LanguagePackRow(pack)
-                                }
-                            }
-                        }
                         Page.Policy, Page.Licences, Page.Licence -> {
                             val asset = when (page) { Page.Policy -> "privacy-policy.txt"; Page.Licences -> "licenses/credits.txt"; else -> "licenses/$licence" }
                             val text = remember(asset) {
@@ -1178,62 +1155,6 @@ private val LanguageOptions = listOf(
 private fun languageNameRes(tag: String): Int =
     LanguageOptions.firstOrNull { it.tag == tag }?.nameRes
         ?: R.string.language_option_en
-
-@Composable
-private fun LanguagePackRow(pack: PackInfo) {
-    val context = LocalContext.current
-    val state = TypingPackInstaller.state(context, pack.code)
-    val name = Spoken.matching(pack.code)?.label ?: pack.name
-    val size = Formatter.formatShortFileSize(context, pack.sizeBytes)
-    ListItem(
-        headlineContent = { Text(name) },
-        supportingContent = {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(size, style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-                val status = when (state) {
-                    PackInstallState.Installed -> stringResource(R.string.languages_installed)
-                    is PackInstallState.Error -> stringResource(R.string.languages_download_failed)
-                    is PackInstallState.Downloading -> {
-                        val total = if (state.total > 0) state.total else pack.sizeBytes
-                        val pct = ((state.bytes * 100) / total).toInt().coerceIn(0, 100)
-                        stringResource(R.string.languages_downloading, pct)
-                    }
-                    PackInstallState.NotInstalled -> null
-                }
-                if (status != null) {
-                    Text(status, style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                if (state is PackInstallState.Downloading) {
-                    val total = if (state.total > 0) state.total else pack.sizeBytes
-                    val fraction = (state.bytes.toFloat() / total).coerceIn(0f, 1f)
-                    LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth().padding(top = 4.dp))
-                }
-            }
-        },
-        trailingContent = {
-            when (state) {
-                PackInstallState.NotInstalled ->
-                    TextButton(onClick = { TypingPackInstaller.install(context, pack) }) {
-                        Text(stringResource(R.string.languages_download))
-                    }
-                is PackInstallState.Downloading ->
-                    TextButton(onClick = { TypingPackInstaller.cancel(pack.code) }) {
-                        Text(stringResource(R.string.languages_cancel))
-                    }
-                PackInstallState.Installed ->
-                    TextButton(onClick = { TypingPackInstaller.delete(context, pack.code) }) {
-                        Text(stringResource(R.string.languages_delete))
-                    }
-                is PackInstallState.Error ->
-                    TextButton(onClick = { TypingPackInstaller.install(context, pack) }) {
-                        Text(stringResource(R.string.languages_retry))
-                    }
-            }
-        },
-    )
-}
 
 private fun themeModeLabel(mode: ThemeMode): Int = when (mode) {
     ThemeMode.SYSTEM -> R.string.theme_system

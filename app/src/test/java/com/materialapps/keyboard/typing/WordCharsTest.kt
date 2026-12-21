@@ -6,8 +6,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Combining marks in Devanagari, Bengali and Urdu belong to words: vowel signs, nukta, halant and
- * anusvara keep a word together for typing, suggestions, previous-word context and deletion. */
+/** Combining marks belong to words: vowel signs, nukta, halant and anusvara keep a word together
+ * for typing, suggestions, previous-word context and deletion. */
 class WordCharsTest {
     @Test fun lettersAndCombiningMarksAreWordCharacters() {
         for (c in listOf('क', 'ि', 'ा', '्', '़', 'ं', 'ँ', 'ी', 'ক', 'ি', '়', '্', 'ং')) {

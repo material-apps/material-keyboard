@@ -7,7 +7,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Devanagari danda/double danda and Arabic/Urdu punctuation: word and sentence boundaries,
+/** Devanagari danda/double danda and Arabic punctuation: word and sentence boundaries,
  * clause starters, and picked-word spacing. */
 class PunctuationTest {
     private fun word(language: String = "en") =

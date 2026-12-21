@@ -18,7 +18,6 @@ import com.materialapps.keyboard.typing.TypingPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -224,22 +223,6 @@ class KeyboardAuditFixesTest {
         h.engine.letter("ि", 0.0, 0.0, h.grid)
         assertEquals("ि", h.editor.text.toString())
         assertTrue(h.surface.lastShown.any { it?.text == "ि" })
-    }
-
-    @Test fun clearLayoutIfPinnedClearsOnlyTheDeletedPackLanguage() {
-        val prefs = TypingPreferences(MemoryPrefs())
-        prefs.layout = Spoken.Hindi
-        prefs.clearLayoutIf("bn")
-        assertEquals(Spoken.Hindi, prefs.layout)
-        prefs.clearLayoutIf("hi")
-        assertNull(prefs.layout)
-        // Legacy Indonesian code and Norwegian aliases resolve to the same pinned layout.
-        prefs.layout = Spoken.Indonesian
-        prefs.clearLayoutIf("in")
-        assertNull(prefs.layout)
-        prefs.layout = Spoken.Norwegian
-        prefs.clearLayoutIf("nb")
-        assertNull(prefs.layout)
     }
 
     @Test fun optimisticSelectionCollapseFixesDoubleDeleteAndAutocorrectBeforeHostEcho() {

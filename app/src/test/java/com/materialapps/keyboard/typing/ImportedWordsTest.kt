@@ -78,12 +78,12 @@ class ImportedWordsTest {
     }
 
     @Test fun wordsTheModelHasAreLeftToIt() {
-        val model = TypingModel.file(File("src/main/assets/typing/en.mtkb"), "en")
+        val model = TypingModel.file(File("src/main/assets/typing/en.hextm"), "en")
         assertEquals(listOf("Zorbex"), PersonalWords.newTo(model, listOf("Zorbex", "hello", "The")))
     }
 
     @Test fun personalWordsCompletionsMatchLinearScanAcrossPrefixesAndLimits() {
-        val en = TypingModel.file(File("src/main/assets/typing/en.mtkb"), "en")
+        val en = TypingModel.file(File("src/main/assets/typing/en.hextm"), "en")
         val generated = (0 until 2_500).map { i ->
             val stem = Integer.toString(i, 26).map { 'a' + Character.digit(it, 26) }.joinToString("")
             val suffix = "x".repeat((i % 7) + 1)
@@ -124,7 +124,7 @@ class ImportedWordsTest {
     }
 
     @Test fun completingAcrossFiftyThousandSwiftKeyWordsStaysFast() {
-        val model = TypingModel.file(File("src/main/assets/typing/en.mtkb"), "en")
+        val model = TypingModel.file(File("src/main/assets/typing/en.hextm"), "en")
         val words = ArrayList<String>(ImportedWords.LIMIT)
         for (i in 0 until ImportedWords.LIMIT) {
             var n = i

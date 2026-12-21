@@ -16,12 +16,6 @@ internal object KeyboardLetters {
         "fr" to listOf("azertyuiop", "qsdfghjklm", "wxcvbn'"),
         "it" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
         "pt" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
-        // Indonesian, Dutch, Polish and Vietnamese share the standard QWERTY rows; their accents and
-        // tone marks are held on the letters (LetterFeedback).
-        "id" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
-        "nl" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
-        "pl" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
-        "vi" to listOf("qwertyuiop", "asdfghjkl", "zxcvbnm"),
         // ЙЦУКЕН, as iPhone Hex and Gboard draw it: 11, 11 and 9 letters, so shift and delete are one
         // letter wide. ё is held on е and ъ on ь.
         "ru" to listOf("йцукенгшщзх", "фывапролджэ", "ячсмитьбю"),
@@ -40,15 +34,6 @@ internal object KeyboardLetters {
         // 11, 11 and 9 letters. The hamza seats and the forms a letter takes are its held options
         // (LetterFeedback), and ، ؛ ؟ are its punctuation (KeyboardLayout).
         "ar" to listOf("ضصثقفغعهخحج", "شسيبلاتنمكة", "ءظطذدزروى"),
-        // हिन्दी: InScript-style 12, 11 and 10 keys, with the common consonants and every vowel sign on the
-        // keys; remaining consonants, independent vowels, nukta forms and signs are held (LetterFeedback).
-        "hi" to listOf("ौैाीूबहगदजड\u093C", "ोे्िुपरकतचट", "ॉंँृमनवलसय"),
-        // বাংলা: the same 12, 11 and 10 shape, with InScript Bengali's keys; the rest of the alphabet,
-        // independent vowels, nukta forms and ৗ are held (LetterFeedback).
-        "bn" to listOf("ৌৈাীূবহগদজড\u09BC", "োে্িুপরকতচট", "ৃংঁঃৎমনলসয"),
-        // اردو: the standard Urdu keyboard's three letter rows, 12, 11 and 10 keys; remaining letters,
-        // hamza seats and Arabic forms are held (LetterFeedback).
-        "ur" to listOf("طصھدٹپتبجچحخ", "فقلاےرنومکگ", "ضعسشغئہیںڈ"),
     )
 
     /** Arabic's Eastern Arabic digits, in the same order as [DIGITS], as Apple's Arabic keyboard types them. */

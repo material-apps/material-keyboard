@@ -114,7 +114,7 @@ class TypingLatencyTest {
     }
     private val sentence = "the quick brown fox jumps over the lazy dog"
 
-    private val decoder by lazy { SpatialDecoder(TypingModel.file(File("src/main/assets/typing/en.mtkb"), "en")) }
+    private val decoder by lazy { SpatialDecoder(TypingModel.file(File("src/main/assets/typing/en.hextm"), "en")) }
 
     private inner class Typing {
         val field = Field()

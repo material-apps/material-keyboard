@@ -66,10 +66,9 @@ class SymbolPagesTest {
 
     @Test fun everyPrintableAsciiCharacterTypesOnEveryLayout() {
         for (language in Spoken.entries) for (currency in currencies) {
-            // ЙЦУКЕН, العربية, हिन्दी, বাংলা and اردو draw no Latin letters, as Gboard's and iPhone's non-Latin
-            // layouts don't: they are a layout switch away. Every other character is reachable, العربية's ١ to ٠
-            // holding their Latin digits.
-            val latin = language !in listOf(Spoken.Russian, Spoken.Arabic, Spoken.Hindi, Spoken.Bengali, Spoken.Urdu)
+            // ЙЦУКЕН and العربية draw no Latin letters, as Gboard's and iPhone's Russian and Arabic don't: they are
+            // a layout switch away. Every other character is reachable, العربية's ١ to ٠ holding their Latin digits.
+            val latin = language != Spoken.Russian && language != Spoken.Arabic
             val ascii = ('!'..'~').filter { !it.isLetter() || latin }
             val typed = LinkedHashSet<Char>()
             typed += letters(language)

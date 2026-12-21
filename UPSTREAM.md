@@ -42,6 +42,4 @@ with the retained third-party notices under `app/src/main/assets/licenses/`.
 
 ## Model format
 
-The upstream HXTM v3 typing-model format (`.hextm`) has been renamed to
-the Material Keyboard format MTKB v1 (`.mtkb`): magic `MTKB` and version 1
-with the same layout. The app and language packs now use `.mtkb` only.
+The bundled typing models remain in the upstream HXTM v3 format (`.hextm`).

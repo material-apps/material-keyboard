@@ -2,28 +2,21 @@
 
 A typing-only Android keyboard: tap and swipe typing with autocorrection
 and next-word suggestions, clipboard history, and emoji — with no voice
-input, no microphone permission, and no network use beyond user-initiated
-language pack downloads.
+input, no microphone permission, and no network access.
 
 ## Features
 
-- Tap typing with autocorrection and next-word predictions for English
-  (bundled MTKB v1 word-pair model, memory-mapped from assets), with 16
-  more typing languages available as optional language packs: Spanish,
-  German, French, Italian, Norwegian Bokmål, Portuguese, Arabic,
-  Indonesian, Dutch, Polish, Russian, Turkish, Vietnamese, Hindi,
-  Bengali and Urdu. Next-word suggestions backfill with common unigrams,
-  cover sentence and clause starters in every language, and use the
-  rebuilt denser `lang-packs-3` bigram models for the ten newer packs.
-- Multi-language keyboards: turn several languages on in Settings ›
-  Keyboard languages and hold the space bar to switch between them; the
-  space bar shows the active language and deleting a pack removes it from
-  the enabled languages.
+- Tap typing with autocorrection and next-word predictions for English,
+  Spanish, German, French, Italian, Norwegian Bokmål and Portuguese
+  (bundled HXTM v3 word-pair models, memory-mapped from assets).
 - Swipe typing on the same models, with personal-dictionary words and
   imported word lists.
-- Layouts for the 17 typing languages above (English plus the 16 packs),
-  including Arabic, Russian, Turkish, Hindi, Bengali and Urdu; Hungarian
-  and Swedish layouts type as tapped.
+- Layouts for the seven languages above, plus layout-only keyboards
+  (Russian, Hungarian, Swedish, Turkish, and Arabic as a Labs option)
+  whose letters type as tapped.
+- Multi-language keyboards: turn several of those languages on in
+  Settings › Keyboard languages and hold the space bar to switch between
+  them; the space bar shows the active language.
 - Clipboard history (Labs), emoji panel with search and favourites,
   hardware-keyboard support, and inline autofill suggestions from
   password managers.
@@ -37,44 +30,22 @@ language pack downloads.
   Translations beyond the existing locales are being completed in
   follow-up updates; missing strings fall back to English.
 
-There is no dictation: the app declares no `RECORD_AUDIO` permission.
-No analytics, ads, tracking or background network use are included.
-The `INTERNET` permission is declared only for user-initiated language
-pack downloads in Settings › Languages (or the setup suggestion); all
-typing data, your words and clipboard history stay on the device.
+There is no dictation: the app declares no `RECORD_AUDIO` permission and
+makes no network requests. Everything — typing models, emoji data, your
+words and clipboard history — stays on the device.
+
+## Known limitation
+
+The bundled typing data is about 35 MB, which currently exceeds the
+collection's 10 MB APK target. Trimming the models is planned later;
+functionality comes first.
 
 ## Permissions
 
 - `VIBRATE` — haptic key feedback.
-- `INTERNET` — only user-initiated language pack downloads from the
-  `lang-packs-1` and `lang-packs-3` GitHub releases. No analytics,
-  accounts, ads, or background network use; casting is not needed.
 
-## Language packs
-
-English is bundled in the APK (about 8.3 MB). The other 16 languages are
-hosted as GitHub Releases assets, one `<code>.zip` per language, and listed
-in `app/src/main/assets/typing-packs.json`:
-
-- The original six (Spanish, German, French, Italian, Norwegian, Portuguese)
-  are under the `lang-packs-1` tag of this repository.
-- The ten newer model-only packs (Arabic, Bengali, Hindi, Indonesian, Dutch,
-  Polish, Russian, Turkish, Urdu, Vietnamese) are rebuilt with denser
-  bigrams under the `lang-packs-3` tag of the
-  `material-apps/material-keyboard-models` repository (replacing the
-  earlier `lang-packs-2` packs).
-
-Download packs from Settings › Languages, or accept the suggestion shown
-on the setup screen when the phone's system language has a pack.
-Downloading is strictly user-initiated, verified against the index's size
-and SHA-256, and once installed the files live in the app's private
-`files/typing-packs/<code>/` directory and are loaded instead of bundled
-assets; deleting a pack removes it from the layout picker and the enabled
-keyboard languages. The six original
-pack source files live in `typing-packs/<code>/` in this (GPLv3) repository,
-and `scripts/build-typing-packs.py` builds the deterministic zips; `--verify`
-checks every index entry and rebuilds those local six byte-for-byte. Models
-use the Material Keyboard `.mtkb` format (MTKB v1, not AOSP-compatible).
+The app declares no network permission and has no analytics, ads,
+tracking, or background network use.
 
 ## Requirements
 
