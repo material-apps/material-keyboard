@@ -240,6 +240,25 @@ val Shapes.sheetTop: CornerBasedShape
     get() = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
 
 /**
+ * Collection-approved 18dp content card radius (`STYLE.md` §10): information cards such as
+ * onboarding, privacy statements, documents and Words review messages. Settings use the 16dp
+ * segmented [settingsTop]/[large]/[settingsBottom] cards instead.
+ */
+val Shapes.contentCard: CornerBasedShape
+    get() = RoundedCornerShape(18.dp)
+
+/** Segmented settings card top corners: 16dp outer step, square inner edge. */
+val Shapes.settingsTop: CornerBasedShape
+    get() = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
+
+/** Segmented settings card bottom corners: 16dp outer step, square inner edge. */
+val Shapes.settingsBottom: CornerBasedShape
+    get() = RoundedCornerShape(bottomStart = 16.dp, bottomEnd = 16.dp)
+
+/** Centered content maximum width on large windows; compact windows fill the available width. */
+internal val ContentMaxWidth: Dp = 720.dp
+
+/**
  * App theme. Dynamic color follows the platform on Android 12+ when enabled; otherwise the
  * seed scheme. Text size is applied to Compose surfaces only (keyboard Views keep their own).
  */
@@ -300,6 +319,34 @@ internal fun HexTheme(content: @Composable () -> Unit) {
 @Composable
 internal fun isHexDarkScheme(): Boolean =
     MaterialTheme.colorScheme.surface.luminance() < 0.5f
+
+/** Page background: the low container tone in both themes (`STYLE.md` §10 approved surfaces). */
+@Composable
+internal fun keyboardPageColor(): Color = MaterialTheme.colorScheme.surfaceContainerLow
+
+/** Card and sheet surface: high container tone in dark mode, lowest container tone in light. */
+@Composable
+internal fun keyboardCardColor(): Color = if (isHexDarkScheme()) {
+    MaterialTheme.colorScheme.surfaceContainerHigh
+} else {
+    MaterialTheme.colorScheme.surfaceContainerLowest
+}
+
+/** Bottom-sheet surface matches cards so sheets sit one tonal step above the page. */
+@Composable
+internal fun keyboardSheetColor(): Color = if (isHexDarkScheme()) {
+    MaterialTheme.colorScheme.surfaceContainerHigh
+} else {
+    MaterialTheme.colorScheme.surfaceContainerLowest
+}
+
+/** Top app bar surface: one step above the dark page, low container tone in light mode. */
+@Composable
+internal fun keyboardBarColor(): Color = if (isHexDarkScheme()) {
+    MaterialTheme.colorScheme.surfaceContainer
+} else {
+    MaterialTheme.colorScheme.surfaceContainerLow
+}
 
 internal data class SeedColorOption(val color: Color, @StringRes val nameRes: Int)
 

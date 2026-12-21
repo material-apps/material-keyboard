@@ -5,20 +5,23 @@ import android.content.Intent
 import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Card
-import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -64,15 +67,23 @@ internal fun AboutPage(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_keyboard),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(64.dp),
-            )
+            Box(
+                modifier = Modifier
+                    .size(80.dp)
+                    .clip(MaterialTheme.shapes.full)
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_keyboard),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(40.dp),
+                )
+            }
             Text(
                 text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.headlineMediumEmphasized,
                 color = MaterialTheme.colorScheme.onSurface,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 12.dp),
@@ -86,7 +97,7 @@ internal fun AboutPage(
             )
         }
 
-        Card(Modifier.fillMaxWidth()) {
+        AboutCard {
             Column(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -104,101 +115,78 @@ internal fun AboutPage(
             }
         }
 
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth()) {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_privacy),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Text(
-                        text = stringResource(R.string.about_privacy_hint),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                AboutLinkRow(
-                    iconRes = R.drawable.ic_lock,
-                    title = stringResource(R.string.settings_privacy_policy),
-                    supporting = stringResource(R.string.privacy_policy_desc),
-                    external = false,
-                    onClick = onOpenPrivacyPolicy,
-                )
-                HorizontalDivider(Modifier.padding(start = 16.dp))
-                AboutLinkRow(
-                    iconRes = R.drawable.ic_code,
-                    title = stringResource(R.string.source_code),
-                    supporting = stringResource(R.string.source_code_desc),
-                    external = true,
-                    onClick = { openLink(context, sourceUrl) },
-                )
-                HorizontalDivider(Modifier.padding(start = 16.dp))
-                AboutLinkRow(
-                    iconRes = R.drawable.ic_menu_book,
-                    title = stringResource(R.string.about_licences),
-                    supporting = stringResource(R.string.about_licences_desc),
-                    external = false,
-                    onClick = onOpenLicences,
-                )
-            }
+        AboutCard {
+            AboutHeader(
+                title = stringResource(R.string.settings_privacy),
+                supporting = stringResource(R.string.about_privacy_hint),
+            )
+            AboutLinkRow(
+                iconRes = R.drawable.ic_lock,
+                title = stringResource(R.string.settings_privacy_policy),
+                supporting = stringResource(R.string.privacy_policy_desc),
+                external = false,
+                onClick = onOpenPrivacyPolicy,
+            )
+            HorizontalDivider(Modifier.padding(start = 16.dp))
+            AboutLinkRow(
+                iconRes = R.drawable.ic_code,
+                title = stringResource(R.string.source_code),
+                supporting = stringResource(R.string.source_code_desc),
+                external = true,
+                onClick = { openLink(context, sourceUrl) },
+            )
+            HorizontalDivider(Modifier.padding(start = 16.dp))
+            AboutLinkRow(
+                iconRes = R.drawable.ic_menu_book,
+                title = stringResource(R.string.about_licences),
+                supporting = stringResource(R.string.about_licences_desc),
+                external = false,
+                onClick = onOpenLicences,
+            )
         }
 
-        Card(Modifier.fillMaxWidth()) {
-            Column(Modifier.fillMaxWidth()) {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.support_section),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Text(
-                        text = stringResource(R.string.support_donate_intro),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                AboutLinkRow(
-                    iconRes = R.drawable.ic_bmc,
-                    title = stringResource(R.string.support_coffee),
-                    supporting = stringResource(R.string.support_coffee_desc),
-                    external = true,
-                    onClick = { openLink(context, coffeeUrl) },
-                )
-                HorizontalDivider(Modifier.padding(start = 16.dp))
-                AboutLinkRow(
-                    iconRes = R.drawable.ic_github,
-                    title = stringResource(R.string.support_sponsor),
-                    supporting = stringResource(R.string.support_sponsor_desc),
-                    external = true,
-                    onClick = { openLink(context, sponsorsUrl) },
-                )
-                HorizontalDivider(Modifier.padding(start = 16.dp))
-                AboutLinkRow(
-                    iconRes = R.drawable.ic_star,
-                    title = stringResource(R.string.support_more_ways),
-                    supporting = stringResource(R.string.support_more_ways_desc),
-                    external = true,
-                    onClick = { openLink(context, sourceUrl) },
-                )
-            }
+        AboutCard {
+            AboutHeader(
+                title = stringResource(R.string.support_section),
+                supporting = stringResource(R.string.support_donate_intro),
+            )
+            AboutLinkRow(
+                iconRes = R.drawable.ic_bmc,
+                title = stringResource(R.string.support_coffee),
+                supporting = stringResource(R.string.support_coffee_desc),
+                external = true,
+                onClick = { openLink(context, coffeeUrl) },
+            )
+            HorizontalDivider(Modifier.padding(start = 16.dp))
+            AboutLinkRow(
+                iconRes = R.drawable.ic_github,
+                title = stringResource(R.string.support_sponsor),
+                supporting = stringResource(R.string.support_sponsor_desc),
+                external = true,
+                onClick = { openLink(context, sponsorsUrl) },
+            )
+            HorizontalDivider(Modifier.padding(start = 16.dp))
+            AboutLinkRow(
+                iconRes = R.drawable.ic_star,
+                title = stringResource(R.string.support_more_ways),
+                supporting = stringResource(R.string.support_more_ways_desc),
+                external = true,
+                onClick = { openLink(context, sourceUrl) },
+            )
         }
 
-        Card(
+        val moreShape = MaterialTheme.shapes.extraLarge
+        Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(MaterialTheme.shapes.medium)
+                .clip(moreShape)
                 .clickable(role = Role.Button) { openLink(context, orgUrl) },
+            shape = moreShape,
+            color = keyboardCardColor(),
         ) {
             Column(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 18.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Text(
                     text = stringResource(R.string.more_apps_section),
@@ -235,32 +223,23 @@ internal fun AboutPage(
             }
         }
 
-        Card(Modifier.fillMaxWidth()) {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+        AboutCard {
+            AboutHeader(title = stringResource(R.string.contact_section))
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 4.dp, end = 4.dp, bottom = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                Text(
-                    text = stringResource(R.string.contact_section),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    ContactItem(R.drawable.ic_github, stringResource(R.string.contact_github)) {
-                        openLink(context, sourceUrl)
-                    }
-                    ContactItem(R.drawable.ic_x, stringResource(R.string.contact_x)) {
-                        openLink(context, xUrl)
-                    }
-                    ContactItem(R.drawable.ic_discord, stringResource(R.string.contact_discord)) {
-                        openLink(context, discordUrl)
-                    }
-                    ContactItem(R.drawable.ic_mail, stringResource(R.string.contact_mail)) {
-                        openLink(context, mailUrl)
-                    }
+                ContactItem(R.drawable.ic_github, stringResource(R.string.contact_github)) {
+                    openLink(context, sourceUrl)
+                }
+                ContactItem(R.drawable.ic_x, stringResource(R.string.contact_x)) {
+                    openLink(context, xUrl)
+                }
+                ContactItem(R.drawable.ic_discord, stringResource(R.string.contact_discord)) {
+                    openLink(context, discordUrl)
+                }
+                ContactItem(R.drawable.ic_mail, stringResource(R.string.contact_mail)) {
+                    openLink(context, mailUrl)
                 }
             }
         }
@@ -272,6 +251,38 @@ internal fun AboutPage(
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
         )
+    }
+}
+
+@Composable
+private fun AboutCard(content: @Composable ColumnScope.() -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.extraLarge,
+        color = keyboardCardColor(),
+    ) {
+        Column(Modifier.fillMaxWidth(), content = content)
+    }
+}
+
+@Composable
+private fun AboutHeader(title: String, supporting: String? = null) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
+        if (supporting != null) {
+            Text(
+                text = supporting,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
     }
 }
 
@@ -301,6 +312,7 @@ private fun AboutLinkRow(
                 ),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = if (external) Modifier.size(20.dp) else Modifier,
             )
         },
     )
@@ -313,13 +325,26 @@ private fun RowScope.ContactItem(
     onClick: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.weight(1f),
+        modifier = Modifier
+            .weight(1f)
+            .heightIn(min = 48.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        FilledTonalIconButton(onClick = onClick) {
+        Box(
+            modifier = Modifier
+                .size(48.dp)
+                .clip(MaterialTheme.shapes.full)
+                .background(MaterialTheme.colorScheme.secondaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = label,
+                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                modifier = Modifier.size(24.dp),
             )
         }
         Text(
@@ -329,7 +354,7 @@ private fun RowScope.ContactItem(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(top = 4.dp).clearAndSetSemantics {},
+            modifier = Modifier.padding(top = 6.dp).clearAndSetSemantics {},
         )
     }
 }

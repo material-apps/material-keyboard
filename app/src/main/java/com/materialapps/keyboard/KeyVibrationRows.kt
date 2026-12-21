@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import com.materialapps.keyboard.keyboard.KeyVibration
@@ -58,6 +59,7 @@ internal fun KeyVibrationRows(typing: TypingPreferences, revision: Int) {
         return
     }
     val name = stringResource(R.string.key_vibration)
+    val shown = stringResource(R.string.key_vibration_percent, percent)
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
         Row(Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -70,10 +72,13 @@ internal fun KeyVibrationRows(typing: TypingPreferences, revision: Int) {
                 onValueChangeFinished = { typing.keyVibrationPercent = percent },
                 valueRange = KeyVibration.MIN.toFloat()..KeyVibration.MAX.toFloat(),
                 steps = (KeyVibration.MAX - KeyVibration.MIN) / KeyVibration.STEP - 1,
-                modifier = Modifier.weight(1f).semantics { contentDescription = name },
+                modifier = Modifier.weight(1f).semantics {
+                    contentDescription = name
+                    stateDescription = shown
+                },
             )
             Text(
-                text = stringResource(R.string.key_vibration_percent, percent),
+                text = shown,
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.widthIn(min = 44.dp),

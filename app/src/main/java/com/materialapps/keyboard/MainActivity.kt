@@ -1,3 +1,8 @@
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
+
 package com.materialapps.keyboard
 
 import android.content.Context
@@ -12,6 +17,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -20,6 +32,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -28,6 +41,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import com.materialapps.keyboard.typing.TypingPreferences
@@ -86,12 +101,36 @@ class MainActivity : ComponentActivity() {
             HexTheme {
                 BackHandler(page == 2) { go(1) }
                 BackHandler(page == 1 && setup.ready) { go(3) }
-                if (page == 3) HexSettings(setup, typing, { go(it) },
-                    { startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
-                    startPage = startPage)
-                else SetupScreen(page, setup, ::go,
-                    enable = { enabling = true; startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
-                    choose = { imm.showInputMethodPicker() })
+                val motion = MaterialTheme.motionScheme
+                val spatial = motion.defaultSpatialSpec<Float>()
+                val effects = motion.fastEffectsSpec<Float>()
+                Surface(Modifier.fillMaxSize(), color = keyboardPageColor()) {
+                    AnimatedContent(
+                        targetState = page,
+                        transitionSpec = {
+                            val forward = targetState > initialState
+                            if (forward) {
+                                (fadeIn(effects) + scaleIn(spatial, initialScale = 0.94f)) togetherWith
+                                    (fadeOut(effects) + scaleOut(spatial, targetScale = 0.98f))
+                            } else {
+                                (fadeIn(effects) + scaleIn(spatial, initialScale = 0.98f)) togetherWith
+                                    (fadeOut(effects) + scaleOut(spatial, targetScale = 0.94f))
+                            }
+                        },
+                        label = "setupRoute",
+                        modifier = Modifier.fillMaxSize(),
+                    ) { currentPage ->
+                        if (currentPage == 3) {
+                            HexSettings(setup, typing, { go(it) },
+                                { startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
+                                startPage = startPage)
+                        } else {
+                            SetupScreen(currentPage, setup, ::go,
+                                enable = { enabling = true; startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
+                                choose = { imm.showInputMethodPicker() })
+                        }
+                    }
+                }
             }
         }
     }
@@ -130,125 +169,260 @@ class MainActivity : ComponentActivity() {
 private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, enable: () -> Unit, choose: () -> Unit) {
     var text by remember(page) { mutableStateOf("") }
     val keyboard = LocalSoftwareKeyboardController.current
-    Surface(Modifier.fillMaxSize()) {
-        Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
-            Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().fillMaxHeight().padding(horizontal = 24.dp)) {
-                Row(Modifier.fillMaxWidth().heightIn(min = 64.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (page == 2) IconButton(onClick = { go(1) }) {
-                        Icon(painterResource(R.drawable.ic_back), stringResource(R.string.back))
-                    } else {
-                        Icon(painterResource(R.drawable.ic_keyboard), null)
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
-                    }
-                }
-                Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
-                    if (page == 2) Practice(text, { text = it }, setup, choose)
-                    else {
-                        // Moves on by itself once the last step is done here, as iPhone Hex's setup does
-                        // (not when Back returns to a page that was already done).
-                        var wasReady by remember { mutableStateOf(setup.ready) }
-                        LaunchedEffect(setup.ready) {
-                            if (setup.ready && !wasReady) { delay(800); go(2) }
-                            wasReady = setup.ready
-                        }
-                        Spacer(Modifier.height(20.dp))
-                        OnDevice()
-                        Spacer(Modifier.height(16.dp))
-                        Heading(stringResource(R.string.setup_welcome_title))
-                        Spacer(Modifier.height(24.dp))
-                        Card {
-                            SetupRow(stringResource(R.string.setup_keyboard), stringResource(when {
-                                setup.chosen -> R.string.setup_keyboard_chosen
-                                setup.enabled -> R.string.setup_keyboard_enabled
-                                else -> R.string.setup_keyboard_off
-                            }), setup.chosen)
-                        }
-                        // Said before Android's own warning, which every keyboard gets, so it isn't a surprise.
-                        if (setup.next == Next.Keyboard) Detail(stringResource(R.string.setup_keyboard_warning))
-                        Spacer(Modifier.height(16.dp))
-                    }
-                }
-                if (page == 2 && text.isBlank()) {
-                    TextButton(onClick = { keyboard?.hide(); go(3) }, modifier = Modifier.align(Alignment.End)) {
-                        Text(stringResource(R.string.setup_skip))
-                    }
-                } else {
-                    val next = setup.next
-                    Button(onClick = {
-                        if (page == 2) { keyboard?.hide(); go(3) }
-                        else {
-                            when (next) {
-                                Next.Keyboard -> enable()
-                                Next.Choose -> choose()
-                                Next.Try -> go(2)
+    val practice = page == 2
+    Surface(Modifier.fillMaxSize(), color = keyboardPageColor()) {
+        Scaffold(
+            containerColor = keyboardPageColor(),
+            topBar = {
+                TopAppBar(
+                    title = {
+                        if (practice) {
+                            Text(
+                                text = stringResource(R.string.setup_try_title),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        } else {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_keyboard),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(24.dp),
+                                )
+                                Spacer(Modifier.width(8.dp))
+                                Text(
+                                    text = stringResource(R.string.app_name),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
                             }
                         }
-                    }, modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(if (page == 2) R.string.setup_done else next.label))
+                    },
+                    navigationIcon = {
+                        if (practice) {
+                            IconButton(onClick = { go(1) }) {
+                                Icon(
+                                    painter = painterResource(R.drawable.ic_back),
+                                    contentDescription = stringResource(R.string.back),
+                                )
+                            }
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = keyboardBarColor()),
+                )
+            },
+        ) { inner ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(inner)
+                    .consumeWindowInsets(inner)
+                    .imePadding(),
+                contentAlignment = Alignment.TopCenter,
+            ) {
+                Column(
+                    modifier = Modifier
+                        .widthIn(max = ContentMaxWidth)
+                        .fillMaxWidth()
+                        .fillMaxHeight()
+                        .padding(horizontal = 20.dp),
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                            .padding(top = 12.dp, bottom = 16.dp),
+                    ) {
+                        if (practice) {
+                            Practice(text, { text = it }, setup, choose)
+                        } else {
+                            // Moves on by itself once the last step is done here, as iPhone Hex's setup does
+                            // (not when Back returns to a page that was already done).
+                            var wasReady by remember { mutableStateOf(setup.ready) }
+                            LaunchedEffect(setup.ready) {
+                                if (setup.ready && !wasReady) { delay(800); go(2) }
+                                wasReady = setup.ready
+                            }
+                            Welcome(setup)
+                        }
                     }
+                    if (practice && text.isBlank()) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                        ) {
+                            TextButton(onClick = { keyboard?.hide(); go(3) }) {
+                                Text(stringResource(R.string.setup_skip))
+                            }
+                        }
+                    } else {
+                        val next = setup.next
+                        Button(
+                            onClick = {
+                                if (practice) {
+                                    keyboard?.hide(); go(3)
+                                } else {
+                                    when (next) {
+                                        Next.Keyboard -> enable()
+                                        Next.Choose -> choose()
+                                        Next.Try -> go(2)
+                                    }
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Text(stringResource(if (practice) R.string.setup_done else next.label))
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
                 }
-                Spacer(Modifier.height(16.dp))
             }
         }
     }
+}
+
+@Composable
+private fun Welcome(setup: Setup) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Spacer(Modifier.height(12.dp))
+        Box(
+            modifier = Modifier
+                .size(80.dp)
+                .clip(MaterialTheme.shapes.full)
+                .background(MaterialTheme.colorScheme.primaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_keyboard),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                modifier = Modifier.size(40.dp),
+            )
+        }
+        Spacer(Modifier.height(16.dp))
+        Text(
+            text = stringResource(R.string.setup_welcome_title),
+            style = MaterialTheme.typography.headlineLargeEmphasized,
+            color = MaterialTheme.colorScheme.onSurface,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(12.dp))
+        OnDevice()
+    }
+    Spacer(Modifier.height(24.dp))
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.contentCard,
+        color = keyboardCardColor(),
+    ) {
+        SetupRow(
+            title = stringResource(R.string.setup_keyboard),
+            note = stringResource(when {
+                setup.chosen -> R.string.setup_keyboard_chosen
+                setup.enabled -> R.string.setup_keyboard_enabled
+                else -> R.string.setup_keyboard_off
+            }),
+            ready = setup.chosen,
+        )
+    }
+    // Said before Android's own warning, which every keyboard gets, so it isn't a surprise.
+    if (setup.next == Next.Keyboard) {
+        Spacer(Modifier.height(12.dp))
+        Text(
+            text = stringResource(R.string.setup_keyboard_warning),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 4.dp),
+        )
+    }
+    Spacer(Modifier.height(16.dp))
+    Text(
+        text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
 /** The try page: a field with Hex's keyboard up, to type in before choosing it for good. */
 @Composable
 private fun Practice(text: String, change: (String) -> Unit, setup: Setup, choose: () -> Unit) {
     val keyboard = LocalSoftwareKeyboardController.current
-    Spacer(Modifier.height(16.dp))
-    Heading(stringResource(R.string.setup_try_title))
-    Detail(stringResource(R.string.setup_try_detail))
+    Spacer(Modifier.height(12.dp))
+    Text(
+        text = stringResource(R.string.setup_try_detail),
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
     Spacer(Modifier.height(20.dp))
     val focus = remember { FocusRequester() }
-    OutlinedTextField(value = text, onValueChange = change,
+    OutlinedTextField(
+        value = text,
+        onValueChange = change,
         modifier = Modifier.fillMaxWidth().focusRequester(focus),
-        placeholder = { Text(stringResource(R.string.setup_try_hint)) }, minLines = 2, maxLines = 4,
+        placeholder = { Text(stringResource(R.string.setup_try_hint)) },
+        minLines = 2,
+        maxLines = 4,
         keyboardOptions = KeyboardOptions(
-            capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.None))
+            capitalization = KeyboardCapitalization.Sentences,
+            imeAction = ImeAction.None,
+        ),
+    )
     val windowFocused = LocalWindowInfo.current.isWindowFocused
     LaunchedEffect(windowFocused) {
         if (windowFocused) { focus.requestFocus(); keyboard?.show() }
     }
-    if (!setup.chosen) TextButton(onClick = choose) { Text(stringResource(R.string.setup_choose_hex)) }
-}
-
-@Composable private fun Heading(text: String) =
-    Text(text, style = MaterialTheme.typography.headlineLargeEmphasized)
-
-@Composable private fun Detail(text: String) {
-    Spacer(Modifier.height(10.dp))
-    Text(text, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+    if (!setup.chosen) {
+        TextButton(onClick = choose) {
+            Text(stringResource(R.string.setup_choose_hex))
+        }
+    }
 }
 
 @Composable
 private fun SetupRow(title: String, note: String, ready: Boolean) {
     ListItem(
+        leadingContent = {
+            Icon(
+                painter = painterResource(R.drawable.ic_keyboard),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        },
         headlineContent = { Text(title) },
         supportingContent = { Text(note) },
         trailingContent = if (ready) {
             {
                 Text(
-                    stringResource(R.string.setup_ready),
+                    text = stringResource(R.string.setup_ready),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     style = MaterialTheme.typography.labelLarge,
                 )
             }
-        } else null,
+        } else {
+            null
+        },
     )
 }
 
 /** "100% on device", as the welcome page had it. */
-@Composable private fun OnDevice() {
+@Composable
+private fun OnDevice() {
     Surface(
         shape = MaterialTheme.shapes.full,
         color = MaterialTheme.colorScheme.secondaryContainer,
         contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
     ) {
-        Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Icon(painterResource(R.drawable.ic_lock), null, Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
             Text(stringResource(R.string.setup_on_device), style = MaterialTheme.typography.labelMedium)

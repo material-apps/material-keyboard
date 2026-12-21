@@ -14,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import com.materialapps.keyboard.keyboard.HeldDeleteWords
@@ -64,7 +65,10 @@ private fun StepSlider(name: String, shown: String, value: Int, min: Int, max: I
                 onValueChangeFinished = done,
                 valueRange = min.toFloat()..max.toFloat(),
                 steps = (max - min) / step - 1,
-                modifier = Modifier.weight(1f).semantics { contentDescription = name },
+                modifier = Modifier.weight(1f).semantics {
+                    contentDescription = name
+                    stateDescription = shown
+                },
             )
             Text(
                 text = shown,

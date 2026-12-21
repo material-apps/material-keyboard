@@ -15,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import com.materialapps.keyboard.keyboard.KeyClick
@@ -36,6 +37,7 @@ internal fun KeyClickRows(typing: TypingPreferences, revision: Int) {
     )
     if (!on) return
     val name = stringResource(R.string.key_click_volume)
+    val shown = stringResource(R.string.key_click_volume_percent, percent)
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
         Row(Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -48,10 +50,13 @@ internal fun KeyClickRows(typing: TypingPreferences, revision: Int) {
                 onValueChangeFinished = { typing.keyClickPercent = percent },
                 valueRange = KeyClick.MIN.toFloat()..KeyClick.MAX.toFloat(),
                 steps = (KeyClick.MAX - KeyClick.MIN) / KeyClick.STEP - 1,
-                modifier = Modifier.weight(1f).semantics { contentDescription = name },
+                modifier = Modifier.weight(1f).semantics {
+                    contentDescription = name
+                    stateDescription = shown
+                },
             )
             Text(
-                text = stringResource(R.string.key_click_volume_percent, percent),
+                text = shown,
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.widthIn(min = 44.dp),

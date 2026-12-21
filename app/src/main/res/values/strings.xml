@@ -127,6 +127,10 @@
     <string name="settings_privacy_policy">Privacy policy</string>
     <string name="settings_licences">Open-source licences</string>
     <string name="settings_labs">Labs</string>
+    <!-- Keyboard settings section headers: Layout, Typing, Keys &amp; feedback. -->
+    <string name="settings_section_layout">Layout</string>
+    <string name="settings_section_typing">Typing</string>
+    <string name="settings_section_keys">Keys &amp; feedback</string>
     <!-- Theme -->
     <string name="settings_theme">Theme</string>
     <string name="theme_mode">Theme mode</string>
