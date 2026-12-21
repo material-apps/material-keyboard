@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import java.security.MessageDigest
 import java.util.Base64
 import java.util.Locale
+import com.materialapps.keyboard.keyboard.ActionBarMode
 import com.materialapps.keyboard.keyboard.HeldDeleteWords
 import com.materialapps.keyboard.keyboard.HoldDelay
 import com.materialapps.keyboard.keyboard.KeyClick
@@ -131,6 +132,12 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var actionBarLeft: Boolean
         get() = prefs.getBoolean(ACTION_BAR_LEFT, true)
         set(value) { prefs.edit().putBoolean(ACTION_BAR_LEFT, value).apply() }
+    /** Keyboard › Action bar position: the Action Bar's own row between the strip and the keys ([ActionBarMode.Row],
+     * the default, suggestions stay visible), or sliding over the suggestion strip ([ActionBarMode.Overlay]).
+     * Unknown or missing values read back as [ActionBarMode.Row]. */
+    var actionBarMode: ActionBarMode
+        get() = ActionBarMode.of(prefs.getString(ACTION_BAR_MODE, null))
+        set(value) { prefs.edit().putString(ACTION_BAR_MODE, value.key).apply() }
     /** Action Bar tools: which of its tools show. Each on by default; Menu (the tools setup) always shows. */
     var actionUndo: Boolean
         get() = prefs.getBoolean(ACTION_UNDO, true)
@@ -413,6 +420,7 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         const val ENABLED_LAYOUTS = "enabled_layouts"
         const val NUMBER_ROW = "numberRow"
         const val ACTION_BAR_LEFT = "actionBarLeft"
+        const val ACTION_BAR_MODE = "actionBarMode"
         const val ACTION_UNDO = "actionUndo"
         const val ACTION_REDO = "actionRedo"
         const val ACTION_SELECT_ALL = "actionSelectAll"

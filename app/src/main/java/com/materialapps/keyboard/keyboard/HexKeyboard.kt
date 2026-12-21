@@ -106,6 +106,7 @@ class HexKeyboard : InputMethodService() {
         if (key == TypingPreferences.LAYOUT || key == TypingPreferences.ENABLED_LAYOUTS ||
             key == TypingPreferences.ARABIC_LAYOUT) layoutChanged()
         if (key == TypingPreferences.ACTION_BAR_LEFT) view?.refreshStripSides()
+        if (key == TypingPreferences.ACTION_BAR_MODE) view?.refreshActionBarPlacement()
         if (key == TypingPreferences.ONE_HANDED || key == TypingPreferences.ONE_HANDED_LEFT) view?.applyOneHanded()
         if (key == TypingPreferences.ACTION_UNDO || key == TypingPreferences.ACTION_REDO ||
             key == TypingPreferences.ACTION_SELECT_ALL || key == TypingPreferences.ACTION_COPY ||
@@ -554,8 +555,14 @@ class HexKeyboard : InputMethodService() {
         if (open) dispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_OVERLAY, callback)
         else dispatcher.unregisterOnBackInvokedCallback(callback)
     }
+    /** A Back taken for the Hex menu's own page, so its key-up is not passed on as well. */
+    private var backForMenu = false
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         if (keyCode == KeyEvent.KEYCODE_BACK && view?.searchingEmoji == true) { event.startTracking(); return true }
+        // The Hex menu or its chooser pages are open: Back goes back a page or closes the menu, never the app.
+        if (keyCode == KeyEvent.KEYCODE_BACK && view?.backInMenu() == true) {
+            event.startTracking(); backForMenu = true; return true
+        }
         // Labs › Keyboard › Hardware keyboard: in a field Hex can correct, letters, spaces and
         // marks are typed through its own model; every other key stays the app's. The lab off, no key is looked at.
         if (keysOfHardwareKeyboard()) {
@@ -585,6 +592,7 @@ class HexKeyboard : InputMethodService() {
             if (event.isTracking && !event.isCanceled) leaveEmojiSearch()
             return true
         }
+        if (keyCode == KeyEvent.KEYCODE_BACK && backForMenu) { backForMenu = false; return true }
         if (taken.remove(keyCode)) return true
         return super.onKeyUp(keyCode, event)
     }

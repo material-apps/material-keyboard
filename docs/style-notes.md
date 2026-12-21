@@ -26,14 +26,14 @@ App-specific supplement to the collection `STYLE.md`. Shared tokens, shapes, typ
 
 ## Icons
 
-Custom outlined-stroke 24dp vectors (transparent fill, round stroke; `STYLE.md` §10 Material Keyboard row):
+Custom outlined-stroke 24dp vectors (24×24 viewport, transparent fill, consistent 1.8 dp round-cap/round-join stroke in `#FF000000`, tinted at the call site; `STYLE.md` §10 Material Keyboard row). `ic_copy` is an outlined two-sheet copy glyph and `ic_lock` an outlined 24dp padlock in the same weight as `ic_paste` and `ic_clipboard`:
 
 - Keyboard chrome and settings: `ic_action_done`, `ic_action_go`, `ic_action_next`, `ic_action_previous`, `ic_action_search`, `ic_action_send`, `ic_back`, `ic_cancel`, `ic_caps_lock`, `ic_check`, `ic_chevron_right`, `ic_clipboard`, `ic_copy`, `ic_delete`, `ic_emoji`, `ic_enter`, `ic_keyboard`, `ic_lock`, `ic_menu`, `ic_mic`, `ic_one_handed`, `ic_paste`, `ic_select_all`, `ic_settings`, `ic_shift`, `ic_shift_on`, `ic_space`, `ic_tools`, `ic_undo`, and `autofill_chip`.
 
 Other drawables:
 
-- About brand/contact marks (custom monochrome filled glyphs, tinted at the call site): `ic_bmc`, `ic_github`, `ic_x`, `ic_discord`.
-- About utility glyphs (stock Material glyph shapes): `ic_code`, `ic_menu_book`, `ic_open_in_new`, `ic_star`, `ic_mail`.
+- About brand/contact marks (custom monochrome filled glyphs, tinted at the call site; unchanged deviations): `ic_bmc`, `ic_github`, `ic_x`, `ic_discord`.
+- About utility glyphs (stock Material glyph shapes; unchanged): `ic_code`, `ic_menu_book`, `ic_open_in_new`, `ic_star`, `ic_mail`.
 - About Material Apps mark: `drawable-nodpi/ic_material_apps.png`.
 - Launcher: adaptive icon `mipmap-anydpi-v26/ic_launcher.xml` with foreground vector `drawable/ic_launcher_foreground.xml`.
 

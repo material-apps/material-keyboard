@@ -13,10 +13,11 @@ import android.widget.LinearLayout
 import com.materialapps.keyboard.R
 import kotlin.math.roundToInt
 
-/** The Action Bar: a slide-down row of tool icons above the strip, opened by the strip's expand
- * chevron. Collapsed it is GONE, so the keyboard's height is the strip's alone; expanded it grows
- * the IME window by its own height (the strip's height). Which tools show is each tool's
- * TypingPreferences action pref; Menu (the tools setup page) always shows and cannot be hidden. */
+/** The Action Bar: a row of tool icons opened by the strip's expand chevron. Keyboard › Action bar position
+ * puts it either in its own row between the strip and the keys (the default: the keyboard grows by the bar's
+ * height, and suggestions stay visible) or sliding over the strip inside the top container (height unchanged).
+ * Collapsed it is hidden. Which tools show is each tool's TypingPreferences action pref; Menu (the tools setup
+ * page) always shows and cannot be hidden. */
 internal class ActionBarView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView) : HorizontalScrollView(context) {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
     private val ink = context.getColor(R.color.ink)
@@ -44,12 +45,6 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         if (!built) rebuild()
     }
 
-    /** Pad the content row on the chevron's side (Keyboard › Expand button on the left) so no tool sits under it. */
-    fun setChevronSidePadding(left: Boolean) {
-        val pad = (KeyboardMetrics.EXPAND_KEY * resources.displayMetrics.density).roundToInt()
-        row.setPadding(if (left) pad else 0, row.paddingTop, if (left) 0 else pad, row.paddingBottom)
-    }
-
     /** Rebuilds the tools from the preferences, in the stored order (Menu always last, always visible). */
     fun rebuild() {
         built = true
@@ -63,13 +58,18 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
             "paste" -> if (f.actionPaste) tool(R.drawable.ic_paste, R.string.keyboard_tool_paste) { ime.pasteClipboard() }
             "clipboard" -> if (f.actionClipboard) tool(R.drawable.ic_clipboard, R.string.keyboard_menu_clipboard) { host.openClipboard() }
             "oneHanded" -> if (f.actionOneHanded) {
-                // One-handed mode: tap toggles it, a long-press switches its side.
+                // One-handed mode: tap toggles it; a long-press while it is on switches its side (off, a hold
+                // does nothing, since there is no side to switch yet). Rebuild posted: never remove the view
+                // dispatching the click or long-press.
+                val switchSide: (() -> Unit)? = if (f.oneHanded) {
+                    { ime.feedback.oneHandedLeft = !ime.feedback.oneHandedLeft; post { rebuild() } }
+                } else null
                 tool(R.drawable.ic_one_handed,
                     if (f.oneHanded) R.string.keyboard_one_handed_on else R.string.keyboard_one_handed_coming_soon,
                     selected = f.oneHanded,
-                    longPress = { ime.feedback.oneHandedLeft = !ime.feedback.oneHandedLeft; rebuild() }) {
+                    longPress = switchSide) {
                     ime.feedback.oneHanded = !ime.feedback.oneHanded
-                    rebuild()
+                    post { rebuild() }
                 }
             }
             "settings" -> if (f.actionSettings) tool(R.drawable.ic_settings, R.string.keyboard_tool_settings) { ime.openKeyboardSettings() }

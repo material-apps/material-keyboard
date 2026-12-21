@@ -77,6 +77,8 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
                 // The Action Bar's tools: which of them show. Toggling applies to the bar at once
                 // (the keyboard's preference listener rebuilds it).
                 val f = ime.feedback
+                // Keyboard languages opens the chooser even when holding space is set to move the cursor.
+                row(s(R.string.settings_keyboard_languages), "") { languagesPage() }
                 // One row per Action Bar tool, in the bar's current order: tap toggles its visibility,
                 // ↑/↓ move it (the bar rebuilds through the preferences listener).
                 val order = f.actionOrder
@@ -221,7 +223,12 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         val line = LinearLayout(context).apply {
             gravity = Gravity.CENTER_VERTICAL; setPadding(dp(16), dp(4), dp(16), dp(4))
             minimumHeight = dp(44); isFocusable = true
-            contentDescription = if (value.isEmpty()) label else label + ", " + value.trimEnd(' ', '›')
+            isSelected = checked
+            // The checkmark alone is not read: name the row's checked (active) state for TalkBack.
+            contentDescription = buildString {
+                append(if (value.isEmpty()) label else label + ", " + value.trimEnd(' ', '›'))
+                if (checked) append(", ").append(s(R.string.keyboard_selected))
+            }
             setOnClickListener { click() }
         }
         fun text(s: String, weight: Int, color: Int) = TextView(context).apply {

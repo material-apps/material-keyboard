@@ -191,6 +191,9 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         menuTitle.apply {
             useInter(550); gravity = Gravity.CENTER; setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f); setTextColor(ink)
             setPadding(dp(8), 0, dp(8), 0); minimumWidth = dp(40)
+            // Only while the menu is choosing is this "Done" the way back: clickable and focusable for TalkBack.
+            setOnClickListener { if (choosing) host.backInMenu() }
+            isClickable = false
         }
         idleRow.addView(menuTitle, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, -1))
         if (compact) menuTitle.visibility = GONE
@@ -347,6 +350,10 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
             show || chips -> R.string.keyboard_menu_more
             else -> R.string.keyboard_menu_open
         })
+        // "Done" while choosing is the menu's back control; the other labels are not clickable.
+        menuTitle.isClickable = choosing
+        menuTitle.isFocusable = choosing
+        menuTitle.contentDescription = if (choosing) context.getString(R.string.keyboard_menu_done) else null
     }
     /** The copy chip shows [fresh] (or goes), and goes by itself once the copy is 2 minutes old. */
     private fun showCopy(fresh: CopiedText?) {

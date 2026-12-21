@@ -31,4 +31,11 @@ class LetterCaseTest {
         assertEquals("istanbul", TypingWord.previousWord("İSTANBUL ", "tr"))
         assertEquals("i\u0307stanbul", TypingWord.previousWord("İSTANBUL "))
     }
+
+    @Test fun everyPreviousWordCallInTypingWordPassesTheModelLanguage() {
+        val file = java.io.File("src/main/java/com/materialapps/keyboard/typing/TypingWord.kt")
+        val calls = file.readLines().filter { "previousWord(" in it && "fun previousWord" !in it }
+        assertEquals(3, calls.size)
+        calls.forEach { assertTrue(it, "model.language" in it) }
+    }
 }

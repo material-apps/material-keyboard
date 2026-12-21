@@ -552,7 +552,7 @@ internal class TypingWord(val decoder: SpatialDecoder, val spatial: Boolean) {
         // Joins read the taps on the drawn keys alone: Adaptive touch never joins two words its own way.
         if (word?.taps != null && word.space != null && spatial && !literalOnly && drawn.size == token.length &&
             listOf(word.typed, token).none { lowerText(it) in shorthand || decoder.personal?.owns(it) == true }) {
-            val prev = previousWord(before.dropLast(word.text.length + 1)).takeIf { it.isNotEmpty() }
+            val prev = previousWord(before.dropLast(word.text.length + 1), model.language).takeIf { it.isNotEmpty() }
             decoder.merge(lowerText(word.typed), word.taps, word.space, word.reach, lowerText(token), drawn,
                 model.context(prev.orEmpty()), knows(word.typed), knows(token), suggestSwearWords)?.let { merged ->
                 val joined = Correction(word.text + " " + token, matchCase(word.typed, merged, model.language))
@@ -588,7 +588,7 @@ internal class TypingWord(val decoder: SpatialDecoder, val spatial: Boolean) {
         // Typed in capitals, left alone; one capital letter is a sentence's start ("E andato" -> "È andato").
         if (text.length >= 2 && text == upperText(text) && text != lowerText(text) && !key.startsWith("I'")) return null
         val rest = before.dropLast(text.length + 1)
-        val prev = previousWord(rest).takeIf { it.isNotEmpty() }
+        val prev = previousWord(rest, model.language).takeIf { it.isNotEmpty() }
         val choice = ContextWords.choice(model, key, prev, lowerText(next.substringBefore(' ')), startsSentence(rest)) ?: return null
         if (model.neverSuggest.blocks(lowerText(choice), suggestSwearWords, model.context(prev.orEmpty()))) return null
         return if (addsCapitals || text.first().isUpperCase()) choice else lowerText(choice).takeIf { it != key }

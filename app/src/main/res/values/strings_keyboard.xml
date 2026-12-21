@@ -2,7 +2,7 @@
     <!-- The keyboard's own strings, apart from the app's so each can change without the other. Translated into
          Simplified Chinese (values-zh-rCN); see strings.xml for the other languages. -->
     <string name="keyboard_hint_hold">Type or swipe</string>
-    <string name="keyboard_hint_password">Dictation off in password fields</string>
+    <string name="keyboard_hint_password">Suggestions off in password fields</string>
     <!-- Labs › Keyboard › Hardware keyboard: the strip without keys while a Bluetooth or USB keyboard is attached. -->
     <string name="keyboard_hint_hardware">Hardware keyboard connected</string>
     <!-- Labs › Keyboard › Voice-only mode's bar. -->
@@ -26,13 +26,14 @@
     <string name="keyboard_caps_lock_on">Caps lock enabled</string>
     <string name="keyboard_more_characters">Show more characters</string>
     <string name="keyboard_type_held">Type %1$s</string>
-    <string name="keyboard_space_language_action">Dictation language, %1$s</string>
+    <string name="keyboard_space_language_action">Language, %1$s</string>
     <!-- Labs › Keyboard › Hold space to dictate: TalkBack's long click on the space bar dictates on and off. -->
 <string name="keyboard_literal" translatable="false">“%1$s”</string>
     <string name="keyboard_keep">Keep %1$s</string>
     <string name="keyboard_suggest">Suggest %1$s</string>
     <string name="keyboard_suggest_emoji">Suggest emoji %1$s</string>
     <string name="keyboard_menu_open">Keyboard menu</string>
+    <string name="keyboard_selected">Selected</string>
     <string name="keyboard_menu_done">Done</string>
     <string name="keyboard_menu_more" translatable="false">⋯</string>
     <string name="keyboard_expand_actions">Expand actions</string>
@@ -41,7 +42,7 @@
     <string name="keyboard_action_redo">Redo</string>
     <string name="keyboard_action_select_all">Select all</string>
     <string name="keyboard_action_one_handed">One-handed</string>
-    <string name="keyboard_one_handed_coming_soon">One-handed mode</string>
+    <string name="keyboard_one_handed_coming_soon">One-handed mode. Tap to turn on</string>
     <string name="keyboard_one_handed_on">One-handed mode on. Tap to turn off, hold to switch side</string>
     <string name="keyboard_one_handed_switch_side">Switch one-handed side</string>
     <string name="keyboard_one_handed_exit">Exit one-handed mode</string>

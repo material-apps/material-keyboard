@@ -91,7 +91,7 @@
     <string name="settings_enabled_languages">Languages on this keyboard</string>
     <string name="settings_enabled_languages_detail">Turn languages on here, then hold the space bar to switch between them.</string>
     <string name="settings_last_language_hint">At least one language stays on</string>
-    <string name="settings_layout_follows">Follows dictation · %1$s</string>
+    <string name="settings_layout_follows">Follows your phone · %1$s</string>
     <string name="settings_layout_automatic_detail">Follows your dictation language</string>
     <string name="settings_keyboard_height">Height</string>
     <string name="keyboard_height_extra_short">Extra short</string>
@@ -186,6 +186,9 @@
     <string name="number_row_detail">Shows 1–0 above the letters</string>
     <string name="settings_expand_left">Expand button on the left</string>
     <string name="settings_expand_left_detail">Puts the Action Bar expand button at the left end of the strip, with the mic placeholder at the right</string>
+    <string name="settings_action_bar_mode">Action bar position</string>
+    <string name="settings_action_bar_mode_row">Above the keyboard</string>
+    <string name="settings_action_bar_mode_overlay">Over the suggestions</string>
     <string name="settings_one_handed">One-handed mode</string>
     <string name="settings_one_handed_detail">Narrows the keyboard to one side, so it is easier to reach with one thumb</string>
     <string name="settings_one_handed_left">One-handed on the left</string>
@@ -204,7 +207,7 @@
     <string name="hold_space">Hold space</string>
     <string name="hold_space_detail">What holding the space bar still does, then slide to move the cursor as before</string>
     <string name="hold_space_languages">Change language</string>
-    <string name="hold_space_languages_detail">The dictation language list opens as you hold, as before</string>
+    <string name="hold_space_languages_detail">The language list opens as you hold, as before</string>
     <string name="hold_space_cursor_choice">Move the cursor</string>
     <string name="hold_space_cursor_detail_choice">The key is a trackpad while you hold it. Change language from the keyboard menu</string>
     <string name="hold_delay">Hold delay</string>
@@ -291,7 +294,7 @@
     <string name="password_manager_suggestions">Password manager suggestions</string>
     <string name="password_manager_suggestions_detail">Show logins, codes and cards from your autofill service in the suggestion strip</string>
     <string name="hardware_keyboard">Hardware keyboard</string>
-    <string name="hardware_keyboard_detail">With a Bluetooth or USB keyboard connected, keeps a strip with the mic and suggestions instead of hiding the keyboard, and corrects what you type on it. Ctrl+Space dictates</string>
+    <string name="hardware_keyboard_detail">With a Bluetooth or USB keyboard connected, keeps a strip with the mic and suggestions instead of hiding the keyboard, and corrects what you type on it</string>
 <string name="volume_in_menu">Volume in the keyboard menu</string>
     <string name="volume_in_menu_detail">Adds Volume to the keyboard menu, which opens the phone’s volume controls</string>
     <string name="key_click_volume">Key click volume</string>

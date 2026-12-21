@@ -41,6 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
+import com.materialapps.keyboard.keyboard.ActionBarMode
 import com.materialapps.keyboard.keyboard.KeyColor
 import com.materialapps.keyboard.keyboard.ClipboardHistory
 import com.materialapps.keyboard.keyboard.HoldDelay
@@ -257,6 +258,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     val letterSymbols = remember(revision) { typing.letterSymbols }
     val numberRow = remember(revision) { typing.numberRow }
     val actionBarLeft = remember(revision) { typing.actionBarLeft }
+    val actionBarMode = remember(revision) { typing.actionBarMode }
     val oneHanded = remember(revision) { typing.oneHanded }
     val oneHandedLeft = remember(revision) { typing.oneHandedLeft }
     val localCurrency = remember(revision) { typing.localCurrency }
@@ -462,6 +464,22 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                     headlineContent = { Text(stringResource(R.string.settings_expand_left)) },
                                     supportingContent = { Text(stringResource(R.string.settings_expand_left_detail)) },
                                     trailingContent = { Switch(checked = actionBarLeft, onCheckedChange = null) },
+                                )
+                                HorizontalDivider(Modifier.padding(start = 16.dp))
+                                ListItem(
+                                    modifier = Modifier.clickable(role = Role.Button) { sheet = "actionBarMode" },
+                                    headlineContent = { Text(stringResource(R.string.settings_action_bar_mode)) },
+                                    trailingContent = {
+                                        Row(verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                            Text(stringResource(actionBarModeLabel(actionBarMode)),
+                                                style = MaterialTheme.typography.labelLarge,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                            Icon(painterResource(R.drawable.ic_chevron_right), null,
+                                                tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        }
+                                    },
                                 )
                                 HorizontalDivider(Modifier.padding(start = 16.dp))
                                 ListItem(
@@ -1119,7 +1137,23 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
             },
             onDismiss = { sheet = "" },
         )
+        "actionBarMode" -> ChoiceSheet(
+            title = stringResource(R.string.settings_action_bar_mode),
+            options = ActionBarMode.entries.map { ChoiceOption(it, stringResource(actionBarModeLabel(it))) },
+            selected = actionBarMode,
+            onSelect = {
+                typing.actionBarMode = it
+                sheet = ""
+            },
+            onDismiss = { sheet = "" },
+        )
     }
+}
+
+/** Keyboard › Action bar position's current value name. */
+private fun actionBarModeLabel(mode: ActionBarMode): Int = when (mode) {
+    ActionBarMode.Row -> R.string.settings_action_bar_mode_row
+    ActionBarMode.Overlay -> R.string.settings_action_bar_mode_overlay
 }
 
 private data class LanguageOption(val tag: String, val nameRes: Int)
