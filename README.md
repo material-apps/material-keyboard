@@ -12,7 +12,13 @@ language pack downloads.
   more typing languages available as optional language packs: Spanish,
   German, French, Italian, Norwegian Bokmål, Portuguese, Arabic,
   Indonesian, Dutch, Polish, Russian, Turkish, Vietnamese, Hindi,
-  Bengali and Urdu.
+  Bengali and Urdu. Next-word suggestions backfill with common unigrams,
+  cover sentence and clause starters in every language, and use the
+  rebuilt denser `lang-packs-3` bigram models for the ten newer packs.
+- Multi-language keyboards: turn several languages on in Settings ›
+  Keyboard languages and hold the space bar to switch between them; the
+  space bar shows the active language and deleting a pack removes it from
+  the enabled languages.
 - Swipe typing on the same models, with personal-dictionary words and
   imported word lists.
 - Layouts for the 17 typing languages above (English plus the 16 packs),
@@ -41,7 +47,7 @@ typing data, your words and clipboard history stay on the device.
 
 - `VIBRATE` — haptic key feedback.
 - `INTERNET` — only user-initiated language pack downloads from the
-  `lang-packs-1` and `lang-packs-2` GitHub releases. No analytics,
+  `lang-packs-1` and `lang-packs-3` GitHub releases. No analytics,
   accounts, ads, or background network use; casting is not needed.
 
 ## Language packs
@@ -53,15 +59,18 @@ in `app/src/main/assets/typing-packs.json`:
 - The original six (Spanish, German, French, Italian, Norwegian, Portuguese)
   are under the `lang-packs-1` tag of this repository.
 - The ten newer model-only packs (Arabic, Bengali, Hindi, Indonesian, Dutch,
-  Polish, Russian, Turkish, Urdu, Vietnamese) are under the `lang-packs-2`
-  tag of the `material-apps/material-keyboard-models` repository.
+  Polish, Russian, Turkish, Urdu, Vietnamese) are rebuilt with denser
+  bigrams under the `lang-packs-3` tag of the
+  `material-apps/material-keyboard-models` repository (replacing the
+  earlier `lang-packs-2` packs).
 
 Download packs from Settings › Languages, or accept the suggestion shown
 on the setup screen when the phone's system language has a pack.
 Downloading is strictly user-initiated, verified against the index's size
 and SHA-256, and once installed the files live in the app's private
 `files/typing-packs/<code>/` directory and are loaded instead of bundled
-assets; deleting a pack removes it from the layout picker. The six original
+assets; deleting a pack removes it from the layout picker and the enabled
+keyboard languages. The six original
 pack source files live in `typing-packs/<code>/` in this (GPLv3) repository,
 and `scripts/build-typing-packs.py` builds the deterministic zips; `--verify`
 checks every index entry and rebuilds those local six byte-for-byte. Models

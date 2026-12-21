@@ -10,6 +10,31 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.31] - 2026-12-21
+
+### Added
+
+- Multi-language selection: several keyboard languages can be enabled at
+  once (`enabled_layouts`), with a Keyboard languages settings page showing
+  the active language, per-language enabled switches, and a guard keeping
+  at least one language on. Holding the space bar opens a language chooser
+  that cycles or picks among the enabled languages, and deleting an
+  installed language pack prunes it from the enabled languages.
+- Translations for the new keyboard language selection strings in all 19
+  UI locales.
+
+### Changed
+
+- Rebuilt the ten model-only language packs as `lang-packs-3` (Arabic,
+  Bengali, Hindi, Indonesian, Dutch, Polish, Russian, Turkish, Urdu,
+  Vietnamese) with denser bigrams: the gain filter was removed, minimum
+  pair count is 5, and word pairs are roughly 3–5× larger with higher
+  successor coverage (for example Dutch 26.5%, Polish 46.5%).
+- Improved next-word predictions: unigram backfill up to 3 suggestions,
+  frequent-unigram fallback for an unknown previous word, dynamic
+  sentence/clause starters for every language, Devanagari danda and
+  Arabic/Urdu punctuation handling, and Turkish-aware letter casing.
+
 ## [0.1.30] - 2026-12-20
 
 ### Fixed
@@ -190,7 +215,8 @@ No unreleased changes yet.
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.25...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.31...HEAD
+[0.1.31]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.31
 [0.1.25]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.25
 [0.1.24]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.24
 [0.1.23]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.23
