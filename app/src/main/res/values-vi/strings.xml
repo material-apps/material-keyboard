@@ -35,7 +35,6 @@
     <string name="settings_keyboard">Bàn phím</string>
     <string name="settings_privacy">Quyền riêng tư</string>
     <string name="settings_automatic">Tự động</string>
-    <string name="settings_languages">Ngôn ngữ</string>
     <string name="settings_app_language">Ngôn ngữ ứng dụng</string>
     <string name="settings_app_language_detail">Chọn ngôn ngữ dùng trong Material Keyboard.</string>
     <string name="language_option_system">Mặc định hệ thống</string>
@@ -315,7 +314,7 @@
     <string name="about">Giới thiệu</string>
     <string name="about_version">Phiên bản %1$s (%2$d)</string>
     <string name="about_card_title">Material Keyboard là gì?</string>
-    <string name="about_description">Material Keyboard là bàn phím Android riêng tư, chỉ để gõ, với gõ bằng cách nhấn và vuốt, tự động sửa lỗi, lịch sử bảng nhớ tạm và emoji. Các từ của bạn ở lại trên điện thoại; gói ngôn ngữ chỉ được tải xuống khi bạn chọn.</string>
+    <string name="about_description">Material Keyboard là bàn phím Android riêng tư, chỉ để gõ, với gõ bằng cách nhấn và vuốt, tự động sửa lỗi, lịch sử bảng nhớ tạm và emoji. Các từ của bạn ở lại trên điện thoại và không bao giờ rời khỏi đó.</string>
     <string name="about_privacy_hint">Nội dung bạn gõ ở lại trên thiết bị này.</string>
     <string name="privacy_policy_desc">Đọc toàn bộ chính sách quyền riêng tư</string>
     <string name="source_code">Mã nguồn</string>

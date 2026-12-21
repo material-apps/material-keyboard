@@ -36,7 +36,6 @@
     <string name="settings_keyboard">Tastatur</string>
     <string name="settings_privacy">Datenschutz</string>
     <string name="settings_automatic">Automatisch</string>
-    <string name="settings_languages">Sprachen</string>
     <string name="settings_app_language">App-Sprache</string>
     <string name="settings_app_language_detail">Wähle die Sprache, die Material Keyboard verwendet.</string>
     <string name="language_option_system">Systemstandard</string>
@@ -326,7 +325,7 @@
     <string name="about">Info</string>
     <string name="about_version">Version %1$s (%2$d)</string>
     <string name="about_card_title">Was ist Material Keyboard?</string>
-    <string name="about_description">Material Keyboard ist eine private Android-Tastatur nur zum Tippen – mit Tippen und Wischen, Autokorrektur, Zwischenablageverlauf und Emoji. Deine Wörter bleiben auf deinem Telefon; Sprachpakete werden nur heruntergeladen, wenn du es wählst.</string>
+    <string name="about_description">Material Keyboard ist eine private Android-Tastatur nur zum Tippen – mit Tippen und Wischen, Autokorrektur, Zwischenablageverlauf und Emoji. Deine Wörter bleiben auf deinem Telefon und verlassen es nie.</string>
     <string name="about_privacy_hint">Dein Getipptes bleibt auf diesem Gerät.</string>
     <string name="privacy_policy_desc">Die vollständige Datenschutzerklärung lesen</string>
     <string name="source_code">Quellcode</string>

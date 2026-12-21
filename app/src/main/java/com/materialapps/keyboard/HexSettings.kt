@@ -67,7 +67,6 @@ import com.materialapps.keyboard.words.ImportedWordsRows
 
 private enum class Page(val title: Int) {
     Home(R.string.app_name), Keyboard(R.string.settings_keyboard), KeyboardLanguages(R.string.settings_keyboard_languages),
-    Languages(R.string.settings_languages),
     AppLanguage(R.string.settings_app_language),
     Privacy(R.string.settings_privacy), Labs(R.string.settings_labs),
     Policy(R.string.settings_privacy_policy), Licences(R.string.settings_licences), Licence(R.string.settings_licences),
@@ -1288,7 +1287,6 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                         onOpenPrivacyPolicy = { open(Page.Policy) },
                         onOpenLicences = { open(Page.Licences) },
                     )
-                    Page.Languages -> Unit
                 }
             }
         }

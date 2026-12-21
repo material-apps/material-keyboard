@@ -35,7 +35,6 @@
     <string name="settings_keyboard">鍵盤</string>
     <string name="settings_privacy">隱私權</string>
     <string name="settings_automatic">自動</string>
-    <string name="settings_languages">語言</string>
     <string name="settings_app_language">應用程式語言</string>
     <string name="settings_app_language_detail">選擇 Material Keyboard 使用的語言。</string>
     <string name="language_option_system">系統預設</string>
@@ -315,7 +314,7 @@
     <string name="about">關於</string>
     <string name="about_version">版本 %1$s (%2$d)</string>
     <string name="about_card_title">什麼是 Material Keyboard？</string>
-    <string name="about_description">Material Keyboard 是一款隱私優先、僅供輸入的 Android 鍵盤，提供點按與滑動輸入、自動校正、剪貼簿記錄和表情符號。你的文字會留在手機上；語言包只會在你選擇時下載。</string>
+    <string name="about_description">Material Keyboard 是一款隱私優先、僅供輸入的 Android 鍵盤，提供點按與滑動輸入、自動校正、剪貼簿記錄和表情符號。你的文字會留在手機上，絕不會離開手機。</string>
     <string name="about_privacy_hint">你的輸入內容會留在這部裝置上。</string>
     <string name="privacy_policy_desc">閱讀完整的隱私權政策</string>
     <string name="source_code">原始碼</string>

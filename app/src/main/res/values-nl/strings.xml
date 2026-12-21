@@ -36,7 +36,6 @@
     <string name="settings_keyboard">Toetsenbord</string>
     <string name="settings_privacy">Privacy</string>
     <string name="settings_automatic">Automatisch</string>
-    <string name="settings_languages">Talen</string>
     <string name="settings_app_language">App-taal</string>
     <string name="settings_app_language_detail">Kies de taal die Material Keyboard gebruikt.</string>
     <string name="language_option_system">Systeemstandaard</string>
@@ -326,7 +325,7 @@
     <string name="about">Over</string>
     <string name="about_version">Versie %1$s (%2$d)</string>
     <string name="about_card_title">Wat is Material Keyboard?</string>
-    <string name="about_description">Material Keyboard is een privé-Android-toetsenbord dat alleen voor typen is, met typen door te tikken en te vegen, automatische correctie, klembordgeschiedenis en emoji. Je woorden blijven op je telefoon; taalpakketten worden alleen gedownload wanneer jij dat kiest.</string>
+    <string name="about_description">Material Keyboard is een privé-Android-toetsenbord dat alleen voor typen is, met typen door te tikken en te vegen, automatische correctie, klembordgeschiedenis en emoji. Je woorden blijven op je telefoon en verlaten die nooit.</string>
     <string name="about_privacy_hint">Wat je typt, blijft op dit apparaat.</string>
     <string name="privacy_policy_desc">Het volledige privacybeleid lezen</string>
     <string name="source_code">Broncode</string>

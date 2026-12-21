@@ -261,7 +261,6 @@
     <string name="words_refused_cant_open">Material Keyboard 无法打开该文件。</string>
     
     <!-- New in 0.1.17 -->
-    <string name="settings_languages">语言</string>
     <string name="settings_app_language">应用语言</string>
     <string name="settings_app_language_detail">选择 Material Keyboard 使用的语言。</string>
     <string name="language_option_system">跟随系统</string>
@@ -313,7 +312,7 @@
     <string name="about">关于</string>
     <string name="about_version">版本 %1$s (%2$d)</string>
     <string name="about_card_title">什么是 Material Keyboard？</string>
-    <string name="about_description">Material Keyboard 是一款私密、仅用于输入的 Android 键盘，支持点按和滑动输入、自动改正、剪贴板记录和表情符号。你的文字保留在手机上；语言包只在你选择时下载。</string>
+    <string name="about_description">Material Keyboard 是一款私密、仅用于输入的 Android 键盘，支持点按和滑动输入、自动改正、剪贴板记录和表情符号。你的文字保留在手机上，绝不会离开手机。</string>
     <string name="about_privacy_hint">你的输入内容保留在此设备上。</string>
     <string name="privacy_policy_desc">阅读完整的隐私政策</string>
     <string name="source_code">源代码</string>

@@ -17,9 +17,13 @@ input, no microphone permission, and no network access.
 - Multi-language keyboards: turn several of those languages on in
   Settings › Keyboard languages and hold the space bar to switch between
   them; the space bar shows the active language.
-- Clipboard history (Labs), emoji panel with search and favourites,
-  hardware-keyboard support, and inline autofill suggestions from
-  password managers.
+- Number row: off by default, turned on in Settings › Keyboard.
+- Action Bar placement: Above the keyboard (default, its own row) or
+  Over the suggestions; tools can be shown or hidden and reordered in the
+  keyboard's Tools menu.
+- Clipboard history (Labs, off by default) for copied texts and images,
+  an emoji panel with search and favourites, hardware-keyboard support,
+  and inline autofill suggestions from password managers.
 - Material 3 Expressive setup/settings theme with HCT seed schemes
   (22 presets), light/dark/system mode, Dynamic Color on Android 12+,
   Unbounded and Inter typography, and a text-size control with live preview.
@@ -27,8 +31,7 @@ input, no microphone permission, and no network access.
   an About page with privacy, support, contact, and license links.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  Translations beyond the existing locales are being completed in
-  follow-up updates; missing strings fall back to English.
+  Missing strings fall back to English.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission and
 makes no network requests. Everything — typing models, emoji data, your
@@ -36,9 +39,10 @@ words and clipboard history — stays on the device.
 
 ## Known limitation
 
-The bundled typing data is about 35 MB, which currently exceeds the
-collection's 10 MB APK target. Trimming the models is planned later;
-functionality comes first.
+The bundled typing data is about 35 MB (Hex's original seven bundled
+languages), which makes the APK roughly 38 MB and exceeds the collection's
+10 MB APK target. Trimming the models is planned later; functionality
+comes first.
 
 ## Permissions
 

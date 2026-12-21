@@ -35,7 +35,6 @@
     <string name="settings_keyboard">Keyboard</string>
     <string name="settings_privacy">Privasi</string>
     <string name="settings_automatic">Otomatis</string>
-    <string name="settings_languages">Bahasa</string>
     <string name="settings_app_language">Bahasa aplikasi</string>
     <string name="settings_app_language_detail">Pilih bahasa yang digunakan di Material Keyboard.</string>
     <string name="language_option_system">Bawaan sistem</string>
@@ -315,7 +314,7 @@
     <string name="about">Tentang</string>
     <string name="about_version">Versi %1$s (%2$d)</string>
     <string name="about_card_title">Apa itu Material Keyboard?</string>
-    <string name="about_description">Material Keyboard adalah keyboard Android privat khusus mengetik dengan ketik ketuk dan geser, koreksi otomatis, riwayat papan klip, dan emoji. Kata-kata Anda tetap di ponsel Anda; paket bahasa hanya diunduh saat Anda memilih.</string>
+    <string name="about_description">Material Keyboard adalah keyboard Android privat khusus mengetik dengan ketik ketuk dan geser, koreksi otomatis, riwayat papan klip, dan emoji. Kata-kata Anda tetap di ponsel Anda dan tidak pernah meninggalkannya.</string>
     <string name="about_privacy_hint">Ketik Anda tetap di perangkat ini.</string>
     <string name="privacy_policy_desc">Baca kebijakan privasi selengkapnya</string>
     <string name="source_code">Kode sumber</string>

@@ -272,7 +272,6 @@
     <string name="words_refused_cant_open">Material Keyboard bu dosyayı açamadı.</string>
     
     <!-- New in 0.1.17 -->
-    <string name="settings_languages">Diller</string>
     <string name="settings_app_language">Uygulama dili</string>
     <string name="settings_app_language_detail">Material Keyboard\'ta kullanılan dili seçin.</string>
     <string name="language_option_system">Sistem varsayılanı</string>
@@ -324,7 +323,7 @@
     <string name="about">Hakkında</string>
     <string name="about_version">Sürüm %1$s (%2$d)</string>
     <string name="about_card_title">Material Keyboard nedir?</string>
-    <string name="about_description">Material Keyboard; dokunarak ve kaydırarak yazma, otomatik düzeltme, pano geçmişi ve emoji özelliklerine sahip, gizliliğe önem veren, yalnızca yazma amaçlı bir Android klavyesidir. Sözcükleriniz telefonunuzda kalır; dil paketleri yalnızca siz seçtiğinizde indirilir.</string>
+    <string name="about_description">Material Keyboard; dokunarak ve kaydırarak yazma, otomatik düzeltme, pano geçmişi ve emoji özelliklerine sahip, gizliliğe önem veren, yalnızca yazma amaçlı bir Android klavyesidir. Sözcükleriniz telefonunuzda kalır ve ondan hiç ayrılmaz.</string>
     <string name="about_privacy_hint">Yazdıklarınız bu cihazda kalır.</string>
     <string name="privacy_policy_desc">Gizlilik politikasının tamamını okuyun</string>
     <string name="source_code">Kaynak kodu</string>

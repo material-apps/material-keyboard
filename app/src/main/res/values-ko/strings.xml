@@ -35,7 +35,6 @@
     <string name="settings_keyboard">키보드</string>
     <string name="settings_privacy">개인정보 보호</string>
     <string name="settings_automatic">자동</string>
-    <string name="settings_languages">언어</string>
     <string name="settings_app_language">앱 언어</string>
     <string name="settings_app_language_detail">Material Keyboard에서 사용할 언어를 선택합니다.</string>
     <string name="language_option_system">시스템 기본값</string>
@@ -315,7 +314,7 @@
     <string name="about">앱 정보</string>
     <string name="about_version">버전 %1$s (%2$d)</string>
     <string name="about_card_title">Material Keyboard란?</string>
-    <string name="about_description">Material Keyboard는 탭 및 스와이프 입력, 자동 수정, 클립보드 기록, 이모지를 갖춘 개인 정보를 보호하는 입력 전용 Android 키보드입니다. 입력한 단어는 휴대전화에 남으며, 언어 팩은 사용자가 선택할 때만 다운로드됩니다.</string>
+    <string name="about_description">Material Keyboard는 탭 및 스와이프 입력, 자동 수정, 클립보드 기록, 이모지를 갖춘 개인 정보를 보호하는 입력 전용 Android 키보드입니다. 입력한 단어는 휴대전화에 남으며 절대 밖으로 나가지 않습니다.</string>
     <string name="about_privacy_hint">입력한 내용은 이 기기에 남습니다.</string>
     <string name="privacy_policy_desc">전체 개인정보처리방침 읽기</string>
     <string name="source_code">소스 코드</string>

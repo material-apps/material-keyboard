@@ -36,7 +36,6 @@
     <string name="settings_keyboard">कीबोर्ड</string>
     <string name="settings_privacy">गोपनीयता</string>
     <string name="settings_automatic">स्वचालित</string>
-    <string name="settings_languages">भाषाएँ</string>
     <string name="settings_app_language">ऐप की भाषा</string>
     <string name="settings_app_language_detail">Material Keyboard में इस्तेमाल की जाने वाली भाषा चुनें।</string>
     <string name="language_option_system">सिस्टम डिफ़ॉल्ट</string>
@@ -326,7 +325,7 @@
     <string name="about">परिचय</string>
     <string name="about_version">संस्करण %1$s (%2$d)</string>
     <string name="about_card_title">Material Keyboard क्या है?</string>
-    <string name="about_description">Material Keyboard एक निजी, केवल-टाइपिंग वाला Android कीबोर्ड है, जिसमें टैप और स्वाइप टाइपिंग, ऑटोकरेक्ट, क्लिपबोर्ड इतिहास और इमोजी हैं। आपके शब्द आपके फ़ोन पर रहते हैं; भाषा पैक तभी डाउनलोड होते हैं जब आप चुनें।</string>
+    <string name="about_description">Material Keyboard एक निजी, केवल-टाइपिंग वाला Android कीबोर्ड है, जिसमें टैप और स्वाइप टाइपिंग, ऑटोकरेक्ट, क्लिपबोर्ड इतिहास और इमोजी हैं। आपके शब्द आपके फ़ोन पर रहते हैं और उसे कभी नहीं छोड़ते।</string>
     <string name="about_privacy_hint">आपकी टाइपिंग इसी डिवाइस पर रहती है।</string>
     <string name="privacy_policy_desc">पूरी गोपनीयता नीति पढ़ें</string>
     <string name="source_code">स्रोत कोड</string>

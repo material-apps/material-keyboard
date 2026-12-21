@@ -36,7 +36,6 @@
     <string name="settings_keyboard">Teclado</string>
     <string name="settings_privacy">Privacidad</string>
     <string name="settings_automatic">Automático</string>
-    <string name="settings_languages">Idiomas</string>
     <string name="settings_app_language">Idioma de la app</string>
     <string name="settings_app_language_detail">Elige el idioma que usa Material Keyboard.</string>
     <string name="language_option_system">Predeterminado del sistema</string>
@@ -326,7 +325,7 @@
     <string name="about">Acerca de</string>
     <string name="about_version">Versión %1$s (%2$d)</string>
     <string name="about_card_title">¿Qué es Material Keyboard?</string>
-    <string name="about_description">Material Keyboard es un teclado privado de Android solo para escribir, con escritura tocando y deslizando, autocorrección, historial del portapapeles y emoji. Tus palabras se quedan en tu teléfono; los paquetes de idioma solo se descargan cuando tú eliges.</string>
+    <string name="about_description">Material Keyboard es un teclado privado de Android solo para escribir, con escritura tocando y deslizando, autocorrección, historial del portapapeles y emoji. Tus palabras se quedan en tu teléfono y nunca lo abandonan.</string>
     <string name="about_privacy_hint">Lo que escribes se queda en este dispositivo.</string>
     <string name="privacy_policy_desc">Leer la política de privacidad completa</string>
     <string name="source_code">Código fuente</string>

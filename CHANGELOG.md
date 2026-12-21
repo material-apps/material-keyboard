@@ -10,6 +10,56 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.32] - 2026-12-21
+
+### Added
+
+- Action Bar placement setting (Settings › Keyboard › Action bar position):
+  Above the keyboard (default, its own row between the suggestion strip and
+  the keys) or Over the suggestions (slides over the strip as before).
+- Keyboard languages row in the Tools menu, opening the language chooser
+  for the enabled languages (including nested in Tools).
+
+### Changed
+
+- Restored Hex's original bundled typing models: the seven HXTM v3 languages
+  (English, Spanish, German, French, Italian, Norwegian Bokmål, Portuguese)
+  ship in the APK again, with layout-only keyboards for Russian, Hungarian,
+  Swedish and Turkish and the Arabic layout as a Labs option. The added
+  language packs, pack downloads, the Language packs settings page, the
+  setup pack suggestion and the MTKB model format are removed; `INTERNET` is
+  no longer declared (the app requests only `VIBRATE`).
+- Number row is off by default; turn it on in Settings › Keyboard.
+- Action Bar tools can be shown or hidden and reordered (↑/↓) from the
+  Tools menu, with a reset to the default order and visibility.
+- Icon set normalized: 24dp outlined vectors with a consistent 1.8dp
+  stroke (copy, lock, check, cancel, keyboard, shift, caps lock and the
+  rest of the action/utility set), plus accessibility fixes.
+- Full app UI overhaul to the collection Material 3 Expressive spec: new
+  startup and onboarding screens, settings shell and every page, segmented
+  settings cards, About hub, Words review sheet, motion tokens, 720dp
+  maximum content width, and auto-mirrored RTL icons.
+- Prediction improvements: unigram backfill, frequent-unigram and dynamic
+  starter fallbacks for unknown previous words, Devanagari danda and
+  Arabic/Urdu punctuation handling, and Turkish-aware casing and
+  previous-word handling.
+- Translations updated for the action bar, UI overhaul and new strings in
+  all 20 UI locales; dead language-pack strings removed.
+
+### Fixed
+
+- Action Bar chevron overlapping the suggestion text in the overlay
+  placement.
+- Keyboard menu Done/Back button leaving the wrong page.
+- One-handed mode long-press handling.
+- About description no longer mentions downloading language packs.
+
+### Removed
+
+- Language pack manager, pack installer, `typing-packs.json` index, the
+  `packs.yml` workflow, the `settings_languages` string and the unused
+  settings page entry.
+
 ## [0.1.31] - 2026-12-21
 
 ### Added
@@ -215,7 +265,8 @@ No unreleased changes yet.
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.31...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.32...HEAD
+[0.1.32]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.32
 [0.1.31]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.31
 [0.1.25]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.25
 [0.1.24]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.24

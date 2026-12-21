@@ -295,7 +295,6 @@
     <string name="words_refused_cant_open">Material Keyboard не смог открыть этот файл.</string>
     
     <!-- New in 0.1.17 -->
-    <string name="settings_languages">Языки</string>
     <string name="settings_app_language">Язык приложения</string>
     <string name="settings_app_language_detail">Выберите язык, который использует Material Keyboard.</string>
     <string name="language_option_system">Системный по умолчанию</string>
@@ -347,7 +346,7 @@
     <string name="about">О приложении</string>
     <string name="about_version">Версия %1$s (%2$d)</string>
     <string name="about_card_title">Что такое Material Keyboard?</string>
-    <string name="about_description">Material Keyboard — приватная клавиатура Android только для набора текста, с вводом нажатиями и непрерывным вводом, автозаменой, историей буфера обмена и эмодзи. Ваши слова остаются на телефоне; языковые пакеты скачиваются только по вашему выбору.</string>
+    <string name="about_description">Material Keyboard — приватная клавиатура Android только для набора текста, с вводом нажатиями и непрерывным вводом, автозаменой, историей буфера обмена и эмодзи. Ваши слова остаются на телефоне и никогда его не покидают.</string>
     <string name="about_privacy_hint">Ваш ввод остаётся на этом устройстве.</string>
     <string name="privacy_policy_desc">Прочитать полную политику конфиденциальности</string>
     <string name="source_code">Исходный код</string>
