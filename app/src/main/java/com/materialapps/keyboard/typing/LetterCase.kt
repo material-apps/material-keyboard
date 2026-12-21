@@ -18,4 +18,19 @@ internal object LetterCase {
 
     /** [c]'s small letter: Turkish I takes ı (İ already takes i). */
     fun lower(c: Char, language: String?): Char = if (c == 'I' && turkish(language)) 'ı' else c.lowercaseChar()
+
+    /** [text] in small letters: Turkish's own i rules for "tr", else the root locale's. */
+    fun lower(text: String, language: String?): String =
+        if (turkish(language)) buildString(text.length) { for (c in text) append(lower(c, language)) }
+        else text.lowercase(Locale.ROOT)
+
+    /** [text] in capitals: Turkish's own İ rule for "tr", else the root locale's. */
+    fun upper(text: String, language: String?): String =
+        if (turkish(language)) buildString(text.length) { for (c in text) append(upper(c, language)) }
+        else text.uppercase(Locale.ROOT)
+
+    /** [text] with its first letter capitalised in [language]'s rules. */
+    fun capitalize(text: String, language: String?): String =
+        if (turkish(language)) text.replaceFirstChar { upper(it, language).toString() }
+        else text.replaceFirstChar { it.uppercase(Locale.ROOT) }
 }

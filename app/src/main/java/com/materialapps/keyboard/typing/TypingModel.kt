@@ -124,19 +124,38 @@ internal class TypingModel private constructor(private val data: ByteBuffer, val
     /** The three likeliest allowed words after `previous`; [fill] tops a short list up with the
      * commonest words. */
     fun nextWords(previous: Int, swears: Boolean, fill: Boolean = true): List<String> {
-        if (previous < 0) return completions("", swears, previous).map { text(it) }
-        val best = ArrayList<Int>(4)
+        if (previous < 0) return frequentWords(swears)
+        val best = ArrayList<Int>(3)
+        val costs = ArrayList<Double>(3)
         for (at in int(rows + 4 * previous) until int(rows + 4 * (previous + 1))) {
-            if (neverSuggest.blocks(int(seconds + 4 * at), swears, previous)) continue
-            val cost = u8(bi + at)
-            val i = best.indexOfFirst { u8(bi + it) > cost }
-            if (i >= 0) best.add(i, at) else if (best.size < 3) best.add(at)
-            if (best.size > 3) best.removeAt(3)
+            val word = int(seconds + 4 * at)
+            if (word == previous || neverSuggest.blocks(word, swears, previous)) continue
+            val cost = minOf(u8(bi + at).toDouble(), backoffEighths(word))
+            var slot = 0
+            while (slot < best.size && costs[slot] <= cost) slot++
+            if (slot < 3) {
+                best.add(slot, word); costs.add(slot, cost)
+                if (best.size > 3) { best.removeAt(3); costs.removeAt(3) }
+            }
         }
-        val result = best.mapTo(ArrayList()) { text(int(seconds + 4 * it)) }
-        if (fill && result.size < 3) for (i in completions("", swears, previous)) { val w = text(i); if (w !in result) result.add(w); if (result.size == 3) break }
-        return result
+        if (!fill || best.size >= 3) return best.map { text(it) }
+        for (word in completions("", swears, previous, 6)) {
+            if (word == previous || word in best) continue
+            val cost = backoffEighths(word)
+            var slot = 0
+            while (slot < best.size && costs[slot] <= cost) slot++
+            if (slot < 3) {
+                best.add(slot, word); costs.add(slot, cost)
+                if (best.size > 3) { best.removeAt(3); costs.removeAt(3) }
+            }
+        }
+        return best.map { text(it) }
     }
+    // -ln P(word) with the bigram backoff, in eighths of a nat, to compare with a pair row's cost byte.
+    private fun backoffEighths(word: Int) = BACKOFF_EIGHTHS + u8(uni + word)
+    /** The commonest allowed words, never-suggest filtered, with no word before. */
+    fun frequentWords(swears: Boolean, limit: Int = 3): List<String> =
+        completions("", swears, -1, limit).map { text(it) }
     /** The two likeliest words that complete a 1–3 letter `prefix` after `previous` (a word index, or
      * -1), by the word pairs with the unigram backoff, at most 8 letters longer (iOS
      * TypingDecoderModel.completions(of:after:), #2125). Walks only the prefix's range and the previous
@@ -253,17 +272,19 @@ internal class TypingModel private constructor(private val data: ByteBuffer, val
         return if (r != 0L && length(a) == word.length) a else -1
     }
     // Common prefixes get reused on consecutive words. No corpus-sized heap trie.
-    private data class Prefix(val text: String, val swears: Boolean, val context: Int)
+    private data class Prefix(val text: String, val swears: Boolean, val context: Int, val limit: Int)
     private val prefixCache = object : LinkedHashMap<Prefix, IntArray>(96, 0.75f, true) {
         override fun removeEldestEntry(eldest: Map.Entry<Prefix, IntArray>?) = size > 96
     }
-    @Synchronized fun completions(prefix: String, swears: Boolean, previous: Int): IntArray {
-        val key = Prefix(prefix, swears, neverSuggest.restrictedContext(previous))
+    @Synchronized fun completions(prefix: String, swears: Boolean, previous: Int): IntArray =
+        completions(prefix, swears, previous, 3)
+    @Synchronized private fun completions(prefix: String, swears: Boolean, previous: Int, limit: Int): IntArray {
+        val key = Prefix(prefix, swears, neverSuggest.restrictedContext(previous), limit)
         return prefixCache.getOrPut(key) { rankCompletions(key) }
     }
     private fun rankCompletions(key: Prefix): IntArray {
         val r = range(key.text)
-        val best = IntArray(3) { -1 }
+        val best = IntArray(key.limit) { -1 }
         for (word in (r ushr 32).toInt() until r.toInt()) {
             if (neverSuggest.blocks(word, key.swears, key.context)) continue
             val f = frequencyCost(word)
@@ -279,6 +300,7 @@ internal class TypingModel private constructor(private val data: ByteBuffer, val
     }
     companion object {
         private const val UNCOUNTED = 256
+        private const val BACKOFF_EIGHTHS = 7.36
         private val sharedAssets = HashMap<String, TypingModel>()
         /** Process-shared read-only asset model, so every reader shares one mapping of the asset. */
         @Synchronized fun sharedAsset(assets: AssetManager, language: String): TypingModel =

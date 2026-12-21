@@ -14,6 +14,7 @@ import com.materialapps.keyboard.typing.FastTaps
 import com.materialapps.keyboard.typing.KeyGrid
 import com.materialapps.keyboard.typing.KeyPoint
 import com.materialapps.keyboard.typing.LearnedWords
+import com.materialapps.keyboard.typing.LetterCase
 import com.materialapps.keyboard.typing.PendingKeep
 import com.materialapps.keyboard.typing.PersonalWords
 import com.materialapps.keyboard.typing.SmartQuotes
@@ -1253,7 +1254,8 @@ internal class KeyboardEngine(
         swiping = true
         showStrip(emptyList())
         val b = before()
-        return SwipeContext(reader, TypingWord.previousWord(if (SwipeText.needsSpace(b)) "$b " else b).takeIf { it.isNotEmpty() })
+        return SwipeContext(reader, TypingWord.previousWord(if (SwipeText.needsSpace(b)) "$b " else b,
+            w.decoder.model.language).takeIf { it.isNotEmpty() })
     }
 
     /** The swipe under way reads as [readings] so far, best first: the strip shows the first, as it would go in. */
@@ -1309,10 +1311,11 @@ internal class KeyboardEngine(
     /** A reading as it goes in: all capitals with caps lock, a capital first letter with [capital] unless it has
      * internal capitals ("iPhone", "ChatGPT"), else as the word list writes it mid-sentence. */
     private fun swipeCased(reading: String, capital: Boolean, beforeText: String = before()): String {
-        if (shift.locked) return reading.uppercase(java.util.Locale.ROOT)
-        val shown = word?.swiped(reading, TypingWord.previousWord(beforeText).takeIf { it.isNotEmpty() }) ?: reading
+        val language = word?.decoder?.model?.language ?: typingLanguage()
+        if (shift.locked) return LetterCase.upper(reading, language)
+        val shown = word?.swiped(reading, TypingWord.previousWord(beforeText, language).takeIf { it.isNotEmpty() }) ?: reading
         return if (capital && shown.drop(1).none { it.isUpperCase() })
-            shown.replaceFirstChar { it.uppercase(java.util.Locale.ROOT) }
+            LetterCase.capitalize(shown, language)
         else shown
     }
 
@@ -1320,8 +1323,9 @@ internal class KeyboardEngine(
      * as its phrase (the swiped word's first), which space never puts in. */
     private fun swipeAlternatives(w: TypingWord, readings: List<String>, capital: Boolean, beforeText: String): List<String> {
         val out = ArrayList<String>(3)
+        val language = w.decoder.model.language
         fun phrase(reading: String) = w.decoder.personal?.shortcut(
-            if (capital) reading.replaceFirstChar { it.uppercase(java.util.Locale.ROOT) } else reading)
+            if (capital) LetterCase.capitalize(reading, language) else reading)
         phrase(readings.first())?.let(out::add)
         for (r in readings.drop(1)) {
             val item = phrase(r) ?: swipeCased(r, capital, beforeText)

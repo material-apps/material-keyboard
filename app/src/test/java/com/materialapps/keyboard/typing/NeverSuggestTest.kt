@@ -393,7 +393,7 @@ class NeverSuggestTest {
         val w = word()
         for (context in listOf("Done. ", "Really? ", "Wow! ", "Hi\n", "")) assertEquals(context, listOf("I", "The", "I'm"), w.predictions(context))
         assertEquals(listOf("I", "the", "I'm"), w.predictions("Done. ", capitalize = false))
-        assertEquals("an unknown word: the commonest words", listOf("the", "to", "and"), w.predictions("zzqx "))
+        assertEquals("an unknown word: the commonest unigrams", listOf("the", "of", "and"), w.predictions("zzqx "))
         assertEquals("after a comma, words that start a clause", listOf("I", "but", "and"), w.predictions("Running late, "))
         assertEquals("not after a number", emptyList<String>(), w.predictions("at 7 "))
         assertEquals("no space after the period yet", emptyList<String>(), w.predictions("Done."))
