@@ -5,7 +5,7 @@
     <string name="back">Zurück</string>
 
     <!-- Einrichtung -->
-    <string name="setup_on_device" formatted="false">100 % auf dem Gerät</string>
+    <string name="setup_on_device" formatted="false">Tippen auf dem Gerät</string>
     <string name="setup_welcome_title">Statt zu tippen,\nsprich einfach – in jeder App.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Aktuelle Tastatur</string>
@@ -64,8 +64,8 @@
     <string name="settings_haptics">Haptisches Feedback</string>
     <string name="settings_haptics_detail">Ein leichter Impuls beim Drücken der Tastaturtasten</string>
     <string name="settings_test_keyboard">Tastatur testen…</string>
-    <string name="settings_privacy_line">Deine Stimme und deine Wörter bleiben auf diesem Telefon</string>
-    <string name="settings_privacy_detail">Material Keyboard wandelt Sprache auf diesem Telefon in Text um und lädt niemals deine Stimme oder das, was du mit seiner Tastatur tippst, hoch. Es speichert keine Tastenanschläge oder Transkripte.</string>
+    <string name="settings_privacy_line">Deine Wörter bleiben auf diesem Telefon</string>
+    <string name="settings_privacy_detail">Material Keyboard behält das Getippte und die Tippdaten auf diesem Telefon; Vorschläge und Korrekturen laufen auf dem Gerät. Es lädt nichts hoch, was du tippst. Das Netzwerk wird nur für das Sprachpaket genutzt, das du zum Herunterladen von GitHub Releases auswählst.</string>
     <string name="settings_privacy_labs">Einige Labs-Funktionen speichern etwas auf diesem Telefon und senden es nie:</string>
     <string name="settings_privacy_lab_touch">Den Durchschnitt, wo du jede Taste triffst. „Von Material Keyboard Gelerntes löschen“ in Labs entfernt ihn.</string>
     <string name="settings_privacy_lab_fast_taps">Einen Wert dafür, wie großzügiger schnelles Tippen gelesen wird; er wird aus Autokorrekturen, die du widerrufst, und Korrekturen, die du auswählst, abgestimmt. Ausschalten oder „Von Material Keyboard Gelerntes löschen“ in Labs setzt ihn zurück.</string>
@@ -86,9 +86,7 @@
     <string name="settings_expand_left">Aktionsknopf links</string>
     <string name="settings_expand_left_detail">Setzt den Aufklappknopf, sein Pfeilzeichen und die Aktionsleisten-Werkzeuge an das linke Ende der Leiste, mit dem Mikrofon-Platzhalter rechts; aus werden sie an das rechte Ende gespiegelt</string>
     <string name="settings_one_handed">Einhandmodus</string>
-    <string name="settings_one_handed_detail">Schmälert die Tastatur auf eine Seite, damit du sie mit einem Daumen leichter erreichst</string>
-    <string name="settings_one_handed_left">Einhandmodus links</string>
-    <string name="settings_one_handed_left_detail">Verankert die Einhandtastatur links für Linkshänder; aus verankert sie rechts</string>
+    <string name="settings_one_handed_detail">Schmälert die Tastatur und lässt sie im Hochformat an einer Seite schweben, damit du sie mit einem Daumen leichter erreichst</string>
     <string name="local_currency">Lokale Währung</string>
     <string name="local_currency_detail">Nutzt die Währung deiner Region auf der ?123-Seite und als gehaltenes Symbol auf d statt $</string>
     <string name="keyboard_tools">Tastaturwerkzeuge</string>
@@ -325,8 +323,8 @@
     <string name="about">Info</string>
     <string name="about_version">Version %1$s (%2$d)</string>
     <string name="about_card_title">Was ist Material Keyboard?</string>
-    <string name="about_description">Material Keyboard ist eine private Android-Tastatur nur zum Tippen – mit Tippen und Wischen, Autokorrektur, Zwischenablageverlauf und Emoji. Deine Wörter bleiben auf deinem Telefon und verlassen es nie.</string>
-    <string name="about_privacy_hint">Dein Getipptes bleibt auf diesem Gerät.</string>
+    <string name="about_description">Material Keyboard ist eine private Android-Tastatur nur zum Tippen – mit Tippen und Wischen, Autokorrektur, Zwischenablageverlauf und Emoji. Englisch ist enthalten; andere Sprachpakete werden nur heruntergeladen, wenn du es wünschst. Deine Wörter bleiben auf deinem Telefon und verlassen es nie.</string>
+    <string name="about_privacy_hint">Dein Getipptes bleibt auf diesem Gerät. Nur Sprachpakete, die du herunterlädst, nutzen das Netzwerk.</string>
     <string name="privacy_policy_desc">Die vollständige Datenschutzerklärung lesen</string>
     <string name="source_code">Quellcode</string>
     <string name="source_code_desc">Material Keyboard auf GitHub ansehen</string>
@@ -362,6 +360,25 @@
     <string name="settings_section_typing">Tippen</string>
     <string name="settings_section_keys">Tasten &amp; Feedback</string>
     <string name="settings_action_bar_mode">Position der Aktionsleiste</string>
-    <string name="settings_action_bar_mode_row">Über der Tastatur</string>
+    <string name="settings_action_bar_mode_row">Über den Vorschlägen</string>
     <string name="settings_action_bar_mode_overlay">Über den Vorschlägen</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">Tastatur %1$s hinzufügen?</string>
+    <string name="setup_language_pack_detail">%1$s · wird einmal heruntergeladen und bleibt auf diesem Telefon</string>
+    <string name="setup_language_pack_installed">Tastatur %1$s installiert</string>
+    <string name="setup_language_pack_not_now">Nicht jetzt</string>
+    <string name="settings_languages">Sprachen</string>
+    <string name="settings_languages_detail">Englisch ist enthalten; lade weitere für Tippen und Wischen herunter</string>
+    <string name="languages_intro">Englisch ist enthalten. Lade eine weitere Sprache herunter, um ihr Tippmodell, Autokorrektur und Wischen hinzuzufügen. Sprachpakete bleiben auf diesem Telefon und können hier gelöscht werden.</string>
+    <string name="languages_english_builtin">Enthalten · kein Download nötig</string>
+    <string name="languages_download">Herunterladen</string>
+    <string name="languages_cancel">Abbrechen</string>
+    <string name="languages_delete">Löschen</string>
+    <string name="languages_installed">Installiert</string>
+    <string name="languages_downloading">Wird heruntergeladen… %1$d%%</string>
+    <string name="languages_download_failed">Download fehlgeschlagen</string>
+    <string name="languages_retry">Erneut versuchen</string>
+    <string name="settings_one_handed_side">Seite</string>
+    <string name="settings_one_handed_side_right">Rechtshändig</string>
+    <string name="settings_one_handed_side_left">Linkshändig</string>
 </resources>

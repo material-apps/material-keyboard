@@ -5,7 +5,7 @@
     <string name="back">Terug</string>
 
     <!-- Instellen -->
-    <string name="setup_on_device" formatted="false">100% op het apparaat</string>
+    <string name="setup_on_device" formatted="false">Typen op het apparaat</string>
     <string name="setup_welcome_title">Praat in plaats van te typen,\nin elke app.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Huidig toetsenbord</string>
@@ -64,8 +64,8 @@
     <string name="settings_haptics">Haptische feedback</string>
     <string name="settings_haptics_detail">Een lichte tik wanneer je op de toetsen van het toetsenbord drukt</string>
     <string name="settings_test_keyboard">Toetsenbord testen…</string>
-    <string name="settings_privacy_line">Je stem en woorden blijven op deze telefoon</string>
-    <string name="settings_privacy_detail">Material Keyboard zet spraak op deze telefoon om in tekst en uploadt nooit je stem of wat je met het toetsenbord typt. Het bewaart geen toetsaanslagen of transcripties.</string>
+    <string name="settings_privacy_line">Je woorden blijven op deze telefoon</string>
+    <string name="settings_privacy_detail">Material Keyboard bewaart wat je typt en de bijbehorende typgegevens op deze telefoon; suggesties en correcties draaien op het apparaat. Het uploadt niets van wat je typt. Het netwerk wordt alleen gebruikt voor het taalpakket dat je kiest te downloaden van GitHub Releases.</string>
     <string name="settings_privacy_labs">Sommige Labs-functies bewaren iets op deze telefoon en versturen het nooit:</string>
     <string name="settings_privacy_lab_touch">Een gemiddelde van waar je elke toets raakt. “Verwijderen wat Material Keyboard heeft geleerd” in Labs verwijdert dit.</string>
     <string name="settings_privacy_lab_fast_taps">Eén getal voor hoeveel ruimer snelle tikken worden gelezen, afgestemd op de automatische correcties die je ongedaan maakt en de correcties die je kiest. Uitzetten, of “Verwijderen wat Material Keyboard heeft geleerd” in Labs, zet dit terug.</string>
@@ -86,9 +86,7 @@
     <string name="settings_expand_left">Uitvouwknop aan de linkerkant</string>
     <string name="settings_expand_left_detail">Zet de uitvouwknop, de chevron en de actiebalkhulpmiddelen aan de linkerkant van de strook, met de microfoonplaatshouder rechts; uit worden ze naar de rechterkant gespiegeld</string>
     <string name="settings_one_handed">Eenhandsmodus</string>
-    <string name="settings_one_handed_detail">Maakt het toetsenbord smaller aan één kant, zodat het makkelijker met één duim te bereiken is</string>
-    <string name="settings_one_handed_left">Eén hand links</string>
-    <string name="settings_one_handed_left_detail">Verankert het eenhandstoetsenbord links voor linkshandig gebruik; uit verankert het rechts</string>
+    <string name="settings_one_handed_detail">Maakt het toetsenbord smaller en laat het in staand formaat aan één kant zweven, zodat het makkelijker met één duim te bereiken is</string>
     <string name="local_currency">Lokale valuta</string>
     <string name="local_currency_detail">Gebruikt de valuta van je regio op de ?123-pagina en als ingedrukt symbool van d in plaats van $</string>
     <string name="keyboard_tools">Toetsenbordhulpmiddelen</string>
@@ -325,8 +323,8 @@
     <string name="about">Over</string>
     <string name="about_version">Versie %1$s (%2$d)</string>
     <string name="about_card_title">Wat is Material Keyboard?</string>
-    <string name="about_description">Material Keyboard is een privé-Android-toetsenbord dat alleen voor typen is, met typen door te tikken en te vegen, automatische correctie, klembordgeschiedenis en emoji. Je woorden blijven op je telefoon en verlaten die nooit.</string>
-    <string name="about_privacy_hint">Wat je typt, blijft op dit apparaat.</string>
+    <string name="about_description">Material Keyboard is een privé-Android-toetsenbord dat alleen voor typen is, met typen door te tikken en te vegen, automatische correctie, klembordgeschiedenis en emoji. Engels is ingebouwd; andere taalpakketten worden alleen gedownload wanneer je daarom vraagt. Je woorden blijven op je telefoon en verlaten die nooit.</string>
+    <string name="about_privacy_hint">Wat je typt, blijft op dit apparaat. Alleen taalpakketten die je downloadt, gebruiken het netwerk.</string>
     <string name="privacy_policy_desc">Het volledige privacybeleid lezen</string>
     <string name="source_code">Broncode</string>
     <string name="source_code_desc">Material Keyboard bekijken op GitHub</string>
@@ -362,6 +360,25 @@
     <string name="settings_section_typing">Typen</string>
     <string name="settings_section_keys">Toetsen en feedback</string>
     <string name="settings_action_bar_mode">Positie van actiebalk</string>
-    <string name="settings_action_bar_mode_row">Boven het toetsenbord</string>
+    <string name="settings_action_bar_mode_row">Boven de suggesties</string>
     <string name="settings_action_bar_mode_overlay">Over de suggesties</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">Toetsenbord %1$s toevoegen?</string>
+    <string name="setup_language_pack_detail">%1$s · wordt één keer gedownload en blijft op deze telefoon</string>
+    <string name="setup_language_pack_installed">Toetsenbord %1$s geïnstalleerd</string>
+    <string name="setup_language_pack_not_now">Niet nu</string>
+    <string name="settings_languages">Talen</string>
+    <string name="settings_languages_detail">Engels is ingebouwd; download andere talen voor tikken en vegen</string>
+    <string name="languages_intro">Engels is ingebouwd. Download een andere taal om het typemodel, automatische correctie en veegtypen toe te voegen. Pakketten blijven op deze telefoon en kunnen hier worden verwijderd.</string>
+    <string name="languages_english_builtin">Ingebouwd · geen download nodig</string>
+    <string name="languages_download">Downloaden</string>
+    <string name="languages_cancel">Annuleren</string>
+    <string name="languages_delete">Verwijderen</string>
+    <string name="languages_installed">Geïnstalleerd</string>
+    <string name="languages_downloading">Downloaden… %1$d%%</string>
+    <string name="languages_download_failed">Downloaden mislukt</string>
+    <string name="languages_retry">Opnieuw proberen</string>
+    <string name="settings_one_handed_side">Kant</string>
+    <string name="settings_one_handed_side_right">Rechtshandig</string>
+    <string name="settings_one_handed_side_left">Linkshandig</string>
 </resources>

@@ -1,5 +1,4 @@
 <resources>
-    <string name="keyboard_one_handed_coming_soon">Tek el modu. Açmak için dokunun</string>
     <!-- Klavyenin kendi dizeleri (Türkçe), uygulamanınkilerden ayrı. -->
     <string name="keyboard_hint_hold">Yazın veya kaydırın</string>
     <string name="keyboard_hint_password">Parola alanlarında öneriler kapalı</string>
@@ -109,4 +108,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">Pano geçmişi kapalı · Ayarlar › Labs bölümünden açın</string>
     <string name="keyboard_clipboard_current">Geçerli</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">Tek el modu kapalı. Açmak için dokunun</string>
+    <string name="keyboard_one_handed_announce_right">Tek el klavyesi sağda</string>
+    <string name="keyboard_one_handed_announce_left">Tek el klavyesi solda</string>
+    <string name="keyboard_one_handed_announce_off">Tek el modu kapalı</string>
 </resources>

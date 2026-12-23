@@ -5,7 +5,7 @@
     <string name="back">Retour</string>
 
     <!-- Configuration -->
-    <string name="setup_on_device" formatted="false">100 % sur l’appareil</string>
+    <string name="setup_on_device" formatted="false">Saisie sur l’appareil</string>
     <string name="setup_welcome_title">Parlez au lieu d’écrire,\ndans n’importe quelle app.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Clavier actuel</string>
@@ -64,8 +64,8 @@
     <string name="settings_haptics">Retour haptique</string>
     <string name="settings_haptics_detail">Une légère vibration quand vous appuyez sur les touches</string>
     <string name="settings_test_keyboard">Tester le clavier…</string>
-    <string name="settings_privacy_line">Votre voix et vos mots restent sur ce téléphone</string>
-    <string name="settings_privacy_detail">Material Keyboard transforme la parole en texte sur ce téléphone et n’envoie jamais votre voix ni ce que vous tapez avec son clavier. Il ne conserve aucune frappe ni transcription.</string>
+    <string name="settings_privacy_line">Vos mots restent sur ce téléphone</string>
+    <string name="settings_privacy_detail">Material Keyboard conserve ce que vous tapez et ses données de saisie sur ce téléphone ; les suggestions et corrections s’exécutent sur l’appareil. Il ne met en ligne rien de ce que vous tapez. Le seul usage du réseau est le pack de langue que vous choisissez de télécharger depuis GitHub Releases.</string>
     <string name="settings_privacy_labs">Certaines fonctions de Labs gardent quelque chose sur ce téléphone et ne l’envoient jamais :</string>
     <string name="settings_privacy_lab_touch">Une moyenne de l’endroit où vous touchez chaque touche. « Supprimer ce que Material Keyboard a appris » dans Labs l’efface.</string>
     <string name="settings_privacy_lab_fast_taps">Un nombre indiquant à quel point les appuis rapides sont lus avec plus de latitude, ajusté selon les corrections automatiques que vous annulez et les corrections que vous choisissez. Le désactiver, ou « Supprimer ce que Material Keyboard a appris » dans Labs, le réinitialise.</string>
@@ -86,9 +86,7 @@
     <string name="settings_expand_left">Bouton Développer à gauche</string>
     <string name="settings_expand_left_detail">Place le bouton Développer, son chevron et les outils de la barre d’actions à l’extrémité gauche de la bande, avec l’emplacement du micro à droite ; désactivé, les reflète à l’extrémité droite</string>
     <string name="settings_one_handed">Mode une main</string>
-    <string name="settings_one_handed_detail">Réduit le clavier sur un côté pour qu’il soit plus facile à atteindre avec un pouce</string>
-    <string name="settings_one_handed_left">Une main à gauche</string>
-    <string name="settings_one_handed_left_detail">Ancre le clavier une main à gauche pour les gauchers ; désactivé, il l’ancre à droite</string>
+    <string name="settings_one_handed_detail">Réduit le clavier et le fait flotter sur un côté en mode portrait, pour qu’il soit plus facile à atteindre avec un pouce</string>
     <string name="local_currency">Devise locale</string>
     <string name="local_currency_detail">Utilise la devise de votre région sur la page ?123 et comme symbole maintenu de d au lieu de $</string>
     <string name="keyboard_tools">Outils du clavier</string>
@@ -325,8 +323,8 @@
     <string name="about">À propos</string>
     <string name="about_version">Version %1$s (%2$d)</string>
     <string name="about_card_title">Qu’est-ce que Material Keyboard ?</string>
-    <string name="about_description">Material Keyboard est un clavier Android privé réservé à la saisie, avec saisie au toucher et glissée, correction automatique, historique du presse-papiers et emoji. Vos mots restent sur votre téléphone et ne le quittent jamais.</string>
-    <string name="about_privacy_hint">Ce que vous tapez reste sur cet appareil.</string>
+    <string name="about_description">Material Keyboard est un clavier Android privé réservé à la saisie, avec saisie au toucher et glissée, correction automatique, historique du presse-papiers et emoji. L’anglais est inclus ; les autres packs de langue ne se téléchargent que si vous le demandez. Vos mots restent sur votre téléphone et ne le quittent jamais.</string>
+    <string name="about_privacy_hint">Ce que vous tapez reste sur cet appareil. Seuls les packs de langue que vous téléchargez utilisent le réseau.</string>
     <string name="privacy_policy_desc">Lire la politique de confidentialité complète</string>
     <string name="source_code">Code source</string>
     <string name="source_code_desc">Voir Material Keyboard sur GitHub</string>
@@ -362,6 +360,25 @@
     <string name="settings_section_typing">Saisie</string>
     <string name="settings_section_keys">Touches et retours</string>
     <string name="settings_action_bar_mode">Position de la barre d’actions</string>
-    <string name="settings_action_bar_mode_row">Au-dessus du clavier</string>
+    <string name="settings_action_bar_mode_row">Au-dessus des suggestions</string>
     <string name="settings_action_bar_mode_overlay">Par-dessus les suggestions</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">Ajouter le clavier %1$s ?</string>
+    <string name="setup_language_pack_detail">%1$s · téléchargé une fois et conservé sur ce téléphone</string>
+    <string name="setup_language_pack_installed">Clavier %1$s installé</string>
+    <string name="setup_language_pack_not_now">Pas maintenant</string>
+    <string name="settings_languages">Langues</string>
+    <string name="settings_languages_detail">L’anglais est inclus ; téléchargez d’autres langues pour la saisie au toucher et glissée</string>
+    <string name="languages_intro">L’anglais est inclus. Téléchargez une autre langue pour ajouter son modèle de saisie, sa correction automatique et sa saisie glissée. Les packs restent sur ce téléphone et peuvent être supprimés ici.</string>
+    <string name="languages_english_builtin">Inclus · aucun téléchargement nécessaire</string>
+    <string name="languages_download">Télécharger</string>
+    <string name="languages_cancel">Annuler</string>
+    <string name="languages_delete">Supprimer</string>
+    <string name="languages_installed">Installé</string>
+    <string name="languages_downloading">Téléchargement… %1$d%%</string>
+    <string name="languages_download_failed">Échec du téléchargement</string>
+    <string name="languages_retry">Réessayer</string>
+    <string name="settings_one_handed_side">Côté</string>
+    <string name="settings_one_handed_side_right">Droitier</string>
+    <string name="settings_one_handed_side_left">Gaucher</string>
 </resources>

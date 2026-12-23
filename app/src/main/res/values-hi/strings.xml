@@ -5,7 +5,7 @@
     <string name="back">वापस</string>
 
     <!-- सेटअप -->
-    <string name="setup_on_device" formatted="false">100% डिवाइस पर</string>
+    <string name="setup_on_device" formatted="false">डिवाइस पर टाइपिंग</string>
     <string name="setup_welcome_title">टाइप करने के बजाय बोलें,\nकिसी भी ऐप में।</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">मौजूदा कीबोर्ड</string>
@@ -64,8 +64,8 @@
     <string name="settings_haptics">हैप्टिक फ़ीडबैक</string>
     <string name="settings_haptics_detail">कीबोर्ड की कुंजियाँ दबाने पर हल्का कंपन</string>
     <string name="settings_test_keyboard">कीबोर्ड टेस्ट करें…</string>
-    <string name="settings_privacy_line">आपकी आवाज़ और शब्द इसी फ़ोन पर रहते हैं</string>
-    <string name="settings_privacy_detail">Material Keyboard इसी फ़ोन पर बोली को टेक्स्ट में बदलता है और आपकी आवाज़ या इसके कीबोर्ड से टाइप की गई चीज़ें कभी अपलोड नहीं करता। यह कीस्ट्रोक या ट्रांसक्रिप्ट नहीं रखता।</string>
+    <string name="settings_privacy_line">आपके शब्द इसी फ़ोन पर रहते हैं</string>
+    <string name="settings_privacy_detail">Material Keyboard आपके टाइप किए गए और उसका टाइपिंग डेटा इसी फ़ोन पर रखता है; सुझाव और सुधार डिवाइस पर ही चलते हैं। यह आपके टाइप किए कुछ भी अपलोड नहीं करता। नेटवर्क का एकमात्र उपयोग वह भाषा पैक है जिसे आप GitHub Releases से डाउनलोड करना चुनते हैं।</string>
     <string name="settings_privacy_labs">Labs की कुछ सुविधाएँ इसी फ़ोन पर कुछ रखती हैं और उसे कभी नहीं भेजतीं:</string>
     <string name="settings_privacy_lab_touch">हर कुंजी पर आपके टैप करने की जगह का औसत। Labs में “Material Keyboard ने जो सीखा उसे हटाएँ” इसे हटा देता है।</string>
     <string name="settings_privacy_lab_fast_taps">एक संख्या कि तेज़ टैप कितनी ढीली तरह से पढ़े जाते हैं, जो आपके द्वारा पूर्ववत किए गए ऑटोकरेक्ट और चुने गए सुधारों से समायोजित होती है। इसे बंद करना, या Labs में “Material Keyboard ने जो सीखा उसे हटाएँ”, इसे रीसेट करता है।</string>
@@ -86,9 +86,7 @@
     <string name="settings_expand_left">बाईं ओर विस्तार बटन</string>
     <string name="settings_expand_left_detail">विस्तार बटन, उसके शेवरॉन और ऐक्शन बार टूल को पट्टी के बाएँ सिरे पर रखता है, और माइक्रोफ़ोन का स्थान दाईं ओर रखता है; बंद होने पर उन्हें दाएँ सिरे पर दर्पण करता है</string>
     <string name="settings_one_handed">एक हाथ का मोड</string>
-    <string name="settings_one_handed_detail">कीबोर्ड को एक ओर सँकरा करता है, ताकि एक अंगूठे से उस तक पहुँचना आसान हो</string>
-    <string name="settings_one_handed_left">एक हाथ बाईं ओर</string>
-    <string name="settings_one_handed_left_detail">बाएँ हाथ से इस्तेमाल करने वालों के लिए एक हाथ के कीबोर्ड को बाईं ओर स्थिर करता है; बंद होने पर दाईं ओर स्थिर करता है</string>
+    <string name="settings_one_handed_detail">पोर्ट्रेट में कीबोर्ड को एक ओर सँकरा और तैरता हुआ रखता है, ताकि एक अंगूठे से उस तक पहुँचना आसान हो</string>
     <string name="local_currency">स्थानीय मुद्रा</string>
     <string name="local_currency_detail">\?123 पेज पर और d को दबाकर रखने वाले प्रतीक में $ के बजाय आपके क्षेत्र की मुद्रा का उपयोग करता है</string>
     <string name="keyboard_tools">कीबोर्ड टूल</string>
@@ -325,8 +323,8 @@
     <string name="about">परिचय</string>
     <string name="about_version">संस्करण %1$s (%2$d)</string>
     <string name="about_card_title">Material Keyboard क्या है?</string>
-    <string name="about_description">Material Keyboard एक निजी, केवल-टाइपिंग वाला Android कीबोर्ड है, जिसमें टैप और स्वाइप टाइपिंग, ऑटोकरेक्ट, क्लिपबोर्ड इतिहास और इमोजी हैं। आपके शब्द आपके फ़ोन पर रहते हैं और उसे कभी नहीं छोड़ते।</string>
-    <string name="about_privacy_hint">आपकी टाइपिंग इसी डिवाइस पर रहती है।</string>
+    <string name="about_description">Material Keyboard एक निजी, केवल-टाइपिंग वाला Android कीबोर्ड है, जिसमें टैप और स्वाइप टाइपिंग, ऑटोकरेक्ट, क्लिपबोर्ड इतिहास और इमोजी हैं। अंग्रेज़ी अंतर्निहित है; अन्य भाषा पैक केवल तब डाउनलोड होते हैं जब आप चाहें। आपके शब्द आपके फ़ोन पर रहते हैं और कभी उसे नहीं छोड़ते।</string>
+    <string name="about_privacy_hint">आपकी टाइपिंग इसी डिवाइस पर रहती है। केवल आपके द्वारा डाउनलोड किए गए भाषा पैक ही नेटवर्क का उपयोग करते हैं।</string>
     <string name="privacy_policy_desc">पूरी गोपनीयता नीति पढ़ें</string>
     <string name="source_code">स्रोत कोड</string>
     <string name="source_code_desc">GitHub पर Material Keyboard देखें</string>
@@ -362,6 +360,25 @@
     <string name="settings_section_typing">टाइपिंग</string>
     <string name="settings_section_keys">कुंजियाँ और फ़ीडबैक</string>
     <string name="settings_action_bar_mode">ऐक्शन बार की स्थिति</string>
-    <string name="settings_action_bar_mode_row">कीबोर्ड के ऊपर</string>
+    <string name="settings_action_bar_mode_row">सुझावों के ऊपर</string>
     <string name="settings_action_bar_mode_overlay">सुझावों के ऊपर</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">%1$s कीबोर्ड जोड़ें?</string>
+    <string name="setup_language_pack_detail">%1$s · एक बार डाउनलोड होता है और इसी फ़ोन पर रहता है</string>
+    <string name="setup_language_pack_installed">%1$s कीबोर्ड इंस्टॉल हो गया</string>
+    <string name="setup_language_pack_not_now">अभी नहीं</string>
+    <string name="settings_languages">भाषाएँ</string>
+    <string name="settings_languages_detail">अंग्रेज़ी अंतर्निहित है; टैप और स्वाइप टाइपिंग के लिए अन्य भाषाएँ डाउनलोड करें</string>
+    <string name="languages_intro">अंग्रेज़ी अंतर्निहित है। दूसरी भाषा डाउनलोड करके उसका टाइपिंग मॉडल, ऑटोकरेक्ट और स्वाइप टाइपिंग जोड़ें। पैक इसी फ़ोन पर रहते हैं और यहाँ हटाए जा सकते हैं।</string>
+    <string name="languages_english_builtin">अंतर्निहित · डाउनलोड की ज़रूरत नहीं</string>
+    <string name="languages_download">डाउनलोड करें</string>
+    <string name="languages_cancel">रद्द करें</string>
+    <string name="languages_delete">हटाएँ</string>
+    <string name="languages_installed">इंस्टॉल किया गया</string>
+    <string name="languages_downloading">डाउनलोड हो रहा है… %1$d%%</string>
+    <string name="languages_download_failed">डाउनलोड विफल</string>
+    <string name="languages_retry">फिर से कोशिश करें</string>
+    <string name="settings_one_handed_side">ओर</string>
+    <string name="settings_one_handed_side_right">दाएँ हाथ का</string>
+    <string name="settings_one_handed_side_left">बाएँ हाथ का</string>
 </resources>

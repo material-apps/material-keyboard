@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">やり直す</string>
     <string name="keyboard_action_select_all">すべて選択</string>
     <string name="keyboard_action_one_handed">片手</string>
-    <string name="keyboard_one_handed_coming_soon">片手モード。タップしてオンにします</string>
     <string name="keyboard_one_handed_on">片手モードがオンです。タップでオフ、長押しで左右を切り替え</string>
     <string name="keyboard_one_handed_switch_side">片手モードの左右を切り替え</string>
     <string name="keyboard_one_handed_exit">片手モードを終了</string>
@@ -104,4 +103,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">クリップボード履歴はオフです · 設定 › Labs でオンにしてください</string>
     <string name="keyboard_clipboard_current">現在</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">片手モードがオフです。タップでオンにします</string>
+    <string name="keyboard_one_handed_announce_right">片手キーボードは右側</string>
+    <string name="keyboard_one_handed_announce_left">片手キーボードは左側</string>
+    <string name="keyboard_one_handed_announce_off">片手モードはオフ</string>
 </resources>

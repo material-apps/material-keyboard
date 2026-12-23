@@ -5,7 +5,7 @@
     <string name="back">Quay lại</string>
 
     <!-- Thiết lập -->
-    <string name="setup_on_device" formatted="false">100% trên thiết bị</string>
+    <string name="setup_on_device" formatted="false">Gõ trên thiết bị</string>
     <string name="setup_welcome_title">Nói thay vì gõ,\ntrong mọi ứng dụng.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Bàn phím hiện tại</string>
@@ -63,8 +63,8 @@
     <string name="settings_haptics">Phản hồi xúc giác</string>
     <string name="settings_haptics_detail">Rung nhẹ khi bạn nhấn các phím bàn phím</string>
     <string name="settings_test_keyboard">Thử bàn phím…</string>
-    <string name="settings_privacy_line">Giọng nói và từ ngữ của bạn ở lại trên điện thoại này</string>
-    <string name="settings_privacy_detail">Material Keyboard chuyển giọng nói thành văn bản trên điện thoại này và không bao giờ tải lên giọng nói của bạn hay những gì bạn gõ bằng bàn phím của ứng dụng. Ứng dụng không lưu các lần nhấn phím hay bản ghi.</string>
+    <string name="settings_privacy_line">Các từ của bạn ở lại trên điện thoại này</string>
+    <string name="settings_privacy_detail">Material Keyboard giữ nội dung bạn gõ và dữ liệu gõ của nó trên điện thoại này; gợi ý và sửa lỗi chạy trên thiết bị. Ứng dụng không tải lên bất kỳ nội dung nào bạn gõ. Mạng chỉ được dùng cho gói ngôn ngữ bạn chọn tải xuống từ GitHub Releases.</string>
     <string name="settings_privacy_labs">Một số tính năng trong Labs lưu nội dung trên điện thoại này và không bao giờ gửi nội dung đó đi:</string>
     <string name="settings_privacy_lab_touch">Điểm trung bình nơi bạn chạm vào từng phím. “Xóa những gì Material Keyboard đã học” trong Labs sẽ xóa dữ liệu này.</string>
     <string name="settings_privacy_lab_fast_taps">Một con số về mức độ đọc rộng hơn cho các lần chạm nhanh, được điều chỉnh từ các lần tự động sửa lỗi bạn hoàn tác và các bản sửa bạn chọn. Tắt tùy chọn này, hoặc “Xóa những gì Material Keyboard đã học” trong Labs, sẽ đặt lại nó.</string>
@@ -85,9 +85,7 @@
     <string name="settings_expand_left">Nút mở rộng ở bên trái</string>
     <string name="settings_expand_left_detail">Đặt nút mở rộng, mũi tên của nút và các công cụ thanh tác vụ ở đầu bên trái của dải, với chỗ giữ micrô ở bên phải; khi tắt sẽ phản chiếu chúng sang đầu bên phải</string>
     <string name="settings_one_handed">Chế độ một tay</string>
-    <string name="settings_one_handed_detail">Thu hẹp bàn phím về một bên để dễ với tới hơn bằng một ngón cái</string>
-    <string name="settings_one_handed_left">Một tay bên trái</string>
-    <string name="settings_one_handed_left_detail">Neo bàn phím một tay sang bên trái cho người thuận tay trái; khi tắt sẽ neo sang bên phải</string>
+    <string name="settings_one_handed_detail">Thu hẹp và làm bàn phím nổi về một bên ở chế độ dọc, để dễ với tới hơn bằng một ngón cái</string>
     <string name="local_currency">Tiền tệ địa phương</string>
     <string name="local_currency_detail">Dùng tiền tệ của khu vực bạn trên trang ?123 và làm ký hiệu khi giữ d thay cho $</string>
     <string name="keyboard_tools">Công cụ bàn phím</string>
@@ -314,8 +312,8 @@
     <string name="about">Giới thiệu</string>
     <string name="about_version">Phiên bản %1$s (%2$d)</string>
     <string name="about_card_title">Material Keyboard là gì?</string>
-    <string name="about_description">Material Keyboard là bàn phím Android riêng tư, chỉ để gõ, với gõ bằng cách nhấn và vuốt, tự động sửa lỗi, lịch sử bảng nhớ tạm và emoji. Các từ của bạn ở lại trên điện thoại và không bao giờ rời khỏi đó.</string>
-    <string name="about_privacy_hint">Nội dung bạn gõ ở lại trên thiết bị này.</string>
+    <string name="about_description">Material Keyboard là bàn phím Android riêng tư, chỉ để gõ, với gõ bằng cách nhấn và vuốt, tự động sửa lỗi, lịch sử bảng nhớ tạm và emoji. Tiếng Anh được tích hợp sẵn; các gói ngôn ngữ khác chỉ được tải xuống khi bạn yêu cầu. Các từ của bạn ở lại trên điện thoại và không bao giờ rời khỏi đó.</string>
+    <string name="about_privacy_hint">Nội dung bạn gõ ở lại trên thiết bị này. Chỉ các gói ngôn ngữ bạn tải xuống mới sử dụng mạng.</string>
     <string name="privacy_policy_desc">Đọc toàn bộ chính sách quyền riêng tư</string>
     <string name="source_code">Mã nguồn</string>
     <string name="source_code_desc">Xem Material Keyboard trên GitHub</string>
@@ -351,6 +349,25 @@
     <string name="settings_section_typing">Gõ</string>
     <string name="settings_section_keys">Phím và phản hồi</string>
     <string name="settings_action_bar_mode">Vị trí thanh tác vụ</string>
-    <string name="settings_action_bar_mode_row">Phía trên bàn phím</string>
+    <string name="settings_action_bar_mode_row">Trên gợi ý</string>
     <string name="settings_action_bar_mode_overlay">Đè lên gợi ý</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">Thêm bàn phím %1$s?</string>
+    <string name="setup_language_pack_detail">%1$s · tải một lần và ở lại trên điện thoại này</string>
+    <string name="setup_language_pack_installed">Đã cài bàn phím %1$s</string>
+    <string name="setup_language_pack_not_now">Để sau</string>
+    <string name="settings_languages">Ngôn ngữ</string>
+    <string name="settings_languages_detail">Tiếng Anh được tích hợp sẵn; tải ngôn ngữ khác để gõ bằng cách nhấn và vuốt</string>
+    <string name="languages_intro">Tiếng Anh được tích hợp sẵn. Tải ngôn ngữ khác để thêm mô hình gõ, tự động sửa lỗi và gõ bằng cách vuốt. Các gói được giữ trên điện thoại này và có thể xóa tại đây.</string>
+    <string name="languages_english_builtin">Tích hợp sẵn · không cần tải</string>
+    <string name="languages_download">Tải xuống</string>
+    <string name="languages_cancel">Hủy</string>
+    <string name="languages_delete">Xóa</string>
+    <string name="languages_installed">Đã cài đặt</string>
+    <string name="languages_downloading">Đang tải xuống… %1$d%%</string>
+    <string name="languages_download_failed">Tải xuống thất bại</string>
+    <string name="languages_retry">Thử lại</string>
+    <string name="settings_one_handed_side">Bên</string>
+    <string name="settings_one_handed_side_right">Tay phải</string>
+    <string name="settings_one_handed_side_left">Tay trái</string>
 </resources>

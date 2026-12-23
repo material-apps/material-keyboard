@@ -5,7 +5,7 @@
     <string name="back">戻る</string>
 
     <!-- セットアップ -->
-    <string name="setup_on_device" formatted="false">100% デバイス上</string>
+    <string name="setup_on_device" formatted="false">デバイス上で入力</string>
     <string name="setup_welcome_title">入力する代わりに話す、\nどのアプリでも。</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">現在のキーボード</string>
@@ -63,8 +63,8 @@
     <string name="settings_haptics">触覚フィードバック</string>
     <string name="settings_haptics_detail">キーボードのキーを押すと軽く振動します</string>
     <string name="settings_test_keyboard">キーボードをテスト…</string>
-    <string name="settings_privacy_line">音声と入力内容はこのスマートフォンに保持されます</string>
-    <string name="settings_privacy_detail">Material Keyboard はこのスマートフォン上で音声をテキストに変換し、あなたの音声やキーボードで入力した内容をアップロードすることはありません。キー入力や文字起こしも保存しません。</string>
+    <string name="settings_privacy_line">入力した言葉はこのスマートフォンに保持されます</string>
+    <string name="settings_privacy_detail">Material Keyboard は入力内容とその入力データをこのスマートフォンに保持し、候補と修正は端末上で実行します。入力内容をアップロードすることはありません。ネットワークを使うのは、GitHub Releases からダウンロードすると選んだ言語パックのみです。</string>
     <string name="settings_privacy_labs">一部の Labs 機能はこのスマートフォンにデータを保存し、決して送信しません:</string>
     <string name="settings_privacy_lab_touch">各キーをタップした位置の平均です。Labs の「Material Keyboard が学習した内容を削除」で削除されます。</string>
     <string name="settings_privacy_lab_fast_taps">素早いタップをどれだけ緩やかに読み取るかを表す数値で、元に戻した自動修正や選んだ修正に基づいて調整されます。オフにするか、Labs の「Material Keyboard が学習した内容を削除」でリセットされます。</string>
@@ -85,9 +85,7 @@
     <string name="settings_expand_left">展開ボタンを左に</string>
     <string name="settings_expand_left_detail">展開ボタン、そのシェブロン、アクションバーのツールをバーの左端に配置し、マイクのプレースホルダーを右端に置きます。オフにすると右端にミラー表示されます</string>
     <string name="settings_one_handed">片手モード</string>
-    <string name="settings_one_handed_detail">キーボードを片側に狭め、親指 1 本で届きやすくします</string>
-    <string name="settings_one_handed_left">片手モードを左に</string>
-    <string name="settings_one_handed_left_detail">左利き用に片手キーボードを左側に固定します。オフにすると右側に固定されます</string>
+    <string name="settings_one_handed_detail">縦画面でキーボードを片側に狭めてフローティング表示し、親指 1 本で届きやすくします</string>
     <string name="local_currency">地域の通貨</string>
     <string name="local_currency_detail">\?123 ページと d の長押し記号で $ の代わりに地域の通貨を使います</string>
     <string name="keyboard_tools">キーボード ツール</string>
@@ -314,8 +312,8 @@
     <string name="about">このアプリについて</string>
     <string name="about_version">バージョン %1$s (%2$d)</string>
     <string name="about_card_title">Material Keyboard とは？</string>
-    <string name="about_description">Material Keyboard は、タップ入力とスワイプ入力、自動修正、クリップボード履歴、絵文字を備えた、入力専用のプライベートな Android キーボードです。入力した言葉はスマートフォンに保持され、外部に出ることはありません。</string>
-    <string name="about_privacy_hint">入力内容はこのデバイスに保持されます。</string>
+    <string name="about_description">Material Keyboard は、タップ入力とスワイプ入力、自動修正、クリップボード履歴、絵文字を備えた、入力専用のプライベートな Android キーボードです。英語は組み込みです。他の言語パックは、あなたが希望したときだけダウンロードされます。入力した言葉はスマートフォンに保持され、外部に出ることはありません。</string>
+    <string name="about_privacy_hint">入力内容はこのデバイスに保持されます。ネットワークを使うのは、ダウンロードする言語パックのみです。</string>
     <string name="privacy_policy_desc">プライバシー ポリシーの全文を読む</string>
     <string name="source_code">ソースコード</string>
     <string name="source_code_desc">GitHub で Material Keyboard を見る</string>
@@ -351,6 +349,25 @@
     <string name="settings_section_typing">入力</string>
     <string name="settings_section_keys">キーとフィードバック</string>
     <string name="settings_action_bar_mode">アクションバーの位置</string>
-    <string name="settings_action_bar_mode_row">キーボードの上</string>
+    <string name="settings_action_bar_mode_row">候補の上</string>
     <string name="settings_action_bar_mode_overlay">候補の上に重ねて表示</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">%1$s キーボードを追加しますか？</string>
+    <string name="setup_language_pack_detail">%1$s · 一度ダウンロードすると、このスマートフォンに保持されます</string>
+    <string name="setup_language_pack_installed">%1$s キーボードをインストールしました</string>
+    <string name="setup_language_pack_not_now">今はしない</string>
+    <string name="settings_languages">言語</string>
+    <string name="settings_languages_detail">英語は組み込みです。他の言語をダウンロードすると、タップ入力とスワイプ入力ができます</string>
+    <string name="languages_intro">英語は組み込みです。別の言語をダウンロードすると、その入力モデル、自動修正、スワイプ入力が追加されます。パックはこのスマートフォンに保持され、ここで削除できます。</string>
+    <string name="languages_english_builtin">組み込み · ダウンロード不要</string>
+    <string name="languages_download">ダウンロード</string>
+    <string name="languages_cancel">キャンセル</string>
+    <string name="languages_delete">削除</string>
+    <string name="languages_installed">インストール済み</string>
+    <string name="languages_downloading">ダウンロード中… %1$d%%</string>
+    <string name="languages_download_failed">ダウンロードに失敗しました</string>
+    <string name="languages_retry">再試行</string>
+    <string name="settings_one_handed_side">サイド</string>
+    <string name="settings_one_handed_side_right">右利き</string>
+    <string name="settings_one_handed_side_left">左利き</string>
 </resources>

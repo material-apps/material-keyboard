@@ -2,7 +2,7 @@
     <!-- Türkçe (tr). Henüz anadili Türkçe olan biri tarafından gözden geçirilmedi. -->
     <string name="back">Geri</string>
     <string name="full_keyboard">Tam klavye</string>
-    <string name="setup_on_device" formatted="false">%100 cihazda</string>
+    <string name="setup_on_device" formatted="false">Cihaz üzerinde yazma</string>
     <string name="setup_welcome_title">Her uygulamada\nyazmak yerine konuşun.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Geçerli klavye</string>
@@ -56,8 +56,8 @@
     <string name="settings_haptics">Dokunsal geri bildirim</string>
     <string name="settings_haptics_detail">Tuşlara bastıkça hafif bir titreşim</string>
     <string name="settings_test_keyboard">Klavyeyi test et…</string>
-    <string name="settings_privacy_line">Sesiniz ve sözleriniz bu telefonda kalır</string>
-    <string name="settings_privacy_detail">Material Keyboard konuşmayı bu telefonda metne dönüştürür; sesinizi veya klavyesiyle yazdıklarınızı asla yüklemez. Tuş vuruşlarını ya da dökümleri saklamaz.</string>
+    <string name="settings_privacy_line">Sözleriniz bu telefonda kalır</string>
+    <string name="settings_privacy_detail">Material Keyboard yazdıklarınızı ve yazma verilerini bu telefonda tutar; öneriler ve düzeltmeler cihaz üzerinde çalışır. Yazdıklarınızdan hiçbirini yüklemez. Ağ yalnızca GitHub Releases’ten indirmeyi seçtiğiniz dil paketi için kullanılır.</string>
     <string name="settings_privacy_labs">Bazı Labs özellikleri bu telefonda bir şeyler saklar ve bunları asla göndermez:</string>
     <string name="settings_privacy_lab_touch">Her tuşa dokunduğunuz yerin ortalaması. Labs\'taki “Material Keyboard\'un öğrendiklerini sil” bunu kaldırır.</string>
     <string name="settings_privacy_lab_fast_taps">Hızlı dokunuşların ne kadar esnek okunacağını belirten tek bir sayı; geri aldığınız otomatik düzeltmelerden ve seçtiğiniz düzeltmelerden ayarlanır. Kapatmak veya Labs\'taki “Material Keyboard\'un öğrendiklerini sil” onu sıfırlar.</string>
@@ -278,9 +278,7 @@
     <string name="settings_expand_left">Genişletme düğmesi solda</string>
     <string name="settings_expand_left_detail">Genişletme düğmesini, ok işaretini ve İşlem çubuğu araçlarını şeridin sol ucuna, mikrofon yer tutucusunu sağa koyar; kapalıyken bunları sağ uca yansıtır</string>
     <string name="settings_one_handed">Tek el modu</string>
-    <string name="settings_one_handed_detail">Klavyeyi bir yana daraltır, böylece tek başparmakla ulaşmak daha kolay olur</string>
-    <string name="settings_one_handed_left">Tek el solda</string>
-    <string name="settings_one_handed_left_detail">Tek el klavyesini sol elini kullananlar için sola sabitler; kapalıyken sağa sabitler</string>
+    <string name="settings_one_handed_detail">Dikey modda klavyeyi daraltıp bir yana yüzdürür, böylece tek başparmakla ulaşmak daha kolay olur</string>
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">Tema</string>
@@ -323,8 +321,8 @@
     <string name="about">Hakkında</string>
     <string name="about_version">Sürüm %1$s (%2$d)</string>
     <string name="about_card_title">Material Keyboard nedir?</string>
-    <string name="about_description">Material Keyboard; dokunarak ve kaydırarak yazma, otomatik düzeltme, pano geçmişi ve emoji özelliklerine sahip, gizliliğe önem veren, yalnızca yazma amaçlı bir Android klavyesidir. Sözcükleriniz telefonunuzda kalır ve ondan hiç ayrılmaz.</string>
-    <string name="about_privacy_hint">Yazdıklarınız bu cihazda kalır.</string>
+    <string name="about_description">Material Keyboard; dokunarak ve kaydırarak yazma, otomatik düzeltme, pano geçmişi ve emoji özelliklerine sahip, gizliliğe önem veren, yalnızca yazma amaçlı bir Android klavyesidir. İngilizce yerleşiktir; diğer dil paketleri yalnızca siz istediğinizde indirilir. Sözcükleriniz telefonunuzda kalır ve ondan hiç ayrılmaz.</string>
+    <string name="about_privacy_hint">Yazdıklarınız bu cihazda kalır. Yalnızca indirdiğiniz dil paketleri ağı kullanır.</string>
     <string name="privacy_policy_desc">Gizlilik politikasının tamamını okuyun</string>
     <string name="source_code">Kaynak kodu</string>
     <string name="source_code_desc">Material Keyboard\'u GitHub\'da görüntüleyin</string>
@@ -360,6 +358,25 @@
     <string name="settings_section_typing">Yazma</string>
     <string name="settings_section_keys">Tuşlar ve geri bildirim</string>
     <string name="settings_action_bar_mode">İşlem çubuğu konumu</string>
-    <string name="settings_action_bar_mode_row">Klavyenin üstünde</string>
+    <string name="settings_action_bar_mode_row">Önerilerin üstünde</string>
     <string name="settings_action_bar_mode_overlay">Önerilerin üzerinde</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">%1$s klavyesi eklensin mi?</string>
+    <string name="setup_language_pack_detail">%1$s · bir kez indirilir ve bu telefonda kalır</string>
+    <string name="setup_language_pack_installed">%1$s klavyesi yüklendi</string>
+    <string name="setup_language_pack_not_now">Şimdi değil</string>
+    <string name="settings_languages">Diller</string>
+    <string name="settings_languages_detail">İngilizce yerleşiktir; dokunarak ve kaydırarak yazma için diğer dilleri indirin</string>
+    <string name="languages_intro">İngilizce yerleşiktir. Yazma modelini, otomatik düzeltmeyi ve kaydırarak yazmayı eklemek için başka bir dil indirin. Paketler bu telefonda kalır ve buradan silinebilir.</string>
+    <string name="languages_english_builtin">Yerleşik · indirmeye gerek yok</string>
+    <string name="languages_download">İndir</string>
+    <string name="languages_cancel">İptal</string>
+    <string name="languages_delete">Sil</string>
+    <string name="languages_installed">Yüklendi</string>
+    <string name="languages_downloading">İndiriliyor… %1$d%%</string>
+    <string name="languages_download_failed">İndirme başarısız</string>
+    <string name="languages_retry">Yeniden dene</string>
+    <string name="settings_one_handed_side">Taraf</string>
+    <string name="settings_one_handed_side_right">Sağ el</string>
+    <string name="settings_one_handed_side_left">Sol el</string>
 </resources>

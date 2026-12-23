@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">Wiederholen</string>
     <string name="keyboard_action_select_all">Alles auswählen</string>
     <string name="keyboard_action_one_handed">Einhand</string>
-    <string name="keyboard_one_handed_coming_soon">Einhandmodus. Zum Einschalten tippen</string>
     <string name="keyboard_one_handed_on">Einhandmodus an. Tippen zum Ausschalten, halten für Seitenwechsel</string>
     <string name="keyboard_one_handed_switch_side">Einhandseite wechseln</string>
     <string name="keyboard_one_handed_exit">Einhandmodus beenden</string>
@@ -107,4 +106,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">Zwischenablageverlauf ist aus · schalte ihn in Einstellungen › Labs ein</string>
     <string name="keyboard_clipboard_current">Aktuell</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">Einhandmodus aus. Tippen zum Einschalten</string>
+    <string name="keyboard_one_handed_announce_right">Einhandtastatur rechts</string>
+    <string name="keyboard_one_handed_announce_left">Einhandtastatur links</string>
+    <string name="keyboard_one_handed_announce_off">Einhandmodus aus</string>
 </resources>

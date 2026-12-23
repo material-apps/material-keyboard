@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">Ulangi</string>
     <string name="keyboard_action_select_all">Pilih semua</string>
     <string name="keyboard_action_one_handed">Satu tangan</string>
-    <string name="keyboard_one_handed_coming_soon">Mode satu tangan. Ketuk untuk mengaktifkan</string>
     <string name="keyboard_one_handed_on">Mode satu tangan aktif. Ketuk untuk mematikan, tahan untuk pindah sisi</string>
     <string name="keyboard_one_handed_switch_side">Ganti sisi satu tangan</string>
     <string name="keyboard_one_handed_exit">Keluar dari mode satu tangan</string>
@@ -104,4 +103,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">Riwayat papan klip mati · nyalakan di Setelan › Labs</string>
     <string name="keyboard_clipboard_current">Saat ini</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">Mode satu tangan mati. Ketuk untuk mengaktifkan</string>
+    <string name="keyboard_one_handed_announce_right">Keyboard satu tangan di kanan</string>
+    <string name="keyboard_one_handed_announce_left">Keyboard satu tangan di kiri</string>
+    <string name="keyboard_one_handed_announce_off">Mode satu tangan mati</string>
 </resources>

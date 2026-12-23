@@ -5,7 +5,7 @@
     <string name="back">Kembali</string>
 
     <!-- Penyiapan -->
-    <string name="setup_on_device" formatted="false">100% di perangkat</string>
+    <string name="setup_on_device" formatted="false">Mengetik di perangkat</string>
     <string name="setup_welcome_title">Bicara saja daripada mengetik,\ndi aplikasi apa pun.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Keyboard saat ini</string>
@@ -63,8 +63,8 @@
     <string name="settings_haptics">Haptik</string>
     <string name="settings_haptics_detail">Getaran ringan saat Anda menekan tombol keyboard</string>
     <string name="settings_test_keyboard">Uji keyboard…</string>
-    <string name="settings_privacy_line">Suara dan kata-kata Anda tetap di ponsel ini</string>
-    <string name="settings_privacy_detail">Material Keyboard mengubah ucapan menjadi teks di ponsel ini dan tidak pernah mengunggah suara Anda atau apa yang Anda ketik dengan keyboard-nya. Aplikasi ini tidak menyimpan ketukan atau transkrip.</string>
+    <string name="settings_privacy_line">Kata-kata Anda tetap di ponsel ini</string>
+    <string name="settings_privacy_detail">Material Keyboard menyimpan yang Anda ketik dan data pengetikannya di ponsel ini; saran dan koreksi berjalan di perangkat. Aplikasi ini tidak mengunggah apa pun yang Anda ketik. Satu-satunya penggunaan jaringan adalah paket bahasa yang Anda pilih untuk diunduh dari GitHub Releases.</string>
     <string name="settings_privacy_labs">Beberapa fitur di Labs menyimpan sesuatu di ponsel ini dan tidak pernah mengirimkannya:</string>
     <string name="settings_privacy_lab_touch">Rata-rata posisi Anda mengetuk setiap tombol. “Hapus yang dipelajari Material Keyboard” di Labs akan menghapusnya.</string>
     <string name="settings_privacy_lab_fast_taps">Satu angka tentang seberapa longgar ketukan cepat dibaca, disesuaikan dari koreksi otomatis yang Anda urungkan dan perbaikan yang Anda pilih. Menonaktifkannya, atau “Hapus yang dipelajari Material Keyboard” di Labs, akan meresetnya.</string>
@@ -85,9 +85,7 @@
     <string name="settings_expand_left">Tombol perluas di kiri</string>
     <string name="settings_expand_left_detail">Menempatkan tombol perluas, chevron-nya, dan alat Action Bar di ujung kiri strip, dengan placeholder mikrofon di kanan; jika mati, mencerminkannya ke ujung kanan</string>
     <string name="settings_one_handed">Mode satu tangan</string>
-    <string name="settings_one_handed_detail">Mempersempit keyboard ke satu sisi, sehingga lebih mudah dijangkau dengan satu ibu jari</string>
-    <string name="settings_one_handed_left">Satu tangan di kiri</string>
-    <string name="settings_one_handed_left_detail">Menambatkan keyboard satu tangan ke kiri untuk pengguna tangan kiri; jika mati, menambatkannya ke kanan</string>
+    <string name="settings_one_handed_detail">Mempersempit dan membuat keyboard melayang ke satu sisi dalam orientasi potret, sehingga lebih mudah dijangkau dengan satu ibu jari</string>
     <string name="local_currency">Mata uang lokal</string>
     <string name="local_currency_detail">Menggunakan mata uang wilayah Anda pada halaman ?123 dan simbol tahan d alih-alih $</string>
     <string name="keyboard_tools">Alat keyboard</string>
@@ -314,8 +312,8 @@
     <string name="about">Tentang</string>
     <string name="about_version">Versi %1$s (%2$d)</string>
     <string name="about_card_title">Apa itu Material Keyboard?</string>
-    <string name="about_description">Material Keyboard adalah keyboard Android privat khusus mengetik dengan ketik ketuk dan geser, koreksi otomatis, riwayat papan klip, dan emoji. Kata-kata Anda tetap di ponsel Anda dan tidak pernah meninggalkannya.</string>
-    <string name="about_privacy_hint">Ketik Anda tetap di perangkat ini.</string>
+    <string name="about_description">Material Keyboard adalah keyboard Android privat khusus mengetik dengan ketik ketuk dan geser, koreksi otomatis, riwayat papan klip, dan emoji. Bahasa Inggris sudah bawaan; paket bahasa lain hanya diunduh saat Anda memintanya. Kata-kata Anda tetap di ponsel Anda dan tidak pernah meninggalkannya.</string>
+    <string name="about_privacy_hint">Ketik Anda tetap di perangkat ini. Hanya paket bahasa yang Anda unduh yang menggunakan jaringan.</string>
     <string name="privacy_policy_desc">Baca kebijakan privasi selengkapnya</string>
     <string name="source_code">Kode sumber</string>
     <string name="source_code_desc">Lihat Material Keyboard di GitHub</string>
@@ -351,6 +349,25 @@
     <string name="settings_section_typing">Mengetik</string>
     <string name="settings_section_keys">Tombol &amp; umpan balik</string>
     <string name="settings_action_bar_mode">Posisi bilah tindakan</string>
-    <string name="settings_action_bar_mode_row">Di atas keyboard</string>
+    <string name="settings_action_bar_mode_row">Di atas saran</string>
     <string name="settings_action_bar_mode_overlay">Di atas saran</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">Tambahkan keyboard %1$s?</string>
+    <string name="setup_language_pack_detail">%1$s · diunduh sekali dan tetap di ponsel ini</string>
+    <string name="setup_language_pack_installed">Keyboard %1$s terpasang</string>
+    <string name="setup_language_pack_not_now">Nanti saja</string>
+    <string name="settings_languages">Bahasa</string>
+    <string name="settings_languages_detail">Bahasa Inggris sudah bawaan; unduh bahasa lain untuk mengetik ketuk dan geser</string>
+    <string name="languages_intro">Bahasa Inggris sudah bawaan. Unduh bahasa lain untuk menambahkan model mengetik, koreksi otomatis, dan ketik geser. Paket tetap di ponsel ini dan dapat dihapus di sini.</string>
+    <string name="languages_english_builtin">Bawaan · tidak perlu diunduh</string>
+    <string name="languages_download">Unduh</string>
+    <string name="languages_cancel">Batal</string>
+    <string name="languages_delete">Hapus</string>
+    <string name="languages_installed">Terpasang</string>
+    <string name="languages_downloading">Mengunduh… %1$d%%</string>
+    <string name="languages_download_failed">Unduhan gagal</string>
+    <string name="languages_retry">Coba lagi</string>
+    <string name="settings_one_handed_side">Sisi</string>
+    <string name="settings_one_handed_side_right">Kanan</string>
+    <string name="settings_one_handed_side_left">Kiri</string>
 </resources>

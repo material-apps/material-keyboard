@@ -5,7 +5,7 @@
     <string name="back">뒤로</string>
 
     <!-- 설정 -->
-    <string name="setup_on_device" formatted="false">100% 기기 내</string>
+    <string name="setup_on_device" formatted="false">기기 내 입력</string>
     <string name="setup_welcome_title">입력하는 대신 말하세요,\n어떤 앱에서든.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">현재 키보드</string>
@@ -63,8 +63,8 @@
     <string name="settings_haptics">촉각 피드백</string>
     <string name="settings_haptics_detail">키보드의 키를 누를 때 가볍게 진동합니다</string>
     <string name="settings_test_keyboard">키보드 테스트…</string>
-    <string name="settings_privacy_line">내 음성과 단어가 이 휴대전화에 남습니다</string>
-    <string name="settings_privacy_detail">Material Keyboard는 이 휴대전화에서 음성을 텍스트로 변환하며, 음성이나 키보드로 입력한 내용을 절대 업로드하지 않습니다. 키 입력이나 변환 내용도 저장하지 않습니다.</string>
+    <string name="settings_privacy_line">입력한 단어는 이 휴대전화에 남습니다</string>
+    <string name="settings_privacy_detail">Material Keyboard는 입력한 내용과 입력 데이터를 이 휴대전화에 보관하며, 추천과 수정은 기기에서 실행됩니다. 입력한 내용을 업로드하지 않습니다. 네트워크는 사용자가 GitHub Releases에서 다운로드하도록 선택한 언어 팩에만 사용됩니다.</string>
     <string name="settings_privacy_labs">일부 Labs 기능은 이 휴대전화에 무언가를 저장하며 절대 전송하지 않습니다:</string>
     <string name="settings_privacy_lab_touch">각 키를 탭한 위치의 평균입니다. Labs의 “Material Keyboard가 학습한 내용 삭제”에서 지웁니다.</string>
     <string name="settings_privacy_lab_fast_taps">빠른 탭을 얼마나 넓게 읽을지 나타내는 값으로, 실행 취소한 자동 수정과 선택한 수정에 따라 조정됩니다. 끄거나 Labs의 “Material Keyboard가 학습한 내용 삭제”로 초기화합니다.</string>
@@ -85,9 +85,7 @@
     <string name="settings_expand_left">펼치기 버튼을 왼쪽에</string>
     <string name="settings_expand_left_detail">펼치기 버튼, 화살표, 작업 표시줄 도구를 스트립 왼쪽 끝에 두고 마이크 자리 표시자를 오른쪽에 둡니다. 끄면 오른쪽 끝으로 미러링됩니다</string>
     <string name="settings_one_handed">한 손 모드</string>
-    <string name="settings_one_handed_detail">키보드를 한쪽으로 좁혀 한쪽 엄지로 더 쉽게 닿게 합니다</string>
-    <string name="settings_one_handed_left">왼쪽 한 손 모드</string>
-    <string name="settings_one_handed_left_detail">왼손 사용자를 위해 한 손 키보드를 왼쪽에 고정합니다. 끄면 오른쪽에 고정됩니다</string>
+    <string name="settings_one_handed_detail">세로 화면에서 키보드를 한쪽으로 좁혀 띄우므로 한쪽 엄지로 더 쉽게 닿게 합니다</string>
     <string name="local_currency">현지 통화</string>
     <string name="local_currency_detail">\?123 페이지와 d를 길게 누를 때 $ 대신 지역 통화를 사용합니다</string>
     <string name="keyboard_tools">키보드 도구</string>
@@ -314,8 +312,8 @@
     <string name="about">앱 정보</string>
     <string name="about_version">버전 %1$s (%2$d)</string>
     <string name="about_card_title">Material Keyboard란?</string>
-    <string name="about_description">Material Keyboard는 탭 및 스와이프 입력, 자동 수정, 클립보드 기록, 이모지를 갖춘 개인 정보를 보호하는 입력 전용 Android 키보드입니다. 입력한 단어는 휴대전화에 남으며 절대 밖으로 나가지 않습니다.</string>
-    <string name="about_privacy_hint">입력한 내용은 이 기기에 남습니다.</string>
+    <string name="about_description">Material Keyboard는 탭 및 스와이프 입력, 자동 수정, 클립보드 기록, 이모지를 갖춘 개인 정보를 보호하는 입력 전용 Android 키보드입니다. 영어는 내장되어 있으며, 다른 언어 팩은 사용자가 요청할 때만 다운로드됩니다. 입력한 단어는 휴대전화에 남으며 절대 밖으로 나가지 않습니다.</string>
+    <string name="about_privacy_hint">입력한 내용은 이 기기에 남습니다. 다운로드하는 언어 팩만 네트워크를 사용합니다.</string>
     <string name="privacy_policy_desc">전체 개인정보처리방침 읽기</string>
     <string name="source_code">소스 코드</string>
     <string name="source_code_desc">GitHub에서 Material Keyboard 보기</string>
@@ -351,6 +349,25 @@
     <string name="settings_section_typing">입력</string>
     <string name="settings_section_keys">키 및 피드백</string>
     <string name="settings_action_bar_mode">작업 표시줄 위치</string>
-    <string name="settings_action_bar_mode_row">키보드 위</string>
+    <string name="settings_action_bar_mode_row">추천 위</string>
     <string name="settings_action_bar_mode_overlay">추천 위에 겹쳐서</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">%1$s 키보드를 추가할까요?</string>
+    <string name="setup_language_pack_detail">%1$s · 한 번 다운로드하면 이 휴대전화에 유지됩니다</string>
+    <string name="setup_language_pack_installed">%1$s 키보드 설치됨</string>
+    <string name="setup_language_pack_not_now">나중에</string>
+    <string name="settings_languages">언어</string>
+    <string name="settings_languages_detail">영어는 내장되어 있습니다. 탭 및 스와이프 입력을 위해 다른 언어를 다운로드하세요</string>
+    <string name="languages_intro">영어는 내장되어 있습니다. 다른 언어를 다운로드하면 해당 언어의 입력 모델, 자동 수정, 스와이프 입력이 추가됩니다. 언어 팩은 이 휴대전화에 유지되며 여기서 삭제할 수 있습니다.</string>
+    <string name="languages_english_builtin">내장됨 · 다운로드 불필요</string>
+    <string name="languages_download">다운로드</string>
+    <string name="languages_cancel">취소</string>
+    <string name="languages_delete">삭제</string>
+    <string name="languages_installed">설치됨</string>
+    <string name="languages_downloading">다운로드 중… %1$d%%</string>
+    <string name="languages_download_failed">다운로드 실패</string>
+    <string name="languages_retry">다시 시도</string>
+    <string name="settings_one_handed_side">방향</string>
+    <string name="settings_one_handed_side_right">오른손잡이</string>
+    <string name="settings_one_handed_side_left">왼손잡이</string>
 </resources>

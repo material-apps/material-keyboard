@@ -5,7 +5,7 @@
     <string name="back">واپس</string>
 
     <!-- سیٹ اپ -->
-    <string name="setup_on_device" formatted="false">100% ڈیوائس پر</string>
+    <string name="setup_on_device" formatted="false">ڈیوائس پر ٹائپنگ</string>
     <string name="setup_welcome_title">ٹائپ کرنے کے بجائے بولیں،\nکسی بھی ایپ میں۔</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">موجودہ کی بورڈ</string>
@@ -64,8 +64,8 @@
     <string name="settings_haptics">ہیپٹک فیڈبیک</string>
     <string name="settings_haptics_detail">کی بورڈ کی کیز دبانے پر ہلکی لرزش</string>
     <string name="settings_test_keyboard">کی بورڈ آزمائیں…</string>
-    <string name="settings_privacy_line">آپ کی آواز اور الفاظ اسی فون پر رہتے ہیں</string>
-    <string name="settings_privacy_detail">Material Keyboard اسی فون پر گفتگو کو متن میں بدلتا ہے اور آپ کی آواز یا اس کے کی بورڈ سے ٹائپ کی گئی چیزیں کبھی اپ لوڈ نہیں کرتا۔ یہ کی اسٹروکس یا نقلیں محفوظ نہیں رکھتا۔</string>
+    <string name="settings_privacy_line">آپ کے الفاظ اسی فون پر رہتے ہیں</string>
+    <string name="settings_privacy_detail">Material Keyboard آپ کی ٹائپ کردہ چیزیں اور اس کا ٹائپنگ ڈیٹا اسی فون پر رکھتا ہے؛ تجاویز اور تصحیحات ڈیوائس پر چلتی ہیں۔ یہ آپ کی ٹائپ کردہ کوئی چیز اپ لوڈ نہیں کرتا۔ نیٹ ورک کا واحد استعمال وہ زبان کا پیک ہے جسے آپ GitHub Releases سے ڈاؤن لوڈ کرنے کے لیے چنتے ہیں۔</string>
     <string name="settings_privacy_labs">Labs کی کچھ خصوصیات اسی فون پر کچھ رکھتی ہیں اور اسے کبھی نہیں بھیجتیں:</string>
     <string name="settings_privacy_lab_touch">ہر کی پر ٹیپ کرنے کی جگہ کی اوسط۔ Labs میں «Material Keyboard نے جو سیکھا وہ حذف کریں» اسے ہٹا دیتا ہے۔</string>
     <string name="settings_privacy_lab_fast_taps">تیز ٹیپس کو کتنا نرمی سے پڑھا جائے اس کا ایک عدد، جو آپ کے واپس کردہ خودکار تصحیحات اور منتخب کردہ اصلاحات سے بہتر ہوتا ہے۔ اسے بند کرنا، یا Labs میں «Material Keyboard نے جو سیکھا وہ حذف کریں»، اسے ری سیٹ کرتا ہے۔</string>
@@ -86,9 +86,7 @@
     <string name="settings_expand_left">بائیں طرف پھیلانے کا بٹن</string>
     <string name="settings_expand_left_detail">پھیلانے کا بٹن، اس کا شیورون اور ایکشن بار کے اوزار پٹی کے بائیں سرے پر رکھتا ہے، اور مائیکروفون کی جگہ دائیں طرف رکھتا ہے؛ بند ہونے پر انہیں دائیں سرے پر عکس کرتا ہے</string>
     <string name="settings_one_handed">ایک ہاتھ کا موڈ</string>
-    <string name="settings_one_handed_detail">کی بورڈ کو ایک طرف تنگ کرتا ہے تاکہ ایک انگوٹھے سے اس تک پہنچنا آسان ہو</string>
-    <string name="settings_one_handed_left">ایک ہاتھ بائیں طرف</string>
-    <string name="settings_one_handed_left_detail">بائیں ہاتھ استعمال کرنے والوں کے لیے ایک ہاتھ کے کی بورڈ کو بائیں طرف جکڑتا ہے؛ بند ہونے پر دائیں طرف جکڑتا ہے</string>
+    <string name="settings_one_handed_detail">پورٹریٹ میں کی بورڈ کو ایک طرف تنگ کر کے تیرتا رکھتا ہے، تاکہ ایک انگوٹھے سے اس تک پہنچنا آسان ہو</string>
     <string name="local_currency">مقامی کرنسی</string>
     <string name="local_currency_detail">\?123 صفحے پر اور d کے دبائے رکھنے والی علامت میں $ کی بجائے آپ کے علاقے کی کرنسی استعمال کرتا ہے</string>
     <string name="keyboard_tools">کی بورڈ کے اوزار</string>
@@ -325,8 +323,8 @@
     <string name="about">بارے میں</string>
     <string name="about_version">ورژن %1$s (%2$d)</string>
     <string name="about_card_title">Material Keyboard کیا ہے؟</string>
-    <string name="about_description">Material Keyboard ایک نجی، صرف ٹائپنگ کے لیے Android کی بورڈ ہے، جس میں ٹیپ اور سوائپ ٹائپنگ، خودکار تصحیح، کلپ بورڈ کی تاریخ اور ایموجی شامل ہیں۔ آپ کے الفاظ آپ کے فون پر رہتے ہیں اور کبھی اسے نہیں چھوڑتے۔</string>
-    <string name="about_privacy_hint">آپ کی ٹائپ کردہ چیزیں اسی ڈیوائس پر رہتی ہیں۔</string>
+    <string name="about_description">Material Keyboard ایک نجی، صرف ٹائپنگ کے لیے Android کی بورڈ ہے، جس میں ٹیپ اور سوائپ ٹائپنگ، خودکار تصحیح، کلپ بورڈ کی تاریخ اور ایموجی شامل ہیں۔ انگریزی بلٹ ان ہے؛ دیگر زبان کے پیک صرف اس وقت ڈاؤن لوڈ ہوتے ہیں جب آپ چاہیں۔ آپ کے الفاظ آپ کے فون پر رہتے ہیں اور کبھی اسے نہیں چھوڑتے۔</string>
+    <string name="about_privacy_hint">آپ کی ٹائپ کردہ چیزیں اسی ڈیوائس پر رہتی ہیں۔ صرف وہ زبان کے پیک نیٹ ورک استعمال کرتے ہیں جو آپ ڈاؤن لوڈ کرتے ہیں۔</string>
     <string name="privacy_policy_desc">مکمل رازداری کی پالیسی پڑھیں</string>
     <string name="source_code">سورس کوڈ</string>
     <string name="source_code_desc">GitHub پر Material Keyboard دیکھیں</string>
@@ -362,6 +360,25 @@
     <string name="settings_section_typing">ٹائپنگ</string>
     <string name="settings_section_keys">کیز اور فیڈبیک</string>
     <string name="settings_action_bar_mode">ایکشن بار کی جگہ</string>
-    <string name="settings_action_bar_mode_row">کی بورڈ کے اوپر</string>
+    <string name="settings_action_bar_mode_row">تجاویز کے اوپر</string>
     <string name="settings_action_bar_mode_overlay">تجاویز کے اوپر</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">%1$s کی بورڈ شامل کریں؟</string>
+    <string name="setup_language_pack_detail">%1$s · ایک بار ڈاؤن لوڈ ہوتا ہے اور اسی فون پر رہتا ہے</string>
+    <string name="setup_language_pack_installed">%1$s کی بورڈ انسٹال ہو گیا</string>
+    <string name="setup_language_pack_not_now">ابھی نہیں</string>
+    <string name="settings_languages">زبانیں</string>
+    <string name="settings_languages_detail">انگریزی بلٹ ان ہے؛ ٹیپ اور سوائپ ٹائپنگ کے لیے دوسری زبانیں ڈاؤن لوڈ کریں</string>
+    <string name="languages_intro">انگریزی بلٹ ان ہے۔ دوسری زبان ڈاؤن لوڈ کریں تاکہ اس کا ٹائپنگ ماڈل، خودکار تصحیح اور سوائپ ٹائپنگ شامل ہو۔ پیکس اسی فون پر رہتے ہیں اور یہاں حذف کیے جا سکتے ہیں۔</string>
+    <string name="languages_english_builtin">بلٹ ان · ڈاؤن لوڈ کی ضرورت نہیں</string>
+    <string name="languages_download">ڈاؤن لوڈ کریں</string>
+    <string name="languages_cancel">منسوخ کریں</string>
+    <string name="languages_delete">حذف کریں</string>
+    <string name="languages_installed">انسٹال شدہ</string>
+    <string name="languages_downloading">ڈاؤن لوڈ ہو رہا ہے… %1$d%%</string>
+    <string name="languages_download_failed">ڈاؤن لوڈ ناکام</string>
+    <string name="languages_retry">دوبارہ کوشش کریں</string>
+    <string name="settings_one_handed_side">طرف</string>
+    <string name="settings_one_handed_side_right">دائیں ہاتھ</string>
+    <string name="settings_one_handed_side_left">بائیں ہاتھ</string>
 </resources>

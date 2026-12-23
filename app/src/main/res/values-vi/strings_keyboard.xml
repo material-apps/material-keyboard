@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">Làm lại</string>
     <string name="keyboard_action_select_all">Chọn tất cả</string>
     <string name="keyboard_action_one_handed">Một tay</string>
-    <string name="keyboard_one_handed_coming_soon">Chế độ một tay. Nhấn để bật</string>
     <string name="keyboard_one_handed_on">Đã bật chế độ một tay. Nhấn để tắt, giữ để chuyển bên</string>
     <string name="keyboard_one_handed_switch_side">Chuyển bên một tay</string>
     <string name="keyboard_one_handed_exit">Thoát chế độ một tay</string>
@@ -104,4 +103,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">Lịch sử bảng nhớ tạm đang tắt · bật trong Cài đặt › Labs</string>
     <string name="keyboard_clipboard_current">Hiện tại</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">Chế độ một tay đang tắt. Nhấn để bật</string>
+    <string name="keyboard_one_handed_announce_right">Bàn phím một tay ở bên phải</string>
+    <string name="keyboard_one_handed_announce_left">Bàn phím một tay ở bên trái</string>
+    <string name="keyboard_one_handed_announce_off">Chế độ một tay đang tắt</string>
 </resources>

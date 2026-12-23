@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">Rétablir</string>
     <string name="keyboard_action_select_all">Tout sélectionner</string>
     <string name="keyboard_action_one_handed">Une main</string>
-    <string name="keyboard_one_handed_coming_soon">Mode à une main. Touchez pour activer</string>
     <string name="keyboard_one_handed_on">Mode une main activé. Touchez pour désactiver, maintenez pour changer de côté</string>
     <string name="keyboard_one_handed_switch_side">Changer de côté en mode une main</string>
     <string name="keyboard_one_handed_exit">Quitter le mode une main</string>
@@ -107,4 +106,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">L’historique du presse-papiers est désactivé · activez-le dans Paramètres › Labs</string>
     <string name="keyboard_clipboard_current">Actuel</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">Mode à une main désactivé. Touchez pour activer</string>
+    <string name="keyboard_one_handed_announce_right">Clavier à une main à droite</string>
+    <string name="keyboard_one_handed_announce_left">Clavier à une main à gauche</string>
+    <string name="keyboard_one_handed_announce_off">Mode à une main désactivé</string>
 </resources>

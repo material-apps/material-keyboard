@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">إعادة</string>
     <string name="keyboard_action_select_all">تحديد الكل</string>
     <string name="keyboard_action_one_handed">يد واحدة</string>
-    <string name="keyboard_one_handed_coming_soon">وضع اليد الواحدة. انقر للتشغيل</string>
     <string name="keyboard_one_handed_on">وضع اليد الواحدة مفعّل. انقر للإيقاف، واضغط مطولًا لتبديل الجهة</string>
     <string name="keyboard_one_handed_switch_side">تبديل جهة اليد الواحدة</string>
     <string name="keyboard_one_handed_exit">الخروج من وضع اليد الواحدة</string>
@@ -119,4 +118,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">سجل الحافظة متوقف · شغّله في الإعدادات › Labs</string>
     <string name="keyboard_clipboard_current">الحالي</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">وضع اليد الواحدة متوقف. انقر للتشغيل</string>
+    <string name="keyboard_one_handed_announce_right">لوحة مفاتيح اليد الواحدة على اليمين</string>
+    <string name="keyboard_one_handed_announce_left">لوحة مفاتيح اليد الواحدة على اليسار</string>
+    <string name="keyboard_one_handed_announce_off">وضع اليد الواحدة متوقف</string>
 </resources>

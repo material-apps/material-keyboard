@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">Rehacer</string>
     <string name="keyboard_action_select_all">Seleccionar todo</string>
     <string name="keyboard_action_one_handed">Una mano</string>
-    <string name="keyboard_one_handed_coming_soon">Modo con una mano. Toca para activarlo</string>
     <string name="keyboard_one_handed_on">Modo de una mano activado. Toca para desactivar, mantén para cambiar de lado</string>
     <string name="keyboard_one_handed_switch_side">Cambiar lado de una mano</string>
     <string name="keyboard_one_handed_exit">Salir del modo de una mano</string>
@@ -107,4 +106,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">El historial del portapapeles está desactivado · actívalo en Ajustes › Labs</string>
     <string name="keyboard_clipboard_current">Actual</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">Modo de una mano desactivado. Toca para activar</string>
+    <string name="keyboard_one_handed_announce_right">Teclado de una mano a la derecha</string>
+    <string name="keyboard_one_handed_announce_left">Teclado de una mano a la izquierda</string>
+    <string name="keyboard_one_handed_announce_off">Modo de una mano desactivado</string>
 </resources>

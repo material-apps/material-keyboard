@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">Refazer</string>
     <string name="keyboard_action_select_all">Selecionar tudo</string>
     <string name="keyboard_action_one_handed">Uma mão</string>
-    <string name="keyboard_one_handed_coming_soon">Modo de uma mão. Toque para ativar</string>
     <string name="keyboard_one_handed_on">Modo de uma mão ativado. Toque para desativar, segure para trocar de lado</string>
     <string name="keyboard_one_handed_switch_side">Trocar lado de uma mão</string>
     <string name="keyboard_one_handed_exit">Sair do modo de uma mão</string>
@@ -107,4 +106,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">O histórico da área de transferência está desativado · ative-o em Configurações › Labs</string>
     <string name="keyboard_clipboard_current">Atual</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">Modo de uma mão desativado. Toque para ativar</string>
+    <string name="keyboard_one_handed_announce_right">Teclado de uma mão à direita</string>
+    <string name="keyboard_one_handed_announce_left">Teclado de uma mão à esquerda</string>
+    <string name="keyboard_one_handed_announce_off">Modo de uma mão desativado</string>
 </resources>

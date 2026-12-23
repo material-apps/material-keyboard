@@ -5,7 +5,7 @@
     <string name="back">Atrás</string>
 
     <!-- Configuración -->
-    <string name="setup_on_device" formatted="false">100 % en el dispositivo</string>
+    <string name="setup_on_device" formatted="false">Escritura en el dispositivo</string>
     <string name="setup_welcome_title">Habla en vez de escribir,\nen cualquier app.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Teclado actual</string>
@@ -64,8 +64,8 @@
     <string name="settings_haptics">Respuesta háptica</string>
     <string name="settings_haptics_detail">Un toque ligero al pulsar las teclas</string>
     <string name="settings_test_keyboard">Probar teclado…</string>
-    <string name="settings_privacy_line">Tu voz y tus palabras se quedan en este teléfono</string>
-    <string name="settings_privacy_detail">Material Keyboard convierte la voz en texto en este teléfono y nunca sube tu voz ni lo que escribes con su teclado. No guarda pulsaciones ni transcripciones.</string>
+    <string name="settings_privacy_line">Tus palabras se quedan en este teléfono</string>
+    <string name="settings_privacy_detail">Material Keyboard guarda lo que escribes y sus datos de escritura en este teléfono; las sugerencias y correcciones se ejecutan en el dispositivo. No sube nada de lo que escribes. El único uso de la red es el paquete de idioma que eliges descargar de GitHub Releases.</string>
     <string name="settings_privacy_labs">Algunas funciones de Labs guardan algo en este teléfono y nunca lo envían:</string>
     <string name="settings_privacy_lab_touch">Una media de dónde tocas cada tecla. «Borrar lo que Material Keyboard aprendió» en Labs lo elimina.</string>
     <string name="settings_privacy_lab_fast_taps">Un número sobre cuánto más flexibles se leen las pulsaciones rápidas, ajustado con las autocorrecciones que deshaces y las correcciones que eliges. Desactivarlo o «Borrar lo que Material Keyboard aprendió» en Labs lo reinicia.</string>
@@ -86,9 +86,7 @@
     <string name="settings_expand_left">Botón de expandir a la izquierda</string>
     <string name="settings_expand_left_detail">Coloca el botón de expandir, su cheurón y las herramientas de la barra de acciones al extremo izquierdo de la franja, con el marcador del micrófono a la derecha; desactivado los refleja al extremo derecho</string>
     <string name="settings_one_handed">Modo de una mano</string>
-    <string name="settings_one_handed_detail">Estrecha el teclado hacia un lado para que sea más fácil de alcanzar con un pulgar</string>
-    <string name="settings_one_handed_left">Una mano a la izquierda</string>
-    <string name="settings_one_handed_left_detail">Ancla el teclado de una mano a la izquierda para diestros y zurdos; desactivado lo ancla a la derecha</string>
+    <string name="settings_one_handed_detail">Estrecha el teclado y lo hace flotar hacia un lado en vertical, para que sea más fácil de alcanzar con un pulgar</string>
     <string name="local_currency">Moneda local</string>
     <string name="local_currency_detail">Usa la moneda de tu región en la página ?123 y como símbolo pulsado de d en lugar de $</string>
     <string name="keyboard_tools">Herramientas del teclado</string>
@@ -325,8 +323,8 @@
     <string name="about">Acerca de</string>
     <string name="about_version">Versión %1$s (%2$d)</string>
     <string name="about_card_title">¿Qué es Material Keyboard?</string>
-    <string name="about_description">Material Keyboard es un teclado privado de Android solo para escribir, con escritura tocando y deslizando, autocorrección, historial del portapapeles y emoji. Tus palabras se quedan en tu teléfono y nunca lo abandonan.</string>
-    <string name="about_privacy_hint">Lo que escribes se queda en este dispositivo.</string>
+    <string name="about_description">Material Keyboard es un teclado privado de Android solo para escribir, con escritura tocando y deslizando, autocorrección, historial del portapapeles y emoji. El inglés viene incluido; los demás paquetes de idioma solo se descargan cuando lo pides. Tus palabras se quedan en tu teléfono y nunca lo abandonan.</string>
+    <string name="about_privacy_hint">Lo que escribes se queda en este dispositivo. Solo los paquetes de idioma que descargas usan la red.</string>
     <string name="privacy_policy_desc">Leer la política de privacidad completa</string>
     <string name="source_code">Código fuente</string>
     <string name="source_code_desc">Ver Material Keyboard en GitHub</string>
@@ -362,6 +360,25 @@
     <string name="settings_section_typing">Escritura</string>
     <string name="settings_section_keys">Teclas y respuesta</string>
     <string name="settings_action_bar_mode">Posición de la barra de acciones</string>
-    <string name="settings_action_bar_mode_row">Encima del teclado</string>
+    <string name="settings_action_bar_mode_row">Sobre las sugerencias</string>
     <string name="settings_action_bar_mode_overlay">Sobre las sugerencias</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">¿Añadir el teclado de %1$s?</string>
+    <string name="setup_language_pack_detail">%1$s · se descarga una vez y se queda en este teléfono</string>
+    <string name="setup_language_pack_installed">Teclado de %1$s instalado</string>
+    <string name="setup_language_pack_not_now">Ahora no</string>
+    <string name="settings_languages">Idiomas</string>
+    <string name="settings_languages_detail">El inglés viene incluido; descarga otros para escribir tocando y deslizando</string>
+    <string name="languages_intro">El inglés viene incluido. Descarga otro idioma para añadir su modelo de escritura, autocorrección y escritura deslizando. Los paquetes se quedan en este teléfono y se pueden borrar aquí.</string>
+    <string name="languages_english_builtin">Incluido · no hace falta descargar</string>
+    <string name="languages_download">Descargar</string>
+    <string name="languages_cancel">Cancelar</string>
+    <string name="languages_delete">Borrar</string>
+    <string name="languages_installed">Instalado</string>
+    <string name="languages_downloading">Descargando… %1$d%%</string>
+    <string name="languages_download_failed">Error al descargar</string>
+    <string name="languages_retry">Reintentar</string>
+    <string name="settings_one_handed_side">Lado</string>
+    <string name="settings_one_handed_side_right">Diestro</string>
+    <string name="settings_one_handed_side_left">Zurdo</string>
 </resources>

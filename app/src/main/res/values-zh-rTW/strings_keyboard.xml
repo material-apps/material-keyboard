@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">重做</string>
     <string name="keyboard_action_select_all">全選</string>
     <string name="keyboard_action_one_handed">單手</string>
-    <string name="keyboard_one_handed_coming_soon">單手模式。點一下即可開啟</string>
     <string name="keyboard_one_handed_on">已開啟單手模式。點一下關閉，長按切換側邊</string>
     <string name="keyboard_one_handed_switch_side">切換單手側邊</string>
     <string name="keyboard_one_handed_exit">結束單手模式</string>
@@ -104,4 +103,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">剪貼簿記錄已關閉 · 請在「設定 › 實驗室」中開啟</string>
     <string name="keyboard_clipboard_current">目前</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">已關閉單手模式。點一下即可開啟</string>
+    <string name="keyboard_one_handed_announce_right">單手鍵盤在右側</string>
+    <string name="keyboard_one_handed_announce_left">單手鍵盤在左側</string>
+    <string name="keyboard_one_handed_announce_off">單手模式已關閉</string>
 </resources>

@@ -5,7 +5,7 @@
     <string name="back">返回</string>
 
     <!-- 設定 -->
-    <string name="setup_on_device" formatted="false">100% 在裝置上</string>
+    <string name="setup_on_device" formatted="false">裝置端輸入</string>
     <string name="setup_welcome_title">用說話代替打字，\n在任何應用程式中。</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">目前的鍵盤</string>
@@ -63,8 +63,8 @@
     <string name="settings_haptics">觸覺回饋</string>
     <string name="settings_haptics_detail">按下鍵盤按鍵時會有輕微震動</string>
     <string name="settings_test_keyboard">測試鍵盤…</string>
-    <string name="settings_privacy_line">你的聲音和文字都保留在這支手機上</string>
-    <string name="settings_privacy_detail">Material Keyboard 會在這支手機上將語音轉為文字，絕不上傳你的聲音或使用其鍵盤輸入的內容。它不會儲存任何按鍵記錄或轉錄文字。</string>
+    <string name="settings_privacy_line">你的文字會留在這支手機上</string>
+    <string name="settings_privacy_detail">Material Keyboard 會將你輸入的內容及其輸入資料保留在這支手機上；建議和修正都在裝置上執行。它不會上傳你輸入的任何內容。網路僅用於你選擇從 GitHub Releases 下載的語言包。</string>
     <string name="settings_privacy_labs">部分實驗室功能會在這支手機上儲存內容，且絕不會傳送：</string>
     <string name="settings_privacy_lab_touch">你點按每個按鍵的平均位置。在實驗室中點一下「刪除 Material Keyboard 學到的內容」即可移除。</string>
     <string name="settings_privacy_lab_fast_taps">一個數值，表示快速點按放寬的程度，會根據你復原的自動校正和選擇的修正來調整。關閉此項，或在實驗室中點一下「刪除 Material Keyboard 學到的內容」，即可重設。</string>
@@ -85,9 +85,7 @@
     <string name="settings_expand_left">展開按鈕在左側</string>
     <string name="settings_expand_left_detail">將展開按鈕、其箭頭和動作列工具放在列的最左端，麥克風預留位置放在右側；關閉時會將它們鏡像到右端</string>
     <string name="settings_one_handed">單手模式</string>
-    <string name="settings_one_handed_detail">將鍵盤收窄到一側，更容易用單根拇指觸及</string>
-    <string name="settings_one_handed_left">單手在左側</string>
-    <string name="settings_one_handed_left_detail">將單手鍵盤固定在左側，方便左手使用；關閉時固定在右側</string>
+    <string name="settings_one_handed_detail">在直向模式下將鍵盤收窄並浮動到一側，更容易用單根拇指觸及</string>
     <string name="local_currency">當地貨幣</string>
     <string name="local_currency_detail">在 ?123 頁面及長按 d 的符號中使用你所在地區的貨幣，而不是 $</string>
     <string name="keyboard_tools">鍵盤工具</string>
@@ -314,8 +312,8 @@
     <string name="about">關於</string>
     <string name="about_version">版本 %1$s (%2$d)</string>
     <string name="about_card_title">什麼是 Material Keyboard？</string>
-    <string name="about_description">Material Keyboard 是一款隱私優先、僅供輸入的 Android 鍵盤，提供點按與滑動輸入、自動校正、剪貼簿記錄和表情符號。你的文字會留在手機上，絕不會離開手機。</string>
-    <string name="about_privacy_hint">你的輸入內容會留在這部裝置上。</string>
+    <string name="about_description">Material Keyboard 是一款隱私優先、僅供輸入的 Android 鍵盤，提供點按與滑動輸入、自動校正、剪貼簿記錄和表情符號。英文已內建；其他語言包只會在你要求時下載。你的文字會留在手機上，絕不會離開手機。</string>
+    <string name="about_privacy_hint">你的輸入內容會留在這部裝置上。只有你下載的語言包會使用網路。</string>
     <string name="privacy_policy_desc">閱讀完整的隱私權政策</string>
     <string name="source_code">原始碼</string>
     <string name="source_code_desc">在 GitHub 上檢視 Material Keyboard</string>
@@ -351,6 +349,25 @@
     <string name="settings_section_typing">輸入</string>
     <string name="settings_section_keys">按鍵與回饋</string>
     <string name="settings_action_bar_mode">動作列位置</string>
-    <string name="settings_action_bar_mode_row">鍵盤上方</string>
+    <string name="settings_action_bar_mode_row">建議列上方</string>
     <string name="settings_action_bar_mode_overlay">重疊在建議列上</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">新增 %1$s 鍵盤？</string>
+    <string name="setup_language_pack_detail">%1$s · 下載一次後就會保留在這支手機上</string>
+    <string name="setup_language_pack_installed">已安裝 %1$s 鍵盤</string>
+    <string name="setup_language_pack_not_now">現在不要</string>
+    <string name="settings_languages">語言</string>
+    <string name="settings_languages_detail">英文已內建；下載其他語言即可使用點按和滑動輸入</string>
+    <string name="languages_intro">英文已內建。下載其他語言可加入其輸入模型、自動校正和滑動輸入。語言包會保留在這支手機上，並可在此刪除。</string>
+    <string name="languages_english_builtin">已內建 · 無需下載</string>
+    <string name="languages_download">下載</string>
+    <string name="languages_cancel">取消</string>
+    <string name="languages_delete">刪除</string>
+    <string name="languages_installed">已安裝</string>
+    <string name="languages_downloading">正在下載… %1$d%%</string>
+    <string name="languages_download_failed">下載失敗</string>
+    <string name="languages_retry">重試</string>
+    <string name="settings_one_handed_side">側邊</string>
+    <string name="settings_one_handed_side_right">右手</string>
+    <string name="settings_one_handed_side_left">左手</string>
 </resources>

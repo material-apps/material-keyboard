@@ -5,7 +5,7 @@
     <string name="back">ফিরে যান</string>
 
     <!-- সেটআপ -->
-    <string name="setup_on_device" formatted="false">১০০% ডিভাইসেই</string>
+    <string name="setup_on_device" formatted="false">ডিভাইসেই টাইপিং</string>
     <string name="setup_welcome_title">টাইপ করার বদলে কথা বলুন,\nযেকোনো অ্যাপে।</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">বর্তমান কীবোর্ড</string>
@@ -64,8 +64,8 @@
     <string name="settings_haptics">হ্যাপটিক ফিডব্যাক</string>
     <string name="settings_haptics_detail">কীবোর্ডের কী চাপলে হালকা কম্পন</string>
     <string name="settings_test_keyboard">কীবোর্ড পরীক্ষা করুন…</string>
-    <string name="settings_privacy_line">আপনার কণ্ঠস্বর ও শব্দ এই ফোনেই থাকে</string>
-    <string name="settings_privacy_detail">Material Keyboard এই ফোনেই কথা থেকে লেখা তৈরি করে এবং কখনোই আপনার কণ্ঠস্বর বা এর কীবোর্ড দিয়ে টাইপ করা কিছু আপলোড করে না। এটি কোনো কীস্ট্রোক বা প্রতিলিপি রাখে না।</string>
+    <string name="settings_privacy_line">আপনার লেখা এই ফোনেই থাকে</string>
+    <string name="settings_privacy_detail">Material Keyboard আপনার লেখা এবং এর টাইপিং ডেটা এই ফোনেই রাখে; পরামর্শ ও সংশোধন ডিভাইসেই চলে। আপনি যা লেখেন তার কিছুই এটি আপলোড করে না। নেটওয়ার্কের একমাত্র ব্যবহার হলো আপনি GitHub Releases থেকে যে ভাষার প্যাক ডাউনলোড করতে বেছে নেন।</string>
     <string name="settings_privacy_labs">Labs-এর কিছু সুবিধা এই ফোনে কিছু রাখে এবং তা কখনোই পাঠায় না:</string>
     <string name="settings_privacy_lab_touch">প্রতিটি কী-তে আপনার ট্যাপের জায়গার গড়। Labs-এর “Material Keyboard যা শিখেছে তা মুছুন” এটি সরিয়ে দেয়।</string>
     <string name="settings_privacy_lab_fast_taps">দ্রুত ট্যাপ কতটা শিথিলভাবে পড়া হয় তা বোঝানো একটি সংখ্যা, যা আপনার ফিরিয়ে আনা স্বয়ংক্রিয় সংশোধন ও বেছে নেওয়া সংশোধন থেকে সাজানো হয়। এটি বন্ধ করলে, বা Labs-এর “Material Keyboard যা শিখেছে তা মুছুন”, এটি রিসেট হয়।</string>
@@ -86,9 +86,7 @@
     <string name="settings_expand_left">বাঁ দিকে প্রসারিত করার বোতাম</string>
     <string name="settings_expand_left_detail">প্রসারিত করার বোতাম, তার শেভরন ও অ্যাকশন বারের টুলগুলোকে স্ট্রিপের বাঁ প্রান্তে রাখে, আর মাইক্রোফোনের জায়গা ডান দিকে রাখে; বন্ধ থাকলে সেগুলোকে ডান প্রান্তে আয়না করে</string>
     <string name="settings_one_handed">এক হাতের মোড</string>
-    <string name="settings_one_handed_detail">কীবোর্ডকে এক পাশে সরু করে, যাতে এক বুড়ো আঙুলে পৌঁছানো সহজ হয়</string>
-    <string name="settings_one_handed_left">এক হাত বাঁ দিকে</string>
-    <string name="settings_one_handed_left_detail">বাঁ হাত ব্যবহারকারীদের জন্য এক হাতের কীবোর্ড বাঁ দিকে নোঙর করে; বন্ধ থাকলে ডান দিকে নোঙর করে</string>
+    <string name="settings_one_handed_detail">পোর্ট্রেটে কীবোর্ডকে সরু করে এক পাশে ভাসিয়ে রাখে, যাতে এক বুড়ো আঙুলে পৌঁছানো সহজ হয়</string>
     <string name="local_currency">স্থানীয় মুদ্রা</string>
     <string name="local_currency_detail">\?123 পাতায় এবং d চেপে ধরে রাখার চিহ্নে $ -এর বদলে আপনার অঞ্চলের মুদ্রা ব্যবহার করে</string>
     <string name="keyboard_tools">কীবোর্ড টুল</string>
@@ -325,8 +323,8 @@
     <string name="about">সম্পর্কে</string>
     <string name="about_version">সংস্করণ %1$s (%2$d)</string>
     <string name="about_card_title">Material Keyboard কী?</string>
-    <string name="about_description">Material Keyboard একটি ব্যক্তিগত, শুধু-টাইপিং Android কীবোর্ড—ট্যাপ ও সোয়াইপ টাইপিং, স্বয়ংক্রিয় সংশোধন, ক্লিপবোর্ড ইতিহাস ও ইমোজিসহ। আপনার শব্দ আপনার ফোনেই থাকে এবং কখনও ফোন ছেড়ে যায় না।</string>
-    <string name="about_privacy_hint">আপনার টাইপ করা এই ডিভাইসেই থাকে।</string>
+    <string name="about_description">Material Keyboard একটি ব্যক্তিগত, শুধু-টাইপিং Android কীবোর্ড—ট্যাপ ও সোয়াইপ টাইপিং, স্বয়ংক্রিয় সংশোধন, ক্লিপবোর্ড ইতিহাস ও ইমোজিসহ। ইংরেজি অন্তর্ভুক্ত; অন্য ভাষার প্যাক শুধু আপনি চাইলে ডাউনলোড হয়। আপনার শব্দ আপনার ফোনেই থাকে এবং কখনও ফোন ছেড়ে যায় না।</string>
+    <string name="about_privacy_hint">আপনার টাইপ করা এই ডিভাইসেই থাকে। শুধু আপনি যে ভাষার প্যাক ডাউনলোড করেন সেগুলোই নেটওয়ার্ক ব্যবহার করে।</string>
     <string name="privacy_policy_desc">সম্পূর্ণ গোপনীয়তা নীতি পড়ুন</string>
     <string name="source_code">সোর্স কোড</string>
     <string name="source_code_desc">GitHub-এ Material Keyboard দেখুন</string>
@@ -362,6 +360,25 @@
     <string name="settings_section_typing">টাইপিং</string>
     <string name="settings_section_keys">কী ও ফিডব্যাক</string>
     <string name="settings_action_bar_mode">অ্যাকশন বারের অবস্থান</string>
-    <string name="settings_action_bar_mode_row">কীবোর্ডের ওপরে</string>
+    <string name="settings_action_bar_mode_row">পরামর্শের ওপরে</string>
     <string name="settings_action_bar_mode_overlay">পরামর্শের ওপরে</string>
+    <!-- Restored language packs and one-handed side (0.1.34) -->
+    <string name="setup_language_pack_title">%1$s কীবোর্ড যোগ করবেন?</string>
+    <string name="setup_language_pack_detail">%1$s · একবার ডাউনলোড হয় এবং এই ফোনেই থাকে</string>
+    <string name="setup_language_pack_installed">%1$s কীবোর্ড ইনস্টল হয়েছে</string>
+    <string name="setup_language_pack_not_now">এখন নয়</string>
+    <string name="settings_languages">ভাষা</string>
+    <string name="settings_languages_detail">ইংরেজি অন্তর্ভুক্ত আছে; ট্যাপ ও সোয়াইপ টাইপিংয়ের জন্য অন্য ভাষা ডাউনলোড করুন</string>
+    <string name="languages_intro">ইংরেজি অন্তর্ভুক্ত আছে। অন্য ভাষা ডাউনলোড করলে তার টাইপিং মডেল, স্বয়ংক্রিয় সংশোধন ও সোয়াইপ টাইপিং যোগ হয়। প্যাকগুলো এই ফোনেই থাকে এবং এখান থেকে মুছে ফেলা যায়।</string>
+    <string name="languages_english_builtin">অন্তর্ভুক্ত · ডাউনলোডের দরকার নেই</string>
+    <string name="languages_download">ডাউনলোড করুন</string>
+    <string name="languages_cancel">বাতিল করুন</string>
+    <string name="languages_delete">মুছুন</string>
+    <string name="languages_installed">ইনস্টল করা হয়েছে</string>
+    <string name="languages_downloading">ডাউনলোড হচ্ছে… %1$d%%</string>
+    <string name="languages_download_failed">ডাউনলোড ব্যর্থ হয়েছে</string>
+    <string name="languages_retry">আবার চেষ্টা করুন</string>
+    <string name="settings_one_handed_side">পাশ</string>
+    <string name="settings_one_handed_side_right">ডানহাতি</string>
+    <string name="settings_one_handed_side_left">বাঁহাতি</string>
 </resources>

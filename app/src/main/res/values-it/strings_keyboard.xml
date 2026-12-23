@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">Ripeti</string>
     <string name="keyboard_action_select_all">Seleziona tutto</string>
     <string name="keyboard_action_one_handed">Una mano</string>
-    <string name="keyboard_one_handed_coming_soon">Modalità a una mano. Tocca per attivare</string>
     <string name="keyboard_one_handed_on">Modalità a una mano attiva. Tocca per disattivare, tieni premuto per cambiare lato</string>
     <string name="keyboard_one_handed_switch_side">Cambia lato una mano</string>
     <string name="keyboard_one_handed_exit">Esci dalla modalità a una mano</string>
@@ -107,4 +106,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">La cronologia degli appunti è disattivata · attivala in Impostazioni › Labs</string>
     <string name="keyboard_clipboard_current">Attuale</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">Modalità a una mano disattivata. Tocca per attivare</string>
+    <string name="keyboard_one_handed_announce_right">Tastiera a una mano a destra</string>
+    <string name="keyboard_one_handed_announce_left">Tastiera a una mano a sinistra</string>
+    <string name="keyboard_one_handed_announce_off">Modalità a una mano disattivata</string>
 </resources>

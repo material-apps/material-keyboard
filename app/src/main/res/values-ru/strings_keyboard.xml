@@ -1,5 +1,4 @@
 <resources>
-    <string name="keyboard_one_handed_coming_soon">Одноручный режим. Нажмите, чтобы включить</string>
     <!-- The keyboard's own strings (Russian), apart from the app's. -->
 <string name="keyboard_hint_password">В полях пароля подсказки выключены</string>
     <string name="keyboard_hint_hardware">Подключена физическая клавиатура</string>
@@ -114,4 +113,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">История буфера обмена выключена · включите её в Настройки › Лаборатория</string>
     <string name="keyboard_clipboard_current">Текущий</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">Одноручный режим выключен. Нажмите, чтобы включить</string>
+    <string name="keyboard_one_handed_announce_right">Одноручная клавиатура справа</string>
+    <string name="keyboard_one_handed_announce_left">Одноручная клавиатура слева</string>
+    <string name="keyboard_one_handed_announce_off">Одноручный режим выключен</string>
 </resources>

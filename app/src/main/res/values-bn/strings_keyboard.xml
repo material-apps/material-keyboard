@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">পুনরায় করুন</string>
     <string name="keyboard_action_select_all">সব নির্বাচন করুন</string>
     <string name="keyboard_action_one_handed">এক হাত</string>
-    <string name="keyboard_one_handed_coming_soon">এক হাতের মোড। চালু করতে ট্যাপ করুন</string>
     <string name="keyboard_one_handed_on">এক হাতের মোড চালু। বন্ধ করতে ট্যাপ করুন, দিক বদলাতে চেপে ধরে রাখুন</string>
     <string name="keyboard_one_handed_switch_side">এক হাতের দিক বদলান</string>
     <string name="keyboard_one_handed_exit">এক হাতের মোড থেকে বেরোন</string>
@@ -107,4 +106,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">ক্লিপবোর্ড ইতিহাস বন্ধ · সেটিংস › Labs-এ তা চালু করুন</string>
     <string name="keyboard_clipboard_current">বর্তমান</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">এক হাতের মোড বন্ধ। চালু করতে ট্যাপ করুন</string>
+    <string name="keyboard_one_handed_announce_right">এক হাতের কীবোর্ড ডান দিকে</string>
+    <string name="keyboard_one_handed_announce_left">এক হাতের কীবোর্ড বাঁ দিকে</string>
+    <string name="keyboard_one_handed_announce_off">এক হাতের মোড বন্ধ</string>
 </resources>

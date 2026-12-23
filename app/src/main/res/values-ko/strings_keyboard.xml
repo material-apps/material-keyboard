@@ -24,7 +24,6 @@
     <string name="keyboard_action_redo">다시 실행</string>
     <string name="keyboard_action_select_all">모두 선택</string>
     <string name="keyboard_action_one_handed">한 손</string>
-    <string name="keyboard_one_handed_coming_soon">한 손 모드. 탭하여 켜세요</string>
     <string name="keyboard_one_handed_on">한 손 모드가 켜짐. 탭하여 끄고 길게 눌러 방향 전환</string>
     <string name="keyboard_one_handed_switch_side">한 손 방향 전환</string>
     <string name="keyboard_one_handed_exit">한 손 모드 종료</string>
@@ -104,4 +103,9 @@
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">클립보드 기록이 꺼져 있음 · 설정 › Labs에서 켜세요</string>
     <string name="keyboard_clipboard_current">현재</string>
+    <!-- One-handed action bar (0.1.34) -->
+    <string name="keyboard_one_handed_off">한 손 모드가 꺼짐. 탭하여 켜세요</string>
+    <string name="keyboard_one_handed_announce_right">한 손 키보드 오른쪽</string>
+    <string name="keyboard_one_handed_announce_left">한 손 키보드 왼쪽</string>
+    <string name="keyboard_one_handed_announce_off">한 손 모드 꺼짐</string>
 </resources>
