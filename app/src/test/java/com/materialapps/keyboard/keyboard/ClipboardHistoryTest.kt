@@ -67,6 +67,45 @@ class ClipboardHistoryTest {
         assertFalse(keeps(own = true))
     }
 
+    @Test fun normalImagesAreKeptAndSensitiveOwnOrUnsafeFieldsSkipThem() {
+        assertTrue(ClipboardRules.keepsImage(sensitive = false, own = false, secureField = false, noLearning = false))
+        assertFalse(ClipboardRules.keepsImage(sensitive = true, own = false, secureField = false, noLearning = false))
+        assertFalse(ClipboardRules.keepsImage(sensitive = false, own = true, secureField = false, noLearning = false))
+        assertFalse(ClipboardRules.keepsImage(sensitive = false, own = false, secureField = true, noLearning = false))
+        assertFalse(ClipboardRules.keepsImage(sensitive = false, own = false, secureField = false, noLearning = true))
+    }
+
+    // The current clip (ClipboardPage's first tile) is typed: text only from text, images by their URI.
+
+    @Test fun theCurrentClipIsTextOrImageAndNeverCoercedText() {
+        assertEquals(CurrentClip(text = "hello", copiedAt = 5),
+            ClipboardRules.currentClip("hello", "content://file", textMime = true, imageMime = false,
+                mime = "text/plain", copiedAt = 5, sensitive = false))
+        assertEquals(CurrentClip(imageUri = "content://img", mime = "image/png", copiedAt = 6),
+            ClipboardRules.currentClip(null, "content://img", textMime = false, imageMime = true,
+                mime = "image/png", copiedAt = 6, sensitive = false))
+        // A content URI with no item text is never coerced into binary gibberish.
+        assertNull(ClipboardRules.currentClip(null, "content://file", textMime = true, imageMime = false,
+            mime = null, copiedAt = 7, sensitive = false))
+        assertNull(ClipboardRules.currentClip("secret", null, textMime = false, imageMime = false,
+            mime = null, copiedAt = 8, sensitive = true))
+    }
+
+    @Test fun theFirstCopyAfterEnablingIsNotDroppedByItsTimestamp() {
+        assertTrue(ClipboardRules.fresh(100, 100, empty = true))
+        assertTrue(ClipboardRules.fresh(99, 100, empty = true))
+        assertFalse(ClipboardRules.fresh(100, 100, empty = false))
+        assertFalse(ClipboardRules.fresh(99, 100, empty = false))
+        assertTrue(ClipboardRules.fresh(101, 100, empty = false))
+    }
+
+    @Test fun anImageCanBeAddedPinnedAndARepeatedCopyKeepsItsPin() {
+        val pinned = ClipboardRules.addImage(emptyList(), "/img/a.png", "image/png", 10, pinned = true)
+        assertEquals(listOf(CopiedText("", 10, pinned = true, uri = "/img/a.png", mime = "image/png")), pinned)
+        val repeated = ClipboardRules.addImage(pinned, "/img/a.png", "image/png", 20)
+        assertEquals(listOf(CopiedText("", 20, pinned = true, uri = "/img/a.png", mime = "image/png")), repeated)
+    }
+
     // The lab off.
 
     @Test fun withTheLabOffTheClipboardIsNeverListenedToOrRead() {

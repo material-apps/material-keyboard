@@ -321,10 +321,10 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var shiftedWords: Boolean
         get() = prefs.getBoolean(SHIFTED_WORDS, false)
         set(value) { prefs.edit().putBoolean(SHIFTED_WORDS, value).apply() }
-    /** Labs › Keyboard › Clipboard history: the last texts copied, kept on this phone and offered in the Hex menu
-     * ([com.materialapps.keyboard.keyboard.ClipboardHistory]). Off by default; off, the clipboard is never read for it. */
+    /** Labs › Keyboard › Clipboard history: the last texts and images copied, kept on this phone and offered in the Hex
+     * menu ([com.materialapps.keyboard.keyboard.ClipboardHistory]). On by default; off, the clipboard is never read for it. */
     var clipboardHistory: Boolean
-        get() = prefs.getBoolean(CLIPBOARD_HISTORY, false)
+        get() = prefs.getBoolean(CLIPBOARD_HISTORY, true)
         set(value) { prefs.edit().putBoolean(CLIPBOARD_HISTORY, value).apply() }
     /** Labs › Keyboard › Offer what I just copied: with Clipboard history and Keyboard tools on, the text copied in the
      * last 2 minutes shows once as a chip in the tools' place ([com.materialapps.keyboard.keyboard.JustCopied], #3188). Off by default. */

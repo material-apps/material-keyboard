@@ -463,6 +463,30 @@ class KeyboardAuditFixesTest {
         assertTrue("Enter teaches AdaptiveTouch for the preceding stood word", adaptive.taps > 0)
     }
 
+    @Test fun clipboardHistoryIsOnByDefaultAndCanBeTurnedOff() {
+        val raw = MemoryPrefs()
+        val prefs = TypingPreferences(raw)
+        assertTrue(prefs.clipboardHistory)
+        prefs.clipboardHistory = false
+        assertFalse(TypingPreferences(raw).clipboardHistory)
+        assertFalse(raw.getBoolean(TypingPreferences.CLIPBOARD_HISTORY, true))
+    }
+
+    @Test fun leavingAFieldResetsSecureAndLearnFlags() {
+        val h = Harness()
+        h.engine.startInput(EditorInfo().apply { inputType = InputType.TYPE_CLASS_TEXT })
+        assertFalse(h.engine.secure)
+        h.engine.leave()
+        assertTrue(h.engine.secure)
+        h.engine.startInput(EditorInfo().apply {
+            inputType = InputType.TYPE_CLASS_TEXT
+            imeOptions = EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+        })
+        assertFalse(h.engine.learnsTyping)
+        h.engine.leave()
+        assertTrue(h.engine.learnsTyping)
+    }
+
     @Test fun swipeStrokeNormalizesVerticalTravelByPitchY() {
         val stroke = SwipeStroke(0)
         stroke.add(100.0, 100.0, 0.0)

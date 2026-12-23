@@ -36,9 +36,9 @@ App-specific supplement to the collection `STYLE.md`. Shared tokens, shapes, typ
 
 ## Icons
 
-Custom outlined-stroke 24dp vectors (24×24 viewport, transparent fill, consistent 1.8 dp round-cap/round-join stroke in `#FF000000`, tinted at the call site; `STYLE.md` §10 Material Keyboard row). `ic_copy` (two sheets), `ic_clipboard` (clipboard history: board and bulleted lines), `ic_paste` (arrow into a tray) and `ic_one_handed` (phone held in a hand) are converted from Lucide sources (`copy`, `clipboard-list`, `import`, `smartphone` plus hand arc) to the same 24dp/1.8dp outline style; `ic_lock` is an outlined 24dp padlock in the same weight:
+Custom outlined-stroke 24dp vectors (24×24 viewport, transparent fill, consistent 1.8 dp round-cap/round-join stroke in `#FF000000`, tinted at the call site; `STYLE.md` §10 Material Keyboard row). `ic_copy` (two sheets), `ic_clipboard` (clipboard history: board and bulleted lines), `ic_paste` (arrow into a tray), `ic_pin` (clipboard history pins) and `ic_one_handed` (phone held in a hand) are converted from Lucide sources (`copy`, `clipboard-list`, `import`, `pin`, `smartphone` plus hand arc) to the same 24dp/1.8dp outline style; `ic_lock` is an outlined 24dp padlock in the same weight:
 
-- Keyboard chrome and settings: `ic_action_done`, `ic_action_go`, `ic_action_next`, `ic_action_previous`, `ic_action_search`, `ic_action_send`, `ic_back`, `ic_cancel`, `ic_caps_lock`, `ic_check`, `ic_chevron_right`, `ic_clipboard`, `ic_copy`, `ic_delete`, `ic_emoji`, `ic_enter`, `ic_keyboard`, `ic_lock`, `ic_menu`, `ic_mic`, `ic_one_handed`, `ic_paste`, `ic_select_all`, `ic_settings`, `ic_shift`, `ic_shift_on`, `ic_space`, `ic_tools`, `ic_undo`, and `autofill_chip`.
+- Keyboard chrome and settings: `ic_action_done`, `ic_action_go`, `ic_action_next`, `ic_action_previous`, `ic_action_search`, `ic_action_send`, `ic_back`, `ic_cancel`, `ic_caps_lock`, `ic_check`, `ic_chevron_right`, `ic_clipboard`, `ic_copy`, `ic_delete`, `ic_emoji`, `ic_enter`, `ic_keyboard`, `ic_lock`, `ic_menu`, `ic_mic`, `ic_one_handed`, `ic_paste`, `ic_pin`, `ic_select_all`, `ic_settings`, `ic_shift`, `ic_shift_on`, `ic_space`, `ic_tools`, `ic_undo`, and `autofill_chip`.
 
 Other drawables:
 

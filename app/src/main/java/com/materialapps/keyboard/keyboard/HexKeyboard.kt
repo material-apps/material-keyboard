@@ -2,7 +2,6 @@ package com.materialapps.keyboard.keyboard
 
 import android.content.BroadcastReceiver
 import android.content.ClipData
-import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
@@ -439,28 +438,47 @@ class HexKeyboard : InputMethodService() {
         if (text.isNullOrEmpty()) return
         clipboard?.setPrimaryClip(ClipData.newPlainText("text", text))
     }
-    /** The clipboard's current plain text for the Clipboard page's first tile, or null: never in a password
-     * field, never a sensitive clip, nothing when the clipboard holds no text. */
-    internal fun currentClipboardText(): String? {
+    /** The clipboard's current clip for the Clipboard page's first tile, or null: never in a password field, never a
+     * sensitive clip, and plain text only when the item carries text itself (an image or content URI is never coerced
+     * to text); an image comes back with its URI and mime type. */
+    internal fun currentClipboard(): CurrentClip? {
         if (engine.secure) return null
         return try {
             val clip = clipboard?.primaryClip ?: return null
             if (clip.itemCount == 0) return null
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-                clip.description?.extras?.getBoolean(ClipDescription.EXTRA_IS_SENSITIVE) == true) return null
-            clip.getItemAt(0).text?.toString() ?: clip.getItemAt(0).coerceToText(this)?.toString()
+            val description = clip.description
+            val extras = description?.extras
+            val item = clip.getItemAt(0)
+            ClipboardRules.currentClip(
+                text = item.text?.toString(),
+                uri = item.uri?.toString(),
+                textMime = description?.hasMimeType("text/plain") == true,
+                imageMime = description?.hasMimeType("image/*") == true,
+                mime = description?.getMimeType(0),
+                copiedAt = description?.timestamp?.takeIf { it > 0 } ?: 0L,
+                sensitive = ClipboardRules.sensitive { extras?.getBoolean(it) == true },
+            )
         } catch (_: Exception) {
             null
         }
     }
     /** The strip's Paste tool: the last copied text committed directly first; the editor's own paste
-     * action only where there is nothing to commit or it refuses. Never in a password field. */
+     * action only where there is nothing to commit or it refuses (an image or other non-text clip is pasted
+     * by the editor, never committed as text). Never in a password field. */
     internal fun pasteClipboard() {
         if (engine.secure) return
         val connection = currentInputConnection ?: return
-        val text = currentClipboardText()
+        val text = currentClipboard()?.text
         if (!text.isNullOrEmpty() && connection.commitText(text, 1)) { engine.pasted(); return }
         if (connection.performContextMenuAction(android.R.id.paste)) engine.pasted()
+    }
+    /** The Clipboard page's delete on the current clip: clears Android's primary clip (a blank clip before Android 9,
+     * which has no clear). Never in a password field. */
+    internal fun clearCurrentClipboard() {
+        if (engine.secure) return
+        val manager = clipboard ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) manager.clearPrimaryClip()
+        else manager.setPrimaryClip(ClipData.newPlainText("", ""))
     }
     /** The Clipboard page's image paste: the stored image becomes the primary clip and the editor is asked
      * to paste it; where it refuses, the clip stays set for the person's own paste. Never in a password field. */
@@ -538,7 +556,7 @@ class HexKeyboard : InputMethodService() {
     }
     /** The keyboard goes away: the open field's state is left, and the next showing starts on the letters. */
     private fun leaveEditor() {
-        viewing = false; watchClipboard()
+        viewing = false; watchClipboard(); inField = false
         taken.clear()
         clearInline(); view?.reset(); view?.cancelGestures(); engine.leave()
     }
@@ -606,7 +624,7 @@ class HexKeyboard : InputMethodService() {
         leaveEditor(); inField = false; super.onFinishInput()
     }
     // The keyboard dismissed: the next showing starts on its letters.
-    override fun onWindowHidden() { leaveEditor(); super.onWindowHidden() }
+    override fun onWindowHidden() { leaveEditor(); inField = false; super.onWindowHidden() }
     override fun onDestroy() {
         getSharedPreferences("typing", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(typingChanged)
         contentResolver.unregisterContentObserver(dictionaryChanged); words.shutdownNow()

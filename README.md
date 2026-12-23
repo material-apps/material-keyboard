@@ -21,9 +21,10 @@ input, no microphone permission, and no network access.
 - Action Bar placement: Above the keyboard (default, its own row) or
   Over the suggestions; tools can be shown or hidden and reordered in the
   keyboard's Tools menu.
-- Clipboard history (Labs, off by default) for copied texts and images,
-  an emoji panel with search and favourites, hardware-keyboard support,
-  and inline autofill suggestions from password managers.
+- Clipboard history (on by default; toggle in Labs) for copied texts and
+  images, with pins, an emoji panel with search and favourites,
+  hardware-keyboard support, and inline autofill suggestions from password
+  managers.
 - Material 3 Expressive setup/settings theme with HCT seed schemes
   (22 presets), light/dark/system mode, Dynamic Color on Android 12+,
   Unbounded and Inter typography, and a text-size control with live preview.

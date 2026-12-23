@@ -1172,10 +1172,12 @@ internal class KeyboardEngine(
         commitToTarget(""); resetTyping(); showStrip(emptyList())
     }
 
-    /** The editor or the keyboard went away: forget the word, never carry it to the next field. */
+    /** The editor or the keyboard went away: forget the word, never carry it to the next field, and stop treating
+     * the closed field as secure or no-learning (a field that closes without onFinishInput). */
     fun leave() {
         adaptive?.forget(); adaptive?.save()
         shift.reset()
+        secure = true; learnsTyping = true
         edited(); resetTyping(); clearSpaces(); word = null; showStrip(emptyList())
     }
 

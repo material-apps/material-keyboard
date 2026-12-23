@@ -27,7 +27,13 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
     private val body = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private var page = Page.Tools
     /** Clipboard history's page; [direct]: opened from the strip's tool, so going back leaves the menu. */
-    private val clipboard = ClipboardPage(context, body, paste = { close(true); ime.pasteCopied(it) }, redraw = { show(Page.Clipboard) }, current = { ime.currentClipboardText() }, pasteImage = { close(true); ime.pasteImage(ClipboardHistory.contentUri(context, it)) })
+    private val clipboard = ClipboardPage(context, body,
+        paste = { close(true); ime.pasteCopied(it) }, redraw = { show(Page.Clipboard) },
+        current = { ime.currentClipboard() },
+        pasteImage = { close(true); ime.pasteImage(ClipboardHistory.contentUri(context, it)) },
+        pasteCurrent = { close(true); ime.pasteClipboard() },
+        clearCurrent = { ime.clearCurrentClipboard() },
+        historyOn = { ime.feedback.clipboardHistory })
     private var direct = false
     init { addView(body); isFillViewport = true }
     private fun dp(n: Int) = (resources.displayMetrics.density * n).roundToInt()
@@ -59,7 +65,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
     /** More characters came from a key, so going back leaves the menu. */
     fun back() { if (page == Page.Tools || page == Page.Accents || page == Page.Languages || page == Page.Clipboard && direct) close(true) else tools() }
     fun clipboardPage(direct: Boolean) {
-        this.direct = direct; clipboard.holding = null; clipboard.clearing = false; show(Page.Clipboard)
+        this.direct = direct; clipboard.clearing = false; show(Page.Clipboard)
     }
     /** The language chooser: the active language (Automatic or a pinned one) among the enabled languages. */
     fun languagesPage() { show(Page.Languages) }
