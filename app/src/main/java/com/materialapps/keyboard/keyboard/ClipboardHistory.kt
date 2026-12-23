@@ -59,7 +59,7 @@ internal object ClipboardRules {
     fun fresh(at: Long, seen: Long, empty: Boolean) = at > seen || empty
 
     /** The Clipboard page's current clip: plain text only from the item's own text (never a content address coerced
-     * to text), else an image when the description says image/* and the item carries a URI; null when sensitive or
+     * to text), else an image when the description marks an image MIME type and the item carries a URI; null when sensitive or
      * when the clip is neither usable text nor an image. */
     fun currentClip(text: String?, uri: String?, textMime: Boolean, imageMime: Boolean, mime: String?, copiedAt: Long,
                     sensitive: Boolean): CurrentClip? {
