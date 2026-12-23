@@ -131,6 +131,33 @@ class LanguageSelectionTest {
         assertEquals("hu,es", pinnedStore.getString(TypingPreferences.ENABLED_LAYOUTS, null))
     }
 
+    @Test fun pruneLayoutClearsDeletedPackFromPinnedAndExplicitEnabledLists() {
+        val store = MemoryPrefs()
+        val prefs = TypingPreferences(store)
+        prefs.layout = Spoken.Spanish
+        prefs.enabledLayouts = listOf(Spoken.English, Spoken.Spanish, Spoken.French)
+        prefs.pruneLayout("es")
+        assertNull(prefs.layout)
+        assertEquals(listOf(Spoken.English, Spoken.French), prefs.enabledLayouts)
+        // Unknown codes and languages that are not listed change nothing.
+        prefs.pruneLayout("zh")
+        prefs.pruneLayout("de")
+        assertEquals(listOf(Spoken.English, Spoken.French), prefs.enabledLayouts)
+        // Removing itself from an implicit (legacy Automatic) list leaves it unset rather than materialised.
+        val implicit = TypingPreferences(MemoryPrefs())
+        implicit.layout = Spoken.German
+        implicit.pruneLayout("de")
+        assertNull(implicit.layout)
+        assertNull(implicit.enabledLayouts)
+        // Norwegian aliases prune the same layout.
+        val norwegian = TypingPreferences(MemoryPrefs())
+        norwegian.layout = Spoken.Norwegian
+        norwegian.enabledLayouts = listOf(Spoken.English, Spoken.Norwegian)
+        norwegian.pruneLayout("no")
+        assertNull(norwegian.layout)
+        assertEquals(listOf(Spoken.English), norwegian.enabledLayouts)
+    }
+
     @Test fun selectLayoutPinsWithoutNarrowingLegacyAutomaticList() {
         val store = MemoryPrefs()
         val prefs = TypingPreferences(store)

@@ -2,21 +2,33 @@
 
 A typing-only Android keyboard: tap and swipe typing with autocorrection
 and next-word suggestions, clipboard history, and emoji — with no voice
-input, no microphone permission, and no network access.
+input and no microphone permission. English is bundled; other language
+packs download only when you choose.
 
 ## Features
 
-- Tap typing with autocorrection and next-word predictions for English,
-  Spanish, German, French, Italian, Norwegian Bokmål and Portuguese
-  (bundled HXTM v3 word-pair models, memory-mapped from assets).
-- Swipe typing on the same models, with personal-dictionary words and
-  imported word lists.
-- Layouts for the seven languages above, plus layout-only keyboards
-  (Russian, Hungarian, Swedish, Turkish, and Arabic as a Labs option)
-  whose letters type as tapped.
-- Multi-language keyboards: turn several of those languages on in
+- Tap typing with autocorrection and next-word predictions for English
+  (bundled HXTM v3 word-pair model, memory-mapped from assets).
+- Downloadable language packs for the other six original Hex languages:
+  Spanish, German, French, Italian, Norwegian Bokmål and Portuguese. Each
+  pack adds that language's HXTM v3 model, autocorrect, next-word
+  suggestions and swipe typing; packs are listed in `typing-packs.json`
+  and hosted as GitHub Releases assets under `lang-packs-4`.
+- Layout-only keyboards for Russian, Hungarian, Swedish and Turkish, and
+  Arabic as a Labs option; their letters type as tapped, and layouts stay
+  built in with no download.
+- Swipe typing on the bundled and downloaded models, with
+  personal-dictionary words and imported word lists.
+- Multi-language keyboards: turn installed/downloaded languages on in
   Settings › Keyboard languages and hold the space bar to switch between
-  them; the space bar shows the active language.
+  them; the space bar shows the active language. Uninstalled model
+  languages are not selectable until their pack is installed, and
+  deleting a pack clears its pinned layout and enabled entry.
+- Settings › Languages lists the built-in English keyboard and the six
+  downloadable packs with size, download/percentage/cancel, installed and
+  delete states. The setup screen suggests a pack when the phone's system
+  language matches one, and stays silent for English or unsupported
+  languages.
 - Number row: off by default, turned on in Settings › Keyboard.
 - Action Bar placement: Above suggestions (default, its own row above the
   strip) or Over the suggestions, mirrored to either side with a live
@@ -37,25 +49,47 @@ input, no microphone permission, and no network access.
   an About page with privacy, support, contact, and license links.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  Missing strings fall back to English.
+  Missing strings fall back to English; new language-pack strings are
+  currently default-English only.
 
-There is no dictation: the app declares no `RECORD_AUDIO` permission and
-makes no network requests. Everything — typing models, emoji data, your
-words and clipboard history — stays on the device.
+There is no dictation: the app declares no `RECORD_AUDIO` permission.
+Everything you type, your words, clipboard history and the bundled English
+typing data stay on the device. The `INTERNET` permission is used only for
+a language pack you choose to download; there are no analytics, ads,
+tracking, accounts, or background network use.
+
+## Language packs
+
+English is bundled in the APK. The other six original Hex languages
+(Spanish, German, French, Italian, Norwegian Bokmål and Portuguese) are
+built from the source files in `typing-packs/<code>/` and published as
+deterministic ZIP files by `.github/workflows/packs.yml` to the
+`lang-packs-4` GitHub Release of this repository. The app lists them in
+`app/src/main/assets/typing-packs.json` with each pack's size, SHA-256,
+HTTPS release URL and `hxtm-v3` engine.
+
+Downloads are strictly user-initiated from Settings › Languages or the
+setup suggestion. Each download must match the index's size and SHA-256,
+is unpacked from a flat whitelist of `<code>.hextm` (required) plus
+optional `.valid`, `.capitals` and `.spellings`, and is stored in the app's
+private `files/typing-packs/<code>/` directory. Deleting a pack removes its
+files and cached model. `scripts/build-typing-packs.py` builds the packs
+with stored (uncompressed) entries and fixed timestamps; `--verify`
+rebuilds them and compares every index entry. The source model files are
+the same HXTM v3 originals from upstream Hex.
 
 ## Known limitation
 
-The bundled typing data is about 35 MB (Hex's original seven bundled
-languages), which makes the APK roughly 38 MB and exceeds the collection's
-10 MB APK target. Trimming the models is planned later; functionality
-comes first.
+The bundled English typing data is about 4 MB; the APK is about 8 MB. The
+other language models are downloaded only when chosen, so they stay
+separate from the APK and the app can keep the collection's size target.
 
 ## Permissions
 
 - `VIBRATE` — haptic key feedback.
-
-The app declares no network permission and has no analytics, ads,
-tracking, or background network use.
+- `INTERNET` — only user-initiated language-pack downloads from the
+  `lang-packs-4` GitHub Release. No analytics, accounts, ads, or background
+  network use; the app sends no personal data in the request.
 
 ## Requirements
 
@@ -82,8 +116,9 @@ writes `SHA256SUMS`, and uploads them with the R8 mapping as the
 `material-keyboard-release` workflow artifact. A public GitHub Release is
 only created by manually dispatching the `Release` workflow from the tagged
 commit with `publish=true`; its assets are the APK and `SHA256SUMS`, with
-notes taken from `CHANGELOG.md`. The R8 mapping stays in the workflow
-artifact.
+notes from `CHANGELOG.md`. The R8 mapping stays in the workflow artifact.
+Language packs are published separately to the `lang-packs-4` release by
+`.github/workflows/packs.yml`; they are not APK assets.
 
 ## License and upstream
 
@@ -95,4 +130,7 @@ port of the Android app from upstream Hex
 Upstream Hex is MIT licensed, Copyright (c) 2026 Christopher Langton;
 the full MIT text is in `THIRD_PARTY_NOTICES.md` and
 `licenses/hex-MIT.txt`. Retained third-party data/audio/font licenses
-are under `app/src/main/assets/licenses/`.
+and the HXTM model corpus/data credits (Google Books Ngram Viewer,
+Leipzig Corpora Collection, SCOWL, RLA-ES, Nasjonalbiblioteket, Norsk
+ordbank, ParlaIbero, LDNOOBW) are under
+`app/src/main/assets/licenses/` (see `credits.txt`).

@@ -1,0 +1,56 @@
+[
+  {
+    "code": "fr",
+    "name": "French",
+    "asset": "fr.zip",
+    "sizeBytes": 5326680,
+    "sha256": "f528156990a15de2617b9da59280c4ca6429654202a73e75be00e4e29c60f9f2",
+    "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-4/fr.zip",
+    "engine": "hxtm-v3"
+  },
+  {
+    "code": "de",
+    "name": "German",
+    "asset": "de.zip",
+    "sizeBytes": 6528732,
+    "sha256": "9bf64ae40043586f6d1712853373c546f21c395b03bf3ab757452cba4017cfec",
+    "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-4/de.zip",
+    "engine": "hxtm-v3"
+  },
+  {
+    "code": "it",
+    "name": "Italian",
+    "asset": "it.zip",
+    "sizeBytes": 4936915,
+    "sha256": "c25810dfa06c94438d60327eadb03fea71ba4811bc9d46bf2b1d18cfb59c5f7d",
+    "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-4/it.zip",
+    "engine": "hxtm-v3"
+  },
+  {
+    "code": "nb",
+    "name": "Norwegian",
+    "asset": "nb.zip",
+    "sizeBytes": 4439809,
+    "sha256": "8e235675dca588562eaa8fe5f872e24f6ba393b73ab3b26306ac5886efb1757a",
+    "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-4/nb.zip",
+    "engine": "hxtm-v3"
+  },
+  {
+    "code": "pt",
+    "name": "Portuguese",
+    "asset": "pt.zip",
+    "sizeBytes": 4275916,
+    "sha256": "902c51ebf40d6e33a83ea3491d50f3062c42b36eecded8ee01aa427b7329a644",
+    "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-4/pt.zip",
+    "engine": "hxtm-v3"
+  },
+  {
+    "code": "es",
+    "name": "Spanish",
+    "asset": "es.zip",
+    "sizeBytes": 4978989,
+    "sha256": "d72485ba1b0bc3b36e7e3749f41b6f6415763cb7117afd3aab19f56120b99e16",
+    "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-4/es.zip",
+    "engine": "hxtm-v3"
+  }
+]

@@ -52,6 +52,7 @@ import com.materialapps.keyboard.typing.PersonalDictionary
 import com.materialapps.keyboard.typing.PersonalWords
 import com.materialapps.keyboard.typing.SpatialDecoder
 import com.materialapps.keyboard.typing.TypingModel
+import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.TypingPreferences
 import com.materialapps.keyboard.typing.WordChars
 
@@ -61,10 +62,11 @@ class HexKeyboard : InputMethodService() {
     internal val feedback by lazy { TypingPreferences(this) }
     /** The layout the keys draw, resolved among the enabled languages ([resolveLayout]): the pinned one
      * when it is enabled and available, else the phone's first enabled available language, else the first
-     * enabled available one, else English. العربية is available only while Labs › Keyboard › Arabic layout is on. */
+     * enabled available one, else English. العربية is available only while Labs › Keyboard › Arabic layout is on;
+     * model languages other than English are available only once their pack is installed. */
     internal val layoutLanguage: Spoken
         get() {
-            val available = Spoken.available(feedback.arabicLayout)
+            val available = Spoken.available(feedback.arabicLayout).filter { TypingPacks.available(this, it) }
             return resolveLayout(
                 systemLocales(this).map { it.language },
                 feedback.layout,
@@ -74,6 +76,12 @@ class HexKeyboard : InputMethodService() {
     /** The keys' typing model, or none when the layout has no model of its own yet: its letters type as tapped,
      * with no next words or autocorrections for its text. */
     internal val typingLanguage get() = typingLayout(layoutLanguage)?.layoutCode
+    /** A pack was installed or deleted: drop its cached decoder and refresh a live keyboard and open chooser. */
+    private fun onLanguagePacksChanged(code: String) {
+        engine.languagePackChanged(code)
+        view?.languageChooserChanged()
+        if (isInputViewShown) { engine.configureTyping(); view?.status(idleHint()) }
+    }
     // Android's personal dictionary is read off the main thread, and again whenever it changes.
     private val words = ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, LinkedBlockingQueue(),
         { Thread(it, "Hex personal words") }, ThreadPoolExecutor.DiscardPolicy())
@@ -87,7 +95,8 @@ class HexKeyboard : InputMethodService() {
     }
     internal val engine by lazy {
         KeyboardEngine(InputConnectionTarget(this), feedback, { layoutLanguage }, { typingLanguage },
-            { SpatialDecoder(TypingModel.sharedAsset(assets, it)) },
+            { SpatialDecoder(if (it == Spoken.English.layoutCode) TypingModel.sharedAsset(assets, it)
+                else TypingModel.sharedInstalled(assets, TypingPacks.installedDir(this, it), it)) },
             readPersonal = { PersonalWords.read(contentResolver, it, if (feedback.importedWords) ImportedWords.read(this) else emptyList()) },
             background = words,
             emoji = EmojiWords(assets, words),
@@ -216,6 +225,7 @@ class HexKeyboard : InputMethodService() {
     override fun onCreate() {
         setTheme(R.style.HexIme)
         super.onCreate()
+        active = this
         getSharedPreferences("typing", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(typingChanged)
         contentResolver.registerContentObserver(UserDictionary.Words.CONTENT_URI, true, dictionaryChanged)
         clipKeeper.sync()
@@ -629,6 +639,7 @@ class HexKeyboard : InputMethodService() {
     // The keyboard dismissed: the next showing starts on its letters.
     override fun onWindowHidden() { leaveEditor(); inField = false; super.onWindowHidden() }
     override fun onDestroy() {
+        if (active === this) active = null
         getSharedPreferences("typing", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(typingChanged)
         contentResolver.unregisterContentObserver(dictionaryChanged); words.shutdownNow()
         viewing = false; watchClipboard()
@@ -637,8 +648,16 @@ class HexKeyboard : InputMethodService() {
         view?.cancelGestures(); view = null; engine.surface = null; super.onDestroy()
     }
 
-    private companion object {
+    internal companion object {
+        @Volatile private var active: HexKeyboard? = null
+        /** Tells a live IME that a pack changed, on the main thread. */
+        internal fun languagePacksChanged(code: String) {
+            val ime = active ?: return
+            Handler(Looper.getMainLooper()).post {
+                if (active === ime) ime.onLanguagePacksChanged(code)
+            }
+        }
         /** Labs › Keyboard › Learn new words' line gives the strip back after this long. */
-        const val LEARNED_NOTICE_MS = 4_000L
+        private const val LEARNED_NOTICE_MS = 4_000L
     }
 }

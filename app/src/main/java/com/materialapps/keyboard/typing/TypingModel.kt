@@ -336,5 +336,22 @@ internal class TypingModel private constructor(private val data: ByteBuffer, val
                 open(read(file), language, valid, list, capitals, spellings)
             }
         }
+        private val sharedPacks = HashMap<String, TypingModel>()
+        /** Process-shared model read from an installed pack directory (`filesDir/typing-packs/<code>/`);
+         * its never-suggest list stays bundled in the APK's assets. */
+        @Synchronized fun sharedInstalled(assets: AssetManager, dir: File, language: String): TypingModel =
+            sharedPacks.getOrPut(dir.absolutePath) { installed(assets, dir, language) }
+        /** Drops the shared pack model for [dir] so a fresh install or a delete is read next time. */
+        @Synchronized fun evictInstalled(dir: File) { sharedPacks.remove(dir.absolutePath) }
+        fun installed(assets: AssetManager, dir: File, language: String): TypingModel {
+            fun read(f: File) = FileInputStream(f).use { mapped(it.channel, 0, f.length()) }
+            fun optional(name: String) = File(dir, language + name).takeIf { it.isFile }?.let(::read)
+            val model = File(dir, language + ".hextm").takeIf { it.isFile }
+                ?: throw java.io.FileNotFoundException("$dir/$language.hextm")
+            return assets.open("typing/never-suggest.tsv").bufferedReader().use { list ->
+                open(read(model), language, optional(".valid"), list,
+                    optional(".capitals"), optional(".spellings"))
+            }
+        }
     }
 }

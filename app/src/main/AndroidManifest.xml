@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- INTERNET is used only when the person chooses to download a language pack from GitHub Releases
+         (Settings › Languages or the setup suggestion). No analytics, ads, or background network use. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- The keyboard registers no non-exported dynamic receivers through ContextCompat (below Android 13 they need this
          permission); register them directly instead. -->
     <permission android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" tools:node="remove" />

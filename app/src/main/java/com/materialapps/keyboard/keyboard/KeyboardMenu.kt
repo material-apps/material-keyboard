@@ -11,6 +11,7 @@ import android.widget.TextView
 import com.materialapps.keyboard.R
 import com.materialapps.keyboard.typing.ActionOrder
 import com.materialapps.keyboard.typing.Spoken
+import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.resolveLayout
 import com.materialapps.keyboard.typing.systemLocales
 import com.materialapps.keyboard.useInter
@@ -117,7 +118,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
             Page.Clipboard -> clipboard.fill()
             Page.Languages -> {
                 val f = ime.feedback
-                val available = Spoken.available(f.arabicLayout)
+                val available = Spoken.available(f.arabicLayout).filter { TypingPacks.available(context, it) }
                 val enabled = f.effectiveEnabledLayouts(available).filter { it in available }
                 val pin = f.layout
                 val activePinned = pin?.takeIf { it in enabled }

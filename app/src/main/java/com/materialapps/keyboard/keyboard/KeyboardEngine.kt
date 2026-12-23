@@ -350,6 +350,8 @@ internal class KeyboardEngine(
 
     /** Android's personal dictionary changed: every loaded language reads it again, off the main thread. */
     fun personalWordsChanged() { for (decoder in models.values) loadPersonal(decoder) }
+    /** A language pack was installed or deleted: drop its cached decoder so it is loaded afresh. */
+    fun languagePackChanged(code: String) { models.remove(code) }
     private fun loadPersonal(decoder: SpatialDecoder) {
         val read = readPersonal ?: return
         background.execute { decoder.personal = read(decoder.model) }

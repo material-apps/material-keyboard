@@ -1,18 +1,19 @@
 Material Keyboard Privacy Policy
-Effective date: 2026-12-16
+Effective date: 2026-12-23
 
 Overview
-Material Keyboard is a private, typing-only Android keyboard. It does not collect, transmit, sell, or share personal data. There are no analytics, advertising, accounts, or tracking, and the app has no network access and sends no data to any server.
+Material Keyboard is a private, typing-only Android keyboard. It does not collect, transmit, sell, or share personal data. There are no analytics, advertising, accounts, or tracking. The app uses the network only when you choose to download a language pack; everything else stays on your phone.
 
 Permissions
 VIBRATE: used only for key haptics and vibration feedback, which you can control in Settings.
-The app declares no other permissions, so it cannot access the network.
+INTERNET: used only when you tap Download for a language pack in Settings › Languages or in the setup suggestion. The app requests that pack's ZIP file from GitHub Releases (github.com); it sends no personal data in that request. GitHub may log standard request information such as your IP address and user agent under GitHub's own privacy policy.
+The app declares no other permissions.
 
 Data stored on your device
-All preferences, personal-dictionary entries, imported words, adaptive touch averages, and clipboard history are stored only on this device. Typing models and other bundled data are read from the app itself; nothing is downloaded.
+All preferences, personal-dictionary entries, imported words, adaptive touch averages, clipboard history, and downloaded language packs are stored only on this device. English's typing model is bundled in the app; a downloaded pack stays in the app's private storage until you delete it in Settings › Languages, uninstall the app, or clear its app data.
 
 Clipboard history
-Clipboard history is off by default and must be turned on in Labs. When enabled, it reads what you copy and keeps up to 20 recent texts, plus any you pin, on this device only. It skips text that an app marks as sensitive and anything copied while a password field is open. Turning it off deletes the saved texts.
+Clipboard history is on by default and can be turned off in Labs. When enabled, it reads what you copy and keeps up to 20 recent items, plus any you pin, on this device only. It skips content that an app marks as sensitive and anything copied while a password field is open. Turning it off deletes the saved items.
 
 Labs features
 Labs features are off unless you turn them on. Each one keeps only local data on this device and never sends it anywhere. This includes adaptive touch averages used to adjust key centers, the fast-taps adjustment, imported words and your own vocabulary, and words you keep as typed.
@@ -24,7 +25,7 @@ Third-party components
 Material Keyboard uses open-source libraries and third-party components. Their licences and notices are listed in the Licences page in the app.
 
 Links and contact
-The About page links to GitHub, Buy Me a Coffee, GitHub Sponsors, X, Discord, and email. Opening a link leaves the app and is handled by your browser or the relevant app; Material Keyboard itself sends no data. Source code and contact: https://github.com/material-apps/material-keyboard
+The About page links to GitHub, Buy Me a Coffee, GitHub Sponsors, X, Discord, and email. Opening a link leaves the app and is handled by your browser or the relevant app. Language-pack downloads are the only requests Material Keyboard itself makes to the network; the app sends no personal data. Source code and contact: https://github.com/material-apps/material-keyboard
 
 Changes
 If this policy changes, the updated policy will be included with a new version of the app.

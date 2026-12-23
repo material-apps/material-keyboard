@@ -38,6 +38,11 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var layout: Spoken?
         get() = Spoken.matching(prefs.getString(LAYOUT, null))
         set(value) { prefs.edit().putString(LAYOUT, value?.layoutCode).apply() }
+    /** Clears a pinned Keyboard › Keyboard layout back to Automatic when it names the deleted pack [code]. */
+    fun clearLayoutIf(code: String) {
+        val match = Spoken.matching(code) ?: return
+        if (layout == match) prefs.edit().remove(LAYOUT).apply()
+    }
     /** Keyboard › Keyboard languages: the languages enabled on the keyboard, in order; null when the person
      * has never edited the list (see [effectiveEnabledLayouts]). */
     var enabledLayouts: List<Spoken>?
@@ -73,6 +78,19 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         val next = materializeEnabledLayouts(available).filter { it != language }
         enabledLayouts = next
         return next
+    }
+    /** A pack was deleted: drop its language from an explicit enabled list. An implicit list (legacy
+     * Automatic = all available) follows the installed packs on its own and is left unset. */
+    fun removeFromEnabledIf(code: String) {
+        val match = Spoken.matching(code) ?: return
+        val list = enabledLayouts ?: return
+        if (match !in list) return
+        enabledLayouts = list.filter { it != match }
+    }
+    /** A pack was deleted: clear a pinned layout naming [code] and drop it from an explicit enabled list. */
+    fun pruneLayout(code: String) {
+        clearLayoutIf(code)
+        removeFromEnabledIf(code)
     }
     /** Pins [language] (null = Automatic) without narrowing the enabled languages: pinning from the legacy
      * Automatic list materialises that list first, so the other languages stay enabled. */
