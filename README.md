@@ -36,6 +36,11 @@ packs download only when you choose.
   alignment and scrolling mirror). Tools can be shown or hidden and reordered in the
   keyboard's Tools menu. Copy, clipboard, paste and one-handed icons are
   redesigned (Lucide-derived, ISC licensed; see `docs/style-notes.md`).
+- One-handed mode: an 80% floating panel snapped to either side with
+  rounded corners, a capsule with switch-side and expand controls, a 200ms
+  slide animation, tap the blank area to exit, automatic exit in landscape,
+  and TalkBack announcements. Settings › Keyboard has "One-handed mode" and
+  a "Side" picker (Right-handed default / Left-handed).
 - Clipboard history (on by default; toggle in Labs) for copied texts and
   images: up to 20 recent items plus 20 pinned (pinned are permanent,
   unpinned expire after 1 hour), a current-clip tile showing typed text or
@@ -49,8 +54,8 @@ packs download only when you choose.
   an About page with privacy, support, contact, and license links.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  Missing strings fall back to English; new language-pack strings are
-  currently default-English only.
+  Missing strings fall back to English; action bar, one-handed mode and
+  language-pack strings are translated across all 20 locales.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 Everything you type, your words, clipboard history and the bundled English

@@ -10,6 +10,34 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.34] - 2026-12-23
+
+### Added
+
+- One-handed mode redesigned: an 80% floating panel with rounded corners,
+  rim, elevation and a bottom gap, a single control capsule with
+  switch-side and expand icons at 48dp, a 200ms slide animation, tap the
+  blank area to exit, automatic exit in landscape, and TalkBack
+  announcements. Settings › Keyboard gains "One-handed mode" and a "Side"
+  picker; new `ic_switch_side` and `ic_expand` icons (Lucide, ISC).
+- Downloadable HXTM language packs for the six original Hex languages:
+  English is bundled by default and Spanish, German, French, Italian,
+  Norwegian Bokmål and Portuguese download as HXTM v3 zips from the
+  `lang-packs-4` GitHub Release. Settings › Languages lists Download,
+  Cancel, Delete and Retry with progress; the setup screen suggests a
+  matching pack for the phone's system language; the keyboard language
+  picker and chooser are availability-aware; deleting a pack prunes its
+  pinned and enabled layout. `INTERNET` is declared only for
+  user-initiated downloads; the privacy policy and README are updated.
+- Translations updated for all new and changed strings across the 20 UI
+  locales (441 keys).
+
+### Changed
+
+- The Action Bar row now sits above the suggestion strip, with its own row
+  between the strip and the keys (the overlay option is unchanged in
+  Settings › Keyboard).
+
 ## [0.1.33] - 2026-12-23
 
 ### Added
@@ -292,7 +320,8 @@ No unreleased changes yet.
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.33...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.34...HEAD
+[0.1.34]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.34
 [0.1.33]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.33
 [0.1.32]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.32
 [0.1.31]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.31
