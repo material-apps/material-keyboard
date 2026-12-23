@@ -13,9 +13,9 @@ class IconStyleTest {
     private val custom = listOf(
         "ic_action_done", "ic_action_go", "ic_action_next", "ic_action_previous", "ic_action_search",
         "ic_action_send", "ic_back", "ic_cancel", "ic_caps_lock", "ic_check", "ic_chevron_right", "ic_clipboard",
-        "ic_copy", "ic_delete", "ic_emoji", "ic_enter", "ic_keyboard", "ic_lock", "ic_menu", "ic_mic",
+        "ic_copy", "ic_delete", "ic_emoji", "ic_enter", "ic_expand", "ic_keyboard", "ic_lock", "ic_menu", "ic_mic",
         "ic_one_handed", "ic_paste", "ic_pin", "ic_select_all", "ic_settings", "ic_shift", "ic_shift_on", "ic_space",
-        "ic_tools", "ic_undo",
+        "ic_switch_side", "ic_tools", "ic_undo",
     )
     private val ns = "http://schemas.android.com/apk/res/android"
 

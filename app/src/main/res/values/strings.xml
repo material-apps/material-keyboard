@@ -175,12 +175,13 @@
     <string name="settings_expand_left">Expand button on the left</string>
     <string name="settings_expand_left_detail">Puts the expand button, its chevron and the Action Bar tools at the left end of the strip, with the mic placeholder at the right; off mirrors them to the right end</string>
     <string name="settings_action_bar_mode">Action bar position</string>
-    <string name="settings_action_bar_mode_row">Above the keyboard</string>
+    <string name="settings_action_bar_mode_row">Above suggestions</string>
     <string name="settings_action_bar_mode_overlay">Over the suggestions</string>
     <string name="settings_one_handed">One-handed mode</string>
-    <string name="settings_one_handed_detail">Narrows the keyboard to one side, so it is easier to reach with one thumb</string>
-    <string name="settings_one_handed_left">One-handed on the left</string>
-    <string name="settings_one_handed_left_detail">Anchors the one-handed keyboard to the left for left-handed use; off anchors it to the right</string>
+    <string name="settings_one_handed_detail">Narrows and floats the keyboard to one side in portrait, so it is easier to reach with one thumb</string>
+    <string name="settings_one_handed_side">Side</string>
+    <string name="settings_one_handed_side_right">Right-handed</string>
+    <string name="settings_one_handed_side_left">Left-handed</string>
     <string name="local_currency">Local currency</string>
     <string name="local_currency_detail">Uses your region’s currency on the ?123 page and d’s held symbol instead of $</string>
     <string name="keyboard_tools">Keyboard tools</string>

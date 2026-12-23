@@ -33,11 +33,11 @@ internal fun actionBarToolOrder(stored: List<String>, left: Boolean): List<Strin
 }
 
 /** The Action Bar: a row of tool icons opened by the strip's expand chevron. Keyboard › Action bar position
- * puts it either in its own row between the strip and the keys (the default: the keyboard grows by the bar's
- * height, and suggestions stay visible) or sliding over the strip inside the top container (height unchanged).
- * Collapsed it is hidden. Which tools show is each tool's TypingPreferences action pref; Menu (the tools setup
- * page) always shows and cannot be hidden. When the expand button is on the right the whole tool row mirrors:
- * tools are reversed and end-aligned, scrolled to the chevron's end. */
+ * puts it either in its own row above the suggestion strip (the default: the keyboard grows upward by the bar's
+ * height, and suggestions stay visible below it) or sliding over the strip inside the top container (height
+ * unchanged). Collapsed it is hidden. Which tools show is each tool's TypingPreferences action pref; Menu (the
+ * tools setup page) always shows and cannot be hidden. When the expand button is on the right the whole tool row
+ * mirrors: tools are reversed and end-aligned, scrolled to the chevron's end. */
 internal class ActionBarView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView) : HorizontalScrollView(context) {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
     private val ink = context.getColor(R.color.ink)
@@ -90,7 +90,7 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         scrollToChevronEnd()
     }
 
-    /** Row placement draws a 1px divider below the bar; overlay placement sits over the strip without one. */
+    /** Row placement draws a 1px divider below the bar (above the strip); overlay placement sits over the strip without one. */
     fun setRowMode(inRow: Boolean) {
         if (drawsDivider != inRow) {
             drawsDivider = inRow
@@ -112,14 +112,14 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
             "paste" -> if (f.actionPaste) tool(R.drawable.ic_paste, R.string.keyboard_tool_paste) { ime.pasteClipboard() }
             "clipboard" -> if (f.actionClipboard) tool(R.drawable.ic_clipboard, R.string.keyboard_menu_clipboard) { host.openClipboard() }
             "oneHanded" -> if (f.actionOneHanded) {
-                // One-handed mode: tap toggles it; a long-press while it works switches its side (off, a hold
+                // One-handed mode: tap toggles it; a long-press while it is on switches its side (off, a hold
                 // does nothing, since there is no side to switch yet). Rebuild posted: never remove the view
                 // dispatching the click or long-press.
                 val switchSide: (() -> Unit)? = if (f.oneHanded) {
                     { ime.feedback.oneHandedLeft = !ime.feedback.oneHandedLeft; post { rebuild() } }
                 } else null
                 tool(R.drawable.ic_one_handed,
-                    if (f.oneHanded) R.string.keyboard_one_handed_on else R.string.keyboard_one_handed_coming_soon,
+                    if (f.oneHanded) R.string.keyboard_one_handed_on else R.string.keyboard_one_handed_off,
                     selected = f.oneHanded,
                     longPress = switchSide) {
                     ime.feedback.oneHanded = !ime.feedback.oneHanded

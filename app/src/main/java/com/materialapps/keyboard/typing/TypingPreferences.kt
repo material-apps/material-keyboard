@@ -132,7 +132,7 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var actionBarLeft: Boolean
         get() = prefs.getBoolean(ACTION_BAR_LEFT, true)
         set(value) { prefs.edit().putBoolean(ACTION_BAR_LEFT, value).apply() }
-    /** Keyboard › Action bar position: the Action Bar's own row between the strip and the keys ([ActionBarMode.Row],
+    /** Keyboard › Action bar position: the Action Bar's own row above the suggestion strip ([ActionBarMode.Row],
      * the default, suggestions stay visible), or sliding over the suggestion strip ([ActionBarMode.Overlay]).
      * Unknown or missing values read back as [ActionBarMode.Row]. */
     var actionBarMode: ActionBarMode
@@ -167,11 +167,12 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var actionOrder: List<String>
         get() = ActionOrder.parse(prefs.getString(ACTION_ORDER, null))
         set(value) { prefs.edit().putString(ACTION_ORDER, ActionOrder.parse(value.joinToString(",")).joinToString(",")).apply() }
-    /** Keyboard › One-handed mode: the keyboard narrowed to one side. Off by default. */
+    /** Keyboard › One-handed mode: the keyboard narrowed to 80% on one side in portrait (never in landscape or
+     * compact mode; rotating to landscape turns this off). Off by default. */
     var oneHanded: Boolean
         get() = prefs.getBoolean(ONE_HANDED, false)
         set(value) { prefs.edit().putBoolean(ONE_HANDED, value).apply() }
-    /** Keyboard › One-handed on the left: anchored left instead of the default right. Off by default. */
+    /** Keyboard › One-handed mode's side: anchored left instead of the default right. Off by default. */
     var oneHandedLeft: Boolean
         get() = prefs.getBoolean(ONE_HANDED_LEFT, false)
         set(value) { prefs.edit().putBoolean(ONE_HANDED_LEFT, value).apply() }

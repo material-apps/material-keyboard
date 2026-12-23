@@ -35,6 +35,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
@@ -299,6 +300,7 @@ private fun ClickableRow(
     value: String? = null,
     external: Boolean = false,
     chevron: Boolean = true,
+    enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
     val supportingContent: (@Composable () -> Unit)? = if (supporting != null) {
@@ -313,7 +315,9 @@ private fun ClickableRow(
         else -> null
     }
     ListItem(
-        modifier = Modifier.clickable(role = Role.Button, onClick = onClick),
+        modifier = Modifier
+            .alpha(if (enabled) 1f else 0.38f)
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
         headlineContent = { Text(title) },
         supportingContent = supportingContent,
         trailingContent = trailingContent,
@@ -696,11 +700,14 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 )
                             }
                             SettingsCard(position = CardPosition.Bottom) {
-                                SwitchRow(
-                                    title = stringResource(R.string.settings_one_handed_left),
-                                    supporting = stringResource(R.string.settings_one_handed_left_detail),
-                                    checked = oneHandedLeft,
-                                    onCheckedChange = { typing.oneHandedLeft = it },
+                                ClickableRow(
+                                    title = stringResource(R.string.settings_one_handed_side),
+                                    value = stringResource(
+                                        if (oneHandedLeft) R.string.settings_one_handed_side_left
+                                        else R.string.settings_one_handed_side_right,
+                                    ),
+                                    enabled = oneHanded,
+                                    onClick = { sheet = "oneHandedSide" },
                                 )
                             }
                         }
@@ -1375,6 +1382,19 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
             selected = actionBarMode,
             onSelect = {
                 typing.actionBarMode = it
+                sheet = ""
+            },
+            onDismiss = { sheet = "" },
+        )
+        "oneHandedSide" -> ChoiceSheet(
+            title = stringResource(R.string.settings_one_handed_side),
+            options = listOf(
+                ChoiceOption(false, stringResource(R.string.settings_one_handed_side_right)),
+                ChoiceOption(true, stringResource(R.string.settings_one_handed_side_left)),
+            ),
+            selected = oneHandedLeft,
+            onSelect = {
+                typing.oneHandedLeft = it
                 sheet = ""
             },
             onDismiss = { sheet = "" },

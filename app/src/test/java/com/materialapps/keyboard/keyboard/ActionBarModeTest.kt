@@ -5,7 +5,7 @@ import com.materialapps.keyboard.typing.TypingPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Keyboard › Action bar position: both placements, the default above the keyboard, and the stored preference's
+/** Keyboard › Action bar position: both placements, the default above the suggestions, and the stored preference's
  * validation fallback. */
 class ActionBarModeTest {
     private class MemoryPrefs : SharedPreferences {

@@ -1,8 +1,8 @@
 package com.materialapps.keyboard.keyboard
 
-/** Keyboard › Action bar position: where the Action Bar opens. [Row] gives the bar its own row between the
- * suggestion strip and the keys, so the suggestions stay visible (the default); [Overlay] slides it over the
- * suggestion strip without changing the keyboard's height, as before. */
+/** Keyboard › Action bar position: where the Action Bar opens. [Row] gives the bar its own row above the
+ * suggestion strip, so the suggestions stay visible below it (the default; the keyboard grows upward); [Overlay]
+ * slides it over the suggestion strip without changing the keyboard's height, as before. */
 internal enum class ActionBarMode(val key: String) {
     Row("row"),
     Overlay("overlay");

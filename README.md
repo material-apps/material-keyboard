@@ -18,10 +18,10 @@ input, no microphone permission, and no network access.
   Settings › Keyboard languages and hold the space bar to switch between
   them; the space bar shows the active language.
 - Number row: off by default, turned on in Settings › Keyboard.
-- Action Bar placement: Above the keyboard (default, its own row) or
-  Over the suggestions, mirrored to either side with a live Expand side
-  switch (the collapsed chevron flips, and tool order, alignment and
-  scrolling mirror). Tools can be shown or hidden and reordered in the
+- Action Bar placement: Above suggestions (default, its own row above the
+  strip) or Over the suggestions, mirrored to either side with a live
+  Expand side switch (the collapsed chevron flips, and tool order,
+  alignment and scrolling mirror). Tools can be shown or hidden and reordered in the
   keyboard's Tools menu. Copy, clipboard, paste and one-handed icons are
   redesigned (Lucide-derived, ISC licensed; see `docs/style-notes.md`).
 - Clipboard history (on by default; toggle in Labs) for copied texts and

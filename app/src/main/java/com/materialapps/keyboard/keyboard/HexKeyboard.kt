@@ -226,6 +226,9 @@ class HexKeyboard : InputMethodService() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         matchNavigationBar()
+        // One-handed mode works in portrait only: rotating to landscape leaves it and persists the switch off,
+        // so Settings reflects it; rotating back to portrait does not restore it.
+        if (leavesOneHanded(newConfig.orientation) && feedback.oneHanded) feedback.oneHanded = false
         // A keyboard attached or folded away, or Android's "Show on-screen keyboard" changed: the strip or the keys.
         view?.applyOneHanded()
         if (view != null && compactShown != hardwareStrip()) rebuildView()
