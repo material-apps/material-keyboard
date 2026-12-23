@@ -269,13 +269,18 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             if (barInRow && actionBarRow.visibility != VISIBLE) actionBarRow.visibility = VISIBLE
         }
         actionBar.translationY = -actionBar.barHeight * (1f - fraction)
-        chevronIcon.rotation = -90f * fraction
-        strip.expandKey.contentDescription = context.getString(
-            if (fraction >= 0.5f) R.string.keyboard_collapse_actions else R.string.keyboard_expand_actions)
+        updateChevron()
         if (fraction <= 0f && barAnimator == null) {
             actionBar.visibility = INVISIBLE
             if (barInRow) actionBarRow.visibility = GONE
         }
+    }
+
+    /** The chevron's direction and name follow its side (left: `>` to `^`, right: `<` to `^`) and the current slide. */
+    private fun updateChevron() {
+        chevronIcon.rotation = chevronRotation(ime.feedback.actionBarLeft, barFraction)
+        strip.expandKey.contentDescription = context.getString(
+            if (barFraction >= 0.5f) R.string.keyboard_collapse_actions else R.string.keyboard_expand_actions)
     }
 
     /** Puts the Action Bar in its own row above the keys ([row]) or over the strip. The bar is INVISIBLE/GONE
@@ -291,6 +296,8 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             // Between the strip (child 0) and the expand chevron, which stays on top of the sliding bar.
             topContainer.addView(actionBar, minOf(1, topContainer.childCount), params)
         }
+        actionBar.setRowMode(row)
+        actionBar.setMirrored(!ime.feedback.actionBarLeft)
         applyActionBarGutter()
         actionBar.translationY = -actionBar.barHeight * (1f - barFraction)
         actionBarRow.visibility = if (row && barFraction > 0f) VISIBLE else GONE
@@ -324,6 +331,8 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         applyBarFraction(0f)
         val row = ime.feedback.actionBarMode == ActionBarMode.Row
         if (row != barInRow) attachActionBar(row)
+        actionBar.setRowMode(row)
+        actionBar.setMirrored(!ime.feedback.actionBarLeft)
         applyActionBarGutter()
         applyBarFraction(0f)
     }
@@ -409,10 +418,12 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
 
     /** An Action Bar tool preference changed: rebuild its tools. */
     fun refreshActionBar() = actionBar.rebuild()
-    /** Keyboard › Expand button on the left changed: swap the strip's end buttons. */
+    /** Keyboard › Expand button on the left changed: swap the strip's end buttons, mirror the Action Bar and
+     * turn the chevron the new way (even while the bar is open or collapsed). */
     fun refreshStripSides() {
         strip.placeSlots()
         positionChevron()
+        actionBar.setMirrored(!ime.feedback.actionBarLeft)
     }
 
     /** The expand chevron above the Action Bar at its preferred end (hidden in compact), and the bar's
@@ -427,6 +438,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         strip.expandKey.layoutParams = params
         strip.expandKey.visibility = if (compact) GONE else VISIBLE
         applyActionBarGutter()
+        updateChevron()
     }
     /** The strip's hint line: the idle hint, unless the menu is choosing, when its title shows instead. */
     fun status(hint: String) {

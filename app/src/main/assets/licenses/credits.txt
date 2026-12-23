@@ -1,6 +1,8 @@
 Kotlin and AndroidX: Apache License 2.0.
-Material Icons (content_copy): Apache License 2.0.
 Material Symbols Rounded glyphs (code, menu_book, open_in_new, star, mail): Apache License 2.0.
+Lucide icons (copy, clipboard-list, import, smartphone; redrawn at 24dp 1.8dp outline): ISC License,
+Copyright (c) 2026 Lucide Icons and Contributors; smartphone is Feather-derived, also MIT, Copyright
+(c) 2013-present Cole Bemis. Full licence: lucide.txt.
 About brand marks: Buy Me a Coffee cup logo, Buy Me a Coffee brand asset (https://www.buymeacoffee.com);
 GitHub and X marks from Simple Icons (CC0 1.0); Discord mark from Font Awesome Free 6.7.2
 (icons CC BY 4.0, Copyright 2024 Fonticons, Inc., https://fontawesome.com; scaled and tinted;

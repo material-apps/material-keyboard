@@ -31,11 +31,12 @@ App-specific supplement to the collection `STYLE.md`. Shared tokens, shapes, typ
 
 - Keyboard chrome (key plane/key caps, suggestion strip/Action Bar, in-keyboard menus, clipboard/emoji panels) is custom Android Views inside the IME window, matching the IME constraints noted in `STYLE.md` §10; setup, settings, theme picker, and About are stock Compose Material3 surfaces.
 - Labs › Key colors offers keyboard-specific `KeyColors` palettes (Automatic, Black, White, Navy, Forest, Ember, Burgundy) independent of the app theme roles.
+- The Action Bar renders the same 48dp tool cells, 34dp pills and 20dp tinted icons in row and overlay placements: row placement adds a 1px `rule` divider below the bar, overlay placement keeps the keyboard surface background and leaves the chevron gutter clear. With Keyboard › Expand button on the left off, the chevron mirrors (`<` collapsed, `^` expanded) and the tool row reverses order and end-aligns to the right end; selected tools use an ink pill with an inverted icon and an "On" description.
 - Keyboard and settings icons are custom outlined-stroke vectors (`app/src/main/res/drawable/ic_*.xml`); directional Compose icons (`ic_back`, `ic_chevron_right`) carry `android:autoMirrored="true"` for RTL; a Material Symbols Rounded swap is possible later.
 
 ## Icons
 
-Custom outlined-stroke 24dp vectors (24×24 viewport, transparent fill, consistent 1.8 dp round-cap/round-join stroke in `#FF000000`, tinted at the call site; `STYLE.md` §10 Material Keyboard row). `ic_copy` is an outlined two-sheet copy glyph and `ic_lock` an outlined 24dp padlock in the same weight as `ic_paste` and `ic_clipboard`:
+Custom outlined-stroke 24dp vectors (24×24 viewport, transparent fill, consistent 1.8 dp round-cap/round-join stroke in `#FF000000`, tinted at the call site; `STYLE.md` §10 Material Keyboard row). `ic_copy` (two sheets), `ic_clipboard` (clipboard history: board and bulleted lines), `ic_paste` (arrow into a tray) and `ic_one_handed` (phone held in a hand) are converted from Lucide sources (`copy`, `clipboard-list`, `import`, `smartphone` plus hand arc) to the same 24dp/1.8dp outline style; `ic_lock` is an outlined 24dp padlock in the same weight:
 
 - Keyboard chrome and settings: `ic_action_done`, `ic_action_go`, `ic_action_next`, `ic_action_previous`, `ic_action_search`, `ic_action_send`, `ic_back`, `ic_cancel`, `ic_caps_lock`, `ic_check`, `ic_chevron_right`, `ic_clipboard`, `ic_copy`, `ic_delete`, `ic_emoji`, `ic_enter`, `ic_keyboard`, `ic_lock`, `ic_menu`, `ic_mic`, `ic_one_handed`, `ic_paste`, `ic_select_all`, `ic_settings`, `ic_shift`, `ic_shift_on`, `ic_space`, `ic_tools`, `ic_undo`, and `autofill_chip`.
 

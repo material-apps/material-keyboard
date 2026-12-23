@@ -1,7 +1,10 @@
 package com.materialapps.keyboard.keyboard
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.content.res.Configuration
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.view.Gravity
@@ -13,26 +16,55 @@ import android.widget.LinearLayout
 import com.materialapps.keyboard.R
 import kotlin.math.roundToInt
 
+/** The expand chevron's rotation for [fraction] of the bar's slide: `>` collapsed and `^` expanded when the
+ * button sits at the left end, `<` and `^` when it sits at the right, turning the short way between them. */
+internal fun chevronRotation(left: Boolean, fraction: Float): Float {
+    val clamped = fraction.coerceIn(0f, 1f)
+    val base = if (left) 0f else 180f
+    val step = if (left) -90f else 90f
+    return base + step * clamped
+}
+
+/** The Action Bar's tools in display order: the stored tools then Menu, reversed when the bar is anchored on the
+ * right so the first stored tool stays next to the chevron and Menu moves to the opposite end. */
+internal fun actionBarToolOrder(stored: List<String>, left: Boolean): List<String> {
+    val order = stored + "menu"
+    return if (left) order else order.asReversed()
+}
+
 /** The Action Bar: a row of tool icons opened by the strip's expand chevron. Keyboard › Action bar position
  * puts it either in its own row between the strip and the keys (the default: the keyboard grows by the bar's
  * height, and suggestions stay visible) or sliding over the strip inside the top container (height unchanged).
  * Collapsed it is hidden. Which tools show is each tool's TypingPreferences action pref; Menu (the tools setup
- * page) always shows and cannot be hidden. */
+ * page) always shows and cannot be hidden. When the expand button is on the right the whole tool row mirrors:
+ * tools are reversed and end-aligned, scrolled to the chevron's end. */
 internal class ActionBarView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView) : HorizontalScrollView(context) {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
     private val ink = context.getColor(R.color.ink)
     private val pill = (KeyboardMetrics.PILL * resources.displayMetrics.density).roundToInt()
+    private val dividerPaint = Paint().apply { color = context.getColor(R.color.rule); style = Paint.Style.FILL }
     /** This bar's height: the strip's, portrait or landscape as the strip uses. */
     val barHeight = (if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
         KeyboardMetrics.STRIP_LANDSCAPE else KeyboardMetrics.STRIP) * resources.displayMetrics.density
 
     private val row = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
+        gravity = Gravity.CENTER_VERTICAL or Gravity.START
+        setPadding(dp(4), 0, dp(4), 0)
     }
+    /** Whether the tool row is mirrored to the right-hand end (Keyboard › Expand button on the left off). */
+    private var mirroredSide = false
+    /** Whether a 1px rule separates the bar from the keys below (row placement only). */
+    private var drawsDivider = false
+    private val iconTint = ColorStateList(
+        arrayOf(intArrayOf(android.R.attr.state_selected), intArrayOf()),
+        intArrayOf(context.getColor(R.color.keyboard), ink))
 
     init {
         isHorizontalScrollBarEnabled = false
+        isHorizontalFadingEdgeEnabled = true
+        setFadingEdgeLength(dp(12))
+        isFillViewport = true
         setBackgroundColor(context.getColor(R.color.keyboard))
         addView(row, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT))
         visibility = INVISIBLE
@@ -45,12 +77,34 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         if (!built) rebuild()
     }
 
-    /** Rebuilds the tools from the preferences, in the stored order (Menu always last, always visible). */
+    /** Mirrors the tool order and alignment to the right-hand end when the expand button is on the right.
+     * Applies in both placements; switching side while the bar is open rebuilds in the new order. */
+    fun setMirrored(mirrored: Boolean) {
+        if (mirroredSide != mirrored) {
+            mirroredSide = mirrored
+            applyRowAlignment()
+            if (built) rebuild() else scrollToChevronEnd()
+            return
+        }
+        applyRowAlignment()
+        scrollToChevronEnd()
+    }
+
+    /** Row placement draws a 1px divider below the bar; overlay placement sits over the strip without one. */
+    fun setRowMode(inRow: Boolean) {
+        if (drawsDivider != inRow) {
+            drawsDivider = inRow
+            invalidate()
+        }
+    }
+
+    /** Rebuilds the tools from the preferences, in the stored order (Menu always shows at the far end, always
+     * visible); the order is mirrored when the expand button is on the right. */
     fun rebuild() {
         built = true
         row.removeAllViews()
         val f = ime.feedback
-        for (id in f.actionOrder) when (id) {
+        for (id in actionBarToolOrder(f.actionOrder, left = !mirroredSide)) when (id) {
             "undo" -> if (f.actionUndo) tool(R.drawable.ic_undo, R.string.keyboard_action_undo) { ime.undoText() }
             "redo" -> if (f.actionRedo) tool(R.drawable.ic_undo, R.string.keyboard_action_redo, mirrored = true) { ime.redoText() }
             "selectAll" -> if (f.actionSelectAll) tool(R.drawable.ic_select_all, R.string.keyboard_action_select_all) { ime.selectAllText() }
@@ -58,7 +112,7 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
             "paste" -> if (f.actionPaste) tool(R.drawable.ic_paste, R.string.keyboard_tool_paste) { ime.pasteClipboard() }
             "clipboard" -> if (f.actionClipboard) tool(R.drawable.ic_clipboard, R.string.keyboard_menu_clipboard) { host.openClipboard() }
             "oneHanded" -> if (f.actionOneHanded) {
-                // One-handed mode: tap toggles it; a long-press while it is on switches its side (off, a hold
+                // One-handed mode: tap toggles it; a long-press while it works switches its side (off, a hold
                 // does nothing, since there is no side to switch yet). Rebuild posted: never remove the view
                 // dispatching the click or long-press.
                 val switchSide: (() -> Unit)? = if (f.oneHanded) {
@@ -73,17 +127,21 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
                 }
             }
             "settings" -> if (f.actionSettings) tool(R.drawable.ic_settings, R.string.keyboard_tool_settings) { ime.openKeyboardSettings() }
+            // Menu (the tools setup page) always shows, last on the left and first when mirrored.
+            "menu" -> tool(R.drawable.ic_menu, R.string.keyboard_action_menu) { host.openMenu() }
         }
-        // Menu (the tools setup page) always shows last.
-        tool(R.drawable.ic_menu, R.string.keyboard_action_menu) { host.openMenu() }
+        applyRowAlignment()
+        scrollToChevronEnd()
     }
 
     /** One Action Bar tool: its icon in a round pressable, named for TalkBack. Disabled tools are dimmed placeholders. */
     private fun tool(res: Int, label: Int, enabled: Boolean = true, mirrored: Boolean = false, selected: Boolean = false, longPress: (() -> Unit)? = null, action: () -> Unit) {
+        val description = context.getString(label) +
+            if (selected && label != R.string.keyboard_one_handed_on) ", " + context.getString(R.string.keyboard_on) else ""
         val button = FrameLayout(context).apply {
             isFocusable = true
             isEnabled = enabled
-            contentDescription = context.getString(label)
+            contentDescription = description
             if (!enabled) alpha = 0.45f
             addView(View(context).apply {
                 isDuplicateParentStateEnabled = true
@@ -91,7 +149,8 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
             }, LayoutParams(pill, pill, Gravity.CENTER))
             val icon = ImageView(context).apply {
                 setImageResource(res)
-                imageTintList = android.content.res.ColorStateList.valueOf(ink)
+                imageTintList = iconTint
+                isDuplicateParentStateEnabled = true
                 if (mirrored) scaleX = -1f
             }
             addView(icon, LayoutParams(dp(20), dp(20), Gravity.CENTER))
@@ -102,9 +161,44 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         row.addView(button, LinearLayout.LayoutParams(dp(48), LayoutParams.MATCH_PARENT))
     }
 
+    /** Aligns the row to the chevron's end, keeping it at least as wide as the viewport so short rows end-align. */
+    private fun applyRowAlignment() {
+        row.gravity = Gravity.CENTER_VERTICAL or (if (mirroredSide) Gravity.END else Gravity.START)
+        if (width > 0) row.minimumWidth = width
+    }
+
+    /** Mirrored, the row opens at its chevron-side (right) end; left-anchored it stays at the start. */
+    private fun scrollToChevronEnd() {
+        post {
+            val target = if (mirroredSide) (row.width - width).coerceAtLeast(0) else 0
+            if (scrollX != target) scrollTo(target, 0)
+        }
+    }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        applyRowAlignment()
+        scrollToChevronEnd()
+    }
+
+    override fun onLayout(changed: Boolean, l: Int, t: Int, r: Int, b: Int) {
+        super.onLayout(changed, l, t, r, b)
+        if (mirroredSide) {
+            val target = (row.width - width).coerceAtLeast(0)
+            if (scrollX != target) scrollTo(target, 0)
+        } else if (scrollX != 0) {
+            scrollTo(0, 0)
+        }
+    }
+
+    override fun dispatchDraw(canvas: Canvas) {
+        super.dispatchDraw(canvas)
+        if (drawsDivider && height > 0) canvas.drawRect(0f, (height - 1).toFloat(), width.toFloat(), height.toFloat(), dividerPaint)
+    }
+
     private fun shape(fill: Int, radius: Float) = GradientDrawable().apply { setColor(fill); cornerRadius = radius }
     private fun pressable(fill: Int) = StateListDrawable().apply {
-        addState(intArrayOf(android.R.attr.state_selected), GradientDrawable().apply { shape(context.getColor(R.color.pressed), pill / 2f) })
+        addState(intArrayOf(android.R.attr.state_selected), GradientDrawable().apply { shape(ink, pill / 2f) })
         addState(intArrayOf(android.R.attr.state_pressed), GradientDrawable().apply { shape(context.getColor(R.color.pressed), pill / 2f) })
         addState(intArrayOf(), GradientDrawable().apply { shape(fill, pill / 2f) })
     }
