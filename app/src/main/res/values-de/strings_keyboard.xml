@@ -73,13 +73,13 @@
     <string name="keyboard_menu_accents">Mehr Zeichen</string>
     <string name="keyboard_menu_clipboard">Zwischenablage</string>
     <string name="keyboard_paste_copied">„%1$s“ einfügen</string>
-    <string name="keyboard_clipboard_empty">Kopierter Text erscheint hier für eine Stunde</string>
-    <string name="clipboard_limit_note">Speichert bis zu 20 aktuelle und 20 angeheftete Einträge. Nicht angeheftete Einträge werden nach 1 Stunde entfernt.</string>
+    <string name="keyboard_clipboard_empty">Kopierter Text und Bilder erscheinen hier · hefte sie an, um sie zu behalten</string>
+    <string name="clipboard_limit_note">Speichert bis zu 20 aktuelle und 20 angeheftete Texte und Bilder. Nicht angeheftete Einträge werden nach 1 Stunde entfernt.</string>
     <string name="clipboard_image">Bild</string>
-    <string name="keyboard_clipboard_hint">Tippen zum Einfügen, halten zum Anheften oder Löschen</string>
+    <string name="keyboard_clipboard_hint">Tippen zum Einfügen · Mit den Knöpfen anheften oder löschen</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="one">%d kopierten Text löschen? Angeheftete bleiben.</item>
-        <item quantity="other">%d kopierte Texte löschen? Angeheftete bleiben.</item>
+        <item quantity="one">%d kopierten Eintrag löschen? Angeheftete bleiben.</item>
+        <item quantity="other">%d kopierte Einträge löschen? Angeheftete bleiben.</item>
     </plurals>
     <string name="keyboard_clipboard_pin">Anheften</string>
     <string name="keyboard_clipboard_unpin">Lösen</string>
@@ -96,4 +96,15 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Ausgewählt</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="one">%d neu</item>
+        <item quantity="other">%d neu</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="one">%d angeheftet</item>
+        <item quantity="other">%d angeheftet</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">Zwischenablageverlauf ist aus · schalte ihn in Einstellungen › Labs ein</string>
+    <string name="keyboard_clipboard_current">Aktuell</string>
 </resources>

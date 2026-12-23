@@ -66,10 +66,10 @@
     <string name="settings_test_keyboard">Toetsenbord testen…</string>
     <string name="settings_privacy_line">Je stem en woorden blijven op deze telefoon</string>
     <string name="settings_privacy_detail">Material Keyboard zet spraak op deze telefoon om in tekst en uploadt nooit je stem of wat je met het toetsenbord typt. Het bewaart geen toetsaanslagen of transcripties.</string>
-    <string name="settings_privacy_labs">Sommige Labs-functies bewaren iets op deze telefoon, alleen nadat je ze aanzet, en versturen het nooit:</string>
+    <string name="settings_privacy_labs">Sommige Labs-functies bewaren iets op deze telefoon en versturen het nooit:</string>
     <string name="settings_privacy_lab_touch">Een gemiddelde van waar je elke toets raakt. “Verwijderen wat Material Keyboard heeft geleerd” in Labs verwijdert dit.</string>
     <string name="settings_privacy_lab_fast_taps">Eén getal voor hoeveel ruimer snelle tikken worden gelezen, afgestemd op de automatische correcties die je ongedaan maakt en de correcties die je kiest. Uitzetten, of “Verwijderen wat Material Keyboard heeft geleerd” in Labs, zet dit terug.</string>
-    <string name="settings_privacy_lab_clipboard">Leest wat je kopieert en bewaart de laatste 20 teksten, elk een uur tenzij je ze vastzet, waarbij tekst die een app als gevoelig markeert en alles wat wordt gekopieerd terwijl een wachtwoordveld openstaat, wordt overgeslagen. Uitzetten verwijdert ze.</string>
+    <string name="settings_privacy_lab_clipboard">Leest wat je kopieert en bewaart de laatste 20 teksten en afbeeldingen, elk een uur tenzij je ze vastzet, waarbij wat een app als gevoelig markeert en alles wat wordt gekopieerd terwijl een wachtwoordveld openstaat, wordt overgeslagen. Uitzetten verwijdert ze.</string>
     <string name="settings_privacy_lab_words">De woorden uit een bestand dat je kiest om te importeren. Uitzetten stopt de voorstellen; “Geïmporteerde woorden verwijderen” verwijdert ze.</string>
     <string name="settings_privacy_lab_learned">Woorden die je laat staan zoals je ze typte, toegevoegd aan het persoonlijke woordenboek van Android, dat andere toetsenborden ook kunnen lezen. Verwijder ze daar, of tik op de regel die Material Keyboard toont wanneer het er een toevoegt; als je Material Keyboard verwijdert, blijven ze staan.</string>
     <string name="settings_privacy_policy">Privacybeleid</string>
@@ -84,7 +84,7 @@
     <string name="number_row">Cijferrij</string>
     <string name="number_row_detail">Toont 1–0 boven de letters</string>
     <string name="settings_expand_left">Uitvouwknop aan de linkerkant</string>
-    <string name="settings_expand_left_detail">Zet de uitvouwknop van de actiebalk aan de linkerkant van de strook, met de microfoonplaatshouder rechts</string>
+    <string name="settings_expand_left_detail">Zet de uitvouwknop, de chevron en de actiebalkhulpmiddelen aan de linkerkant van de strook, met de microfoonplaatshouder rechts; uit worden ze naar de rechterkant gespiegeld</string>
     <string name="settings_one_handed">Eenhandsmodus</string>
     <string name="settings_one_handed_detail">Maakt het toetsenbord smaller aan één kant, zodat het makkelijker met één duim te bereiken is</string>
     <string name="settings_one_handed_left">Eén hand links</string>
@@ -182,7 +182,7 @@
     <string name="adaptive_touch_reset_confirm">Tikleren resetten?</string>
     <string name="adaptive_touch_reset_action">Resetten</string>
     <string name="clipboard_history">Klembordgeschiedenis</string>
-    <string name="clipboard_history_detail">Leest wat je kopieert en bewaart de laatste 20 teksten op deze telefoon, elk een uur tenzij je ze vastzet. Tekst die een app als gevoelig markeert, wordt overgeslagen. Uitzetten verwijdert ze.</string>
+    <string name="clipboard_history_detail">Leest wat je kopieert en bewaart de laatste 20 teksten en afbeeldingen op deze telefoon, elk een uur tenzij je ze vastzet. Wat een app als gevoelig markeert, wordt overgeslagen. Uitzetten verwijdert ze.</string>
     <string name="offer_copied">Aanbieden wat ik zojuist heb gekopieerd</string>
     <string name="offer_copied_detail">Met Klembordgeschiedenis en Toetsenbordhulpmiddelen aan verschijnt een tekst die in de laatste 2 minuten is gekopieerd één keer in de strook van een leeg veld. Tik erop om hem te typen, of ✕ om hem te verbergen.</string>
     <string name="password_manager_suggestions">Wachtwoordmanager-voorstellen</string>

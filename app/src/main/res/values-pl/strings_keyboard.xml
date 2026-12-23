@@ -73,15 +73,15 @@
     <string name="keyboard_menu_accents">Więcej znaków</string>
     <string name="keyboard_menu_clipboard">Schowek</string>
     <string name="keyboard_paste_copied">Wklej „%1$s”</string>
-    <string name="keyboard_clipboard_empty">Skopiowany tekst pojawi się tutaj na godzinę</string>
-    <string name="clipboard_limit_note">Przechowuje do 20 ostatnich i 20 przypiętych elementów. Nieprzypięte elementy są usuwane po 1 godzinie.</string>
+    <string name="keyboard_clipboard_empty">Kopiowany tekst i obrazy pojawiają się tutaj · przypnij, aby je zachować</string>
+    <string name="clipboard_limit_note">Przechowuje do 20 ostatnich i 20 przypiętych tekstów oraz obrazów. Nieprzypięte elementy są usuwane po 1 godzinie.</string>
     <string name="clipboard_image">Obraz</string>
-    <string name="keyboard_clipboard_hint">Stuknij, aby wkleić, przytrzymaj, aby przypiąć lub usunąć</string>
+    <string name="keyboard_clipboard_hint">Stuknij, aby wkleić · użyj przycisków, aby przypiąć lub usunąć</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="one">Wyczyścić %d skopiowany tekst? Przypięte zostaną.</item>
-        <item quantity="few">Wyczyścić %d skopiowane teksty? Przypięte zostaną.</item>
-        <item quantity="many">Wyczyścić %d skopiowanych tekstów? Przypięte zostaną.</item>
-        <item quantity="other">Wyczyścić %d skopiowanego tekstu? Przypięte zostaną.</item>
+        <item quantity="one">Wyczyścić %d skopiowany element? Przypięte zostaną.</item>
+        <item quantity="few">Wyczyścić %d skopiowane elementy? Przypięte zostaną.</item>
+        <item quantity="many">Wyczyścić %d skopiowanych elementów? Przypięte zostaną.</item>
+        <item quantity="other">Wyczyścić %d skopiowanego elementu? Przypięte zostaną.</item>
     </plurals>
     <string name="keyboard_clipboard_pin">Przypnij</string>
     <string name="keyboard_clipboard_unpin">Odepnij</string>
@@ -98,4 +98,19 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Wybrano</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="one">%d ostatni</item>
+        <item quantity="few">%d ostatnie</item>
+        <item quantity="many">%d ostatnich</item>
+        <item quantity="other">%d ostatnie</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="one">%d przypięty</item>
+        <item quantity="few">%d przypięte</item>
+        <item quantity="many">%d przypiętych</item>
+        <item quantity="other">%d przypięte</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">Historia schowka jest wyłączona · włącz ją w Ustawienia › Labs</string>
+    <string name="keyboard_clipboard_current">Bieżące</string>
 </resources>

@@ -57,10 +57,10 @@
     <string name="keyboard_menu_accents">更多字符</string>
     <string name="keyboard_menu_clipboard">剪贴板</string>
     <string name="keyboard_paste_copied">粘贴“%1$s”</string>
-    <string name="keyboard_clipboard_empty">你复制的文字会在这里显示一小时</string>
-    <string name="keyboard_clipboard_hint">点按即可粘贴，长按可固定或删除</string>
+    <string name="keyboard_clipboard_empty">你复制的文本和图片会显示在这里 · 固定即可保留</string>
+    <string name="keyboard_clipboard_hint">点按即可粘贴 · 使用按钮固定或删除</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="other">要清除 %d 条复制的文字吗？已固定的会保留。</item>
+        <item quantity="other">要清除 %d 个已复制内容吗？已固定的会保留。</item>
     </plurals>
     <string name="keyboard_clipboard_pin">固定</string>
     <string name="keyboard_clipboard_unpin">取消固定</string>
@@ -92,9 +92,18 @@
     <string name="keyboard_move_up">上移</string>
     <string name="keyboard_move_down">下移</string>
     <string name="keyboard_tool_copy">复制</string>
-    <string name="clipboard_limit_note">最多保留 20 条最近和 20 条已固定的内容。未固定的内容会在 1 小时后移除。</string>
+    <string name="clipboard_limit_note">最多保留 20 条最近及 20 条已固定的文本和图片。未固定的内容会在 1 小时后移除。</string>
     <string name="clipboard_image">图片</string>
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">已选择</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="other">%d 条最近</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="other">%d 条已固定</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">剪贴板记录已关闭 · 请在“设置 › 实验室”中开启</string>
+    <string name="keyboard_clipboard_current">当前</string>
 </resources>

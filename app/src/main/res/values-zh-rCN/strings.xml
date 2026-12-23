@@ -57,10 +57,10 @@
     <string name="settings_test_keyboard">测试键盘…</string>
     <string name="settings_privacy_line">你的声音和文字都保留在这台手机上</string>
     <string name="settings_privacy_detail">Material Keyboard 在这台手机上将语音转换为文字，绝不上传你的声音或用它的键盘输入的内容，也不保存任何按键记录或转录内容。</string>
-    <string name="settings_privacy_labs">部分实验功能只有在你开启后，才会在这台手机上保存内容，并且绝不发送：</string>
+    <string name="settings_privacy_labs">部分实验室功能会在这台手机上保存内容，并且绝不发送：</string>
     <string name="settings_privacy_lab_touch">你点击每个按键的平均位置。在实验室中点按“删除 Material Keyboard 学到的内容”即可删除。</string>
     <string name="settings_privacy_lab_fast_taps">一个数值，表示快速点击放宽的程度，根据你撤销的自动更正和你选择的更正调整。关闭此项，或在实验室中点按“删除 Material Keyboard 学到的内容”，即可重置。</string>
-    <string name="settings_privacy_lab_clipboard">读取你复制的内容，并保留最近 20 条文字，未固定的保留一小时；跳过应用标记为敏感的内容和在密码栏打开时复制的内容。关闭后会全部删除。</string>
+    <string name="settings_privacy_lab_clipboard">读取你复制的内容，并保留最近 20 条文本和图片，未固定的保留一小时；跳过应用标记为敏感的内容和在密码栏打开时复制的内容。关闭后会全部删除。</string>
     <string name="settings_privacy_lab_words">你选择导入的文件中的词语。关闭后不再用于建议；点按“移除导入的词语”即可删除。</string>
     <string name="settings_privacy_lab_learned">你保留原样输入的词，会加入 Android 的个人词典，其他键盘也能读取。可在那里删除，或在 Material Keyboard 添加时轻点提示行删除；卸载 Material Keyboard 不会删除它们。</string>
     <string name="settings_privacy_policy">隐私政策</string>
@@ -163,7 +163,7 @@
     <string name="adaptive_touch_reset_confirm">要重置触控学习吗？</string>
     <string name="adaptive_touch_reset_action">重置</string>
     <string name="clipboard_history">剪贴板历史记录</string>
-    <string name="clipboard_history_detail">读取你复制的内容，并在这台手机上保留最近 20 条文字，未固定的保留一小时。跳过应用标记为敏感的内容。关闭后会全部删除。</string>
+    <string name="clipboard_history_detail">读取你复制的内容，并在这台手机上保留最近 20 条文本和图片，未固定的保留一小时。跳过应用标记为敏感的内容。关闭后会全部删除。</string>
     <string name="offer_copied">提供刚复制的内容</string>
     <string name="offer_copied_detail">开启剪贴板历史记录和键盘工具后，2 分钟内复制的文字会在空白输入框的工具栏中显示一次。点按即可输入，点 ✕ 隐藏。</string>
     <string name="password_manager_suggestions">密码管理器建议</string>
@@ -265,7 +265,7 @@
     <string name="settings_app_language_detail">选择 Material Keyboard 使用的语言。</string>
     <string name="language_option_system">跟随系统</string>
     <string name="settings_expand_left">展开按钮在左侧</string>
-    <string name="settings_expand_left_detail">将操作栏的展开按钮放在栏的左端，麦克风占位放在右端</string>
+    <string name="settings_expand_left_detail">将展开按钮、其箭头和操作栏工具放在栏的左端，麦克风占位放在右端；关闭时会将这些镜像到右端</string>
     <string name="settings_one_handed">单手模式</string>
     <string name="settings_one_handed_detail">将键盘收窄到一侧，更容易用单根拇指够到</string>
     <string name="settings_one_handed_left">单手模式在左侧</string>

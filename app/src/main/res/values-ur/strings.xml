@@ -66,10 +66,10 @@
     <string name="settings_test_keyboard">کی بورڈ آزمائیں…</string>
     <string name="settings_privacy_line">آپ کی آواز اور الفاظ اسی فون پر رہتے ہیں</string>
     <string name="settings_privacy_detail">Material Keyboard اسی فون پر گفتگو کو متن میں بدلتا ہے اور آپ کی آواز یا اس کے کی بورڈ سے ٹائپ کی گئی چیزیں کبھی اپ لوڈ نہیں کرتا۔ یہ کی اسٹروکس یا نقلیں محفوظ نہیں رکھتا۔</string>
-    <string name="settings_privacy_labs">Labs کی کچھ خصوصیات صرف اس وقت کچھ اسی فون پر رکھتی ہیں جب آپ انہیں آن کریں، اور اسے کبھی نہیں بھیجتیں:</string>
+    <string name="settings_privacy_labs">Labs کی کچھ خصوصیات اسی فون پر کچھ رکھتی ہیں اور اسے کبھی نہیں بھیجتیں:</string>
     <string name="settings_privacy_lab_touch">ہر کی پر ٹیپ کرنے کی جگہ کی اوسط۔ Labs میں «Material Keyboard نے جو سیکھا وہ حذف کریں» اسے ہٹا دیتا ہے۔</string>
     <string name="settings_privacy_lab_fast_taps">تیز ٹیپس کو کتنا نرمی سے پڑھا جائے اس کا ایک عدد، جو آپ کے واپس کردہ خودکار تصحیحات اور منتخب کردہ اصلاحات سے بہتر ہوتا ہے۔ اسے بند کرنا، یا Labs میں «Material Keyboard نے جو سیکھا وہ حذف کریں»، اسے ری سیٹ کرتا ہے۔</string>
-    <string name="settings_privacy_lab_clipboard">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اسی فون پر رکھتا ہے، ہر ایک ایک گھنٹے کے لیے جب تک آپ اسے پن نہ کریں، ایپ کے حساس قرار دیے گئے متن اور پاس ورڈ فیلڈ کھلے ہونے پر کاپی شدہ ہر چیز کو چھوڑتے ہوئے۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
+    <string name="settings_privacy_lab_clipboard">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اور تصاویر رکھتا ہے، ہر ایک ایک گھنٹے کے لیے جب تک آپ اسے پن نہ کریں، جو چیز ایپ حساس قرار دے اور پاس ورڈ فیلڈ کھلے ہونے پر کاپی شدہ ہر چیز کو چھوڑتے ہوئے۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
     <string name="settings_privacy_lab_words">اس فائل کے الفاظ جسے آپ درآمد کرنے کے لیے چنیں۔ اسے بند کرنا تجاویز روک دیتا ہے؛ «درآمد شدہ الفاظ ہٹائیں» انہیں حذف کر دیتا ہے۔</string>
     <string name="settings_privacy_lab_learned">وہ الفاظ جو آپ ویسے ہی رکھتے ہیں جیسے ٹائپ کیے، Android کی ذاتی لغت میں شامل ہو جاتے ہیں جسے دوسرے کی بورڈ بھی پڑھ سکتے ہیں۔ انہیں وہاں سے ہٹائیں، یا جب Material Keyboard کوئی لفظ شامل کرے تو اس کی دکھائی گئی سطر پر ٹیپ کریں؛ Material Keyboard کو ان انسٹال کرنے سے وہ نہیں ہٹتے۔</string>
     <string name="settings_privacy_policy">رازداری کی پالیسی</string>
@@ -84,7 +84,7 @@
     <string name="number_row">نمبروں کی قطار</string>
     <string name="number_row_detail">حروف کے اوپر 1–0 دکھاتا ہے</string>
     <string name="settings_expand_left">بائیں طرف پھیلانے کا بٹن</string>
-    <string name="settings_expand_left_detail">ایکشن بار کے پھیلانے کا بٹن پٹی کے بائیں سرے پر رکھتا ہے، اور مائیکروفون کی جگہ دائیں طرف</string>
+    <string name="settings_expand_left_detail">پھیلانے کا بٹن، اس کا شیورون اور ایکشن بار کے اوزار پٹی کے بائیں سرے پر رکھتا ہے، اور مائیکروفون کی جگہ دائیں طرف رکھتا ہے؛ بند ہونے پر انہیں دائیں سرے پر عکس کرتا ہے</string>
     <string name="settings_one_handed">ایک ہاتھ کا موڈ</string>
     <string name="settings_one_handed_detail">کی بورڈ کو ایک طرف تنگ کرتا ہے تاکہ ایک انگوٹھے سے اس تک پہنچنا آسان ہو</string>
     <string name="settings_one_handed_left">ایک ہاتھ بائیں طرف</string>
@@ -182,7 +182,7 @@
     <string name="adaptive_touch_reset_confirm">ٹچ سیکھنا ری سیٹ کریں؟</string>
     <string name="adaptive_touch_reset_action">ری سیٹ کریں</string>
     <string name="clipboard_history">کلپ بورڈ کی تاریخ</string>
-    <string name="clipboard_history_detail">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اسی فون پر رکھتا ہے، ہر ایک ایک گھنٹے کے لیے جب تک آپ اسے پن نہ کریں۔ ایپ کے حساس قرار دیے گئے متن کو چھوڑتا ہے۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
+    <string name="clipboard_history_detail">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اور تصاویر اسی فون پر رکھتا ہے، ہر ایک ایک گھنٹے کے لیے جب تک آپ اسے پن نہ کریں۔ جو چیز ایپ حساس قرار دے اسے چھوڑتا ہے۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
     <string name="offer_copied">ابھی جو کاپی کیا اسے پیش کریں</string>
     <string name="offer_copied_detail">کلپ بورڈ کی تاریخ اور کی بورڈ کے اوزار آن ہونے پر، گزشتہ 2 منٹ میں کاپی شدہ متن خالی فیلڈ کی پٹی میں ایک بار دکھائی دیتا ہے۔ اسے ٹائپ کرنے کے لیے اس پر ٹیپ کریں، یا چھپانے کے لیے ✕۔</string>
     <string name="password_manager_suggestions">پاس ورڈ مینیجر کی تجاویز</string>

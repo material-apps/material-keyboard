@@ -66,10 +66,10 @@
     <string name="settings_test_keyboard">Tastatur testen…</string>
     <string name="settings_privacy_line">Deine Stimme und deine Wörter bleiben auf diesem Telefon</string>
     <string name="settings_privacy_detail">Material Keyboard wandelt Sprache auf diesem Telefon in Text um und lädt niemals deine Stimme oder das, was du mit seiner Tastatur tippst, hoch. Es speichert keine Tastenanschläge oder Transkripte.</string>
-    <string name="settings_privacy_labs">Einige Labs-Funktionen speichern erst dann etwas auf diesem Telefon, wenn du sie einschaltest, und senden es nie:</string>
+    <string name="settings_privacy_labs">Einige Labs-Funktionen speichern etwas auf diesem Telefon und senden es nie:</string>
     <string name="settings_privacy_lab_touch">Den Durchschnitt, wo du jede Taste triffst. „Von Material Keyboard Gelerntes löschen“ in Labs entfernt ihn.</string>
     <string name="settings_privacy_lab_fast_taps">Einen Wert dafür, wie großzügiger schnelles Tippen gelesen wird; er wird aus Autokorrekturen, die du widerrufst, und Korrekturen, die du auswählst, abgestimmt. Ausschalten oder „Von Material Keyboard Gelerntes löschen“ in Labs setzt ihn zurück.</string>
-    <string name="settings_privacy_lab_clipboard">Liest, was du kopierst, und speichert die letzten 20 Texte, jeden eine Stunde, sofern du ihn nicht anheftest. Text, den eine App als sensibel markiert, und alles, was bei geöffnetem Passwortfeld kopiert wird, wird übersprungen. Ausschalten löscht sie.</string>
+    <string name="settings_privacy_lab_clipboard">Liest, was du kopierst, und speichert die letzten 20 Texte und Bilder, jedes eine Stunde, sofern du es nicht anheftest. Was eine App als sensibel markiert, und alles, was bei geöffnetem Passwortfeld kopiert wird, wird übersprungen. Ausschalten löscht sie.</string>
     <string name="settings_privacy_lab_words">Die Wörter aus einer Datei, die du zum Importieren auswählst. Ausschalten beendet die Vorschläge; „Importierte Wörter entfernen“ löscht sie.</string>
     <string name="settings_privacy_lab_learned">Wörter, die du so behältst, wie du sie getippt hast, werden zu Androids persönlichem Wörterbuch hinzugefügt, das auch andere Tastaturen lesen können. Entferne sie dort oder tippe auf die Zeile, die Material Keyboard beim Hinzufügen anzeigt; eine Deinstallation von Material Keyboard lässt sie bestehen.</string>
     <string name="settings_privacy_policy">Datenschutzerklärung</string>
@@ -84,7 +84,7 @@
     <string name="number_row">Zahlenreihe</string>
     <string name="number_row_detail">Zeigt 1–0 über den Buchstaben</string>
     <string name="settings_expand_left">Aktionsknopf links</string>
-    <string name="settings_expand_left_detail">Setzt den Aufklappknopf der Aktionsleiste an das linke Ende der Leiste, mit dem Mikrofon-Platzhalter rechts</string>
+    <string name="settings_expand_left_detail">Setzt den Aufklappknopf, sein Pfeilzeichen und die Aktionsleisten-Werkzeuge an das linke Ende der Leiste, mit dem Mikrofon-Platzhalter rechts; aus werden sie an das rechte Ende gespiegelt</string>
     <string name="settings_one_handed">Einhandmodus</string>
     <string name="settings_one_handed_detail">Schmälert die Tastatur auf eine Seite, damit du sie mit einem Daumen leichter erreichst</string>
     <string name="settings_one_handed_left">Einhandmodus links</string>
@@ -182,7 +182,7 @@
     <string name="adaptive_touch_reset_confirm">Berührungslernen zurücksetzen?</string>
     <string name="adaptive_touch_reset_action">Zurücksetzen</string>
     <string name="clipboard_history">Zwischenablageverlauf</string>
-    <string name="clipboard_history_detail">Liest, was du kopierst, und speichert die letzten 20 Texte auf diesem Telefon, jeden eine Stunde, sofern du ihn nicht anheftest. Text, den eine App als sensibel markiert, wird übersprungen. Ausschalten löscht sie.</string>
+    <string name="clipboard_history_detail">Liest, was du kopierst, und speichert die letzten 20 Texte und Bilder auf diesem Telefon, jedes eine Stunde, sofern du es nicht anheftest. Was eine App als sensibel markiert, wird übersprungen. Ausschalten löscht sie.</string>
     <string name="offer_copied">Anbieten, was ich gerade kopiert habe</string>
     <string name="offer_copied_detail">Mit eingeschaltetem Zwischenablageverlauf und Tastaturwerkzeugen erscheint ein in den letzten 2 Minuten kopierter Text einmal in der Leiste eines leeren Felds. Tippe darauf, um ihn einzugeben, oder auf ✕, um ihn auszublenden.</string>
     <string name="password_manager_suggestions">Passwortmanager-Vorschläge</string>

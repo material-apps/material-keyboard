@@ -73,13 +73,13 @@
     <string name="keyboard_menu_accents">Mais caracteres</string>
     <string name="keyboard_menu_clipboard">Área de transferência</string>
     <string name="keyboard_paste_copied">Colar “%1$s”</string>
-    <string name="keyboard_clipboard_empty">O texto que você copia aparece aqui por uma hora</string>
-    <string name="clipboard_limit_note">Guarda até 20 itens recentes e 20 fixados. Itens não fixados são removidos após 1 hora.</string>
+    <string name="keyboard_clipboard_empty">Textos e imagens que você copia aparecem aqui · fixe-os para mantê-los</string>
+    <string name="clipboard_limit_note">Guarda até 20 textos e imagens recentes e 20 fixados. Itens não fixados são removidos após 1 hora.</string>
     <string name="clipboard_image">Imagem</string>
-    <string name="keyboard_clipboard_hint">Toque para colar, segure para fixar ou excluir</string>
+    <string name="keyboard_clipboard_hint">Toque para colar · use os botões para fixar ou excluir</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="one">Limpar %d texto copiado? Os fixados permanecem.</item>
-        <item quantity="other">Limpar %d textos copiados? Os fixados permanecem.</item>
+        <item quantity="one">Limpar %d item copiado? Os fixados permanecem.</item>
+        <item quantity="other">Limpar %d itens copiados? Os fixados permanecem.</item>
     </plurals>
     <string name="keyboard_clipboard_pin">Fixar</string>
     <string name="keyboard_clipboard_unpin">Desafixar</string>
@@ -96,4 +96,15 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Selecionado</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="one">%d recente</item>
+        <item quantity="other">%d recentes</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="one">%d fixado</item>
+        <item quantity="other">%d fixados</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">O histórico da área de transferência está desativado · ative-o em Configurações › Labs</string>
+    <string name="keyboard_clipboard_current">Atual</string>
 </resources>

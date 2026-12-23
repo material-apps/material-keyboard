@@ -73,17 +73,17 @@
     <string name="keyboard_menu_accents">مزيد من الأحرف</string>
     <string name="keyboard_menu_clipboard">الحافظة</string>
     <string name="keyboard_paste_copied">لصق «%1$s»</string>
-    <string name="keyboard_clipboard_empty">يظهر النص الذي تنسخه هنا لمدة ساعة</string>
-    <string name="clipboard_limit_note">يحتفظ بما يصل إلى 20 عنصرًا حديثًا و20 عنصرًا مثبتًا. تُزال العناصر غير المثبتة بعد ساعة واحدة.</string>
+    <string name="keyboard_clipboard_empty">يظهر هنا النص والصور التي تنسخها · ثبّتها للإبقاء عليها</string>
+    <string name="clipboard_limit_note">يحتفظ بما يصل إلى 20 نصًا وصورة حديثة و20 مثبّتة. تُزال العناصر غير المثبّتة بعد ساعة واحدة.</string>
     <string name="clipboard_image">صورة</string>
-    <string name="keyboard_clipboard_hint">انقر للصق، اضغط مطولًا للتثبيت أو الحذف</string>
+    <string name="keyboard_clipboard_hint">انقر للصق · استخدم الأزرار للتثبيت أو الحذف</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="zero">حذف %d نص منسوخ؟ تبقى العناصر المثبتة.</item>
-        <item quantity="one">حذف %d نص منسوخ؟ تبقى العناصر المثبتة.</item>
-        <item quantity="two">حذف %d نصين منسوخين؟ تبقى العناصر المثبتة.</item>
-        <item quantity="few">حذف %d نصوص منسوخة؟ تبقى العناصر المثبتة.</item>
-        <item quantity="many">حذف %d نصًا منسوخًا؟ تبقى العناصر المثبتة.</item>
-        <item quantity="other">حذف %d نص منسوخ؟ تبقى العناصر المثبتة.</item>
+        <item quantity="zero">حذف %d عنصر منسوخ؟ تبقى المثبّتة.</item>
+        <item quantity="one">حذف %d عنصر منسوخ؟ تبقى المثبّتة.</item>
+        <item quantity="two">حذف %d عنصرين منسوخين؟ تبقى المثبّتة.</item>
+        <item quantity="few">حذف %d عناصر منسوخة؟ تبقى المثبّتة.</item>
+        <item quantity="many">حذف %d عنصرًا منسوخًا؟ تبقى المثبّتة.</item>
+        <item quantity="other">حذف %d عنصر منسوخ؟ تبقى المثبّتة.</item>
     </plurals>
     <string name="keyboard_clipboard_pin">تثبيت</string>
     <string name="keyboard_clipboard_unpin">إلغاء التثبيت</string>
@@ -100,4 +100,23 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">محدد</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="zero">%d حديث</item>
+        <item quantity="one">%d حديث</item>
+        <item quantity="two">%d حديثان</item>
+        <item quantity="few">%d حديثة</item>
+        <item quantity="many">%d حديثًا</item>
+        <item quantity="other">%d حديث</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="zero">%d مثبّت</item>
+        <item quantity="one">%d مثبّت</item>
+        <item quantity="two">%d مثبّتان</item>
+        <item quantity="few">%d مثبّتة</item>
+        <item quantity="many">%d مثبّتًا</item>
+        <item quantity="other">%d مثبّت</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">سجل الحافظة متوقف · شغّله في الإعدادات › Labs</string>
+    <string name="keyboard_clipboard_current">الحالي</string>
 </resources>

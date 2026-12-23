@@ -73,13 +73,13 @@
     <string name="keyboard_menu_accents">और अक्षर</string>
     <string name="keyboard_menu_clipboard">क्लिपबोर्ड</string>
     <string name="keyboard_paste_copied">“%1$s” पेस्ट करें</string>
-    <string name="keyboard_clipboard_empty">आपका कॉपी किया टेक्स्ट यहाँ एक घंटे तक दिखता है</string>
-    <string name="clipboard_limit_note">20 हालिया और 20 पिन किए गए आइटम तक रखता है। पिन न किए गए आइटम 1 घंटे बाद हटा दिए जाते हैं।</string>
+    <string name="keyboard_clipboard_empty">आपके कॉपी किए टेक्स्ट और चित्र यहाँ दिखाई देते हैं · उन्हें रखने के लिए पिन करें</string>
+    <string name="clipboard_limit_note">20 हालिया और 20 पिन किए टेक्स्ट व चित्र तक रखता है। पिन न किए आइटम 1 घंटे बाद हटा दिए जाते हैं।</string>
     <string name="clipboard_image">छवि</string>
-    <string name="keyboard_clipboard_hint">पेस्ट करने के लिए टैप करें, पिन या हटाने के लिए दबाकर रखें</string>
+    <string name="keyboard_clipboard_hint">पेस्ट करने के लिए टैप करें · पिन या हटाने के लिए बटन इस्तेमाल करें</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="one">%d कॉपी किया गया टेक्स्ट साफ़ करें? पिन किए गए रहेंगे।</item>
-        <item quantity="other">%d कॉपी किए गए टेक्स्ट साफ़ करें? पिन किए गए रहेंगे।</item>
+        <item quantity="one">%d कॉपी किया गया आइटम साफ़ करें? पिन किए रहेंगे।</item>
+        <item quantity="other">%d कॉपी किए आइटम साफ़ करें? पिन किए रहेंगे।</item>
     </plurals>
     <string name="keyboard_clipboard_pin">पिन करें</string>
     <string name="keyboard_clipboard_unpin">पिन हटाएँ</string>
@@ -96,4 +96,15 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">चयनित</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="one">%d हालिया</item>
+        <item quantity="other">%d हालिया</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="one">%d पिन किया</item>
+        <item quantity="other">%d पिन किए</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">क्लिपबोर्ड इतिहास बंद है · इसे सेटिंग्स › Labs में चालू करें</string>
+    <string name="keyboard_clipboard_current">वर्तमान</string>
 </resources>

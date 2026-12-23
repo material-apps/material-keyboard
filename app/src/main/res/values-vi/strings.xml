@@ -65,10 +65,10 @@
     <string name="settings_test_keyboard">Thử bàn phím…</string>
     <string name="settings_privacy_line">Giọng nói và từ ngữ của bạn ở lại trên điện thoại này</string>
     <string name="settings_privacy_detail">Material Keyboard chuyển giọng nói thành văn bản trên điện thoại này và không bao giờ tải lên giọng nói của bạn hay những gì bạn gõ bằng bàn phím của ứng dụng. Ứng dụng không lưu các lần nhấn phím hay bản ghi.</string>
-    <string name="settings_privacy_labs">Một số tính năng trong Labs chỉ lưu nội dung trên điện thoại này sau khi bạn bật chúng và không bao giờ gửi nội dung đó đi:</string>
+    <string name="settings_privacy_labs">Một số tính năng trong Labs lưu nội dung trên điện thoại này và không bao giờ gửi nội dung đó đi:</string>
     <string name="settings_privacy_lab_touch">Điểm trung bình nơi bạn chạm vào từng phím. “Xóa những gì Material Keyboard đã học” trong Labs sẽ xóa dữ liệu này.</string>
     <string name="settings_privacy_lab_fast_taps">Một con số về mức độ đọc rộng hơn cho các lần chạm nhanh, được điều chỉnh từ các lần tự động sửa lỗi bạn hoàn tác và các bản sửa bạn chọn. Tắt tùy chọn này, hoặc “Xóa những gì Material Keyboard đã học” trong Labs, sẽ đặt lại nó.</string>
-    <string name="settings_privacy_lab_clipboard">Đọc những gì bạn sao chép và giữ 20 văn bản gần nhất, mỗi văn bản trong một giờ trừ khi bạn ghim, bỏ qua văn bản mà ứng dụng đánh dấu là nhạy cảm và mọi thứ được sao chép khi trường mật khẩu đang mở. Tắt tùy chọn này sẽ xóa chúng.</string>
+    <string name="settings_privacy_lab_clipboard">Đọc những gì bạn sao chép và giữ 20 văn bản và hình ảnh gần nhất, mỗi mục trong một giờ trừ khi bạn ghim, bỏ qua những gì ứng dụng đánh dấu là nhạy cảm và mọi thứ được sao chép khi trường mật khẩu đang mở. Tắt tùy chọn này sẽ xóa chúng.</string>
     <string name="settings_privacy_lab_words">Các từ trong tệp bạn chọn nhập. Tắt tùy chọn này sẽ ngừng gợi ý; “Xóa từ đã nhập” sẽ xóa chúng.</string>
     <string name="settings_privacy_lab_learned">Các từ bạn giữ nguyên như đã gõ, được thêm vào từ điển cá nhân của Android mà các bàn phím khác cũng có thể đọc. Xóa chúng ở đó, hoặc nhấn dòng mà Material Keyboard hiển thị khi thêm một từ; gỡ cài đặt Material Keyboard không xóa chúng.</string>
     <string name="settings_privacy_policy">Chính sách quyền riêng tư</string>
@@ -83,7 +83,7 @@
     <string name="number_row">Hàng số</string>
     <string name="number_row_detail">Hiển thị 1–0 phía trên các chữ cái</string>
     <string name="settings_expand_left">Nút mở rộng ở bên trái</string>
-    <string name="settings_expand_left_detail">Đặt nút mở rộng của thanh tác vụ ở đầu bên trái của dải, với chỗ giữ micrô ở bên phải</string>
+    <string name="settings_expand_left_detail">Đặt nút mở rộng, mũi tên của nút và các công cụ thanh tác vụ ở đầu bên trái của dải, với chỗ giữ micrô ở bên phải; khi tắt sẽ phản chiếu chúng sang đầu bên phải</string>
     <string name="settings_one_handed">Chế độ một tay</string>
     <string name="settings_one_handed_detail">Thu hẹp bàn phím về một bên để dễ với tới hơn bằng một ngón cái</string>
     <string name="settings_one_handed_left">Một tay bên trái</string>
@@ -177,7 +177,7 @@
     <string name="adaptive_touch_reset_confirm">Đặt lại học cảm ứng?</string>
     <string name="adaptive_touch_reset_action">Đặt lại</string>
     <string name="clipboard_history">Lịch sử bảng nhớ tạm</string>
-    <string name="clipboard_history_detail">Đọc những gì bạn sao chép và giữ 20 văn bản gần nhất trên điện thoại này, mỗi văn bản trong một giờ trừ khi bạn ghim. Bỏ qua văn bản mà ứng dụng đánh dấu là nhạy cảm. Tắt tùy chọn này sẽ xóa chúng.</string>
+    <string name="clipboard_history_detail">Đọc những gì bạn sao chép và giữ 20 văn bản và hình ảnh gần nhất trên điện thoại này, mỗi mục trong một giờ trừ khi bạn ghim. Bỏ qua những gì ứng dụng đánh dấu là nhạy cảm. Tắt tùy chọn này sẽ xóa chúng.</string>
     <string name="offer_copied">Đề xuất nội dung tôi vừa sao chép</string>
     <string name="offer_copied_detail">Khi bật Lịch sử bảng nhớ tạm và Công cụ bàn phím, văn bản được sao chép trong 2 phút qua sẽ hiển thị một lần trong dải của ô trống. Nhấn để gõ nó, hoặc ✕ để ẩn.</string>
     <string name="password_manager_suggestions">Gợi ý trình quản lý mật khẩu</string>

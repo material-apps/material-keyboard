@@ -73,12 +73,12 @@
     <string name="keyboard_menu_accents">その他の文字</string>
     <string name="keyboard_menu_clipboard">クリップボード</string>
     <string name="keyboard_paste_copied">「%1$s」を貼り付け</string>
-    <string name="keyboard_clipboard_empty">コピーしたテキストがここに 1 時間表示されます</string>
-    <string name="clipboard_limit_note">最大 20 件の最近の項目と 20 件のピン留め項目を保持します。ピン留めされていない項目は 1 時間後に削除されます。</string>
+    <string name="keyboard_clipboard_empty">コピーしたテキストや画像がここに表示されます · ピン留めすると保持できます</string>
+    <string name="clipboard_limit_note">最大 20 件の最近のテキストと画像、20 件のピン留め項目を保持します。ピン留めされていない項目は 1 時間後に削除されます。</string>
     <string name="clipboard_image">画像</string>
-    <string name="keyboard_clipboard_hint">タップで貼り付け、長押しでピン留めまたは削除</string>
+    <string name="keyboard_clipboard_hint">タップで貼り付け · ピン留めや削除はボタンから</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="other">コピーした %d 件のテキストを削除しますか？ピン留めされたものは残ります。</item>
+        <item quantity="other">コピーした %d 件の項目を削除しますか？ピン留めされたものは残ります。</item>
     </plurals>
     <string name="keyboard_clipboard_pin">ピン留め</string>
     <string name="keyboard_clipboard_unpin">ピン留めを解除</string>
@@ -95,4 +95,13 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">選択済み</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="other">%d 件の最近</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="other">%d 件のピン留め</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">クリップボード履歴はオフです · 設定 › Labs でオンにしてください</string>
+    <string name="keyboard_clipboard_current">現在</string>
 </resources>

@@ -73,13 +73,13 @@
     <string name="keyboard_menu_accents">Meer tekens</string>
     <string name="keyboard_menu_clipboard">Klembord</string>
     <string name="keyboard_paste_copied">“%1$s” plakken</string>
-    <string name="keyboard_clipboard_empty">Tekst die je kopieert, verschijnt hier een uur lang</string>
-    <string name="clipboard_limit_note">Bewaart tot 20 recente en 20 vastgezette items. Niet-vastgezette items worden na 1 uur verwijderd.</string>
+    <string name="keyboard_clipboard_empty">Tekst en afbeeldingen die je kopieert, verschijnen hier · zet ze vast om ze te bewaren</string>
+    <string name="clipboard_limit_note">Bewaart tot 20 recente en 20 vastgezette teksten en afbeeldingen. Niet-vastgezette items worden na 1 uur verwijderd.</string>
     <string name="clipboard_image">Afbeelding</string>
-    <string name="keyboard_clipboard_hint">Tik om te plakken, houd ingedrukt om vast te zetten of te verwijderen</string>
+    <string name="keyboard_clipboard_hint">Tik om te plakken · gebruik de knoppen om vast te zetten of te verwijderen</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="one">%d gekopieerde tekst wissen? Vastgezette blijven staan.</item>
-        <item quantity="other">%d gekopieerde teksten wissen? Vastgezette blijven staan.</item>
+        <item quantity="one">%d gekopieerd item wissen? Vastgezette blijven staan.</item>
+        <item quantity="other">%d gekopieerde items wissen? Vastgezette blijven staan.</item>
     </plurals>
     <string name="keyboard_clipboard_pin">Vastzetten</string>
     <string name="keyboard_clipboard_unpin">Losmaken</string>
@@ -96,4 +96,15 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Geselecteerd</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="one">%d recent</item>
+        <item quantity="other">%d recent</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="one">%d vastgezet</item>
+        <item quantity="other">%d vastgezet</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">Klembordgeschiedenis staat uit · zet deze aan in Instellingen › Labs</string>
+    <string name="keyboard_clipboard_current">Huidig</string>
 </resources>

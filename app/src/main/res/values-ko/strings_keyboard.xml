@@ -73,12 +73,12 @@
     <string name="keyboard_menu_accents">더 많은 문자</string>
     <string name="keyboard_menu_clipboard">클립보드</string>
     <string name="keyboard_paste_copied">“%1$s” 붙여넣기</string>
-    <string name="keyboard_clipboard_empty">복사한 텍스트가 여기에 한 시간 동안 표시됩니다</string>
-    <string name="clipboard_limit_note">최근 항목 20개와 고정 항목 20개까지 보관합니다. 고정하지 않은 항목은 1시간 후 삭제됩니다.</string>
+    <string name="keyboard_clipboard_empty">복사한 텍스트와 이미지가 여기에 표시됩니다 · 고정하면 유지됩니다</string>
+    <string name="clipboard_limit_note">최근 텍스트와 이미지 20개, 고정 항목 20개까지 보관합니다. 고정하지 않은 항목은 1시간 후 삭제됩니다.</string>
     <string name="clipboard_image">이미지</string>
-    <string name="keyboard_clipboard_hint">탭하여 붙여넣기, 길게 눌러 고정 또는 삭제</string>
+    <string name="keyboard_clipboard_hint">탭하여 붙여넣기 · 버튼으로 고정하거나 삭제하세요</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="other">복사한 텍스트 %d개를 지울까요? 고정한 항목은 남습니다.</item>
+        <item quantity="other">복사한 항목 %d개를 지울까요? 고정한 항목은 남습니다.</item>
     </plurals>
     <string name="keyboard_clipboard_pin">고정</string>
     <string name="keyboard_clipboard_unpin">고정 해제</string>
@@ -95,4 +95,13 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">선택됨</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="other">%d개 최근</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="other">%d개 고정됨</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">클립보드 기록이 꺼져 있음 · 설정 › Labs에서 켜세요</string>
+    <string name="keyboard_clipboard_current">현재</string>
 </resources>

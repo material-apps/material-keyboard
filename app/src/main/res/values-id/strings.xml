@@ -65,10 +65,10 @@
     <string name="settings_test_keyboard">Uji keyboard…</string>
     <string name="settings_privacy_line">Suara dan kata-kata Anda tetap di ponsel ini</string>
     <string name="settings_privacy_detail">Material Keyboard mengubah ucapan menjadi teks di ponsel ini dan tidak pernah mengunggah suara Anda atau apa yang Anda ketik dengan keyboard-nya. Aplikasi ini tidak menyimpan ketukan atau transkrip.</string>
-    <string name="settings_privacy_labs">Beberapa fitur di Labs menyimpan sesuatu di ponsel ini hanya setelah Anda mengaktifkannya, dan tidak pernah mengirimkannya:</string>
+    <string name="settings_privacy_labs">Beberapa fitur di Labs menyimpan sesuatu di ponsel ini dan tidak pernah mengirimkannya:</string>
     <string name="settings_privacy_lab_touch">Rata-rata posisi Anda mengetuk setiap tombol. “Hapus yang dipelajari Material Keyboard” di Labs akan menghapusnya.</string>
     <string name="settings_privacy_lab_fast_taps">Satu angka tentang seberapa longgar ketukan cepat dibaca, disesuaikan dari koreksi otomatis yang Anda urungkan dan perbaikan yang Anda pilih. Menonaktifkannya, atau “Hapus yang dipelajari Material Keyboard” di Labs, akan meresetnya.</string>
-    <string name="settings_privacy_lab_clipboard">Membaca yang Anda salin dan menyimpan 20 teks terakhir, masing-masing selama satu jam kecuali Anda menyematkannya, dengan melewati teks yang ditandai aplikasi sebagai sensitif dan apa pun yang disalin saat kolom sandi terbuka. Menonaktifkannya akan menghapusnya.</string>
+    <string name="settings_privacy_lab_clipboard">Membaca yang Anda salin dan menyimpan 20 teks dan gambar terakhir, masing-masing selama satu jam kecuali Anda menyematkannya, dengan melewati yang ditandai aplikasi sebagai sensitif dan apa pun yang disalin saat kolom sandi terbuka. Menonaktifkannya akan menghapusnya.</string>
     <string name="settings_privacy_lab_words">Kata-kata dari berkas yang Anda pilih untuk diimpor. Menonaktifkannya menghentikan saran; “Hapus kata yang diimpor” akan menghapusnya.</string>
     <string name="settings_privacy_lab_learned">Kata yang Anda biarkan seperti yang diketik, ditambahkan ke kamus pribadi Android yang juga dapat dibaca keyboard lain. Hapus di sana, atau ketuk baris yang ditampilkan Material Keyboard saat menambahkannya; menghapus instalasi Material Keyboard tidak menghapusnya.</string>
     <string name="settings_privacy_policy">Kebijakan privasi</string>
@@ -83,7 +83,7 @@
     <string name="number_row">Baris angka</string>
     <string name="number_row_detail">Menampilkan 1–0 di atas huruf</string>
     <string name="settings_expand_left">Tombol perluas di kiri</string>
-    <string name="settings_expand_left_detail">Menempatkan tombol perluas Action Bar di ujung kiri strip, dengan placeholder mikrofon di kanan</string>
+    <string name="settings_expand_left_detail">Menempatkan tombol perluas, chevron-nya, dan alat Action Bar di ujung kiri strip, dengan placeholder mikrofon di kanan; jika mati, mencerminkannya ke ujung kanan</string>
     <string name="settings_one_handed">Mode satu tangan</string>
     <string name="settings_one_handed_detail">Mempersempit keyboard ke satu sisi, sehingga lebih mudah dijangkau dengan satu ibu jari</string>
     <string name="settings_one_handed_left">Satu tangan di kiri</string>
@@ -177,7 +177,7 @@
     <string name="adaptive_touch_reset_confirm">Reset pembelajaran sentuhan?</string>
     <string name="adaptive_touch_reset_action">Reset</string>
     <string name="clipboard_history">Riwayat papan klip</string>
-    <string name="clipboard_history_detail">Membaca yang Anda salin dan menyimpan 20 teks terakhir di ponsel ini, masing-masing selama satu jam kecuali Anda menyematkannya. Melewati teks yang ditandai aplikasi sebagai sensitif. Menonaktifkannya akan menghapusnya.</string>
+    <string name="clipboard_history_detail">Membaca yang Anda salin dan menyimpan 20 teks dan gambar terakhir di ponsel ini, masing-masing selama satu jam kecuali Anda menyematkannya. Melewati yang ditandai aplikasi sebagai sensitif. Menonaktifkannya akan menghapusnya.</string>
     <string name="offer_copied">Tawarkan yang baru saja saya salin</string>
     <string name="offer_copied_detail">Dengan Riwayat papan klip dan Alat keyboard aktif, teks yang disalin dalam 2 menit terakhir muncul sekali di strip kolom kosong. Ketuk untuk mengetiknya, atau ✕ untuk menyembunyikannya.</string>
     <string name="password_manager_suggestions">Saran pengelola sandi</string>

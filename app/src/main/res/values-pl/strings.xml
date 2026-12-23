@@ -68,10 +68,10 @@
     <string name="settings_test_keyboard">Testuj klawiaturę…</string>
     <string name="settings_privacy_line">Twój głos i słowa zostają na tym telefonie</string>
     <string name="settings_privacy_detail">Material Keyboard zamienia mowę na tekst na tym telefonie i nigdy nie przesyła Twojego głosu ani tego, co piszesz jego klawiaturą. Nie zapisuje naciśnięć klawiszy ani transkrypcji.</string>
-    <string name="settings_privacy_labs">Niektóre funkcje Labs zapisują coś na tym telefonie tylko po włączeniu i nigdy tego nie wysyłają:</string>
+    <string name="settings_privacy_labs">Niektóre funkcje Labs zapisują coś na tym telefonie i nigdy tego nie wysyłają:</string>
     <string name="settings_privacy_lab_touch">Średnia pozycja stukania w każdy klawisz. „Usuń to, czego nauczył się Material Keyboard” w Labs usuwa te dane.</string>
     <string name="settings_privacy_lab_fast_taps">Jedna liczba określająca, jak swobodniej odczytywane są szybkie stuknięcia, dostrajana na podstawie cofanych autokorekt i wybieranych poprawek. Wyłączenie tej opcji lub „Usuń to, czego nauczył się Material Keyboard” w Labs resetuje ją.</string>
-    <string name="settings_privacy_lab_clipboard">Odczytuje to, co kopiujesz, i przechowuje ostatnie 20 tekstów, każdy przez godzinę, chyba że go przypniesz, pomijając tekst oznaczony przez aplikację jako wrażliwy i wszystko skopiowane przy otwartym polu hasła. Wyłączenie usuwa je.</string>
+    <string name="settings_privacy_lab_clipboard">Odczytuje to, co kopiujesz, i przechowuje ostatnie 20 tekstów i obrazów, każdy przez godzinę, chyba że go przypniesz, pomijając to, co aplikacja oznaczy jako wrażliwe, i wszystko skopiowane przy otwartym polu hasła. Wyłączenie usuwa je.</string>
     <string name="settings_privacy_lab_words">Słowa z pliku wybranego do importu. Wyłączenie zatrzymuje sugestie; „Usuń zaimportowane słowa” usuwa je.</string>
     <string name="settings_privacy_lab_learned">Słowa pozostawione tak, jak je wpisano, dodane do osobistego słownika Androida, który mogą czytać też inne klawiatury. Usuń je tam lub stuknij wiersz wyświetlany przez Material Keyboard po dodaniu słowa; odinstalowanie Material Keyboard ich nie usuwa.</string>
     <string name="settings_privacy_policy">Polityka prywatności</string>
@@ -86,7 +86,7 @@
     <string name="number_row">Rząd cyfr</string>
     <string name="number_row_detail">Pokazuje 1–0 nad literami</string>
     <string name="settings_expand_left">Przycisk rozwijania po lewej</string>
-    <string name="settings_expand_left_detail">Umieszcza przycisk rozwijania paska akcji na lewym końcu paska, z miejscem na mikrofon po prawej</string>
+    <string name="settings_expand_left_detail">Umieszcza przycisk rozwijania, jego chevron i narzędzia paska akcji na lewym końcu paska, z miejscem na mikrofon po prawej; wyłączone odzwierciedla je na prawym końcu</string>
     <string name="settings_one_handed">Tryb jednej ręki</string>
     <string name="settings_one_handed_detail">Zwęża klawiaturę do jednej strony, aby łatwiej dosięgnąć ją kciukiem</string>
     <string name="settings_one_handed_left">Jedna ręka po lewej</string>
@@ -192,7 +192,7 @@
     <string name="adaptive_touch_reset_confirm">Zresetować naukę dotyku?</string>
     <string name="adaptive_touch_reset_action">Resetuj</string>
     <string name="clipboard_history">Historia schowka</string>
-    <string name="clipboard_history_detail">Odczytuje to, co kopiujesz, i przechowuje ostatnie 20 tekstów na tym telefonie, każdy przez godzinę, chyba że go przypniesz. Pomija tekst oznaczony przez aplikację jako wrażliwy. Wyłączenie usuwa je.</string>
+    <string name="clipboard_history_detail">Odczytuje to, co kopiujesz, i przechowuje ostatnie 20 tekstów i obrazów na tym telefonie, każdy przez godzinę, chyba że go przypniesz. Pomija to, co aplikacja oznaczy jako wrażliwe. Wyłączenie usuwa je.</string>
     <string name="offer_copied">Proponuj to, co właśnie skopiowano</string>
     <string name="offer_copied_detail">Gdy historia schowka i narzędzia klawiatury są włączone, tekst skopiowany w ciągu ostatnich 2 minut pojawia się raz na pasku pustego pola. Stuknij, aby go wpisać, lub ✕, aby ukryć.</string>
     <string name="password_manager_suggestions">Sugestie menedżera haseł</string>

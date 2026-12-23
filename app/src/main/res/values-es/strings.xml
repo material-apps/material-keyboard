@@ -66,10 +66,10 @@
     <string name="settings_test_keyboard">Probar teclado…</string>
     <string name="settings_privacy_line">Tu voz y tus palabras se quedan en este teléfono</string>
     <string name="settings_privacy_detail">Material Keyboard convierte la voz en texto en este teléfono y nunca sube tu voz ni lo que escribes con su teclado. No guarda pulsaciones ni transcripciones.</string>
-    <string name="settings_privacy_labs">Algunas funciones de Labs guardan algo en este teléfono solo cuando las activas, y nunca lo envían:</string>
+    <string name="settings_privacy_labs">Algunas funciones de Labs guardan algo en este teléfono y nunca lo envían:</string>
     <string name="settings_privacy_lab_touch">Una media de dónde tocas cada tecla. «Borrar lo que Material Keyboard aprendió» en Labs lo elimina.</string>
     <string name="settings_privacy_lab_fast_taps">Un número sobre cuánto más flexibles se leen las pulsaciones rápidas, ajustado con las autocorrecciones que deshaces y las correcciones que eliges. Desactivarlo o «Borrar lo que Material Keyboard aprendió» en Labs lo reinicia.</string>
-    <string name="settings_privacy_lab_clipboard">Lee lo que copias y guarda los últimos 20 textos, cada uno durante una hora salvo que lo fijes, omitiendo el texto que una app marca como sensible y lo copiado con un campo de contraseña abierto. Desactivarlo los borra.</string>
+    <string name="settings_privacy_lab_clipboard">Lee lo que copias y guarda los últimos 20 textos e imágenes, cada uno durante una hora salvo que lo fijes, omitiendo lo que una app marca como sensible y lo copiado con un campo de contraseña abierto. Desactivarlo los borra.</string>
     <string name="settings_privacy_lab_words">Las palabras de un archivo que eliges importar. Desactivarlo detiene las sugerencias; «Quitar palabras importadas» las borra.</string>
     <string name="settings_privacy_lab_learned">Las palabras que conservas tal como las escribiste se añaden al diccionario personal de Android, que otros teclados también pueden leer. Quítalas allí o toca la línea que muestra Material Keyboard cuando añade una; desinstalar Material Keyboard no las elimina.</string>
     <string name="settings_privacy_policy">Política de privacidad</string>
@@ -84,7 +84,7 @@
     <string name="number_row">Fila de números</string>
     <string name="number_row_detail">Muestra 1–0 encima de las letras</string>
     <string name="settings_expand_left">Botón de expandir a la izquierda</string>
-    <string name="settings_expand_left_detail">Coloca el botón de expandir de la barra de acciones al extremo izquierdo de la franja, con el marcador del micrófono a la derecha</string>
+    <string name="settings_expand_left_detail">Coloca el botón de expandir, su cheurón y las herramientas de la barra de acciones al extremo izquierdo de la franja, con el marcador del micrófono a la derecha; desactivado los refleja al extremo derecho</string>
     <string name="settings_one_handed">Modo de una mano</string>
     <string name="settings_one_handed_detail">Estrecha el teclado hacia un lado para que sea más fácil de alcanzar con un pulgar</string>
     <string name="settings_one_handed_left">Una mano a la izquierda</string>
@@ -182,7 +182,7 @@
     <string name="adaptive_touch_reset_confirm">¿Restablecer aprendizaje táctil?</string>
     <string name="adaptive_touch_reset_action">Restablecer</string>
     <string name="clipboard_history">Historial del portapapeles</string>
-    <string name="clipboard_history_detail">Lee lo que copias y guarda los últimos 20 textos en este teléfono, cada uno durante una hora salvo que lo fijes. Omite el texto que una app marca como sensible. Desactivarlo los borra.</string>
+    <string name="clipboard_history_detail">Lee lo que copias y guarda los últimos 20 textos e imágenes en este teléfono, cada uno durante una hora salvo que lo fijes. Omite lo que una app marca como sensible. Desactivarlo los borra.</string>
     <string name="offer_copied">Ofrecer lo que acabo de copiar</string>
     <string name="offer_copied_detail">Con el historial del portapapeles y las herramientas del teclado activados, un texto copiado en los últimos 2 minutos aparece una vez en la franja de un campo vacío. Tócalo para escribirlo o ✕ para ocultarlo.</string>
     <string name="password_manager_suggestions">Sugerencias del gestor de contraseñas</string>

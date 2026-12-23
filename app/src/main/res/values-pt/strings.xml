@@ -66,10 +66,10 @@
     <string name="settings_test_keyboard">Testar teclado…</string>
     <string name="settings_privacy_line">Sua voz e suas palavras ficam neste celular</string>
     <string name="settings_privacy_detail">Material Keyboard transforma fala em texto neste celular e nunca envia sua voz nem o que você digita com o teclado dele. Ele não guarda teclas nem transcrições.</string>
-    <string name="settings_privacy_labs">Alguns recursos do Labs guardam algo neste celular somente depois que você os ativa, e nunca enviam esses dados:</string>
+    <string name="settings_privacy_labs">Alguns recursos do Labs guardam algo neste celular e nunca enviam esses dados:</string>
     <string name="settings_privacy_lab_touch">Uma média de onde você toca cada tecla. “Excluir o que Material Keyboard aprendeu” no Labs remove isso.</string>
     <string name="settings_privacy_lab_fast_taps">Um número para o quanto os toques rápidos são lidos com mais folga, ajustado pelas correções automáticas que você desfaz e pelas correções que você escolhe. Desativar isso, ou “Excluir o que Material Keyboard aprendeu” no Labs, redefine o valor.</string>
-    <string name="settings_privacy_lab_clipboard">Lê o que você copia e guarda os últimos 20 textos, cada um por uma hora a menos que você o fixe, ignorando textos que um app marca como sensíveis e qualquer coisa copiada com um campo de senha aberto. Desativar isso exclui esses textos.</string>
+    <string name="settings_privacy_lab_clipboard">Lê o que você copia e guarda os últimos 20 textos e imagens, cada um por uma hora a menos que você o fixe, ignorando o que um app marca como sensível e qualquer coisa copiada com um campo de senha aberto. Desativar isso exclui esses itens.</string>
     <string name="settings_privacy_lab_words">As palavras de um arquivo que você escolhe importar. Desativar interrompe as sugestões; “Remover palavras importadas” exclui essas palavras.</string>
     <string name="settings_privacy_lab_learned">Palavras que você mantém como digitadas, adicionadas ao dicionário pessoal do Android, que outros teclados também podem ler. Remova-as lá ou toque na linha que Material Keyboard mostra quando adiciona uma; desinstalar Material Keyboard não as remove.</string>
     <string name="settings_privacy_policy">Política de privacidade</string>
@@ -84,7 +84,7 @@
     <string name="number_row">Linha de números</string>
     <string name="number_row_detail">Mostra 1–0 acima das letras</string>
     <string name="settings_expand_left">Botão de expandir à esquerda</string>
-    <string name="settings_expand_left_detail">Coloca o botão de expandir da barra de ações na ponta esquerda da faixa, com o espaço do microfone à direita</string>
+    <string name="settings_expand_left_detail">Coloca o botão de expandir, sua seta e as ferramentas da barra de ações na ponta esquerda da faixa, com o espaço do microfone à direita; desativado, espelha-os para a ponta direita</string>
     <string name="settings_one_handed">Modo de uma mão</string>
     <string name="settings_one_handed_detail">Estreita o teclado para um lado, para facilitar o alcance com um polegar</string>
     <string name="settings_one_handed_left">Uma mão à esquerda</string>
@@ -182,7 +182,7 @@
     <string name="adaptive_touch_reset_confirm">Redefinir aprendizado de toque?</string>
     <string name="adaptive_touch_reset_action">Redefinir</string>
     <string name="clipboard_history">Histórico da área de transferência</string>
-    <string name="clipboard_history_detail">Lê o que você copia e guarda os últimos 20 textos neste celular, cada um por uma hora a menos que você o fixe. Ignora textos que um app marca como sensíveis. Desativar exclui esses textos.</string>
+    <string name="clipboard_history_detail">Lê o que você copia e guarda os últimos 20 textos e imagens neste celular, cada um por uma hora a menos que você o fixe. Ignora o que um app marca como sensível. Desativar isso exclui esses itens.</string>
     <string name="offer_copied">Oferecer o que acabei de copiar</string>
     <string name="offer_copied_detail">Com Histórico da área de transferência e Ferramentas do teclado ativados, um texto copiado nos últimos 2 minutos aparece uma vez na faixa de um campo vazio. Toque para digitá-lo, ou ✕ para ocultá-lo.</string>
     <string name="password_manager_suggestions">Sugestões do gerenciador de senhas</string>

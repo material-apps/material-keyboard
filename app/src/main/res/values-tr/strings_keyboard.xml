@@ -57,11 +57,11 @@
     <string name="keyboard_menu_accents">Daha fazla karakter</string>
     <string name="keyboard_menu_clipboard">Pano</string>
     <string name="keyboard_paste_copied">“%1$s” yapıştır</string>
-    <string name="keyboard_clipboard_empty">Kopyaladığınız metin burada bir saat görünür</string>
-    <string name="keyboard_clipboard_hint">Yapıştırmak için dokunun, sabitlemek veya silmek için basılı tutun</string>
+    <string name="keyboard_clipboard_empty">Kopyaladığınız metin ve görseller burada görünür · saklamak için sabitleyin</string>
+    <string name="keyboard_clipboard_hint">Yapıştırmak için dokunun · sabitlemek veya silmek için düğmeleri kullanın</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="one">Kopyalanan %d metin temizlensin mi? Sabitlenenler kalır.</item>
-        <item quantity="other">Kopyalanan %d metin temizlensin mi? Sabitlenenler kalır.</item>
+        <item quantity="one">Kopyalanan %d öğe temizlensin mi? Sabitlenenler kalır.</item>
+        <item quantity="other">Kopyalanan %d öğe temizlensin mi? Sabitlenenler kalır.</item>
     </plurals>
     <string name="keyboard_clipboard_pin">Sabitle</string>
     <string name="keyboard_clipboard_unpin">Sabitlemeyi kaldır</string>
@@ -93,9 +93,20 @@
     <string name="keyboard_move_up">Yukarı taşı</string>
     <string name="keyboard_move_down">Aşağı taşı</string>
     <string name="keyboard_tool_copy">Kopyala</string>
-    <string name="clipboard_limit_note">En fazla 20 son ve 20 sabitlenmiş öğe tutar. Sabitlenmemiş öğeler 1 saat sonra kaldırılır.</string>
+    <string name="clipboard_limit_note">En fazla 20 son ve 20 sabitlenmiş metin ve görsel tutar. Sabitlenmemiş öğeler 1 saat sonra kaldırılır.</string>
     <string name="clipboard_image">Görsel</string>
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Seçildi</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="one">%d son</item>
+        <item quantity="other">%d son</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="one">%d sabitlenmiş</item>
+        <item quantity="other">%d sabitlenmiş</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">Pano geçmişi kapalı · Ayarlar › Labs bölümünden açın</string>
+    <string name="keyboard_clipboard_current">Geçerli</string>
 </resources>

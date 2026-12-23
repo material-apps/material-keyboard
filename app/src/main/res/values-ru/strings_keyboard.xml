@@ -55,13 +55,13 @@
     <string name="keyboard_menu_accents">Другие символы</string>
     <string name="keyboard_menu_clipboard">Буфер обмена</string>
     <string name="keyboard_paste_copied">Вставить «%1$s»</string>
-    <string name="keyboard_clipboard_empty">Скопированный текст появляется здесь на час</string>
-    <string name="keyboard_clipboard_hint">Нажмите, чтобы вставить, удерживайте, чтобы закрепить или удалить</string>
+    <string name="keyboard_clipboard_empty">Скопированные тексты и изображения появляются здесь · закрепите, чтобы сохранить их</string>
+    <string name="keyboard_clipboard_hint">Нажмите, чтобы вставить · используйте кнопки, чтобы закрепить или удалить</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="one">Очистить %d скопированный текст? Закреплённые останутся.</item>
-        <item quantity="few">Очистить %d скопированных текста? Закреплённые останутся.</item>
-        <item quantity="many">Очистить %d скопированных текстов? Закреплённые останутся.</item>
-        <item quantity="other">Очистить %d скопированного текста? Закреплённые останутся.</item>
+        <item quantity="one">Очистить %d скопированный элемент? Закреплённые останутся.</item>
+        <item quantity="few">Очистить %d скопированных элемента? Закреплённые останутся.</item>
+        <item quantity="many">Очистить %d скопированных элементов? Закреплённые останутся.</item>
+        <item quantity="other">Очистить %d скопированного элемента? Закреплённые останутся.</item>
     </plurals>
     <string name="keyboard_clipboard_pin">Закрепить</string>
     <string name="keyboard_clipboard_unpin">Открепить</string>
@@ -94,9 +94,24 @@
     <string name="keyboard_move_up">Вверх</string>
     <string name="keyboard_move_down">Вниз</string>
     <string name="keyboard_tool_copy">Копировать</string>
-    <string name="clipboard_limit_note">Хранит до 20 недавних и 20 закреплённых элементов. Незакреплённые удаляются через 1 час.</string>
+    <string name="clipboard_limit_note">Хранит до 20 недавних и 20 закреплённых текстов и изображений. Незакреплённые элементы удаляются через 1 час.</string>
     <string name="clipboard_image">Изображение</string>
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Выбрано</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="one">%d недавний</item>
+        <item quantity="few">%d недавних</item>
+        <item quantity="many">%d недавних</item>
+        <item quantity="other">%d недавних</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="one">%d закреплён</item>
+        <item quantity="few">%d закреплено</item>
+        <item quantity="many">%d закреплено</item>
+        <item quantity="other">%d закреплено</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">История буфера обмена выключена · включите её в Настройки › Лаборатория</string>
+    <string name="keyboard_clipboard_current">Текущий</string>
 </resources>

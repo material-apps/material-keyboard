@@ -65,10 +65,10 @@
     <string name="settings_test_keyboard">測試鍵盤…</string>
     <string name="settings_privacy_line">你的聲音和文字都保留在這支手機上</string>
     <string name="settings_privacy_detail">Material Keyboard 會在這支手機上將語音轉為文字，絕不上傳你的聲音或使用其鍵盤輸入的內容。它不會儲存任何按鍵記錄或轉錄文字。</string>
-    <string name="settings_privacy_labs">部分實驗室功能只會在你開啟後才在這支手機上儲存內容，且絕不會傳送：</string>
+    <string name="settings_privacy_labs">部分實驗室功能會在這支手機上儲存內容，且絕不會傳送：</string>
     <string name="settings_privacy_lab_touch">你點按每個按鍵的平均位置。在實驗室中點一下「刪除 Material Keyboard 學到的內容」即可移除。</string>
     <string name="settings_privacy_lab_fast_taps">一個數值，表示快速點按放寬的程度，會根據你復原的自動校正和選擇的修正來調整。關閉此項，或在實驗室中點一下「刪除 Material Keyboard 學到的內容」，即可重設。</string>
-    <string name="settings_privacy_lab_clipboard">讀取你複製的內容，並保留最近 20 則文字，未釘選的會保留一小時；略過應用程式標記為敏感的內容，以及密碼欄位開啟時複製的內容。關閉後會全部刪除。</string>
+    <string name="settings_privacy_lab_clipboard">讀取你複製的內容，並保留最近 20 則文字和圖片，未釘選的保留一小時；略過應用程式標記為敏感的內容，以及密碼欄位開啟時複製的內容。關閉後會全部刪除。</string>
     <string name="settings_privacy_lab_words">你選擇匯入的檔案中的詞語。關閉後會停止建議；點一下「移除匯入的詞語」即可刪除。</string>
     <string name="settings_privacy_lab_learned">你保留原樣輸入的詞語會加入 Android 的個人字典，其他鍵盤也能讀取。可在該處移除，或點一下 Material Keyboard 新增時顯示的那一行；解除安裝 Material Keyboard 不會移除這些詞語。</string>
     <string name="settings_privacy_policy">隱私權政策</string>
@@ -83,7 +83,7 @@
     <string name="number_row">數字列</string>
     <string name="number_row_detail">在字母上方顯示 1–0</string>
     <string name="settings_expand_left">展開按鈕在左側</string>
-    <string name="settings_expand_left_detail">將動作列的展開按鈕放在列的最左端，麥克風預留位置放在右側</string>
+    <string name="settings_expand_left_detail">將展開按鈕、其箭頭和動作列工具放在列的最左端，麥克風預留位置放在右側；關閉時會將它們鏡像到右端</string>
     <string name="settings_one_handed">單手模式</string>
     <string name="settings_one_handed_detail">將鍵盤收窄到一側，更容易用單根拇指觸及</string>
     <string name="settings_one_handed_left">單手在左側</string>
@@ -177,7 +177,7 @@
     <string name="adaptive_touch_reset_confirm">要重設觸控學習嗎？</string>
     <string name="adaptive_touch_reset_action">重設</string>
     <string name="clipboard_history">剪貼簿記錄</string>
-    <string name="clipboard_history_detail">讀取你複製的內容，並在這支手機上保留最近 20 則文字，未釘選的保留一小時。略過應用程式標記為敏感的內容。關閉後會全部刪除。</string>
+    <string name="clipboard_history_detail">讀取你複製的內容，並在這支手機上保留最近 20 則文字和圖片，未釘選的保留一小時。略過應用程式標記為敏感的內容。關閉後會全部刪除。</string>
     <string name="offer_copied">提供剛複製的內容</string>
     <string name="offer_copied_detail">開啟剪貼簿記錄和鍵盤工具後，2 分鐘內複製的文字會在空白欄位的工具列中顯示一次。點一下即可輸入，或按 ✕ 隱藏。</string>
     <string name="password_manager_suggestions">密碼管理員建議</string>

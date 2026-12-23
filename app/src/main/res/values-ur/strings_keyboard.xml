@@ -73,13 +73,13 @@
     <string name="keyboard_menu_accents">مزید حروف</string>
     <string name="keyboard_menu_clipboard">کلپ بورڈ</string>
     <string name="keyboard_paste_copied">«%1$s» پیسٹ کریں</string>
-    <string name="keyboard_clipboard_empty">آپ کا کاپی کردہ متن یہاں ایک گھنٹے کے لیے دکھائی دیتا ہے</string>
-    <string name="clipboard_limit_note">زیادہ سے زیادہ 20 حالیہ اور 20 پن شدہ آئٹمز رکھتا ہے۔ غیر پن شدہ آئٹمز 1 گھنٹے بعد ہٹا دیے جاتے ہیں۔</string>
+    <string name="keyboard_clipboard_empty">آپ کا کاپی کردہ متن اور تصاویر یہاں دکھائی دیتے ہیں · انہیں رکھنے کے لیے پن کریں</string>
+    <string name="clipboard_limit_note">زیادہ سے زیادہ 20 حالیہ اور 20 پن شدہ متون اور تصاویر رکھتا ہے۔ غیر پن شدہ آئٹمز 1 گھنٹے بعد ہٹا دیے جاتے ہیں۔</string>
     <string name="clipboard_image">تصویر</string>
-    <string name="keyboard_clipboard_hint">پیسٹ کرنے کے لیے ٹیپ کریں، پن کرنے یا حذف کرنے کے لیے دبائے رکھیں</string>
+    <string name="keyboard_clipboard_hint">پیسٹ کرنے کے لیے ٹیپ کریں · پن کرنے یا حذف کرنے کے لیے بٹن استعمال کریں</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="one">%d کاپی شدہ متن صاف کریں؟ پن شدہ رہیں گے۔</item>
-        <item quantity="other">%d کاپی شدہ متون صاف کریں؟ پن شدہ رہیں گے۔</item>
+        <item quantity="one">%d کاپی شدہ آئٹم صاف کریں؟ پن شدہ رہیں گے۔</item>
+        <item quantity="other">%d کاپی شدہ آئٹمز صاف کریں؟ پن شدہ رہیں گے۔</item>
     </plurals>
     <string name="keyboard_clipboard_pin">پن کریں</string>
     <string name="keyboard_clipboard_unpin">پن ہٹائیں</string>
@@ -96,4 +96,15 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">منتخب</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="one">%d حالیہ</item>
+        <item quantity="other">%d حالیہ</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="one">%d پن شدہ</item>
+        <item quantity="other">%d پن شدہ</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">کلپ بورڈ کی تاریخ بند ہے · اسے سیٹنگز › Labs میں آن کریں</string>
+    <string name="keyboard_clipboard_current">موجودہ</string>
 </resources>

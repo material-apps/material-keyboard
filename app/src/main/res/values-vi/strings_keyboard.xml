@@ -73,12 +73,12 @@
     <string name="keyboard_menu_accents">Thêm ký tự</string>
     <string name="keyboard_menu_clipboard">Bảng nhớ tạm</string>
     <string name="keyboard_paste_copied">Dán “%1$s”</string>
-    <string name="keyboard_clipboard_empty">Văn bản bạn sao chép sẽ hiển thị ở đây trong một giờ</string>
-    <string name="clipboard_limit_note">Giữ tối đa 20 mục gần đây và 20 mục đã ghim. Mục chưa ghim sẽ bị xóa sau 1 giờ.</string>
+    <string name="keyboard_clipboard_empty">Văn bản và hình ảnh bạn sao chép sẽ xuất hiện ở đây · ghim để giữ chúng lại</string>
+    <string name="clipboard_limit_note">Giữ tối đa 20 văn bản và hình ảnh gần đây và 20 mục đã ghim. Mục chưa ghim sẽ bị xóa sau 1 giờ.</string>
     <string name="clipboard_image">Hình ảnh</string>
-    <string name="keyboard_clipboard_hint">Nhấn để dán, giữ để ghim hoặc xóa</string>
+    <string name="keyboard_clipboard_hint">Nhấn để dán · dùng các nút để ghim hoặc xóa</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="other">Xóa %d văn bản đã sao chép? Các mục đã ghim vẫn còn.</item>
+        <item quantity="other">Xóa %d mục đã sao chép? Các mục đã ghim vẫn còn.</item>
     </plurals>
     <string name="keyboard_clipboard_pin">Ghim</string>
     <string name="keyboard_clipboard_unpin">Bỏ ghim</string>
@@ -95,4 +95,13 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Đã chọn</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="other">%d gần đây</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="other">%d đã ghim</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">Lịch sử bảng nhớ tạm đang tắt · bật trong Cài đặt › Labs</string>
+    <string name="keyboard_clipboard_current">Hiện tại</string>
 </resources>

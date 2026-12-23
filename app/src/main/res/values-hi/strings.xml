@@ -66,10 +66,10 @@
     <string name="settings_test_keyboard">कीबोर्ड टेस्ट करें…</string>
     <string name="settings_privacy_line">आपकी आवाज़ और शब्द इसी फ़ोन पर रहते हैं</string>
     <string name="settings_privacy_detail">Material Keyboard इसी फ़ोन पर बोली को टेक्स्ट में बदलता है और आपकी आवाज़ या इसके कीबोर्ड से टाइप की गई चीज़ें कभी अपलोड नहीं करता। यह कीस्ट्रोक या ट्रांसक्रिप्ट नहीं रखता।</string>
-    <string name="settings_privacy_labs">Labs की कुछ सुविधाएँ इसी फ़ोन पर कुछ तभी रखती हैं जब आप उन्हें चालू करें, और उसे कभी भेजती नहीं:</string>
+    <string name="settings_privacy_labs">Labs की कुछ सुविधाएँ इसी फ़ोन पर कुछ रखती हैं और उसे कभी नहीं भेजतीं:</string>
     <string name="settings_privacy_lab_touch">हर कुंजी पर आपके टैप करने की जगह का औसत। Labs में “Material Keyboard ने जो सीखा उसे हटाएँ” इसे हटा देता है।</string>
     <string name="settings_privacy_lab_fast_taps">एक संख्या कि तेज़ टैप कितनी ढीली तरह से पढ़े जाते हैं, जो आपके द्वारा पूर्ववत किए गए ऑटोकरेक्ट और चुने गए सुधारों से समायोजित होती है। इसे बंद करना, या Labs में “Material Keyboard ने जो सीखा उसे हटाएँ”, इसे रीसेट करता है।</string>
-    <string name="settings_privacy_lab_clipboard">आपके द्वारा कॉपी की गई चीज़ें पढ़ता है और आख़िरी 20 टेक्स्ट इसी फ़ोन पर रखता है, हर एक को एक घंटे तक जब तक आप उसे पिन न करें, किसी ऐप द्वारा संवेदनशील चिह्नित टेक्स्ट और पासवर्ड फ़ील्ड खुले होने पर कॉपी की गई किसी भी चीज़ को छोड़कर। इसे बंद करना उन्हें हटा देता है।</string>
+    <string name="settings_privacy_lab_clipboard">आपके द्वारा कॉपी किए टेक्स्ट और चित्र पढ़ता है और आख़िरी 20 टेक्स्ट व चित्र रखता है, हर एक को एक घंटे तक जब तक आप उसे पिन न करें, जो कुछ ऐप संवेदनशील चिह्नित करता है और पासवर्ड फ़ील्ड खुला होने पर कॉपी किया जाता है उसे छोड़कर। इसे बंद करना उन्हें हटा देता है।</string>
     <string name="settings_privacy_lab_words">आपके द्वारा आयात करने के लिए चुनी गई फ़ाइल के शब्द। इसे बंद करना सुझाव रोक देता है; “आयातित शब्द हटाएँ” उन्हें हटा देता है।</string>
     <string name="settings_privacy_lab_learned">आपके द्वारा जैसे टाइप किया गया वैसे ही रखे गए शब्द, Android के व्यक्तिगत शब्दकोश में जोड़े जाते हैं, जिसे दूसरे कीबोर्ड भी पढ़ सकते हैं। उन्हें वहाँ से हटाएँ, या Material Keyboard द्वारा शब्द जोड़ते समय दिखाई गई पंक्ति पर टैप करें; Material Keyboard को अनइंस्टॉल करने से वे नहीं हटते।</string>
     <string name="settings_privacy_policy">गोपनीयता नीति</string>
@@ -84,7 +84,7 @@
     <string name="number_row">संख्या पंक्ति</string>
     <string name="number_row_detail">अक्षरों के ऊपर 1–0 दिखाता है</string>
     <string name="settings_expand_left">बाईं ओर विस्तार बटन</string>
-    <string name="settings_expand_left_detail">ऐक्शन बार के विस्तार बटन को पट्टी के बाएँ सिरे पर रखता है, और माइक्रोफ़ोन का स्थान दाईं ओर</string>
+    <string name="settings_expand_left_detail">विस्तार बटन, उसके शेवरॉन और ऐक्शन बार टूल को पट्टी के बाएँ सिरे पर रखता है, और माइक्रोफ़ोन का स्थान दाईं ओर रखता है; बंद होने पर उन्हें दाएँ सिरे पर दर्पण करता है</string>
     <string name="settings_one_handed">एक हाथ का मोड</string>
     <string name="settings_one_handed_detail">कीबोर्ड को एक ओर सँकरा करता है, ताकि एक अंगूठे से उस तक पहुँचना आसान हो</string>
     <string name="settings_one_handed_left">एक हाथ बाईं ओर</string>
@@ -182,7 +182,7 @@
     <string name="adaptive_touch_reset_confirm">टच सीखना रीसेट करें?</string>
     <string name="adaptive_touch_reset_action">रीसेट करें</string>
     <string name="clipboard_history">क्लिपबोर्ड इतिहास</string>
-    <string name="clipboard_history_detail">आपके द्वारा कॉपी की गई चीज़ें पढ़ता है और आख़िरी 20 टेक्स्ट इसी फ़ोन पर रखता है, हर एक को एक घंटे तक जब तक आप उसे पिन न करें। किसी ऐप द्वारा संवेदनशील चिह्नित टेक्स्ट छोड़ देता है। इसे बंद करना उन्हें हटा देता है।</string>
+    <string name="clipboard_history_detail">आपके द्वारा कॉपी किए गए टेक्स्ट और चित्र पढ़ता है और आख़िरी 20 टेक्स्ट व चित्र इसी फ़ोन पर रखता है, हर एक को एक घंटे तक जब तक आप उसे पिन न करें। जो कुछ ऐप संवेदनशील चिह्नित करता है उसे छोड़ देता है। इसे बंद करना उन्हें हटा देता है।</string>
     <string name="offer_copied">अभी जो कॉपी किया उसे सुझाएँ</string>
     <string name="offer_copied_detail">क्लिपबोर्ड इतिहास और कीबोर्ड टूल चालू होने पर, पिछले 2 मिनट में कॉपी किया गया टेक्स्ट खाली फ़ील्ड की पट्टी में एक बार दिखता है। टाइप करने के लिए उस पर टैप करें, या छिपाने के लिए ✕।</string>
     <string name="password_manager_suggestions">पासवर्ड मैनेजर सुझाव</string>

@@ -73,12 +73,12 @@
     <string name="keyboard_menu_accents">更多字元</string>
     <string name="keyboard_menu_clipboard">剪貼簿</string>
     <string name="keyboard_paste_copied">貼上「%1$s」</string>
-    <string name="keyboard_clipboard_empty">你複製的文字會在這裡顯示一小時</string>
-    <string name="clipboard_limit_note">最多保留 20 個最近項目和 20 個已釘選項目。未釘選的項目會在 1 小時後移除。</string>
+    <string name="keyboard_clipboard_empty">你複製的文字和圖片會顯示在這裡 · 釘選即可保留</string>
+    <string name="clipboard_limit_note">最多保留 20 則最近及 20 則已釘選的文字和圖片。未釘選的項目會在 1 小時後移除。</string>
     <string name="clipboard_image">圖片</string>
-    <string name="keyboard_clipboard_hint">點一下即可貼上，長按可釘選或刪除</string>
+    <string name="keyboard_clipboard_hint">點一下即可貼上 · 使用按鈕釘選或刪除</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="other">要清除 %d 則複製的文字嗎？已釘選的會保留。</item>
+        <item quantity="other">要清除 %d 個已複製項目嗎？已釘選的會保留。</item>
     </plurals>
     <string name="keyboard_clipboard_pin">釘選</string>
     <string name="keyboard_clipboard_unpin">取消釘選</string>
@@ -95,4 +95,13 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">已選取</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="other">%d 則最近</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="other">%d 則已釘選</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">剪貼簿記錄已關閉 · 請在「設定 › 實驗室」中開啟</string>
+    <string name="keyboard_clipboard_current">目前</string>
 </resources>

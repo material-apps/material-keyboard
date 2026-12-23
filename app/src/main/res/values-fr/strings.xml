@@ -66,10 +66,10 @@
     <string name="settings_test_keyboard">Tester le clavier…</string>
     <string name="settings_privacy_line">Votre voix et vos mots restent sur ce téléphone</string>
     <string name="settings_privacy_detail">Material Keyboard transforme la parole en texte sur ce téléphone et n’envoie jamais votre voix ni ce que vous tapez avec son clavier. Il ne conserve aucune frappe ni transcription.</string>
-    <string name="settings_privacy_labs">Certaines fonctions de Labs gardent quelque chose sur ce téléphone seulement quand vous les activez, et ne l’envoient jamais :</string>
+    <string name="settings_privacy_labs">Certaines fonctions de Labs gardent quelque chose sur ce téléphone et ne l’envoient jamais :</string>
     <string name="settings_privacy_lab_touch">Une moyenne de l’endroit où vous touchez chaque touche. « Supprimer ce que Material Keyboard a appris » dans Labs l’efface.</string>
     <string name="settings_privacy_lab_fast_taps">Un nombre indiquant à quel point les appuis rapides sont lus avec plus de latitude, ajusté selon les corrections automatiques que vous annulez et les corrections que vous choisissez. Le désactiver, ou « Supprimer ce que Material Keyboard a appris » dans Labs, le réinitialise.</string>
-    <string name="settings_privacy_lab_clipboard">Lit ce que vous copiez et garde les 20 derniers textes, chacun pendant une heure sauf si vous l’épinglez, en ignorant le texte qu’une app marque comme sensible et tout ce qui est copié dans un champ de mot de passe ouvert. Le désactiver les supprime.</string>
+    <string name="settings_privacy_lab_clipboard">Lit ce que vous copiez et garde les 20 derniers textes et images, chacun pendant une heure sauf si vous l’épinglez, en ignorant ce qu’une app marque comme sensible et tout ce qui est copié dans un champ de mot de passe ouvert. Le désactiver les supprime.</string>
     <string name="settings_privacy_lab_words">Les mots d’un fichier que vous choisissez d’importer. Le désactiver arrête les suggestions ; « Retirer les mots importés » les supprime.</string>
     <string name="settings_privacy_lab_learned">Les mots que vous gardez tels que vous les avez tapés sont ajoutés au dictionnaire personnel d’Android, que d’autres claviers peuvent aussi lire. Retirez-les là-bas ou touchez la ligne que Material Keyboard affiche quand il en ajoute un ; désinstaller Material Keyboard ne les efface pas.</string>
     <string name="settings_privacy_policy">Politique de confidentialité</string>
@@ -84,7 +84,7 @@
     <string name="number_row">Rangée de chiffres</string>
     <string name="number_row_detail">Affiche 1–0 au-dessus des lettres</string>
     <string name="settings_expand_left">Bouton Développer à gauche</string>
-    <string name="settings_expand_left_detail">Place le bouton Développer de la barre d’actions à l’extrémité gauche de la bande, avec l’emplacement du micro à droite</string>
+    <string name="settings_expand_left_detail">Place le bouton Développer, son chevron et les outils de la barre d’actions à l’extrémité gauche de la bande, avec l’emplacement du micro à droite ; désactivé, les reflète à l’extrémité droite</string>
     <string name="settings_one_handed">Mode une main</string>
     <string name="settings_one_handed_detail">Réduit le clavier sur un côté pour qu’il soit plus facile à atteindre avec un pouce</string>
     <string name="settings_one_handed_left">Une main à gauche</string>
@@ -182,7 +182,7 @@
     <string name="adaptive_touch_reset_confirm">Réinitialiser l’apprentissage du toucher ?</string>
     <string name="adaptive_touch_reset_action">Réinitialiser</string>
     <string name="clipboard_history">Historique du presse-papiers</string>
-    <string name="clipboard_history_detail">Lit ce que vous copiez et garde les 20 derniers textes sur ce téléphone, chacun pendant une heure sauf si vous l’épinglez. Ignore le texte qu’une app marque comme sensible. Le désactiver les supprime.</string>
+    <string name="clipboard_history_detail">Lit ce que vous copiez et garde les 20 derniers textes et images sur ce téléphone, chacun pendant une heure sauf si vous l’épinglez. Ignore ce qu’une app marque comme sensible. Le désactiver les supprime.</string>
     <string name="offer_copied">Proposer ce que je viens de copier</string>
     <string name="offer_copied_detail">Avec l’historique du presse-papiers et les outils du clavier activés, un texte copié dans les 2 dernières minutes apparaît une fois dans la bande d’un champ vide. Touchez-le pour l’écrire, ou ✕ pour le masquer.</string>
     <string name="password_manager_suggestions">Suggestions du gestionnaire de mots de passe</string>

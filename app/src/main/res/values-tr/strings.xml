@@ -58,10 +58,10 @@
     <string name="settings_test_keyboard">Klavyeyi test et…</string>
     <string name="settings_privacy_line">Sesiniz ve sözleriniz bu telefonda kalır</string>
     <string name="settings_privacy_detail">Material Keyboard konuşmayı bu telefonda metne dönüştürür; sesinizi veya klavyesiyle yazdıklarınızı asla yüklemez. Tuş vuruşlarını ya da dökümleri saklamaz.</string>
-    <string name="settings_privacy_labs">Bazı Labs özellikleri, yalnızca siz açtığınızda bu telefonda bir şeyler saklar ve bunları asla göndermez:</string>
+    <string name="settings_privacy_labs">Bazı Labs özellikleri bu telefonda bir şeyler saklar ve bunları asla göndermez:</string>
     <string name="settings_privacy_lab_touch">Her tuşa dokunduğunuz yerin ortalaması. Labs\'taki “Material Keyboard\'un öğrendiklerini sil” bunu kaldırır.</string>
     <string name="settings_privacy_lab_fast_taps">Hızlı dokunuşların ne kadar esnek okunacağını belirten tek bir sayı; geri aldığınız otomatik düzeltmelerden ve seçtiğiniz düzeltmelerden ayarlanır. Kapatmak veya Labs\'taki “Material Keyboard\'un öğrendiklerini sil” onu sıfırlar.</string>
-    <string name="settings_privacy_lab_clipboard">Kopyaladıklarınızı okur ve son 20 metni, sabitlemediğiniz sürece her birini bir saat tutar; bir uygulamanın hassas olarak işaretlediği metinleri ve bir parola alanı açıkken kopyalanan her şeyi atlar. Kapatmak bunları siler.</string>
+    <string name="settings_privacy_lab_clipboard">Kopyaladıklarınızı okur ve son 20 metin ve görseli, sabitlemediğiniz sürece her birini bir saat tutar; bir uygulamanın hassas olarak işaretlediklerini ve bir parola alanı açıkken kopyalanan her şeyi atlar. Kapatmak bunları siler.</string>
     <string name="settings_privacy_lab_words">İçe aktarmayı seçtiğiniz bir dosyadaki kelimeler. Kapatmak önerileri durdurur; “İçe aktarılan kelimeleri kaldır” bunları siler.</string>
     <string name="settings_privacy_lab_learned">Yazdığınız gibi bıraktığınız kelimeler; diğer klavyelerin de okuyabildiği Android\'in kişisel sözlüğüne eklenir. Onları oradan kaldırın veya Material Keyboard bir kelime eklediğinde gösterdiği satıra dokunun; Material Keyboard\'u kaldırmak bunları silmez.</string>
     <string name="settings_privacy_policy">Gizlilik politikası</string>
@@ -168,7 +168,7 @@
     <string name="adaptive_touch_reset_confirm">Dokunma öğrenimi sıfırlansın mı?</string>
     <string name="adaptive_touch_reset_action">Sıfırla</string>
     <string name="clipboard_history">Pano geçmişi</string>
-    <string name="clipboard_history_detail">Kopyaladıklarınızı okur ve son 20 metni bu telefonda, sabitlemediğiniz sürece her birini bir saat tutar. Bir uygulamanın hassas olarak işaretlediği metinleri atlar. Kapatmak bunları siler.</string>
+    <string name="clipboard_history_detail">Kopyaladıklarınızı okur ve son 20 metin ve görseli bu telefonda, sabitlemediğiniz sürece her birini bir saat tutar. Bir uygulamanın hassas olarak işaretlediklerini atlar. Kapatmak bunları siler.</string>
     <string name="offer_copied">Az önce kopyaladığımı öner</string>
     <string name="offer_copied_detail">Pano geçmişi ve Klavye araçları açıkken, son 2 dakikada kopyalanan metin boş bir alanda şeritte bir kez görünür. Yazmak için dokunun, gizlemek için ✕.</string>
     <string name="password_manager_suggestions">Parola yöneticisi önerileri</string>
@@ -276,7 +276,7 @@
     <string name="settings_app_language_detail">Material Keyboard\'ta kullanılan dili seçin.</string>
     <string name="language_option_system">Sistem varsayılanı</string>
     <string name="settings_expand_left">Genişletme düğmesi solda</string>
-    <string name="settings_expand_left_detail">İşlem çubuğu genişletme düğmesini şeridin sol ucuna, mikrofon yer tutucusunu sağa koyar</string>
+    <string name="settings_expand_left_detail">Genişletme düğmesini, ok işaretini ve İşlem çubuğu araçlarını şeridin sol ucuna, mikrofon yer tutucusunu sağa koyar; kapalıyken bunları sağ uca yansıtır</string>
     <string name="settings_one_handed">Tek el modu</string>
     <string name="settings_one_handed_detail">Klavyeyi bir yana daraltır, böylece tek başparmakla ulaşmak daha kolay olur</string>
     <string name="settings_one_handed_left">Tek el solda</string>

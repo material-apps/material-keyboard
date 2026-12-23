@@ -65,10 +65,10 @@
     <string name="settings_test_keyboard">キーボードをテスト…</string>
     <string name="settings_privacy_line">音声と入力内容はこのスマートフォンに保持されます</string>
     <string name="settings_privacy_detail">Material Keyboard はこのスマートフォン上で音声をテキストに変換し、あなたの音声やキーボードで入力した内容をアップロードすることはありません。キー入力や文字起こしも保存しません。</string>
-    <string name="settings_privacy_labs">一部の Labs 機能は、オンにした場合にのみこのスマートフォンにデータを保存し、決して送信しません:</string>
+    <string name="settings_privacy_labs">一部の Labs 機能はこのスマートフォンにデータを保存し、決して送信しません:</string>
     <string name="settings_privacy_lab_touch">各キーをタップした位置の平均です。Labs の「Material Keyboard が学習した内容を削除」で削除されます。</string>
     <string name="settings_privacy_lab_fast_taps">素早いタップをどれだけ緩やかに読み取るかを表す数値で、元に戻した自動修正や選んだ修正に基づいて調整されます。オフにするか、Labs の「Material Keyboard が学習した内容を削除」でリセットされます。</string>
-    <string name="settings_privacy_lab_clipboard">コピーした内容を読み取り、最後の 20 件のテキストを、ピン留めしない場合は各 1 時間保存します。アプリが機密としてマークしたテキストと、パスワード欄が開いている間にコピーされたものはスキップします。オフにすると削除されます。</string>
+    <string name="settings_privacy_lab_clipboard">コピーした内容を読み取り、最後の 20 件のテキストと画像を、ピン留めしない場合は各 1 時間保存します。アプリが機密としてマークしたものと、パスワード欄が開いている間にコピーされたものはスキップします。オフにすると削除されます。</string>
     <string name="settings_privacy_lab_words">インポートすることを選んだファイル内の単語です。オフにすると候補の表示が止まり、「インポートした単語を削除」で削除されます。</string>
     <string name="settings_privacy_lab_learned">入力したまま残した単語は Android の個人辞書に追加され、他のキーボードも読み取れます。そちらで削除するか、Material Keyboard が単語を追加したときに表示する行をタップしてください。Material Keyboard をアンインストールしても残ります。</string>
     <string name="settings_privacy_policy">プライバシー ポリシー</string>
@@ -83,7 +83,7 @@
     <string name="number_row">数字の行</string>
     <string name="number_row_detail">文字の上に 1–0 を表示します</string>
     <string name="settings_expand_left">展開ボタンを左に</string>
-    <string name="settings_expand_left_detail">アクションバーの展開ボタンをバーの左端に配置し、マイクのプレースホルダーを右端に置きます</string>
+    <string name="settings_expand_left_detail">展開ボタン、そのシェブロン、アクションバーのツールをバーの左端に配置し、マイクのプレースホルダーを右端に置きます。オフにすると右端にミラー表示されます</string>
     <string name="settings_one_handed">片手モード</string>
     <string name="settings_one_handed_detail">キーボードを片側に狭め、親指 1 本で届きやすくします</string>
     <string name="settings_one_handed_left">片手モードを左に</string>
@@ -177,7 +177,7 @@
     <string name="adaptive_touch_reset_confirm">タッチ学習をリセットしますか？</string>
     <string name="adaptive_touch_reset_action">リセット</string>
     <string name="clipboard_history">クリップボードの履歴</string>
-    <string name="clipboard_history_detail">コピーした内容を読み取り、最後の 20 件のテキストをこのスマートフォンに保存します。ピン留めしない場合は各 1 時間保存されます。アプリが機密としてマークしたテキストはスキップします。オフにすると削除されます。</string>
+    <string name="clipboard_history_detail">コピーした内容を読み取り、最後の 20 件のテキストと画像をこのスマートフォンに保存します。ピン留めしない場合は各 1 時間保存されます。アプリが機密としてマークしたものはスキップします。オフにすると削除されます。</string>
     <string name="offer_copied">コピーした内容を提案</string>
     <string name="offer_copied_detail">クリップボードの履歴とキーボード ツールがオンのとき、過去 2 分以内にコピーしたテキストが空の欄のバーに 1 回表示されます。タップして入力するか、✕ で非表示にします。</string>
     <string name="password_manager_suggestions">パスワード マネージャーの候補</string>

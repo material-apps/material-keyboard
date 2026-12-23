@@ -73,13 +73,13 @@
     <string name="keyboard_menu_accents">Altri caratteri</string>
     <string name="keyboard_menu_clipboard">Appunti</string>
     <string name="keyboard_paste_copied">Incolla «%1$s»</string>
-    <string name="keyboard_clipboard_empty">Il testo che copi appare qui per un’ora</string>
-    <string name="clipboard_limit_note">Tiene fino a 20 elementi recenti e 20 fissati. Gli elementi non fissati vengono rimossi dopo 1 ora.</string>
+    <string name="keyboard_clipboard_empty">Il testo e le immagini che copi appaiono qui · fissali per conservarli</string>
+    <string name="clipboard_limit_note">Tiene fino a 20 testi e immagini recenti e 20 fissati. Gli elementi non fissati vengono rimossi dopo 1 ora.</string>
     <string name="clipboard_image">Immagine</string>
-    <string name="keyboard_clipboard_hint">Tocca per incollare, tieni premuto per fissare o eliminare</string>
+    <string name="keyboard_clipboard_hint">Tocca per incollare · usa i pulsanti per fissare o eliminare</string>
     <plurals name="keyboard_clipboard_clear_confirm">
-        <item quantity="one">Eliminare %d testo copiato? Quelli fissati restano.</item>
-        <item quantity="other">Eliminare %d testi copiati? Quelli fissati restano.</item>
+        <item quantity="one">Eliminare %d elemento copiato? Quelli fissati restano.</item>
+        <item quantity="other">Eliminare %d elementi copiati? Quelli fissati restano.</item>
     </plurals>
     <string name="keyboard_clipboard_pin">Fissa</string>
     <string name="keyboard_clipboard_unpin">Togli fissaggio</string>
@@ -96,4 +96,15 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Selezionato</string>
+    <plurals name="keyboard_clipboard_recent_count">
+        <item quantity="one">%d recente</item>
+        <item quantity="other">%d recenti</item>
+    </plurals>
+    <plurals name="keyboard_clipboard_pinned_count">
+        <item quantity="one">%d fissato</item>
+        <item quantity="other">%d fissati</item>
+    </plurals>
+    <!-- Clipboard overhaul (0.1.33) -->
+    <string name="keyboard_clipboard_off">La cronologia degli appunti è disattivata · attivala in Impostazioni › Labs</string>
+    <string name="keyboard_clipboard_current">Attuale</string>
 </resources>
