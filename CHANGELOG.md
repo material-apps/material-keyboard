@@ -10,6 +10,33 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.33] - 2026-12-23
+
+### Added
+
+- Action Bar mirrors to the other side of the keyboard, with an Expand side
+  option: when placed on the right the chevron shows `<` in the collapsed
+  state, tool order, alignment and scrolling are mirrored, and the side can
+  be switched live.
+- Tool strip polish: selected tool pill, divider, and edge fade.
+- Redesigned icons for copy, clipboard, paste and one-handed mode
+  (Lucide-derived, ISC licensed and credited) plus a new pin icon.
+- Clipboard history now keeps copied texts and images (up to 20 recent and
+  20 pinned): pinned items are permanent, unpinned items expire after 1 hour.
+  Each tile has visible pin/unpin and delete buttons, and the current clip
+  tile shows the typed text or image.
+- Clipboard limit note and clearer plurals/counts, with updated empty and
+  off states.
+
+### Changed
+
+- Clipboard history is on by default, with a Labs toggle; the first copy
+  after enabling history is kept.
+- Fixed image clip paste and coercion, and reset the secure/no-learning
+  field state when leaving the field.
+- Translations updated for the action bar and clipboard strings in all UI
+  locales.
+
 ## [0.1.32] - 2026-12-21
 
 ### Added
@@ -265,7 +292,8 @@ No unreleased changes yet.
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.32...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.33...HEAD
+[0.1.33]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.33
 [0.1.32]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.32
 [0.1.31]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.31
 [0.1.25]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.25

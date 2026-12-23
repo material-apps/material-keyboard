@@ -19,12 +19,17 @@ input, no microphone permission, and no network access.
   them; the space bar shows the active language.
 - Number row: off by default, turned on in Settings › Keyboard.
 - Action Bar placement: Above the keyboard (default, its own row) or
-  Over the suggestions; tools can be shown or hidden and reordered in the
-  keyboard's Tools menu.
+  Over the suggestions, mirrored to either side with a live Expand side
+  switch (the collapsed chevron flips, and tool order, alignment and
+  scrolling mirror). Tools can be shown or hidden and reordered in the
+  keyboard's Tools menu. Copy, clipboard, paste and one-handed icons are
+  redesigned (Lucide-derived, ISC licensed; see `docs/style-notes.md`).
 - Clipboard history (on by default; toggle in Labs) for copied texts and
-  images, with pins, an emoji panel with search and favourites,
-  hardware-keyboard support, and inline autofill suggestions from password
-  managers.
+  images: up to 20 recent items plus 20 pinned (pinned are permanent,
+  unpinned expire after 1 hour), a current-clip tile showing typed text or
+  image, and visible pin/unpin and delete buttons on each tile. Also
+  includes an emoji panel with search and favourites, hardware-keyboard
+  support, and inline autofill suggestions from password managers.
 - Material 3 Expressive setup/settings theme with HCT seed schemes
   (22 presets), light/dark/system mode, Dynamic Color on Android 12+,
   Unbounded and Inter typography, and a text-size control with live preview.
