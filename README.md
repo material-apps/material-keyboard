@@ -35,8 +35,9 @@ packs download only when you choose.
   Expand side switch (the collapsed chevron flips, and tool order,
   alignment and scrolling mirror). The expanded Action Bar stays open when
   the keyboard closes or the field changes. Tools can be shown or hidden in
-  the keyboard's Tools menu (with Keyboard languages and Clipboard rows and
-  a separate Reorder tools page). Copy, clipboard, paste, one-handed and directional
+  the keyboard's Tools menu (grouped Keyboard languages and Clipboard rows,
+  an Action bar section with in-place tool toggles, and a separate Reorder
+  tools page with Reset tools). Copy, clipboard, paste, one-handed and directional
   icons are redesigned (custom outline and Lucide-derived, ISC licensed; see
   `docs/style-notes.md`).
 - One-handed mode: an 80% floating panel snapped to either side with
@@ -52,6 +53,10 @@ packs download only when you choose.
   delete buttons plus Clear. Also includes an emoji panel with search and
   favourites, hardware-keyboard support, and inline autofill suggestions
   from password managers.
+- Undo/Redo in the Action Bar backed by the keyboard's own IME-side edit
+  history (paste included), with a fallback to the editor's undo action or
+  Ctrl+Z / Ctrl+Y; history resets on field change, manual cursor move, and
+  secure fields, and the tools dim when there is nothing to undo or redo.
 - Material 3 Expressive setup/settings theme with HCT seed schemes
   (22 presets), light/dark/system mode, Dynamic Color on Android 12+,
   Unbounded and Inter typography, and a text-size control with live preview.
@@ -59,8 +64,9 @@ packs download only when you choose.
   an About page with privacy, support, contact, and license links.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  Missing strings fall back to English; action bar, one-handed mode and
-  language-pack strings are translated across all 20 locales.
+  All 444 translatable strings, including the action bar, one-handed mode,
+  clipboard retention, menu and undo/redo strings, are translated across
+  all 20 locales; missing strings fall back to English.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 Everything you type, your words, clipboard history and the bundled English

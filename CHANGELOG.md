@@ -10,6 +10,46 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.35] - 2026-12-24
+
+### Added
+
+- One-handed mode: redesigned icon (shifted keyboard with thumb); the
+  controls capsule now sits at the bottom of the blank side with Move
+  keyboard left (`ic_arrow_left`), Move right (`ic_arrow_right`) and Exit,
+  a high-contrast modifier fill and rim, the button for the current side
+  disabled, and a 300ms tap guard after entering. Fixed the one-handed
+  tool icon becoming invisible when active (explicit selected state on the
+  button, pill and icon, with `state_selected` first in the state lists).
+- IME-side undo/redo history: edits are recorded at the engine edit
+  primitives (batched commit/delete/replace; paste is undoable) and
+  undo/redo apply through delete + commit with validation, falling back to
+  the context-menu action and then Ctrl+Z / Ctrl+Y. History is invalidated
+  on field change, manual selection, compose path and secure fields, and
+  the Action Bar undo/redo tools dim when unavailable.
+- Settings › Labs gains "Keep copied items for" (1 hour / 24 hours / 7 days
+  / Never) with immediate purge and refresh.
+- Keyboard menu root page with navigation rows (Keyboard languages,
+  Clipboard), an "Action bar" section with simple tool toggle rows, a
+  separate Reorder tools subpage with 48dp arrows, Reset tools, and
+  parent-aware Back. Removes the repeated header and the dead Feedback
+  page; toggles update in place.
+- Translations updated across all 20 locales (444 keys; 9 new, 3 changed,
+  6 removed).
+
+### Changed
+
+- Action Bar expanded state persists across keyboard close, field change
+  and rebuild (`actionBarOpen` preference); opening the menu or emoji
+  hides it only temporarily and closing restores the saved state. Row-mode
+  expand/collapse now uses a single 200ms decelerating animator driving
+  translationY, alpha and the chevron, starting after the row is laid out,
+  on a hardware layer, hidden at the end, with no animation while hiding.
+- Clipboard page decluttered to compact single-row tiles (48dp, one-line
+  preview, 40dp inline image thumbnails, 48dp pin/delete buttons, current
+  tile highlighted; hint, counts, badges and footer removed). Default
+  retention is now 24 hours (was 1 hour); pinned items are always kept.
+
 ## [0.1.34] - 2026-12-23
 
 ### Added
@@ -320,7 +360,8 @@ No unreleased changes yet.
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.34...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.35...HEAD
+[0.1.35]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.35
 [0.1.34]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.34
 [0.1.33]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.33
 [0.1.32]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.32
