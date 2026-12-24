@@ -50,8 +50,8 @@ internal fun oneHandedCanMove(leftAnchored: Boolean, moveLeft: Boolean): Boolean
  * the thumb that just chose the mode does not immediately leave it. */
 private const val ONE_HANDED_TAP_GUARD_MS = 300L
 
-/** The Action Bar slide's full duration in ms, scaled by the remaining distance. */
-private const val BAR_ANIMATION_MS = 200L
+/** The Action Bar slide-up's full duration in ms, scaled by the remaining distance. */
+private const val BAR_ANIMATION_MS = 180L
 
 /** The keyboard's root view: the strip, then the keys or the Hex menu in their place. [compact] is Labs › Keyboard ›
  * Hardware keyboard: the strip alone, the keys left out, while a Bluetooth or USB keyboard is attached.
@@ -299,12 +299,14 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             find(keys)?.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
         }
     }
-    /** The Action Bar slides in or out (never in compact, where the chevron is hidden): ~200ms decelerating
-     * from wherever it is, one animator driving translation, alpha and the chevron, instant when animators are
-     * disabled or [animate] is false (restoring the stored open state). Only translation/alpha move — no
-     * per-frame height changes or relayout. In row mode the dedicated row becomes visible (one layout, growing
-     * the IME window by the bar's height) and the expand slide starts only after that row is laid out; a
-     * collapse goes GONE when its slide ends. Overlay mode slides the bar inside the strip's container. */
+    /** The Action Bar slides up into place and back down (never in compact, where the chevron is hidden): an
+     * 180ms decelerating slide with no fade, one animator driving translationY and the chevron, instant when
+     * animators are disabled or [animate] is false (restoring the stored open state). The bar starts one bar
+     * height below its slot (clipped by its row or the strip's top container) and rises to 0 as it expands;
+     * collapsing runs the reverse until the row goes GONE. Only translation moves — no per-frame height
+     * changes or relayout. In row mode the dedicated row becomes visible (one layout, growing the IME window
+     * by the bar's height) and the expand slide starts only after that row is laid out; a collapse goes GONE
+     * when its slide ends. Overlay mode slides the bar inside the strip's container. */
     fun setActionBarVisible(visible: Boolean, animate: Boolean = true) {
         val show = visible && !compact
         val target = if (show) 1f else 0f
@@ -326,8 +328,8 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         // Put the first frame's visuals in place before the slide starts.
         if (barInRow) actionBarRow.visibility = VISIBLE
         if (show) actionBar.visibility = VISIBLE
-        actionBar.translationY = -actionBar.barHeight * (1f - from)
-        actionBar.alpha = from
+        actionBar.translationY = actionBar.barHeight * (1f - from)
+        actionBar.alpha = 1f
         updateChevron(from)
         val generation = barAnimGeneration
         if (show && barInRow && from <= 0f) {
@@ -341,7 +343,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         }
     }
 
-    /** Starts the single bar animator (translationY, alpha, chevron) on a hardware layer cleared when it ends. */
+    /** Starts the single bar animator (translationY slide-up, chevron) on a hardware layer cleared when it ends. */
     private fun startBarAnimator(from: Float, target: Float, generation: Int) {
         if (generation != barAnimGeneration) return
         actionBar.setLayerType(View.LAYER_TYPE_HARDWARE, null)
@@ -351,8 +353,8 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             addUpdateListener {
                 val fraction = it.animatedValue as Float
                 barFraction = fraction
-                actionBar.translationY = -actionBar.barHeight * (1f - fraction)
-                actionBar.alpha = fraction
+                actionBar.translationY = actionBar.barHeight * (1f - fraction)
+                actionBar.alpha = 1f
                 updateChevron(fraction)
             }
             addListener(object : android.animation.AnimatorListenerAdapter() {
@@ -434,7 +436,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         actionBar.setMirrored(!ime.feedback.actionBarLeft)
         applyActionBarGutter()
         actionBar.alpha = 1f
-        actionBar.translationY = -actionBar.barHeight * (1f - barFraction)
+        actionBar.translationY = actionBar.barHeight * (1f - barFraction)
         actionBarRow.visibility = if (row && barFraction > 0f) VISIBLE else GONE
         if (!row) actionBar.visibility = if (barFraction > 0f) VISIBLE else INVISIBLE
     }

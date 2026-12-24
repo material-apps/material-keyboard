@@ -27,11 +27,12 @@ import java.lang.ref.WeakReference
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 
-/** The Hex menu's Clipboard page (Labs › Keyboard › Clipboard history): a compact list with Clear set apart above
- * (asking first, and saying that pinned items stay), then the current clip highlighted in the modifier colour and
- * each kept text or image on one key-coloured 48dp row, pinned first. A tap types the text or pastes the image and
- * closes the menu; each row ends in 48dp Pin/Unpin (while history is on) and Delete buttons. The rows take the
- * system's key colour, as the emoji panel does, whatever the key colours. */
+/** The Hex menu's Clipboard page (Labs › Keyboard › Clipboard history): a compact list of the current clip
+ * highlighted in the modifier colour and each kept text or image on one 48dp row (pinned first, pinned rows in
+ * the sheet tint), followed by the quiet limit note and Clear at the very bottom (asking first,
+ * and saying that pinned items stay). A tap types the text or pastes the image and closes the menu; each row
+ * ends in 48dp Pin/Unpin (while history is on) and Delete buttons. The rows take the system's key colour, as
+ * the emoji panel does, whatever the key colours. */
 internal class ClipboardPage(private val context: Context, private val body: LinearLayout,
                              private val paste: (String) -> Unit, private val redraw: () -> Unit,
                              private val current: () -> CurrentClip? = { null },
@@ -81,11 +82,11 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
             }, LinearLayout.LayoutParams(-1, -2))
             return
         }
-        header(history.count { !it.pinned })
         entries.forEach(::tile)
         body.addView(text(s(R.string.clipboard_limit_note), 12f, 450, R.color.quiet).apply {
             setPadding(dp(16f), dp(12f), dp(16f), 0)
         }, LinearLayout.LayoutParams(-1, -2))
+        footer(history.count { !it.pinned })
         body.addView(View(context), LinearLayout.LayoutParams(-1, dp(KeyboardMetrics.GAP)))
     }
 
@@ -105,27 +106,27 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         return listOf(live) + history.map { Stored(it) }
     }
 
-    /** The compact line above the rows: Clear at its end while anything unpinned can go; while Clear asks, its
-     * question instead. Nothing while every kept copy is pinned. */
-    private fun header(unpinned: Int) {
+    /** The bottom Clear area below the limit note: while Clear asks, the question padded 16dp sideways on its
+     * own line with end-aligned Cancel and Clear actions under it; otherwise a centered full-width Clear action
+     * while anything unpinned can go. Nothing while every kept copy is pinned. */
+    private fun footer(unpinned: Int) {
         if (clearing && unpinned > 0) {
-            val line = LinearLayout(context).apply {
-                gravity = Gravity.CENTER_VERTICAL; minimumHeight = dp(44f); setPadding(dp(16f), 0, dp(4f), 0)
+            body.addView(text(context.resources.getQuantityString(R.plurals.keyboard_clipboard_clear_confirm, unpinned, unpinned),
+                13f, 500, R.color.ink).apply {
+                    maxLines = 2; setPadding(dp(16f), dp(12f), dp(16f), 0)
+                }, LinearLayout.LayoutParams(-1, -2))
+            val actions = LinearLayout(context).apply {
+                gravity = Gravity.CENTER_VERTICAL or Gravity.END; setPadding(dp(4f), 0, dp(4f), 0)
             }
-            line.addView(text(context.resources.getQuantityString(R.plurals.keyboard_clipboard_clear_confirm, unpinned, unpinned),
-                13f, 500, R.color.ink).apply { maxLines = 2 }, LinearLayout.LayoutParams(0, -2, 1f))
-            line.addView(action(R.string.keyboard_clipboard_cancel) { clearing = false; redraw() })
-            line.addView(action(R.string.keyboard_clipboard_clear) {
+            actions.addView(action(R.string.keyboard_clipboard_cancel) { clearing = false; redraw() }
+                .apply { minimumHeight = dp(48f) })
+            actions.addView(action(R.string.keyboard_clipboard_clear) {
                 ClipboardHistory.clearUnpinned(context); clearing = false; redraw()
-            })
-            body.addView(line, LinearLayout.LayoutParams(-1, -2))
+            }.apply { minimumHeight = dp(48f) })
+            body.addView(actions, LinearLayout.LayoutParams(-1, -2))
         } else if (unpinned > 0) {
-            val line = LinearLayout(context).apply {
-                gravity = Gravity.CENTER_VERTICAL; setPadding(dp(16f), 0, dp(4f), 0)
-            }
-            line.addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
-            line.addView(action(R.string.keyboard_clipboard_clear) { clearing = true; redraw() })
-            body.addView(line, LinearLayout.LayoutParams(-1, -2))
+            body.addView(action(R.string.keyboard_clipboard_clear) { clearing = true; redraw() }
+                .apply { minimumHeight = dp(48f) }, LinearLayout.LayoutParams(-1, -2))
         }
     }
 
@@ -137,7 +138,7 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
             gravity = Gravity.CENTER_VERTICAL
             minimumHeight = dp(48f)
             setPadding(dp(12f), 0, dp(4f), 0)
-            background = tileShape(entry.current)
+            background = tileShape(entry.current, pinned)
             isFocusable = true
             contentDescription = describe(entry)
             setOnClickListener {
@@ -319,12 +320,18 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         }
     }
 
-    /** A row's own look: key colour and corner, the current clip in the modifier colour, darker while pressed. */
-    private fun tileShape(current: Boolean): StateListDrawable {
+    /** A row's own look: key colour and corner, the current clip in the modifier colour (even while pinned),
+     * pinned rows in the sheet tint, darker while pressed. */
+    private fun tileShape(current: Boolean, pinned: Boolean): StateListDrawable {
         fun shape(c: Int) = GradientDrawable().apply { cornerRadius = KeyboardMetrics.CORNER * density; setColor(color(c)) }
+        val rest = when {
+            current -> R.color.modifier
+            pinned -> R.color.sheet
+            else -> R.color.key
+        }
         return StateListDrawable().apply {
             addState(intArrayOf(android.R.attr.state_pressed), shape(R.color.pressed))
-            addState(intArrayOf(), shape(if (current) R.color.modifier else R.color.key))
+            addState(intArrayOf(), shape(rest))
         }
     }
 

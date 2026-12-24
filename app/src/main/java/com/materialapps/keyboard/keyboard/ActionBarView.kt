@@ -247,8 +247,10 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
     private fun shape(fill: Int, radius: Float) = GradientDrawable().apply { setColor(fill); cornerRadius = radius }
     private fun pressable(fill: Int) = StateListDrawable().apply {
         // state_selected first: a selected tool stays an ink pill with the inverted (keyboard-coloured) icon.
-        addState(intArrayOf(android.R.attr.state_selected), GradientDrawable().apply { shape(ink, pill / 2f) })
-        addState(intArrayOf(android.R.attr.state_pressed), GradientDrawable().apply { shape(context.getColor(R.color.pressed), pill / 2f) })
-        addState(intArrayOf(), GradientDrawable().apply { shape(fill, pill / 2f) })
+        // Each state gets the drawable built by shape(): calling shape() inside GradientDrawable().apply would
+        // resolve to this class's shape() and leave empty, invisible drawables in every state.
+        addState(intArrayOf(android.R.attr.state_selected), shape(ink, pill / 2f))
+        addState(intArrayOf(android.R.attr.state_pressed), shape(context.getColor(R.color.pressed), pill / 2f))
+        addState(intArrayOf(), shape(fill, pill / 2f))
     }
 }
