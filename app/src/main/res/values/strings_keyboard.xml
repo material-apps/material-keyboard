@@ -54,6 +54,8 @@
     <string name="keyboard_mic_coming_soon">Voice input coming soon</string>
     <string name="keyboard_action_menu">Menu</string>
     <string name="keyboard_menu_tools">Tools</string>
+    <string name="keyboard_tools_reorder">Reorder tools</string>
+    <string name="keyboard_menu_section_action_bar">Action bar</string>
     <string name="keyboard_tools_reset">Reset tools</string>
     <string name="keyboard_move_up">Move up</string>
     <string name="keyboard_move_down">Move down</string>
@@ -103,7 +105,6 @@
     <string name="keyboard_action_previous">Previous</string>
     <string name="keyboard_action_search">Search</string>
     <string name="keyboard_action_send">Send</string>
-    <string name="keyboard_menu_feedback">Typing feedback</string>
     <string name="keyboard_menu_accents">More characters</string>
     <string name="keyboard_menu_clipboard">Clipboard</string>
     <string name="keyboard_paste_copied">Paste “%1$s”</string>
@@ -122,8 +123,6 @@
     <string name="keyboard_clipboard_delete">Delete</string>
     <string name="keyboard_clipboard_cancel">Cancel</string>
     <string name="keyboard_clipboard_clear">Clear</string>
-    <string name="keyboard_menu_popups">Key pop-ups</string>
-    <string name="keyboard_menu_haptics">Key haptics</string>
     <string name="keyboard_on">On</string>
     <string name="keyboard_off">Off</string>
     <!-- Settings › Keyboard. -->

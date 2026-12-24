@@ -264,7 +264,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     fun openClipboard() { openMenu(); if (menu.visibility == VISIBLE) menu.clipboardPage(direct = true) }
     /** The language chooser over the keys: a held space bar (Hold space) and TalkBack's space long click
      * open it; picking a language closes it and configures the keys at once. */
-    fun openLanguageChooser() { openMenu(); if (menu.visibility == VISIBLE) menu.languagesPage() }
+    fun openLanguageChooser() { openMenu(); if (menu.visibility == VISIBLE) menu.languagesPage(direct = true) }
     /** The enabled languages or Labs Arabic layout changed: an open language chooser lists them again. */
     fun languageChooserChanged() = menu.languageChooserChanged()
     /** Clipboard history's retention changed: an open Clipboard page lists what is still kept again. */

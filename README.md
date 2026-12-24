@@ -34,8 +34,9 @@ packs download only when you choose.
   strip) or Over the suggestions, mirrored to either side with a live
   Expand side switch (the collapsed chevron flips, and tool order,
   alignment and scrolling mirror). The expanded Action Bar stays open when
-  the keyboard closes or the field changes. Tools can be shown or hidden and reordered in the
-  keyboard's Tools menu. Copy, clipboard, paste, one-handed and directional
+  the keyboard closes or the field changes. Tools can be shown or hidden in
+  the keyboard's Tools menu (with Keyboard languages and Clipboard rows and
+  a separate Reorder tools page). Copy, clipboard, paste, one-handed and directional
   icons are redesigned (custom outline and Lucide-derived, ISC licensed; see
   `docs/style-notes.md`).
 - One-handed mode: an 80% floating panel snapped to either side with
