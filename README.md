@@ -44,11 +44,13 @@ packs download only when you choose.
   exit in landscape, and TalkBack announcements. Settings › Keyboard has
   "One-handed mode" and a "Side" picker (Right-handed default / Left-handed).
 - Clipboard history (on by default; toggle in Labs) for copied texts and
-  images: up to 20 recent items plus 20 pinned (pinned are permanent,
-  unpinned expire after 1 hour), a current-clip tile showing typed text or
-  image, and visible pin/unpin and delete buttons on each tile. Also
-  includes an emoji panel with search and favourites, hardware-keyboard
-  support, and inline autofill suggestions from password managers.
+  images: up to 20 recent items plus 20 pinned (pinned always stay;
+  unpinned expire after 24 hours by default, with 1 hour, 24 hours, 7 days
+  or Never under Labs › Keep copied items for), the current clip
+  highlighted first, and a compact single-line list with pin/unpin and
+  delete buttons plus Clear. Also includes an emoji panel with search and
+  favourites, hardware-keyboard support, and inline autofill suggestions
+  from password managers.
 - Material 3 Expressive setup/settings theme with HCT seed schemes
   (22 presets), light/dark/system mode, Dynamic Color on Android 12+,
   Unbounded and Inter typography, and a text-size control with live preview.

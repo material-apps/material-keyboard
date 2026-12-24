@@ -15,6 +15,19 @@ import com.materialapps.keyboard.keyboard.KeyColor
 import com.materialapps.keyboard.keyboard.HoldSpace
 import com.materialapps.keyboard.typing.Spoken
 
+/** Labs › Keyboard › Clipboard history › Keep for: how long an unpinned copy stays before it goes, or never ([ms]
+ * null). Pinned copies always stay; the default is a day. Saved by [key]. */
+internal enum class ClipboardRetention(val key: String, val ms: Long?) {
+    OneHour("hour", 60 * 60 * 1000L),
+    OneDay("day", 24 * 60 * 60 * 1000L),
+    SevenDays("week", 7 * 24 * 60 * 60 * 1000L),
+    Never("never", null);
+
+    companion object {
+        fun of(key: String?) = entries.firstOrNull { it.key == key } ?: OneDay
+    }
+}
+
 internal object ActionOrder {
     /** The Action Bar tools in their canonical (default) order. Menu is not one of them: it always shows last. */
     val canonical = listOf("undo", "redo", "selectAll", "copy", "paste", "clipboard", "oneHanded", "settings")
@@ -350,6 +363,11 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var clipboardHistory: Boolean
         get() = prefs.getBoolean(CLIPBOARD_HISTORY, true)
         set(value) { prefs.edit().putBoolean(CLIPBOARD_HISTORY, value).apply() }
+    /** Labs › Keyboard › Clipboard history › Keep for: how long an unpinned copy stays ([ClipboardRetention]); a day
+     * (24 hours) until another is chosen. Kept while Clipboard history is off. */
+    var clipboardRetention: ClipboardRetention
+        get() = ClipboardRetention.of(prefs.getString(CLIPBOARD_RETENTION, null))
+        set(value) { prefs.edit().putString(CLIPBOARD_RETENTION, value.key).apply() }
     /** Labs › Keyboard › Offer what I just copied: with Clipboard history and Keyboard tools on, the text copied in the
      * last 2 minutes shows once as a chip in the tools' place ([com.materialapps.keyboard.keyboard.JustCopied], #3188). Off by default. */
     var offerCopied: Boolean
@@ -492,6 +510,7 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         const val IMPORTED_WORDS_COUNT = "importedWordsCount"
         const val PASSWORD_MANAGER_SUGGESTIONS = "passwordManagerSuggestions"
         const val CLIPBOARD_HISTORY = "clipboardHistory"
+        const val CLIPBOARD_RETENTION = "clipboardRetention"
         const val OFFER_COPIED = "offerCopied"
         const val HEIGHT = "keyboardHeight"
         const val HOLD_DELAY = "holdDelay"

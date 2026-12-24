@@ -137,6 +137,11 @@ class HexKeyboard : InputMethodService() {
         if (key == TypingPreferences.SHIFTED_WORDS) engine.shiftedWordsChanged()
         if (key == TypingPreferences.USE_IMPORTED_WORDS || key == TypingPreferences.IMPORTED_WORDS) engine.personalWordsChanged()
         if (key == TypingPreferences.CLIPBOARD_HISTORY) clipKeeper.sync()
+        if (key == TypingPreferences.CLIPBOARD_RETENTION) {
+            ClipboardHistory.lifetimeMs = feedback.clipboardRetention.ms
+            expireClips()
+            view?.clipboardChanged()
+        }
         if (key == TypingPreferences.OFFER_COPIED || key == TypingPreferences.CLIPBOARD_HISTORY) view?.toolsChanged()
     }
     // The strip's Paste tool comes and goes with the clipboard (Labs › Keyboard › Keyboard tools): the
@@ -228,6 +233,7 @@ class HexKeyboard : InputMethodService() {
         active = this
         getSharedPreferences("typing", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(typingChanged)
         contentResolver.registerContentObserver(UserDictionary.Words.CONTENT_URI, true, dictionaryChanged)
+        ClipboardHistory.lifetimeMs = feedback.clipboardRetention.ms
         clipKeeper.sync()
         ClipboardHistory.changed = { expiry.post(expire) }
         expireClips()
@@ -336,6 +342,7 @@ class HexKeyboard : InputMethodService() {
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)
         matchNavigationBar()
+        ClipboardHistory.lifetimeMs = feedback.clipboardRetention.ms
         expireClips()
         // Settings › Keyboard › Height or Labs › Keyboard › Key colors changed while a dictation ran: the new keys
         // now, before they show. Labs › Keyboard › Hardware keyboard's lab may have changed too: the strip or the keys.

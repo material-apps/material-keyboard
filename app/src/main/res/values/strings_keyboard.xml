@@ -109,18 +109,9 @@
     <string name="keyboard_paste_copied">Paste “%1$s”</string>
     <string name="keyboard_clipboard_empty">Text and images you copy appear here · pin to keep them</string>
     <string name="keyboard_clipboard_off">Clipboard history is off · turn it on in Settings › Labs</string>
-    <string name="clipboard_limit_note">Keeps up to 20 recent and 20 pinned texts and images. Unpinned items are removed after 1 hour.</string>
+    <string name="clipboard_limit_note">Keeps up to 20 recent and 20 pinned items; pinned items always stay.</string>
     <string name="clipboard_image">Image</string>
     <string name="keyboard_clipboard_current">Current</string>
-    <string name="keyboard_clipboard_hint">Tap to paste · use the buttons to pin or delete</string>
-    <plurals name="keyboard_clipboard_recent_count">
-        <item quantity="one">%d recent</item>
-        <item quantity="other">%d recent</item>
-    </plurals>
-    <plurals name="keyboard_clipboard_pinned_count">
-        <item quantity="one">%d pinned</item>
-        <item quantity="other">%d pinned</item>
-    </plurals>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">Clear %d copied item? Pinned ones stay.</item>
         <item quantity="other">Clear %d copied items? Pinned ones stay.</item>

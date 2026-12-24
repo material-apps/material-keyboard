@@ -73,6 +73,8 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
     /** The enabled languages or the Labs Arabic layout changed while the chooser is open: draw its list again;
      * closed, nothing to do. */
     fun languageChooserChanged() { if (visibility == VISIBLE && page == Page.Languages) show(Page.Languages) }
+    /** Clipboard history's retention changed: an open Clipboard page lists what is still kept again. */
+    fun clipboardChanged() { if (visibility == VISIBLE && page == Page.Clipboard) show(Page.Clipboard) }
 
     private fun show(next: Page) {
         // The Clipboard page redraws in place after a hold, Pin or Clear: it keeps its scroll.

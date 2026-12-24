@@ -20,7 +20,6 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.core.view.ViewCompat
 import com.materialapps.keyboard.R
 import com.materialapps.keyboard.useInter
 import java.io.File
@@ -28,11 +27,11 @@ import java.lang.ref.WeakReference
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 
-/** The Hex menu's Clipboard page (Labs › Keyboard › Clipboard history): a line saying what a tap does and how many
- * items are kept, with Clear set apart at its end, then the current clip and each kept text or image on a key-coloured
- * tile, pinned first. A tap types the text or pastes the image and closes the menu; every tile shows Delete and,
- * while history is on, Pin/Unpin buttons of its own (and TalkBack actions). Clear asks first and says that pinned
- * items stay. The tiles take the system's key colour, as the emoji panel does, whatever the key colours. */
+/** The Hex menu's Clipboard page (Labs › Keyboard › Clipboard history): a compact list with Clear set apart above
+ * (asking first, and saying that pinned items stay), then the current clip highlighted in the modifier colour and
+ * each kept text or image on one key-coloured 48dp row, pinned first. A tap types the text or pastes the image and
+ * closes the menu; each row ends in 48dp Pin/Unpin (while history is on) and Delete buttons. The rows take the
+ * system's key colour, as the emoji panel does, whatever the key colours. */
 internal class ClipboardPage(private val context: Context, private val body: LinearLayout,
                              private val paste: (String) -> Unit, private val redraw: () -> Unit,
                              private val current: () -> CurrentClip? = { null },
@@ -82,7 +81,7 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
             }, LinearLayout.LayoutParams(-1, -2))
             return
         }
-        header(history.count { !it.pinned }, history.count { it.pinned })
+        header(history.count { !it.pinned })
         entries.forEach(::tile)
         body.addView(text(s(R.string.clipboard_limit_note), 12f, 450, R.color.quiet).apply {
             setPadding(dp(16f), dp(12f), dp(16f), 0)
@@ -106,49 +105,39 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         return listOf(live) + history.map { Stored(it) }
     }
 
-    /** The line above the tiles: what a tap does and how many items are kept, and Clear at its end; while Clear asks,
-     * its question instead. */
-    private fun header(unpinned: Int, pinned: Int) {
-        val line = LinearLayout(context).apply {
-            gravity = Gravity.CENTER_VERTICAL; minimumHeight = dp(40f); setPadding(dp(16f), 0, dp(4f), 0)
-        }
+    /** The compact line above the rows: Clear at its end while anything unpinned can go; while Clear asks, its
+     * question instead. Nothing while every kept copy is pinned. */
+    private fun header(unpinned: Int) {
         if (clearing && unpinned > 0) {
+            val line = LinearLayout(context).apply {
+                gravity = Gravity.CENTER_VERTICAL; minimumHeight = dp(44f); setPadding(dp(16f), 0, dp(4f), 0)
+            }
             line.addView(text(context.resources.getQuantityString(R.plurals.keyboard_clipboard_clear_confirm, unpinned, unpinned),
                 13f, 500, R.color.ink).apply { maxLines = 2 }, LinearLayout.LayoutParams(0, -2, 1f))
             line.addView(action(R.string.keyboard_clipboard_cancel) { clearing = false; redraw() })
             line.addView(action(R.string.keyboard_clipboard_clear) {
                 ClipboardHistory.clearUnpinned(context); clearing = false; redraw()
             })
-        } else {
-            val info = LinearLayout(context).apply {
-                orientation = LinearLayout.VERTICAL; setPadding(0, dp(6f), 0, dp(6f))
+            body.addView(line, LinearLayout.LayoutParams(-1, -2))
+        } else if (unpinned > 0) {
+            val line = LinearLayout(context).apply {
+                gravity = Gravity.CENTER_VERTICAL; setPadding(dp(16f), 0, dp(4f), 0)
             }
-            info.addView(text(s(R.string.keyboard_clipboard_hint), 13f, 450, R.color.quiet).apply { maxLines = 2 })
-            if (unpinned + pinned > 0) {
-                val recent = context.resources.getQuantityString(R.plurals.keyboard_clipboard_recent_count, unpinned, unpinned)
-                val pinnedText = context.resources.getQuantityString(R.plurals.keyboard_clipboard_pinned_count, pinned, pinned)
-                val counts = when {
-                    pinned > 0 && unpinned > 0 -> "$pinnedText · $recent"
-                    pinned > 0 -> pinnedText
-                    else -> recent
-                }
-                info.addView(text(counts, 12f, 450, R.color.quiet).apply { setPadding(0, dp(2f), 0, 0) })
-            }
-            line.addView(info, LinearLayout.LayoutParams(0, -2, 1f))
-            if (unpinned > 0) line.addView(action(R.string.keyboard_clipboard_clear) { clearing = true; redraw() })
+            line.addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
+            line.addView(action(R.string.keyboard_clipboard_clear) { clearing = true; redraw() })
+            body.addView(line, LinearLayout.LayoutParams(-1, -2))
         }
-        body.addView(line, LinearLayout.LayoutParams(-1, -2))
     }
 
     private fun tile(entry: Entry) {
         val pinned = entry.pinned
         val showPin = entry is Stored || historyOn()
-        val tile = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            background = keyShape()
-        }
-        val face = LinearLayout(context).apply {
-            gravity = Gravity.CENTER_VERTICAL; setPadding(dp(12f), dp(10f), dp(8f), dp(10f)); minimumHeight = dp(44f)
+        val row = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = dp(48f)
+            setPadding(dp(12f), 0, dp(4f), 0)
+            background = tileShape(entry.current)
             isFocusable = true
             contentDescription = describe(entry)
             setOnClickListener {
@@ -161,72 +150,41 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
                     is LiveImage -> pasteCurrent()
                 }
             }
-            // TalkBack's actions beside the visible Pin and Delete buttons.
-            if (showPin) ViewCompat.addAccessibilityAction(this,
-                s(if (pinned) R.string.keyboard_clipboard_unpin else R.string.keyboard_clipboard_pin)) { _, _ ->
-                togglePin(entry); true
-            }
-            ViewCompat.addAccessibilityAction(this, s(R.string.keyboard_clipboard_delete)) { _, _ ->
-                delete(entry); true
-            }
         }
         when (entry) {
             is Stored -> if (entry.item.isImage) {
-                face.addView(imageHolder(path = entry.item.uri!!), LinearLayout.LayoutParams(dp(96f), dp(96f)).apply { marginEnd = dp(12f) })
+                row.addView(imageHolder(path = entry.item.uri!!),
+                    LinearLayout.LayoutParams(dp(40f), dp(40f)).apply { marginEnd = dp(10f) })
             }
             is LiveImage -> {
-                face.addView(imageHolder(uri = Uri.parse(entry.uri)), LinearLayout.LayoutParams(dp(96f), dp(96f)).apply { marginEnd = dp(12f) })
+                row.addView(imageHolder(uri = Uri.parse(entry.uri)),
+                    LinearLayout.LayoutParams(dp(40f), dp(40f)).apply { marginEnd = dp(10f) })
             }
             is LiveText -> Unit
         }
-        val content = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-        badges(entry)?.let { content.addView(it) }
         val preview = when (entry) {
             is Stored -> if (entry.item.isImage) null else ClipboardRules.preview(entry.item.text)
             is LiveText -> ClipboardRules.preview(entry.text)
             is LiveImage -> null
         }
         if (preview != null) {
-            content.addView(text(preview, 15f, 450, R.color.ink).apply {
-                maxLines = 2; ellipsize = TextUtils.TruncateAt.END
+            row.addView(text(preview.replace('\n', ' '), 15f, 450, R.color.ink).apply {
+                maxLines = 1; ellipsize = TextUtils.TruncateAt.END
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            }, LinearLayout.LayoutParams(-1, -2))
+            }, LinearLayout.LayoutParams(0, -2, 1f))
+        } else {
+            row.addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
         }
-        face.addView(content, LinearLayout.LayoutParams(0, -2, 1f))
         if (showPin) {
-            face.addView(tileAction(if (pinned) R.string.keyboard_clipboard_unpin else R.string.keyboard_clipboard_pin,
-                R.drawable.ic_pin, pinned) { togglePin(entry) },
-                LinearLayout.LayoutParams(dp(40f), dp(40f)).apply { marginStart = dp(2f) })
+            row.addView(tileAction(if (pinned) R.string.keyboard_clipboard_unpin else R.string.keyboard_clipboard_pin,
+                R.drawable.ic_pin, pinned) { togglePin(entry) }, LinearLayout.LayoutParams(dp(48f), dp(48f)))
         }
-        face.addView(tileAction(R.string.keyboard_clipboard_delete, R.drawable.ic_delete, false) { delete(entry) },
-            LinearLayout.LayoutParams(dp(40f), dp(40f)).apply { marginStart = dp(2f) })
-        tile.addView(face, LinearLayout.LayoutParams(-1, -2))
-        body.addView(tile, LinearLayout.LayoutParams(-1, -2).apply {
+        row.addView(tileAction(R.string.keyboard_clipboard_delete, R.drawable.ic_delete, false) { delete(entry) },
+            LinearLayout.LayoutParams(dp(48f), dp(48f)))
+        body.addView(row, LinearLayout.LayoutParams(-1, -2).apply {
             val side = dp(KeyboardMetrics.SIDE + KeyboardMetrics.GAP / 2)
             marginStart = side; marginEnd = side; topMargin = dp(KeyboardMetrics.GAP)
         })
-    }
-
-    /** The subtle Current and Pinned labels on a tile; image thumbnails keep them beside, never over, the picture. */
-    private fun badges(entry: Entry): LinearLayout? {
-        if (!entry.current && !entry.pinned) return null
-        return LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            if (entry.current) addView(label(R.string.keyboard_clipboard_current))
-            if (entry.pinned) {
-                if (childCount > 0) addView(View(context), LinearLayout.LayoutParams(dp(8f), 1))
-                addView(ImageView(context).apply {
-                    setImageResource(R.drawable.ic_pin)
-                    imageTintList = ColorStateList.valueOf(color(R.color.quiet))
-                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                }, LinearLayout.LayoutParams(dp(12f), dp(12f)).apply { marginEnd = dp(4f) })
-                addView(label(R.string.keyboard_clipboard_pinned))
-            }
-        }
-    }
-
-    private fun label(id: Int) = text(s(id), 11f, 500, R.color.quiet).apply {
-        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
 
     private fun describe(entry: Entry): String {
@@ -266,8 +224,8 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         redraw()
     }
 
-    /** A small tile button with its own accessible name; selected fills its background and darkens its icon. Pressing
-     * it never reaches the tile's paste click. */
+    /** A 48dp tile button with its own accessible name; selected fills its background and darkens its icon. Pressing
+     * it never reaches the row's paste click. */
     private fun tileAction(label: Int, icon: Int, selected: Boolean, click: () -> Unit) = FrameLayout(context).apply {
         isFocusable = true; isSelected = selected; contentDescription = s(label); background = iconShape(selected)
         setOnClickListener { click() }
@@ -278,10 +236,9 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         }, FrameLayout.LayoutParams(dp(20f), dp(20f), Gravity.CENTER))
     }
 
-    /** An image copy's thumbnail at about 96dp: a neutral placeholder at once, then a sampled decode on a background
-     * thread; the Image text stays as the fallback when it cannot be read. Cached by path and mtime (or URI) so
-     * reopening the menu is instant, and a view only binds while its tag still matches the same image and it is
-     * attached. */
+    /** An image copy's 40dp thumbnail: a neutral placeholder at once, then a sampled decode on a background thread;
+     * the Image text stays as the fallback when it cannot be read. Cached by path and mtime (or URI) so reopening the
+     * menu is instant, and a view only binds while its tag still matches the same image and it is attached. */
     private fun imageHolder(path: String? = null, uri: Uri? = null): FrameLayout {
         val key = imageKey(path, uri)
         val image = ImageView(context).apply {
@@ -293,7 +250,7 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
                 setColor(color(R.color.rule))
             }
         }
-        val fallback = text(s(R.string.clipboard_image), 15f, 450, R.color.ink).apply {
+        val fallback = text(s(R.string.clipboard_image), 10f, 450, R.color.ink).apply {
             gravity = Gravity.CENTER
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             visibility = View.GONE
@@ -309,7 +266,7 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
             image.background = null
             return holder
         }
-        val target = dp(96f).coerceAtLeast(1)
+        val target = dp(40f).coerceAtLeast(1)
         val holderRef = WeakReference(holder)
         val resolver = context.applicationContext.contentResolver
         thumbExecutor.execute {
@@ -362,12 +319,12 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         }
     }
 
-    /** A key's own look: its colour and corner, darker while pressed. */
-    private fun keyShape(): StateListDrawable {
+    /** A row's own look: key colour and corner, the current clip in the modifier colour, darker while pressed. */
+    private fun tileShape(current: Boolean): StateListDrawable {
         fun shape(c: Int) = GradientDrawable().apply { cornerRadius = KeyboardMetrics.CORNER * density; setColor(color(c)) }
         return StateListDrawable().apply {
             addState(intArrayOf(android.R.attr.state_pressed), shape(R.color.pressed))
-            addState(intArrayOf(), shape(R.color.key))
+            addState(intArrayOf(), shape(if (current) R.color.modifier else R.color.key))
         }
     }
 

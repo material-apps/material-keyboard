@@ -61,6 +61,7 @@ import com.materialapps.keyboard.keyboard.HoldSpace
 import com.materialapps.keyboard.keyboard.KeyboardHeight
 import com.materialapps.keyboard.typing.AdaptiveTouchModel
 import com.materialapps.keyboard.typing.AdaptiveTouchStore
+import com.materialapps.keyboard.typing.ClipboardRetention
 import com.materialapps.keyboard.typing.PackInfo
 import com.materialapps.keyboard.typing.PackInstallState
 import com.materialapps.keyboard.typing.Spoken
@@ -103,6 +104,14 @@ internal val HoldDelay.label get() = when (this) {
     HoldDelay.Short -> R.string.hold_delay_short
     HoldDelay.Default -> R.string.hold_delay_default
     HoldDelay.Long -> R.string.hold_delay_long
+}
+
+/** A Labs › Keyboard › Clipboard history › Keep for choice's name. */
+internal val ClipboardRetention.label get() = when (this) {
+    ClipboardRetention.OneHour -> R.string.settings_clipboard_retention_hour
+    ClipboardRetention.OneDay -> R.string.settings_clipboard_retention_day
+    ClipboardRetention.SevenDays -> R.string.settings_clipboard_retention_week
+    ClipboardRetention.Never -> R.string.settings_clipboard_retention_never
 }
 
 /** A Labs › Keyboard › Hold space choice's name. */
@@ -465,6 +474,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     val keyboardTools = remember(revision) { typing.keyboardTools }
     val toolsBetweenWords = remember(revision) { typing.toolsBetweenWords }
     val clipboardHistory = remember(revision) { typing.clipboardHistory }
+    val clipboardRetention = remember(revision) { typing.clipboardRetention }
     val offerCopied = remember(revision) { typing.offerCopied }
     val smartQuotes = remember(revision) { typing.smartQuotes }
     val swipeDeleteLetters = remember(revision) { typing.swipeDeleteLetters }
@@ -1192,6 +1202,15 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                         if (it) ClipboardHistory.begin(context) else ClipboardHistory.deleteAll(context)
                                     },
                                 )
+                                if (clipboardHistory) {
+                                    HorizontalDivider(Modifier.padding(start = 16.dp))
+                                    // Labs › Keyboard › Clipboard history › Keep for: how long unpinned copies stay.
+                                    ClickableRow(
+                                        title = stringResource(R.string.settings_clipboard_retention),
+                                        value = stringResource(clipboardRetention.label),
+                                        onClick = { sheet = "clipboardRetention" },
+                                    )
+                                }
                                 HorizontalDivider(Modifier.padding(start = 16.dp))
                                 // Labs › Keyboard › Offer what I just copied: reads only what Clipboard history keeps.
                                 SwitchRow(
@@ -1397,6 +1416,16 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
             selected = keyColor,
             onSelect = {
                 typing.keyColor = it
+                sheet = ""
+            },
+            onDismiss = { sheet = "" },
+        )
+        "clipboardRetention" -> ChoiceSheet(
+            title = stringResource(R.string.settings_clipboard_retention),
+            options = ClipboardRetention.entries.map { ChoiceOption(it, stringResource(it.label)) },
+            selected = clipboardRetention,
+            onSelect = {
+                typing.clipboardRetention = it
                 sheet = ""
             },
             onDismiss = { sheet = "" },

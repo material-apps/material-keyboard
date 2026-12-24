@@ -33,8 +33,9 @@ internal object ClipboardRules {
     /** Unpinned texts kept, newest first; pinned ones have their own limit. */
     const val RECENT = 20
     const val PINNED = 20
-    /** An unpinned text goes an hour after it was copied, as Android 13's own clipboard and Gboard's history. */
-    const val LIFETIME_MS = 60 * 60 * 1000L
+    /** The default lifetime of an unpinned copy: a day after it was copied (Labs › Keyboard › Clipboard history ›
+     * Keep for changes it, down to an hour, up to a week, or never). */
+    const val DEFAULT_LIFETIME_MS = 24 * 60 * 60 * 1000L
     const val MAX_LENGTH = 10_000
     /** The largest image kept, in bytes: bigger copies are never recorded. */
     const val MAX_IMAGE_BYTES = 8 * 1024 * 1024
@@ -92,15 +93,19 @@ internal object ClipboardRules {
     /** Whether two kept copies are the same one: images by their file, texts by their text. */
     private fun same(a: CopiedText, b: CopiedText) = if (b.uri != null) a.uri == b.uri else a.uri == null && a.text == b.text
 
-    /** What is still kept at [now]: pinned first, then the newest. An unpinned text an hour old goes, and so does one
-     * dated after [now] by a clock set back, rather than staying for longer than an hour. */
-    fun current(items: List<CopiedText>, now: Long): List<CopiedText> =
-        ordered(items.filter { it.pinned || now - it.copiedAt in 0 until LIFETIME_MS })
+    /** What is still kept at [now] with a lifetime of [lifetimeMs] (null: never expires): pinned first, then the
+     * newest. An unpinned copy older than the lifetime goes, and so does one dated after [now] by a clock set back,
+     * rather than staying for longer than the lifetime. */
+    fun current(items: List<CopiedText>, now: Long, lifetimeMs: Long? = DEFAULT_LIFETIME_MS): List<CopiedText> =
+        ordered(items.filter { it.pinned || lifetimeMs == null || now - it.copiedAt in 0 until lifetimeMs })
 
-    /** When the next unpinned text kept at [now] expires, or null when none will (nothing kept, or every text pinned):
-     * the keyboard sets its timer for that moment, and none at all when this is null. */
-    fun nextExpiry(items: List<CopiedText>, now: Long): Long? =
-        current(items, now).filter { !it.pinned }.minOfOrNull { it.copiedAt + LIFETIME_MS }
+    /** When the next unpinned copy kept at [now] expires under [lifetimeMs], or null when none will (nothing kept,
+     * every copy pinned, or a lifetime of null for never): the keyboard sets its timer for that moment, and none at
+     * all when this is null. */
+    fun nextExpiry(items: List<CopiedText>, now: Long, lifetimeMs: Long? = DEFAULT_LIFETIME_MS): Long? {
+        if (lifetimeMs == null) return null
+        return current(items, now, lifetimeMs).filter { !it.pinned }.minOfOrNull { it.copiedAt + lifetimeMs }
+    }
 
     private fun ordered(items: List<CopiedText>): List<CopiedText> {
         val (pinned, recent) = items.partition { it.pinned }
@@ -220,17 +225,20 @@ internal object ClipboardHistory {
 
     /** Told after each change, so the keyboard sets its timer for the next expiry again. */
     @Volatile var changed: (() -> Unit)? = null
+    /** How long an unpinned copy stays before it goes, in milliseconds; null keeps them forever. Pinned copies always
+     * stay. Set from Labs › Keyboard › Clipboard history › Keep for as the keyboard starts and when it changes. */
+    @Volatile var lifetimeMs: Long? = ClipboardRules.DEFAULT_LIFETIME_MS
 
     private fun targetFile(context: Context) = File(context.applicationContext.noBackupFilesDir, FILE)
     private fun file(context: Context) = AtomicFile(targetFile(context))
 
     /** Expired texts leave the file now, not when someone next looks; returns when the next one expires, if any. */
     @Synchronized fun purge(context: Context, now: Long = System.currentTimeMillis()): Long? =
-        ClipboardRules.nextExpiry(items(context, now), now)
+        ClipboardRules.nextExpiry(items(context, now), now, lifetimeMs)
 
     @Synchronized fun items(context: Context, now: Long = System.currentTimeMillis()): List<CopiedText> {
         val all = loaded ?: read(context)
-        val current = ClipboardRules.current(all, now)
+        val current = ClipboardRules.current(all, now, lifetimeMs)
         val changed = loaded == null && current != all || loaded != null && current != loaded
         loaded = current
         if (changed) write(context)
@@ -356,7 +364,7 @@ internal object ClipboardHistory {
 
     private fun update(context: Context, items: List<CopiedText>) {
         val before = loaded.orEmpty()
-        loaded = ClipboardRules.current(items, System.currentTimeMillis())
+        loaded = ClipboardRules.current(items, System.currentTimeMillis(), lifetimeMs)
         val kept = loaded.orEmpty()
         val removed = before.mapNotNull { it.uri }.filter { uri -> kept.none { it.uri == uri } }
         if (removed.isNotEmpty()) persistence.execute { removed.forEach { runCatching { File(it).delete() } } }
