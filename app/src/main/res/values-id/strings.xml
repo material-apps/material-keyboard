@@ -68,7 +68,7 @@
     <string name="settings_privacy_labs">Beberapa fitur di Labs menyimpan sesuatu di ponsel ini dan tidak pernah mengirimkannya:</string>
     <string name="settings_privacy_lab_touch">Rata-rata posisi Anda mengetuk setiap tombol. “Hapus yang dipelajari Material Keyboard” di Labs akan menghapusnya.</string>
     <string name="settings_privacy_lab_fast_taps">Satu angka tentang seberapa longgar ketukan cepat dibaca, disesuaikan dari koreksi otomatis yang Anda urungkan dan perbaikan yang Anda pilih. Menonaktifkannya, atau “Hapus yang dipelajari Material Keyboard” di Labs, akan meresetnya.</string>
-    <string name="settings_privacy_lab_clipboard">Membaca yang Anda salin dan menyimpan 20 teks dan gambar terakhir, masing-masing selama satu jam kecuali Anda menyematkannya, dengan melewati yang ditandai aplikasi sebagai sensitif dan apa pun yang disalin saat kolom sandi terbuka. Menonaktifkannya akan menghapusnya.</string>
+    <string name="settings_privacy_lab_clipboard">Membaca yang Anda salin dan menyimpan 20 teks dan gambar terakhir selama 24 jam kecuali Anda menyematkannya, dengan melewati yang ditandai aplikasi sebagai sensitif dan apa pun yang disalin saat kolom sandi terbuka. Anda dapat mengubah berapa lama item disimpan di Labs. Menonaktifkannya akan menghapusnya.</string>
     <string name="settings_privacy_lab_words">Kata-kata dari berkas yang Anda pilih untuk diimpor. Menonaktifkannya menghentikan saran; “Hapus kata yang diimpor” akan menghapusnya.</string>
     <string name="settings_privacy_lab_learned">Kata yang Anda biarkan seperti yang diketik, ditambahkan ke kamus pribadi Android yang juga dapat dibaca keyboard lain. Hapus di sana, atau ketuk baris yang ditampilkan Material Keyboard saat menambahkannya; menghapus instalasi Material Keyboard tidak menghapusnya.</string>
     <string name="settings_privacy_policy">Kebijakan privasi</string>
@@ -175,7 +175,7 @@
     <string name="adaptive_touch_reset_confirm">Reset pembelajaran sentuhan?</string>
     <string name="adaptive_touch_reset_action">Reset</string>
     <string name="clipboard_history">Riwayat papan klip</string>
-    <string name="clipboard_history_detail">Membaca yang Anda salin dan menyimpan 20 teks dan gambar terakhir di ponsel ini, masing-masing selama satu jam kecuali Anda menyematkannya. Melewati yang ditandai aplikasi sebagai sensitif. Menonaktifkannya akan menghapusnya.</string>
+    <string name="clipboard_history_detail">Membaca yang Anda salin dan menyimpan 20 teks dan gambar terakhir di ponsel ini selama 24 jam kecuali Anda menyematkannya; «Simpan item yang disalin selama» mengubah berapa lama item disimpan. Melewati yang ditandai aplikasi sebagai sensitif. Menonaktifkannya akan menghapusnya.</string>
     <string name="offer_copied">Tawarkan yang baru saja saya salin</string>
     <string name="offer_copied_detail">Dengan Riwayat papan klip dan Alat keyboard aktif, teks yang disalin dalam 2 menit terakhir muncul sekali di strip kolom kosong. Ketuk untuk mengetiknya, atau ✕ untuk menyembunyikannya.</string>
     <string name="password_manager_suggestions">Saran pengelola sandi</string>
@@ -370,4 +370,10 @@
     <string name="settings_one_handed_side">Sisi</string>
     <string name="settings_one_handed_side_right">Kanan</string>
     <string name="settings_one_handed_side_left">Kiri</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">Simpan item yang disalin selama</string>
+    <string name="settings_clipboard_retention_hour">1 jam</string>
+    <string name="settings_clipboard_retention_day">24 jam</string>
+    <string name="settings_clipboard_retention_week">7 hari</string>
+    <string name="settings_clipboard_retention_never">Tidak pernah</string>
 </resources>

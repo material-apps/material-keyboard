@@ -69,7 +69,7 @@
     <string name="settings_privacy_labs">Certaines fonctions de Labs gardent quelque chose sur ce téléphone et ne l’envoient jamais :</string>
     <string name="settings_privacy_lab_touch">Une moyenne de l’endroit où vous touchez chaque touche. « Supprimer ce que Material Keyboard a appris » dans Labs l’efface.</string>
     <string name="settings_privacy_lab_fast_taps">Un nombre indiquant à quel point les appuis rapides sont lus avec plus de latitude, ajusté selon les corrections automatiques que vous annulez et les corrections que vous choisissez. Le désactiver, ou « Supprimer ce que Material Keyboard a appris » dans Labs, le réinitialise.</string>
-    <string name="settings_privacy_lab_clipboard">Lit ce que vous copiez et garde les 20 derniers textes et images, chacun pendant une heure sauf si vous l’épinglez, en ignorant ce qu’une app marque comme sensible et tout ce qui est copié dans un champ de mot de passe ouvert. Le désactiver les supprime.</string>
+    <string name="settings_privacy_lab_clipboard">Lit ce que vous copiez et garde les 20 derniers textes et images pendant 24 heures sauf si vous l’épinglez, en ignorant ce qu’une app marque comme sensible et tout ce qui est copié dans un champ de mot de passe ouvert. Vous pouvez modifier leur durée de conservation dans Labs. Le désactiver les supprime.</string>
     <string name="settings_privacy_lab_words">Les mots d’un fichier que vous choisissez d’importer. Le désactiver arrête les suggestions ; « Retirer les mots importés » les supprime.</string>
     <string name="settings_privacy_lab_learned">Les mots que vous gardez tels que vous les avez tapés sont ajoutés au dictionnaire personnel d’Android, que d’autres claviers peuvent aussi lire. Retirez-les là-bas ou touchez la ligne que Material Keyboard affiche quand il en ajoute un ; désinstaller Material Keyboard ne les efface pas.</string>
     <string name="settings_privacy_policy">Politique de confidentialité</string>
@@ -180,7 +180,7 @@
     <string name="adaptive_touch_reset_confirm">Réinitialiser l’apprentissage du toucher ?</string>
     <string name="adaptive_touch_reset_action">Réinitialiser</string>
     <string name="clipboard_history">Historique du presse-papiers</string>
-    <string name="clipboard_history_detail">Lit ce que vous copiez et garde les 20 derniers textes et images sur ce téléphone, chacun pendant une heure sauf si vous l’épinglez. Ignore ce qu’une app marque comme sensible. Le désactiver les supprime.</string>
+    <string name="clipboard_history_detail">Lit ce que vous copiez et garde les 20 derniers textes et images sur ce téléphone pendant 24 heures sauf si vous les épinglez ; « Conserver les éléments copiés pendant » détermine combien de temps ils restent. Ignore ce qu’une app marque comme sensible. Le désactiver les supprime.</string>
     <string name="offer_copied">Proposer ce que je viens de copier</string>
     <string name="offer_copied_detail">Avec l’historique du presse-papiers et les outils du clavier activés, un texte copié dans les 2 dernières minutes apparaît une fois dans la bande d’un champ vide. Touchez-le pour l’écrire, ou ✕ pour le masquer.</string>
     <string name="password_manager_suggestions">Suggestions du gestionnaire de mots de passe</string>
@@ -381,4 +381,10 @@
     <string name="settings_one_handed_side">Côté</string>
     <string name="settings_one_handed_side_right">Droitier</string>
     <string name="settings_one_handed_side_left">Gaucher</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">Conserver les éléments copiés pendant</string>
+    <string name="settings_clipboard_retention_hour">1 heure</string>
+    <string name="settings_clipboard_retention_day">24 heures</string>
+    <string name="settings_clipboard_retention_week">7 jours</string>
+    <string name="settings_clipboard_retention_never">Jamais</string>
 </resources>

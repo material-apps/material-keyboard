@@ -68,14 +68,12 @@
     <string name="keyboard_action_previous">Sebelumnya</string>
     <string name="keyboard_action_search">Cari</string>
     <string name="keyboard_action_send">Kirim</string>
-    <string name="keyboard_menu_feedback">Umpan balik mengetik</string>
     <string name="keyboard_menu_accents">Karakter lainnya</string>
     <string name="keyboard_menu_clipboard">Papan klip</string>
     <string name="keyboard_paste_copied">Tempel “%1$s”</string>
     <string name="keyboard_clipboard_empty">Teks dan gambar yang Anda salin muncul di sini · sematkan untuk menyimpannya</string>
-    <string name="clipboard_limit_note">Menyimpan hingga 20 teks dan gambar terbaru serta 20 yang disematkan. Item yang tidak disematkan dihapus setelah 1 jam.</string>
+    <string name="clipboard_limit_note">Menyimpan hingga 20 item terbaru dan 20 item yang disematkan; item yang disematkan selalu tetap ada.</string>
     <string name="clipboard_image">Gambar</string>
-    <string name="keyboard_clipboard_hint">Ketuk untuk menempel · gunakan tombol untuk menyematkan atau menghapus</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="other">Hapus %d item yang disalin? Yang disematkan tetap ada.</item>
     </plurals>
@@ -85,8 +83,6 @@
     <string name="keyboard_clipboard_delete">Hapus</string>
     <string name="keyboard_clipboard_cancel">Batal</string>
     <string name="keyboard_clipboard_clear">Hapus semua</string>
-    <string name="keyboard_menu_popups">Pop-up tombol</string>
-    <string name="keyboard_menu_haptics">Haptik tombol</string>
     <string name="keyboard_on">Aktif</string>
     <string name="keyboard_off">Mati</string>
     <string name="settings_auto_capitalisation">Kapitalisasi otomatis</string>
@@ -94,12 +90,6 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Dipilih</string>
-    <plurals name="keyboard_clipboard_recent_count">
-        <item quantity="other">%d terbaru</item>
-    </plurals>
-    <plurals name="keyboard_clipboard_pinned_count">
-        <item quantity="other">%d disematkan</item>
-    </plurals>
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">Riwayat papan klip mati · nyalakan di Setelan › Labs</string>
     <string name="keyboard_clipboard_current">Saat ini</string>
@@ -108,4 +98,9 @@
     <string name="keyboard_one_handed_announce_right">Keyboard satu tangan di kanan</string>
     <string name="keyboard_one_handed_announce_left">Keyboard satu tangan di kiri</string>
     <string name="keyboard_one_handed_announce_off">Mode satu tangan mati</string>
+    <!-- Chrome, reorder and action bar (0.1.35) -->
+    <string name="keyboard_one_handed_move_left">Pindahkan keyboard ke kiri</string>
+    <string name="keyboard_one_handed_move_right">Pindahkan keyboard ke kanan</string>
+    <string name="keyboard_tools_reorder">Urutkan ulang alat</string>
+    <string name="keyboard_menu_section_action_bar">Bilah tindakan</string>
 </resources>

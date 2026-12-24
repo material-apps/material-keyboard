@@ -68,14 +68,12 @@
     <string name="keyboard_action_previous">Précédent</string>
     <string name="keyboard_action_search">Rechercher</string>
     <string name="keyboard_action_send">Envoyer</string>
-    <string name="keyboard_menu_feedback">Retour de frappe</string>
     <string name="keyboard_menu_accents">Plus de caractères</string>
     <string name="keyboard_menu_clipboard">Presse-papiers</string>
     <string name="keyboard_paste_copied">Coller « %1$s »</string>
     <string name="keyboard_clipboard_empty">Le texte et les images que vous copiez apparaissent ici · épinglez-les pour les garder</string>
-    <string name="clipboard_limit_note">Garde jusqu’à 20 textes et images récents et 20 épinglés. Les éléments non épinglés sont supprimés après 1 heure.</string>
+    <string name="clipboard_limit_note">Garde jusqu’à 20 éléments récents et 20 épinglés ; les éléments épinglés restent toujours.</string>
     <string name="clipboard_image">Image</string>
-    <string name="keyboard_clipboard_hint">Touchez pour coller · utilisez les boutons pour épingler ou supprimer</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">Effacer %d élément copié ? Les éléments épinglés restent.</item>
         <item quantity="other">Effacer %d éléments copiés ? Les éléments épinglés restent.</item>
@@ -86,8 +84,6 @@
     <string name="keyboard_clipboard_delete">Supprimer</string>
     <string name="keyboard_clipboard_cancel">Annuler</string>
     <string name="keyboard_clipboard_clear">Effacer</string>
-    <string name="keyboard_menu_popups">Aperçus de touche</string>
-    <string name="keyboard_menu_haptics">Retour haptique des touches</string>
     <string name="keyboard_on">Activé</string>
     <string name="keyboard_off">Désactivé</string>
     <string name="settings_auto_capitalisation">Majuscule automatique</string>
@@ -95,14 +91,6 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Sélectionné</string>
-    <plurals name="keyboard_clipboard_recent_count">
-        <item quantity="one">%d récent</item>
-        <item quantity="other">%d récents</item>
-    </plurals>
-    <plurals name="keyboard_clipboard_pinned_count">
-        <item quantity="one">%d épinglé</item>
-        <item quantity="other">%d épinglés</item>
-    </plurals>
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">L’historique du presse-papiers est désactivé · activez-le dans Paramètres › Labs</string>
     <string name="keyboard_clipboard_current">Actuel</string>
@@ -111,4 +99,9 @@
     <string name="keyboard_one_handed_announce_right">Clavier à une main à droite</string>
     <string name="keyboard_one_handed_announce_left">Clavier à une main à gauche</string>
     <string name="keyboard_one_handed_announce_off">Mode à une main désactivé</string>
+    <!-- Chrome, reorder and action bar (0.1.35) -->
+    <string name="keyboard_one_handed_move_left">Déplacer le clavier à gauche</string>
+    <string name="keyboard_one_handed_move_right">Déplacer le clavier à droite</string>
+    <string name="keyboard_tools_reorder">Réorganiser les outils</string>
+    <string name="keyboard_menu_section_action_bar">Barre d’actions</string>
 </resources>

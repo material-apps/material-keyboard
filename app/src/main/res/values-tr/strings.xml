@@ -61,7 +61,7 @@
     <string name="settings_privacy_labs">Bazı Labs özellikleri bu telefonda bir şeyler saklar ve bunları asla göndermez:</string>
     <string name="settings_privacy_lab_touch">Her tuşa dokunduğunuz yerin ortalaması. Labs\'taki “Material Keyboard\'un öğrendiklerini sil” bunu kaldırır.</string>
     <string name="settings_privacy_lab_fast_taps">Hızlı dokunuşların ne kadar esnek okunacağını belirten tek bir sayı; geri aldığınız otomatik düzeltmelerden ve seçtiğiniz düzeltmelerden ayarlanır. Kapatmak veya Labs\'taki “Material Keyboard\'un öğrendiklerini sil” onu sıfırlar.</string>
-    <string name="settings_privacy_lab_clipboard">Kopyaladıklarınızı okur ve son 20 metin ve görseli, sabitlemediğiniz sürece her birini bir saat tutar; bir uygulamanın hassas olarak işaretlediklerini ve bir parola alanı açıkken kopyalanan her şeyi atlar. Kapatmak bunları siler.</string>
+    <string name="settings_privacy_lab_clipboard">Kopyaladıklarınızı okur ve son 20 metin ve görseli, sabitlemediğiniz sürece 24 saat tutar; bir uygulamanın hassas olarak işaretlediklerini ve bir parola alanı açıkken kopyalanan her şeyi atlar. Ne kadar süre kalacaklarını Labs bölümünden değiştirebilirsiniz. Kapatmak bunları siler.</string>
     <string name="settings_privacy_lab_words">İçe aktarmayı seçtiğiniz bir dosyadaki kelimeler. Kapatmak önerileri durdurur; “İçe aktarılan kelimeleri kaldır” bunları siler.</string>
     <string name="settings_privacy_lab_learned">Yazdığınız gibi bıraktığınız kelimeler; diğer klavyelerin de okuyabildiği Android\'in kişisel sözlüğüne eklenir. Onları oradan kaldırın veya Material Keyboard bir kelime eklediğinde gösterdiği satıra dokunun; Material Keyboard\'u kaldırmak bunları silmez.</string>
     <string name="settings_privacy_policy">Gizlilik politikası</string>
@@ -168,7 +168,7 @@
     <string name="adaptive_touch_reset_confirm">Dokunma öğrenimi sıfırlansın mı?</string>
     <string name="adaptive_touch_reset_action">Sıfırla</string>
     <string name="clipboard_history">Pano geçmişi</string>
-    <string name="clipboard_history_detail">Kopyaladıklarınızı okur ve son 20 metin ve görseli bu telefonda, sabitlemediğiniz sürece her birini bir saat tutar. Bir uygulamanın hassas olarak işaretlediklerini atlar. Kapatmak bunları siler.</string>
+    <string name="clipboard_history_detail">Kopyaladıklarınızı okur ve son 20 metin ve görseli bu telefonda, sabitlemediğiniz sürece 24 saat tutar; “Kopyalanan öğeleri şu süre boyunca tut” ne kadar kalacaklarını değiştirir. Bir uygulamanın hassas olarak işaretlediklerini atlar. Kapatmak bunları siler.</string>
     <string name="offer_copied">Az önce kopyaladığımı öner</string>
     <string name="offer_copied_detail">Pano geçmişi ve Klavye araçları açıkken, son 2 dakikada kopyalanan metin boş bir alanda şeritte bir kez görünür. Yazmak için dokunun, gizlemek için ✕.</string>
     <string name="password_manager_suggestions">Parola yöneticisi önerileri</string>
@@ -379,4 +379,10 @@
     <string name="settings_one_handed_side">Taraf</string>
     <string name="settings_one_handed_side_right">Sağ el</string>
     <string name="settings_one_handed_side_left">Sol el</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">Kopyalanan öğeleri şu süre boyunca tut</string>
+    <string name="settings_clipboard_retention_hour">1 saat</string>
+    <string name="settings_clipboard_retention_day">24 saat</string>
+    <string name="settings_clipboard_retention_week">7 gün</string>
+    <string name="settings_clipboard_retention_never">Asla</string>
 </resources>

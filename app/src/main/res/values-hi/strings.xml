@@ -69,7 +69,7 @@
     <string name="settings_privacy_labs">Labs की कुछ सुविधाएँ इसी फ़ोन पर कुछ रखती हैं और उसे कभी नहीं भेजतीं:</string>
     <string name="settings_privacy_lab_touch">हर कुंजी पर आपके टैप करने की जगह का औसत। Labs में “Material Keyboard ने जो सीखा उसे हटाएँ” इसे हटा देता है।</string>
     <string name="settings_privacy_lab_fast_taps">एक संख्या कि तेज़ टैप कितनी ढीली तरह से पढ़े जाते हैं, जो आपके द्वारा पूर्ववत किए गए ऑटोकरेक्ट और चुने गए सुधारों से समायोजित होती है। इसे बंद करना, या Labs में “Material Keyboard ने जो सीखा उसे हटाएँ”, इसे रीसेट करता है।</string>
-    <string name="settings_privacy_lab_clipboard">आपके द्वारा कॉपी किए टेक्स्ट और चित्र पढ़ता है और आख़िरी 20 टेक्स्ट व चित्र रखता है, हर एक को एक घंटे तक जब तक आप उसे पिन न करें, जो कुछ ऐप संवेदनशील चिह्नित करता है और पासवर्ड फ़ील्ड खुला होने पर कॉपी किया जाता है उसे छोड़कर। इसे बंद करना उन्हें हटा देता है।</string>
+    <string name="settings_privacy_lab_clipboard">आपके द्वारा कॉपी किए टेक्स्ट और चित्र पढ़ता है और आख़िरी 20 टेक्स्ट व चित्र 24 घंटे तक रखता है जब तक आप उन्हें पिन न करें, जो कुछ ऐप संवेदनशील चिह्नित करता है और पासवर्ड फ़ील्ड खुला होने पर कॉपी किया जाता है उसे छोड़कर। वे कितने समय रहेंगे यह आप Labs में बदल सकते हैं। इसे बंद करना उन्हें हटा देता है।</string>
     <string name="settings_privacy_lab_words">आपके द्वारा आयात करने के लिए चुनी गई फ़ाइल के शब्द। इसे बंद करना सुझाव रोक देता है; “आयातित शब्द हटाएँ” उन्हें हटा देता है।</string>
     <string name="settings_privacy_lab_learned">आपके द्वारा जैसे टाइप किया गया वैसे ही रखे गए शब्द, Android के व्यक्तिगत शब्दकोश में जोड़े जाते हैं, जिसे दूसरे कीबोर्ड भी पढ़ सकते हैं। उन्हें वहाँ से हटाएँ, या Material Keyboard द्वारा शब्द जोड़ते समय दिखाई गई पंक्ति पर टैप करें; Material Keyboard को अनइंस्टॉल करने से वे नहीं हटते।</string>
     <string name="settings_privacy_policy">गोपनीयता नीति</string>
@@ -180,7 +180,7 @@
     <string name="adaptive_touch_reset_confirm">टच सीखना रीसेट करें?</string>
     <string name="adaptive_touch_reset_action">रीसेट करें</string>
     <string name="clipboard_history">क्लिपबोर्ड इतिहास</string>
-    <string name="clipboard_history_detail">आपके द्वारा कॉपी किए गए टेक्स्ट और चित्र पढ़ता है और आख़िरी 20 टेक्स्ट व चित्र इसी फ़ोन पर रखता है, हर एक को एक घंटे तक जब तक आप उसे पिन न करें। जो कुछ ऐप संवेदनशील चिह्नित करता है उसे छोड़ देता है। इसे बंद करना उन्हें हटा देता है।</string>
+    <string name="clipboard_history_detail">आपके द्वारा कॉपी किए गए टेक्स्ट और चित्र पढ़ता है और आख़िरी 20 टेक्स्ट व चित्र इसी फ़ोन पर 24 घंटे तक रखता है जब तक आप उन्हें पिन न करें; «कॉपी किए आइटम इतने समय तक रखें» बदलता है कि वे कितने समय रहें। जो कुछ ऐप संवेदनशील चिह्नित करता है उसे छोड़ देता है। इसे बंद करना उन्हें हटा देता है।</string>
     <string name="offer_copied">अभी जो कॉपी किया उसे सुझाएँ</string>
     <string name="offer_copied_detail">क्लिपबोर्ड इतिहास और कीबोर्ड टूल चालू होने पर, पिछले 2 मिनट में कॉपी किया गया टेक्स्ट खाली फ़ील्ड की पट्टी में एक बार दिखता है। टाइप करने के लिए उस पर टैप करें, या छिपाने के लिए ✕।</string>
     <string name="password_manager_suggestions">पासवर्ड मैनेजर सुझाव</string>
@@ -381,4 +381,10 @@
     <string name="settings_one_handed_side">ओर</string>
     <string name="settings_one_handed_side_right">दाएँ हाथ का</string>
     <string name="settings_one_handed_side_left">बाएँ हाथ का</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">कॉपी किए आइटम इतने समय तक रखें</string>
+    <string name="settings_clipboard_retention_hour">1 घंटा</string>
+    <string name="settings_clipboard_retention_day">24 घंटे</string>
+    <string name="settings_clipboard_retention_week">7 दिन</string>
+    <string name="settings_clipboard_retention_never">कभी नहीं</string>
 </resources>

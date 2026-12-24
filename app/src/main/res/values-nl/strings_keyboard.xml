@@ -68,14 +68,12 @@
     <string name="keyboard_action_previous">Vorige</string>
     <string name="keyboard_action_search">Zoeken</string>
     <string name="keyboard_action_send">Verzenden</string>
-    <string name="keyboard_menu_feedback">Typfeedback</string>
     <string name="keyboard_menu_accents">Meer tekens</string>
     <string name="keyboard_menu_clipboard">Klembord</string>
     <string name="keyboard_paste_copied">“%1$s” plakken</string>
     <string name="keyboard_clipboard_empty">Tekst en afbeeldingen die je kopieert, verschijnen hier · zet ze vast om ze te bewaren</string>
-    <string name="clipboard_limit_note">Bewaart tot 20 recente en 20 vastgezette teksten en afbeeldingen. Niet-vastgezette items worden na 1 uur verwijderd.</string>
+    <string name="clipboard_limit_note">Bewaart tot 20 recente en 20 vastgezette items; vastgezette items blijven altijd staan.</string>
     <string name="clipboard_image">Afbeelding</string>
-    <string name="keyboard_clipboard_hint">Tik om te plakken · gebruik de knoppen om vast te zetten of te verwijderen</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">%d gekopieerd item wissen? Vastgezette blijven staan.</item>
         <item quantity="other">%d gekopieerde items wissen? Vastgezette blijven staan.</item>
@@ -86,8 +84,6 @@
     <string name="keyboard_clipboard_delete">Verwijderen</string>
     <string name="keyboard_clipboard_cancel">Annuleren</string>
     <string name="keyboard_clipboard_clear">Wissen</string>
-    <string name="keyboard_menu_popups">Toets-pop-ups</string>
-    <string name="keyboard_menu_haptics">Haptische feedback toetsen</string>
     <string name="keyboard_on">Aan</string>
     <string name="keyboard_off">Uit</string>
     <string name="settings_auto_capitalisation">Automatische hoofdletters</string>
@@ -95,14 +91,6 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Geselecteerd</string>
-    <plurals name="keyboard_clipboard_recent_count">
-        <item quantity="one">%d recent</item>
-        <item quantity="other">%d recent</item>
-    </plurals>
-    <plurals name="keyboard_clipboard_pinned_count">
-        <item quantity="one">%d vastgezet</item>
-        <item quantity="other">%d vastgezet</item>
-    </plurals>
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">Klembordgeschiedenis staat uit · zet deze aan in Instellingen › Labs</string>
     <string name="keyboard_clipboard_current">Huidig</string>
@@ -111,4 +99,9 @@
     <string name="keyboard_one_handed_announce_right">Eenhandstoetsenbord rechts</string>
     <string name="keyboard_one_handed_announce_left">Eenhandstoetsenbord links</string>
     <string name="keyboard_one_handed_announce_off">Eenhandsmodus uit</string>
+    <!-- Chrome, reorder and action bar (0.1.35) -->
+    <string name="keyboard_one_handed_move_left">Toetsenbord naar links verplaatsen</string>
+    <string name="keyboard_one_handed_move_right">Toetsenbord naar rechts verplaatsen</string>
+    <string name="keyboard_tools_reorder">Hulpmiddelen opnieuw ordenen</string>
+    <string name="keyboard_menu_section_action_bar">Actiebalk</string>
 </resources>

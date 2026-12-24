@@ -68,14 +68,12 @@
     <string name="keyboard_action_previous">Anterior</string>
     <string name="keyboard_action_search">Buscar</string>
     <string name="keyboard_action_send">Enviar</string>
-    <string name="keyboard_menu_feedback">Respuesta al escribir</string>
     <string name="keyboard_menu_accents">Más caracteres</string>
     <string name="keyboard_menu_clipboard">Portapapeles</string>
     <string name="keyboard_paste_copied">Pegar «%1$s»</string>
     <string name="keyboard_clipboard_empty">El texto y las imágenes que copias aparecen aquí · fíjalos para conservarlos</string>
-    <string name="clipboard_limit_note">Guarda hasta 20 textos e imágenes recientes y 20 fijados. Los elementos no fijados se eliminan tras 1 hora.</string>
+    <string name="clipboard_limit_note">Guarda hasta 20 elementos recientes y 20 fijados; los elementos fijados se quedan siempre.</string>
     <string name="clipboard_image">Imagen</string>
-    <string name="keyboard_clipboard_hint">Toca para pegar · usa los botones para fijar o eliminar</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">¿Borrar %d elemento copiado? Los fijados se quedan.</item>
         <item quantity="other">¿Borrar %d elementos copiados? Los fijados se quedan.</item>
@@ -86,8 +84,6 @@
     <string name="keyboard_clipboard_delete">Borrar</string>
     <string name="keyboard_clipboard_cancel">Cancelar</string>
     <string name="keyboard_clipboard_clear">Borrar todo</string>
-    <string name="keyboard_menu_popups">Ventanas de tecla</string>
-    <string name="keyboard_menu_haptics">Respuesta háptica de teclas</string>
     <string name="keyboard_on">Activado</string>
     <string name="keyboard_off">Desactivado</string>
     <string name="settings_auto_capitalisation">Mayúsculas automáticas</string>
@@ -95,14 +91,6 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Seleccionado</string>
-    <plurals name="keyboard_clipboard_recent_count">
-        <item quantity="one">%d reciente</item>
-        <item quantity="other">%d recientes</item>
-    </plurals>
-    <plurals name="keyboard_clipboard_pinned_count">
-        <item quantity="one">%d fijado</item>
-        <item quantity="other">%d fijados</item>
-    </plurals>
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">El historial del portapapeles está desactivado · actívalo en Ajustes › Labs</string>
     <string name="keyboard_clipboard_current">Actual</string>
@@ -111,4 +99,9 @@
     <string name="keyboard_one_handed_announce_right">Teclado de una mano a la derecha</string>
     <string name="keyboard_one_handed_announce_left">Teclado de una mano a la izquierda</string>
     <string name="keyboard_one_handed_announce_off">Modo de una mano desactivado</string>
+    <!-- Chrome, reorder and action bar (0.1.35) -->
+    <string name="keyboard_one_handed_move_left">Mover teclado a la izquierda</string>
+    <string name="keyboard_one_handed_move_right">Mover teclado a la derecha</string>
+    <string name="keyboard_tools_reorder">Reordenar herramientas</string>
+    <string name="keyboard_menu_section_action_bar">Barra de acciones</string>
 </resources>

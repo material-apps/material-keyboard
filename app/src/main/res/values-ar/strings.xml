@@ -73,7 +73,7 @@
     <string name="settings_privacy_labs">بعض ميزات Labs تحتفظ بشيء على هذا الهاتف ولا ترسله أبدًا:</string>
     <string name="settings_privacy_lab_touch">متوسط مكان نقرك لكل مفتاح. يزيله «حذف ما تعلمه Material Keyboard» في Labs.</string>
     <string name="settings_privacy_lab_fast_taps">رقم واحد لمدى قراءة النقرات السريعة بتسامح أكبر، يُضبط من التصحيحات التلقائية التي تتراجع عنها والتصحيحات التي تختارها. إيقاف تشغيله أو «حذف ما تعلمه Material Keyboard» في Labs يعيد ضبطه.</string>
-    <string name="settings_privacy_lab_clipboard">يقرأ ما تنسخه ويحتفظ بآخر 20 نصًا وصورة، كل منها لمدة ساعة ما لم تثبّته، مع تخطي ما يعلّمه تطبيق كحساس وأي شيء يُنسخ أثناء فتح حقل كلمة مرور. إيقاف تشغيله يحذفها.</string>
+    <string name="settings_privacy_lab_clipboard">يقرأ ما تنسخه ويحتفظ بآخر 20 نصًا وصورة لمدة 24 ساعة ما لم تثبّته، مع تخطي ما يعلّمه تطبيق كحساس وأي شيء يُنسخ أثناء فتح حقل كلمة مرور. يمكنك تغيير مدة احتفاظه بها في Labs. إيقاف تشغيله يحذفها.</string>
     <string name="settings_privacy_lab_words">الكلمات من ملف تختار استيراده. إيقاف تشغيله يوقف الاقتراحات؛ «إزالة الكلمات المستوردة» يحذفها.</string>
     <string name="settings_privacy_lab_learned">الكلمات التي تبقيها كما كُتبت، تُضاف إلى القاموس الشخصي في Android الذي يمكن للوحات المفاتيح الأخرى قراءته أيضًا. احذفها من هناك، أو انقر على السطر الذي يعرضه Material Keyboard عند إضافة كلمة؛ إلغاء تثبيت Material Keyboard يتركها.</string>
     <string name="settings_privacy_policy">سياسة الخصوصية</string>
@@ -200,7 +200,7 @@
     <string name="adaptive_touch_reset_confirm">إعادة ضبط تعلّم اللمس؟</string>
     <string name="adaptive_touch_reset_action">إعادة ضبط</string>
     <string name="clipboard_history">سجل الحافظة</string>
-    <string name="clipboard_history_detail">يقرأ ما تنسخه ويحتفظ بآخر 20 نصًا وصورة على هذا الهاتف، كل منها لمدة ساعة ما لم تثبّته. يتخطى ما يعلّمه تطبيق كحساس. إيقاف تشغيله يحذفها.</string>
+    <string name="clipboard_history_detail">يقرأ ما تنسخه ويحتفظ بآخر 20 نصًا وصورة على هذا الهاتف لمدة 24 ساعة ما لم تثبّتها؛ يغيّر «الاحتفاظ بالعناصر المنسوخة لمدة» مدة بقائها. يتخطى ما يعلّمه تطبيق كحساس. إيقاف تشغيله يحذفها.</string>
     <string name="offer_copied">اقتراح ما نسخته للتوّ</string>
     <string name="offer_copied_detail">عند تشغيل سجل الحافظة وأدوات لوحة المفاتيح، يظهر نص نُسخ خلال آخر دقيقتين مرة واحدة في شريط حقل فارغ. انقر عليه لكتابته، أو ✕ لإخفائه.</string>
     <string name="password_manager_suggestions">اقتراحات مدير كلمات المرور</string>
@@ -425,4 +425,10 @@
     <string name="settings_one_handed_side">الجانب</string>
     <string name="settings_one_handed_side_right">أيمن</string>
     <string name="settings_one_handed_side_left">أيسر</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">الاحتفاظ بالعناصر المنسوخة لمدة</string>
+    <string name="settings_clipboard_retention_hour">ساعة واحدة</string>
+    <string name="settings_clipboard_retention_day">24 ساعة</string>
+    <string name="settings_clipboard_retention_week">7 أيام</string>
+    <string name="settings_clipboard_retention_never">أبدًا</string>
 </resources>

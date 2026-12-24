@@ -68,14 +68,12 @@
     <string name="keyboard_action_previous">Indietro</string>
     <string name="keyboard_action_search">Cerca</string>
     <string name="keyboard_action_send">Invia</string>
-    <string name="keyboard_menu_feedback">Feedback di digitazione</string>
     <string name="keyboard_menu_accents">Altri caratteri</string>
     <string name="keyboard_menu_clipboard">Appunti</string>
     <string name="keyboard_paste_copied">Incolla «%1$s»</string>
     <string name="keyboard_clipboard_empty">Il testo e le immagini che copi appaiono qui · fissali per conservarli</string>
-    <string name="clipboard_limit_note">Tiene fino a 20 testi e immagini recenti e 20 fissati. Gli elementi non fissati vengono rimossi dopo 1 ora.</string>
+    <string name="clipboard_limit_note">Tiene fino a 20 elementi recenti e 20 fissati; gli elementi fissati restano sempre.</string>
     <string name="clipboard_image">Immagine</string>
-    <string name="keyboard_clipboard_hint">Tocca per incollare · usa i pulsanti per fissare o eliminare</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">Eliminare %d elemento copiato? Quelli fissati restano.</item>
         <item quantity="other">Eliminare %d elementi copiati? Quelli fissati restano.</item>
@@ -86,8 +84,6 @@
     <string name="keyboard_clipboard_delete">Elimina</string>
     <string name="keyboard_clipboard_cancel">Annulla</string>
     <string name="keyboard_clipboard_clear">Svuota</string>
-    <string name="keyboard_menu_popups">Anteprime dei tasti</string>
-    <string name="keyboard_menu_haptics">Feedback aptico dei tasti</string>
     <string name="keyboard_on">Attivo</string>
     <string name="keyboard_off">Disattivo</string>
     <string name="settings_auto_capitalisation">Maiuscola automatica</string>
@@ -95,14 +91,6 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Selezionato</string>
-    <plurals name="keyboard_clipboard_recent_count">
-        <item quantity="one">%d recente</item>
-        <item quantity="other">%d recenti</item>
-    </plurals>
-    <plurals name="keyboard_clipboard_pinned_count">
-        <item quantity="one">%d fissato</item>
-        <item quantity="other">%d fissati</item>
-    </plurals>
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">La cronologia degli appunti è disattivata · attivala in Impostazioni › Labs</string>
     <string name="keyboard_clipboard_current">Attuale</string>
@@ -111,4 +99,9 @@
     <string name="keyboard_one_handed_announce_right">Tastiera a una mano a destra</string>
     <string name="keyboard_one_handed_announce_left">Tastiera a una mano a sinistra</string>
     <string name="keyboard_one_handed_announce_off">Modalità a una mano disattivata</string>
+    <!-- Chrome, reorder and action bar (0.1.35) -->
+    <string name="keyboard_one_handed_move_left">Sposta tastiera a sinistra</string>
+    <string name="keyboard_one_handed_move_right">Sposta tastiera a destra</string>
+    <string name="keyboard_tools_reorder">Riordina strumenti</string>
+    <string name="keyboard_menu_section_action_bar">Barra azioni</string>
 </resources>

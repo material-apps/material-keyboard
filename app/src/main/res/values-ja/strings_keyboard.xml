@@ -68,14 +68,12 @@
     <string name="keyboard_action_previous">前へ</string>
     <string name="keyboard_action_search">検索</string>
     <string name="keyboard_action_send">送信</string>
-    <string name="keyboard_menu_feedback">入力フィードバック</string>
     <string name="keyboard_menu_accents">その他の文字</string>
     <string name="keyboard_menu_clipboard">クリップボード</string>
     <string name="keyboard_paste_copied">「%1$s」を貼り付け</string>
     <string name="keyboard_clipboard_empty">コピーしたテキストや画像がここに表示されます · ピン留めすると保持できます</string>
-    <string name="clipboard_limit_note">最大 20 件の最近のテキストと画像、20 件のピン留め項目を保持します。ピン留めされていない項目は 1 時間後に削除されます。</string>
+    <string name="clipboard_limit_note">最大 20 件の最近の項目と 20 件のピン留め項目を保持します。ピン留めされた項目は常に残ります。</string>
     <string name="clipboard_image">画像</string>
-    <string name="keyboard_clipboard_hint">タップで貼り付け · ピン留めや削除はボタンから</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="other">コピーした %d 件の項目を削除しますか？ピン留めされたものは残ります。</item>
     </plurals>
@@ -85,8 +83,6 @@
     <string name="keyboard_clipboard_delete">削除</string>
     <string name="keyboard_clipboard_cancel">キャンセル</string>
     <string name="keyboard_clipboard_clear">クリア</string>
-    <string name="keyboard_menu_popups">キーポップアップ</string>
-    <string name="keyboard_menu_haptics">キーの触覚フィードバック</string>
     <string name="keyboard_on">オン</string>
     <string name="keyboard_off">オフ</string>
     <string name="settings_auto_capitalisation">自動大文字化</string>
@@ -94,12 +90,6 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">選択済み</string>
-    <plurals name="keyboard_clipboard_recent_count">
-        <item quantity="other">%d 件の最近</item>
-    </plurals>
-    <plurals name="keyboard_clipboard_pinned_count">
-        <item quantity="other">%d 件のピン留め</item>
-    </plurals>
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">クリップボード履歴はオフです · 設定 › Labs でオンにしてください</string>
     <string name="keyboard_clipboard_current">現在</string>
@@ -108,4 +98,9 @@
     <string name="keyboard_one_handed_announce_right">片手キーボードは右側</string>
     <string name="keyboard_one_handed_announce_left">片手キーボードは左側</string>
     <string name="keyboard_one_handed_announce_off">片手モードはオフ</string>
+    <!-- Chrome, reorder and action bar (0.1.35) -->
+    <string name="keyboard_one_handed_move_left">キーボードを左へ移動</string>
+    <string name="keyboard_one_handed_move_right">キーボードを右へ移動</string>
+    <string name="keyboard_tools_reorder">ツールの並び替え</string>
+    <string name="keyboard_menu_section_action_bar">アクションバー</string>
 </resources>

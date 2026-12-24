@@ -69,7 +69,7 @@
     <string name="settings_privacy_labs">Alcune funzioni di Labs conservano qualcosa su questo telefono e non lo inviano mai:</string>
     <string name="settings_privacy_lab_touch">Una media di dove tocchi ogni tasto. «Elimina ciò che Material Keyboard ha imparato» in Labs la rimuove.</string>
     <string name="settings_privacy_lab_fast_taps">Un numero che indica quanto più ampiamente vengono letti i tocchi rapidi, regolato dalle correzioni automatiche che annulli e dalle correzioni che scegli. Disattivarlo, o «Elimina ciò che Material Keyboard ha imparato» in Labs, lo azzera.</string>
-    <string name="settings_privacy_lab_clipboard">Legge ciò che copi e conserva gli ultimi 20 testi e immagini, ciascuno per un’ora a meno che tu non lo fissi, saltando ciò che un’app segna come sensibile e tutto ciò che viene copiato con un campo password aperto. Disattivarlo li elimina.</string>
+    <string name="settings_privacy_lab_clipboard">Legge ciò che copi e conserva gli ultimi 20 testi e immagini per 24 ore a meno che tu non li fissi, saltando ciò che un’app segna come sensibile e tutto ciò che viene copiato con un campo password aperto. Puoi cambiare per quanto tempo restano in Labs. Disattivarlo li elimina.</string>
     <string name="settings_privacy_lab_words">Le parole di un file che scegli di importare. Disattivarlo ferma i suggerimenti; «Rimuovi parole importate» le elimina.</string>
     <string name="settings_privacy_lab_learned">Le parole che tieni come le hai scritte vengono aggiunte al dizionario personale di Android, che anche altre tastiere possono leggere. Rimuovile lì o tocca la riga che Material Keyboard mostra quando ne aggiunge una; disinstallare Material Keyboard non le elimina.</string>
     <string name="settings_privacy_policy">Informativa sulla privacy</string>
@@ -180,7 +180,7 @@
     <string name="adaptive_touch_reset_confirm">Reimpostare l’apprendimento del tocco?</string>
     <string name="adaptive_touch_reset_action">Reimposta</string>
     <string name="clipboard_history">Cronologia appunti</string>
-    <string name="clipboard_history_detail">Legge ciò che copi e conserva gli ultimi 20 testi e immagini su questo telefono, ciascuno per un’ora a meno che tu non lo fissi. Salta ciò che un’app segna come sensibile. Disattivarla li elimina.</string>
+    <string name="clipboard_history_detail">Legge ciò che copi e conserva gli ultimi 20 testi e immagini su questo telefono per 24 ore a meno che tu non li fissi; «Conserva gli elementi copiati per» cambia per quanto tempo restano. Salta ciò che un’app segna come sensibile. Disattivarla li elimina.</string>
     <string name="offer_copied">Offri ciò che ho appena copiato</string>
     <string name="offer_copied_detail">Con cronologia appunti e strumenti della tastiera attivi, un testo copiato negli ultimi 2 minuti appare una volta nella striscia di un campo vuoto. Toccalo per scriverlo, o ✕ per nasconderlo.</string>
     <string name="password_manager_suggestions">Suggerimenti gestore di password</string>
@@ -381,4 +381,10 @@
     <string name="settings_one_handed_side">Lato</string>
     <string name="settings_one_handed_side_right">Destro</string>
     <string name="settings_one_handed_side_left">Mancino</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">Conserva gli elementi copiati per</string>
+    <string name="settings_clipboard_retention_hour">1 ora</string>
+    <string name="settings_clipboard_retention_day">24 ore</string>
+    <string name="settings_clipboard_retention_week">7 giorni</string>
+    <string name="settings_clipboard_retention_never">Mai</string>
 </resources>

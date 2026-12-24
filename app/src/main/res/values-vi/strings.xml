@@ -68,7 +68,7 @@
     <string name="settings_privacy_labs">Một số tính năng trong Labs lưu nội dung trên điện thoại này và không bao giờ gửi nội dung đó đi:</string>
     <string name="settings_privacy_lab_touch">Điểm trung bình nơi bạn chạm vào từng phím. “Xóa những gì Material Keyboard đã học” trong Labs sẽ xóa dữ liệu này.</string>
     <string name="settings_privacy_lab_fast_taps">Một con số về mức độ đọc rộng hơn cho các lần chạm nhanh, được điều chỉnh từ các lần tự động sửa lỗi bạn hoàn tác và các bản sửa bạn chọn. Tắt tùy chọn này, hoặc “Xóa những gì Material Keyboard đã học” trong Labs, sẽ đặt lại nó.</string>
-    <string name="settings_privacy_lab_clipboard">Đọc những gì bạn sao chép và giữ 20 văn bản và hình ảnh gần nhất, mỗi mục trong một giờ trừ khi bạn ghim, bỏ qua những gì ứng dụng đánh dấu là nhạy cảm và mọi thứ được sao chép khi trường mật khẩu đang mở. Tắt tùy chọn này sẽ xóa chúng.</string>
+    <string name="settings_privacy_lab_clipboard">Đọc những gì bạn sao chép và giữ 20 văn bản và hình ảnh gần nhất trong 24 giờ trừ khi bạn ghim, bỏ qua những gì ứng dụng đánh dấu là nhạy cảm và mọi thứ được sao chép khi trường mật khẩu đang mở. Bạn có thể thay đổi thời gian lưu giữ trong Labs. Tắt tùy chọn này sẽ xóa chúng.</string>
     <string name="settings_privacy_lab_words">Các từ trong tệp bạn chọn nhập. Tắt tùy chọn này sẽ ngừng gợi ý; “Xóa từ đã nhập” sẽ xóa chúng.</string>
     <string name="settings_privacy_lab_learned">Các từ bạn giữ nguyên như đã gõ, được thêm vào từ điển cá nhân của Android mà các bàn phím khác cũng có thể đọc. Xóa chúng ở đó, hoặc nhấn dòng mà Material Keyboard hiển thị khi thêm một từ; gỡ cài đặt Material Keyboard không xóa chúng.</string>
     <string name="settings_privacy_policy">Chính sách quyền riêng tư</string>
@@ -175,7 +175,7 @@
     <string name="adaptive_touch_reset_confirm">Đặt lại học cảm ứng?</string>
     <string name="adaptive_touch_reset_action">Đặt lại</string>
     <string name="clipboard_history">Lịch sử bảng nhớ tạm</string>
-    <string name="clipboard_history_detail">Đọc những gì bạn sao chép và giữ 20 văn bản và hình ảnh gần nhất trên điện thoại này, mỗi mục trong một giờ trừ khi bạn ghim. Bỏ qua những gì ứng dụng đánh dấu là nhạy cảm. Tắt tùy chọn này sẽ xóa chúng.</string>
+    <string name="clipboard_history_detail">Đọc những gì bạn sao chép và giữ 20 văn bản và hình ảnh gần nhất trên điện thoại này trong 24 giờ trừ khi bạn ghim; “Giữ mục đã sao chép trong” thay đổi thời gian lưu giữ. Bỏ qua những gì ứng dụng đánh dấu là nhạy cảm. Tắt tùy chọn này sẽ xóa chúng.</string>
     <string name="offer_copied">Đề xuất nội dung tôi vừa sao chép</string>
     <string name="offer_copied_detail">Khi bật Lịch sử bảng nhớ tạm và Công cụ bàn phím, văn bản được sao chép trong 2 phút qua sẽ hiển thị một lần trong dải của ô trống. Nhấn để gõ nó, hoặc ✕ để ẩn.</string>
     <string name="password_manager_suggestions">Gợi ý trình quản lý mật khẩu</string>
@@ -370,4 +370,10 @@
     <string name="settings_one_handed_side">Bên</string>
     <string name="settings_one_handed_side_right">Tay phải</string>
     <string name="settings_one_handed_side_left">Tay trái</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">Giữ mục đã sao chép trong</string>
+    <string name="settings_clipboard_retention_hour">1 giờ</string>
+    <string name="settings_clipboard_retention_day">24 giờ</string>
+    <string name="settings_clipboard_retention_week">7 ngày</string>
+    <string name="settings_clipboard_retention_never">Không bao giờ</string>
 </resources>

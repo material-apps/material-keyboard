@@ -69,7 +69,7 @@
     <string name="settings_privacy_labs">Labs کی کچھ خصوصیات اسی فون پر کچھ رکھتی ہیں اور اسے کبھی نہیں بھیجتیں:</string>
     <string name="settings_privacy_lab_touch">ہر کی پر ٹیپ کرنے کی جگہ کی اوسط۔ Labs میں «Material Keyboard نے جو سیکھا وہ حذف کریں» اسے ہٹا دیتا ہے۔</string>
     <string name="settings_privacy_lab_fast_taps">تیز ٹیپس کو کتنا نرمی سے پڑھا جائے اس کا ایک عدد، جو آپ کے واپس کردہ خودکار تصحیحات اور منتخب کردہ اصلاحات سے بہتر ہوتا ہے۔ اسے بند کرنا، یا Labs میں «Material Keyboard نے جو سیکھا وہ حذف کریں»، اسے ری سیٹ کرتا ہے۔</string>
-    <string name="settings_privacy_lab_clipboard">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اور تصاویر رکھتا ہے، ہر ایک ایک گھنٹے کے لیے جب تک آپ اسے پن نہ کریں، جو چیز ایپ حساس قرار دے اور پاس ورڈ فیلڈ کھلے ہونے پر کاپی شدہ ہر چیز کو چھوڑتے ہوئے۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
+    <string name="settings_privacy_lab_clipboard">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اور تصاویر 24 گھنٹے کے لیے رکھتا ہے جب تک آپ انہیں پن نہ کریں، جو چیز ایپ حساس قرار دے اور پاس ورڈ فیلڈ کھلے ہونے پر کاپی شدہ ہر چیز کو چھوڑتے ہوئے۔ آپ Labs میں تبدیل کر سکتے ہیں کہ وہ کتنا عرصہ رہیں۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
     <string name="settings_privacy_lab_words">اس فائل کے الفاظ جسے آپ درآمد کرنے کے لیے چنیں۔ اسے بند کرنا تجاویز روک دیتا ہے؛ «درآمد شدہ الفاظ ہٹائیں» انہیں حذف کر دیتا ہے۔</string>
     <string name="settings_privacy_lab_learned">وہ الفاظ جو آپ ویسے ہی رکھتے ہیں جیسے ٹائپ کیے، Android کی ذاتی لغت میں شامل ہو جاتے ہیں جسے دوسرے کی بورڈ بھی پڑھ سکتے ہیں۔ انہیں وہاں سے ہٹائیں، یا جب Material Keyboard کوئی لفظ شامل کرے تو اس کی دکھائی گئی سطر پر ٹیپ کریں؛ Material Keyboard کو ان انسٹال کرنے سے وہ نہیں ہٹتے۔</string>
     <string name="settings_privacy_policy">رازداری کی پالیسی</string>
@@ -180,7 +180,7 @@
     <string name="adaptive_touch_reset_confirm">ٹچ سیکھنا ری سیٹ کریں؟</string>
     <string name="adaptive_touch_reset_action">ری سیٹ کریں</string>
     <string name="clipboard_history">کلپ بورڈ کی تاریخ</string>
-    <string name="clipboard_history_detail">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اور تصاویر اسی فون پر رکھتا ہے، ہر ایک ایک گھنٹے کے لیے جب تک آپ اسے پن نہ کریں۔ جو چیز ایپ حساس قرار دے اسے چھوڑتا ہے۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
+    <string name="clipboard_history_detail">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اور تصاویر اسی فون پر 24 گھنٹے کے لیے رکھتا ہے جب تک آپ انہیں پن نہ کریں؛ «کاپی شدہ آئٹمز کتنے عرصے رکھیں» تبدیل کرتا ہے کہ وہ کتنا عرصہ رہیں۔ جو چیز ایپ حساس قرار دے اسے چھوڑتا ہے۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
     <string name="offer_copied">ابھی جو کاپی کیا اسے پیش کریں</string>
     <string name="offer_copied_detail">کلپ بورڈ کی تاریخ اور کی بورڈ کے اوزار آن ہونے پر، گزشتہ 2 منٹ میں کاپی شدہ متن خالی فیلڈ کی پٹی میں ایک بار دکھائی دیتا ہے۔ اسے ٹائپ کرنے کے لیے اس پر ٹیپ کریں، یا چھپانے کے لیے ✕۔</string>
     <string name="password_manager_suggestions">پاس ورڈ مینیجر کی تجاویز</string>
@@ -381,4 +381,10 @@
     <string name="settings_one_handed_side">طرف</string>
     <string name="settings_one_handed_side_right">دائیں ہاتھ</string>
     <string name="settings_one_handed_side_left">بائیں ہاتھ</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">کاپی شدہ آئٹمز کتنے عرصے رکھیں</string>
+    <string name="settings_clipboard_retention_hour">1 گھنٹہ</string>
+    <string name="settings_clipboard_retention_day">24 گھنٹے</string>
+    <string name="settings_clipboard_retention_week">7 دن</string>
+    <string name="settings_clipboard_retention_never">کبھی نہیں</string>
 </resources>

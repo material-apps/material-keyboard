@@ -68,14 +68,12 @@
     <string name="keyboard_action_previous">Poprzedni</string>
     <string name="keyboard_action_search">Szukaj</string>
     <string name="keyboard_action_send">Wyślij</string>
-    <string name="keyboard_menu_feedback">Informacja zwrotna pisania</string>
     <string name="keyboard_menu_accents">Więcej znaków</string>
     <string name="keyboard_menu_clipboard">Schowek</string>
     <string name="keyboard_paste_copied">Wklej „%1$s”</string>
     <string name="keyboard_clipboard_empty">Kopiowany tekst i obrazy pojawiają się tutaj · przypnij, aby je zachować</string>
-    <string name="clipboard_limit_note">Przechowuje do 20 ostatnich i 20 przypiętych tekstów oraz obrazów. Nieprzypięte elementy są usuwane po 1 godzinie.</string>
+    <string name="clipboard_limit_note">Przechowuje do 20 ostatnich i 20 przypiętych elementów; przypięte elementy zawsze zostają.</string>
     <string name="clipboard_image">Obraz</string>
-    <string name="keyboard_clipboard_hint">Stuknij, aby wkleić · użyj przycisków, aby przypiąć lub usunąć</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">Wyczyścić %d skopiowany element? Przypięte zostaną.</item>
         <item quantity="few">Wyczyścić %d skopiowane elementy? Przypięte zostaną.</item>
@@ -88,8 +86,6 @@
     <string name="keyboard_clipboard_delete">Usuń</string>
     <string name="keyboard_clipboard_cancel">Anuluj</string>
     <string name="keyboard_clipboard_clear">Wyczyść</string>
-    <string name="keyboard_menu_popups">Wyskakujące litery</string>
-    <string name="keyboard_menu_haptics">Haptyka klawiszy</string>
     <string name="keyboard_on">Wł.</string>
     <string name="keyboard_off">Wył.</string>
     <string name="settings_auto_capitalisation">Automatyczne wielkie litery</string>
@@ -97,18 +93,6 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Wybrano</string>
-    <plurals name="keyboard_clipboard_recent_count">
-        <item quantity="one">%d ostatni</item>
-        <item quantity="few">%d ostatnie</item>
-        <item quantity="many">%d ostatnich</item>
-        <item quantity="other">%d ostatnie</item>
-    </plurals>
-    <plurals name="keyboard_clipboard_pinned_count">
-        <item quantity="one">%d przypięty</item>
-        <item quantity="few">%d przypięte</item>
-        <item quantity="many">%d przypiętych</item>
-        <item quantity="other">%d przypięte</item>
-    </plurals>
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">Historia schowka jest wyłączona · włącz ją w Ustawienia › Labs</string>
     <string name="keyboard_clipboard_current">Bieżące</string>
@@ -117,4 +101,9 @@
     <string name="keyboard_one_handed_announce_right">Klawiatura dla jednej ręki po prawej</string>
     <string name="keyboard_one_handed_announce_left">Klawiatura dla jednej ręki po lewej</string>
     <string name="keyboard_one_handed_announce_off">Tryb jednej ręki wyłączony</string>
+    <!-- Chrome, reorder and action bar (0.1.35) -->
+    <string name="keyboard_one_handed_move_left">Przesuń klawiaturę w lewo</string>
+    <string name="keyboard_one_handed_move_right">Przesuń klawiaturę w prawo</string>
+    <string name="keyboard_tools_reorder">Zmień kolejność narzędzi</string>
+    <string name="keyboard_menu_section_action_bar">Pasek akcji</string>
 </resources>

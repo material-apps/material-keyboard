@@ -68,14 +68,12 @@
     <string name="keyboard_action_previous">Trước đó</string>
     <string name="keyboard_action_search">Tìm kiếm</string>
     <string name="keyboard_action_send">Gửi</string>
-    <string name="keyboard_menu_feedback">Phản hồi khi gõ</string>
     <string name="keyboard_menu_accents">Thêm ký tự</string>
     <string name="keyboard_menu_clipboard">Bảng nhớ tạm</string>
     <string name="keyboard_paste_copied">Dán “%1$s”</string>
     <string name="keyboard_clipboard_empty">Văn bản và hình ảnh bạn sao chép sẽ xuất hiện ở đây · ghim để giữ chúng lại</string>
-    <string name="clipboard_limit_note">Giữ tối đa 20 văn bản và hình ảnh gần đây và 20 mục đã ghim. Mục chưa ghim sẽ bị xóa sau 1 giờ.</string>
+    <string name="clipboard_limit_note">Giữ tối đa 20 mục gần đây và 20 mục đã ghim; mục đã ghim luôn được giữ lại.</string>
     <string name="clipboard_image">Hình ảnh</string>
-    <string name="keyboard_clipboard_hint">Nhấn để dán · dùng các nút để ghim hoặc xóa</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="other">Xóa %d mục đã sao chép? Các mục đã ghim vẫn còn.</item>
     </plurals>
@@ -85,8 +83,6 @@
     <string name="keyboard_clipboard_delete">Xóa</string>
     <string name="keyboard_clipboard_cancel">Hủy</string>
     <string name="keyboard_clipboard_clear">Xóa hết</string>
-    <string name="keyboard_menu_popups">Cửa sổ bật lên của phím</string>
-    <string name="keyboard_menu_haptics">Phản hồi xúc giác của phím</string>
     <string name="keyboard_on">Bật</string>
     <string name="keyboard_off">Tắt</string>
     <string name="settings_auto_capitalisation">Tự động viết hoa</string>
@@ -94,12 +90,6 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">Đã chọn</string>
-    <plurals name="keyboard_clipboard_recent_count">
-        <item quantity="other">%d gần đây</item>
-    </plurals>
-    <plurals name="keyboard_clipboard_pinned_count">
-        <item quantity="other">%d đã ghim</item>
-    </plurals>
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">Lịch sử bảng nhớ tạm đang tắt · bật trong Cài đặt › Labs</string>
     <string name="keyboard_clipboard_current">Hiện tại</string>
@@ -108,4 +98,9 @@
     <string name="keyboard_one_handed_announce_right">Bàn phím một tay ở bên phải</string>
     <string name="keyboard_one_handed_announce_left">Bàn phím một tay ở bên trái</string>
     <string name="keyboard_one_handed_announce_off">Chế độ một tay đang tắt</string>
+    <!-- Chrome, reorder and action bar (0.1.35) -->
+    <string name="keyboard_one_handed_move_left">Di chuyển bàn phím sang trái</string>
+    <string name="keyboard_one_handed_move_right">Di chuyển bàn phím sang phải</string>
+    <string name="keyboard_tools_reorder">Sắp xếp lại công cụ</string>
+    <string name="keyboard_menu_section_action_bar">Thanh tác vụ</string>
 </resources>

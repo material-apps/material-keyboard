@@ -69,7 +69,7 @@
     <string name="settings_privacy_labs">Sommige Labs-functies bewaren iets op deze telefoon en versturen het nooit:</string>
     <string name="settings_privacy_lab_touch">Een gemiddelde van waar je elke toets raakt. “Verwijderen wat Material Keyboard heeft geleerd” in Labs verwijdert dit.</string>
     <string name="settings_privacy_lab_fast_taps">Eén getal voor hoeveel ruimer snelle tikken worden gelezen, afgestemd op de automatische correcties die je ongedaan maakt en de correcties die je kiest. Uitzetten, of “Verwijderen wat Material Keyboard heeft geleerd” in Labs, zet dit terug.</string>
-    <string name="settings_privacy_lab_clipboard">Leest wat je kopieert en bewaart de laatste 20 teksten en afbeeldingen, elk een uur tenzij je ze vastzet, waarbij wat een app als gevoelig markeert en alles wat wordt gekopieerd terwijl een wachtwoordveld openstaat, wordt overgeslagen. Uitzetten verwijdert ze.</string>
+    <string name="settings_privacy_lab_clipboard">Leest wat je kopieert en bewaart de laatste 20 teksten en afbeeldingen 24 uur tenzij je ze vastzet, waarbij wat een app als gevoelig markeert en alles wat wordt gekopieerd terwijl een wachtwoordveld openstaat, wordt overgeslagen. Je kunt in Labs wijzigen hoe lang ze blijven. Uitzetten verwijdert ze.</string>
     <string name="settings_privacy_lab_words">De woorden uit een bestand dat je kiest om te importeren. Uitzetten stopt de voorstellen; “Geïmporteerde woorden verwijderen” verwijdert ze.</string>
     <string name="settings_privacy_lab_learned">Woorden die je laat staan zoals je ze typte, toegevoegd aan het persoonlijke woordenboek van Android, dat andere toetsenborden ook kunnen lezen. Verwijder ze daar, of tik op de regel die Material Keyboard toont wanneer het er een toevoegt; als je Material Keyboard verwijdert, blijven ze staan.</string>
     <string name="settings_privacy_policy">Privacybeleid</string>
@@ -180,7 +180,7 @@
     <string name="adaptive_touch_reset_confirm">Tikleren resetten?</string>
     <string name="adaptive_touch_reset_action">Resetten</string>
     <string name="clipboard_history">Klembordgeschiedenis</string>
-    <string name="clipboard_history_detail">Leest wat je kopieert en bewaart de laatste 20 teksten en afbeeldingen op deze telefoon, elk een uur tenzij je ze vastzet. Wat een app als gevoelig markeert, wordt overgeslagen. Uitzetten verwijdert ze.</string>
+    <string name="clipboard_history_detail">Leest wat je kopieert en bewaart de laatste 20 teksten en afbeeldingen op deze telefoon 24 uur tenzij je ze vastzet; ‘Gekopieerde items bewaren voor’ bepaalt hoe lang ze blijven. Wat een app als gevoelig markeert, wordt overgeslagen. Uitzetten verwijdert ze.</string>
     <string name="offer_copied">Aanbieden wat ik zojuist heb gekopieerd</string>
     <string name="offer_copied_detail">Met Klembordgeschiedenis en Toetsenbordhulpmiddelen aan verschijnt een tekst die in de laatste 2 minuten is gekopieerd één keer in de strook van een leeg veld. Tik erop om hem te typen, of ✕ om hem te verbergen.</string>
     <string name="password_manager_suggestions">Wachtwoordmanager-voorstellen</string>
@@ -381,4 +381,10 @@
     <string name="settings_one_handed_side">Kant</string>
     <string name="settings_one_handed_side_right">Rechtshandig</string>
     <string name="settings_one_handed_side_left">Linkshandig</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">Gekopieerde items bewaren voor</string>
+    <string name="settings_clipboard_retention_hour">1 uur</string>
+    <string name="settings_clipboard_retention_day">24 uur</string>
+    <string name="settings_clipboard_retention_week">7 dagen</string>
+    <string name="settings_clipboard_retention_never">Nooit</string>
 </resources>

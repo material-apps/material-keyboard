@@ -69,7 +69,7 @@
     <string name="settings_privacy_labs">Einige Labs-Funktionen speichern etwas auf diesem Telefon und senden es nie:</string>
     <string name="settings_privacy_lab_touch">Den Durchschnitt, wo du jede Taste triffst. „Von Material Keyboard Gelerntes löschen“ in Labs entfernt ihn.</string>
     <string name="settings_privacy_lab_fast_taps">Einen Wert dafür, wie großzügiger schnelles Tippen gelesen wird; er wird aus Autokorrekturen, die du widerrufst, und Korrekturen, die du auswählst, abgestimmt. Ausschalten oder „Von Material Keyboard Gelerntes löschen“ in Labs setzt ihn zurück.</string>
-    <string name="settings_privacy_lab_clipboard">Liest, was du kopierst, und speichert die letzten 20 Texte und Bilder, jedes eine Stunde, sofern du es nicht anheftest. Was eine App als sensibel markiert, und alles, was bei geöffnetem Passwortfeld kopiert wird, wird übersprungen. Ausschalten löscht sie.</string>
+    <string name="settings_privacy_lab_clipboard">Liest, was du kopierst, und speichert die letzten 20 Texte und Bilder 24 Stunden lang, sofern du sie nicht anheftest. Was eine App als sensibel markiert, und alles, was bei geöffnetem Passwortfeld kopiert wird, wird übersprungen. In Labs kannst du ändern, wie lange sie bleiben. Ausschalten löscht sie.</string>
     <string name="settings_privacy_lab_words">Die Wörter aus einer Datei, die du zum Importieren auswählst. Ausschalten beendet die Vorschläge; „Importierte Wörter entfernen“ löscht sie.</string>
     <string name="settings_privacy_lab_learned">Wörter, die du so behältst, wie du sie getippt hast, werden zu Androids persönlichem Wörterbuch hinzugefügt, das auch andere Tastaturen lesen können. Entferne sie dort oder tippe auf die Zeile, die Material Keyboard beim Hinzufügen anzeigt; eine Deinstallation von Material Keyboard lässt sie bestehen.</string>
     <string name="settings_privacy_policy">Datenschutzerklärung</string>
@@ -180,7 +180,7 @@
     <string name="adaptive_touch_reset_confirm">Berührungslernen zurücksetzen?</string>
     <string name="adaptive_touch_reset_action">Zurücksetzen</string>
     <string name="clipboard_history">Zwischenablageverlauf</string>
-    <string name="clipboard_history_detail">Liest, was du kopierst, und speichert die letzten 20 Texte und Bilder auf diesem Telefon, jedes eine Stunde, sofern du es nicht anheftest. Was eine App als sensibel markiert, wird übersprungen. Ausschalten löscht sie.</string>
+    <string name="clipboard_history_detail">Liest, was du kopierst, und speichert die letzten 20 Texte und Bilder auf diesem Telefon 24 Stunden lang, sofern du sie nicht anheftest; „Kopierte Einträge aufbewahren für“ legt fest, wie lange sie bleiben. Was eine App als sensibel markiert, wird übersprungen. Ausschalten löscht sie.</string>
     <string name="offer_copied">Anbieten, was ich gerade kopiert habe</string>
     <string name="offer_copied_detail">Mit eingeschaltetem Zwischenablageverlauf und Tastaturwerkzeugen erscheint ein in den letzten 2 Minuten kopierter Text einmal in der Leiste eines leeren Felds. Tippe darauf, um ihn einzugeben, oder auf ✕, um ihn auszublenden.</string>
     <string name="password_manager_suggestions">Passwortmanager-Vorschläge</string>
@@ -381,4 +381,10 @@
     <string name="settings_one_handed_side">Seite</string>
     <string name="settings_one_handed_side_right">Rechtshändig</string>
     <string name="settings_one_handed_side_left">Linkshändig</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">Kopierte Einträge aufbewahren für</string>
+    <string name="settings_clipboard_retention_hour">1 Stunde</string>
+    <string name="settings_clipboard_retention_day">24 Stunden</string>
+    <string name="settings_clipboard_retention_week">7 Tage</string>
+    <string name="settings_clipboard_retention_never">Nie</string>
 </resources>

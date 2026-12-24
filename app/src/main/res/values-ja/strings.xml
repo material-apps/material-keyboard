@@ -68,7 +68,7 @@
     <string name="settings_privacy_labs">一部の Labs 機能はこのスマートフォンにデータを保存し、決して送信しません:</string>
     <string name="settings_privacy_lab_touch">各キーをタップした位置の平均です。Labs の「Material Keyboard が学習した内容を削除」で削除されます。</string>
     <string name="settings_privacy_lab_fast_taps">素早いタップをどれだけ緩やかに読み取るかを表す数値で、元に戻した自動修正や選んだ修正に基づいて調整されます。オフにするか、Labs の「Material Keyboard が学習した内容を削除」でリセットされます。</string>
-    <string name="settings_privacy_lab_clipboard">コピーした内容を読み取り、最後の 20 件のテキストと画像を、ピン留めしない場合は各 1 時間保存します。アプリが機密としてマークしたものと、パスワード欄が開いている間にコピーされたものはスキップします。オフにすると削除されます。</string>
+    <string name="settings_privacy_lab_clipboard">コピーした内容を読み取り、最後の 20 件のテキストと画像をピン留めしない場合は 24 時間保存します。アプリが機密としてマークしたものと、パスワード欄が開いている間にコピーされたものはスキップします。保存期間は Labs で変更できます。オフにすると削除されます。</string>
     <string name="settings_privacy_lab_words">インポートすることを選んだファイル内の単語です。オフにすると候補の表示が止まり、「インポートした単語を削除」で削除されます。</string>
     <string name="settings_privacy_lab_learned">入力したまま残した単語は Android の個人辞書に追加され、他のキーボードも読み取れます。そちらで削除するか、Material Keyboard が単語を追加したときに表示する行をタップしてください。Material Keyboard をアンインストールしても残ります。</string>
     <string name="settings_privacy_policy">プライバシー ポリシー</string>
@@ -175,7 +175,7 @@
     <string name="adaptive_touch_reset_confirm">タッチ学習をリセットしますか？</string>
     <string name="adaptive_touch_reset_action">リセット</string>
     <string name="clipboard_history">クリップボードの履歴</string>
-    <string name="clipboard_history_detail">コピーした内容を読み取り、最後の 20 件のテキストと画像をこのスマートフォンに保存します。ピン留めしない場合は各 1 時間保存されます。アプリが機密としてマークしたものはスキップします。オフにすると削除されます。</string>
+    <string name="clipboard_history_detail">コピーした内容を読み取り、最後の 20 件のテキストと画像をこのスマートフォンに 24 時間保存します（ピン留めしたものを除く）。保存期間は「コピーした項目の保存期間」で変更できます。アプリが機密としてマークしたものはスキップします。オフにすると削除されます。</string>
     <string name="offer_copied">コピーした内容を提案</string>
     <string name="offer_copied_detail">クリップボードの履歴とキーボード ツールがオンのとき、過去 2 分以内にコピーしたテキストが空の欄のバーに 1 回表示されます。タップして入力するか、✕ で非表示にします。</string>
     <string name="password_manager_suggestions">パスワード マネージャーの候補</string>
@@ -370,4 +370,10 @@
     <string name="settings_one_handed_side">サイド</string>
     <string name="settings_one_handed_side_right">右利き</string>
     <string name="settings_one_handed_side_left">左利き</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">コピーした項目の保存期間</string>
+    <string name="settings_clipboard_retention_hour">1 時間</string>
+    <string name="settings_clipboard_retention_day">24 時間</string>
+    <string name="settings_clipboard_retention_week">7 日間</string>
+    <string name="settings_clipboard_retention_never">無期限</string>
 </resources>

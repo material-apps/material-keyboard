@@ -68,14 +68,12 @@
     <string name="keyboard_action_previous">পূর্ববর্তী</string>
     <string name="keyboard_action_search">খুঁজুন</string>
     <string name="keyboard_action_send">পাঠান</string>
-    <string name="keyboard_menu_feedback">টাইপিং ফিডব্যাক</string>
     <string name="keyboard_menu_accents">আরও অক্ষর</string>
     <string name="keyboard_menu_clipboard">ক্লিপবোর্ড</string>
     <string name="keyboard_paste_copied">“%1$s” পেস্ট করুন</string>
     <string name="keyboard_clipboard_empty">আপনি যা কপি করেন সেই লেখা ও ছবি এখানে দেখায় · সেগুলো রাখতে পিন করুন</string>
-    <string name="clipboard_limit_note">সর্বোচ্চ ২০টি সাম্প্রতিক ও ২০টি পিন করা লেখা ও ছবি রাখে। পিন না করা আইটেম ১ ঘণ্টা পর সরিয়ে ফেলা হয়।</string>
+    <string name="clipboard_limit_note">সর্বোচ্চ ২০টি সাম্প্রতিক ও ২০টি পিন করা আইটেম রাখে; পিন করা আইটেম সবসময় থাকে।</string>
     <string name="clipboard_image">ছবি</string>
-    <string name="keyboard_clipboard_hint">পেস্ট করতে ট্যাপ করুন · পিন বা মুছতে বোতামগুলো ব্যবহার করুন</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">%d টি কপি করা আইটেম মুছবেন? পিন করা থাকবে।</item>
         <item quantity="other">%d টি কপি করা আইটেম মুছবেন? পিন করা থাকবে।</item>
@@ -86,8 +84,6 @@
     <string name="keyboard_clipboard_delete">মুছুন</string>
     <string name="keyboard_clipboard_cancel">বাতিল করুন</string>
     <string name="keyboard_clipboard_clear">মুছুন</string>
-    <string name="keyboard_menu_popups">কী পপ-আপ</string>
-    <string name="keyboard_menu_haptics">কী হ্যাপটিক ফিডব্যাক</string>
     <string name="keyboard_on">চালু</string>
     <string name="keyboard_off">বন্ধ</string>
     <string name="settings_auto_capitalisation">স্বয়ংক্রিয় বড় হাতের অক্ষর</string>
@@ -95,14 +91,6 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">নির্বাচিত</string>
-    <plurals name="keyboard_clipboard_recent_count">
-        <item quantity="one">%d টি সাম্প্রতিক</item>
-        <item quantity="other">%d টি সাম্প্রতিক</item>
-    </plurals>
-    <plurals name="keyboard_clipboard_pinned_count">
-        <item quantity="one">%d টি পিন করা</item>
-        <item quantity="other">%d টি পিন করা</item>
-    </plurals>
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">ক্লিপবোর্ড ইতিহাস বন্ধ · সেটিংস › Labs-এ তা চালু করুন</string>
     <string name="keyboard_clipboard_current">বর্তমান</string>
@@ -111,4 +99,9 @@
     <string name="keyboard_one_handed_announce_right">এক হাতের কীবোর্ড ডান দিকে</string>
     <string name="keyboard_one_handed_announce_left">এক হাতের কীবোর্ড বাঁ দিকে</string>
     <string name="keyboard_one_handed_announce_off">এক হাতের মোড বন্ধ</string>
+    <!-- Chrome, reorder and action bar (0.1.35) -->
+    <string name="keyboard_one_handed_move_left">কীবোর্ড বাঁ দিকে সরান</string>
+    <string name="keyboard_one_handed_move_right">কীবোর্ড ডান দিকে সরান</string>
+    <string name="keyboard_tools_reorder">টুলের ক্রম বদলান</string>
+    <string name="keyboard_menu_section_action_bar">অ্যাকশন বার</string>
 </resources>

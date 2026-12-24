@@ -69,7 +69,7 @@
     <string name="settings_privacy_labs">Labs-এর কিছু সুবিধা এই ফোনে কিছু রাখে এবং তা কখনোই পাঠায় না:</string>
     <string name="settings_privacy_lab_touch">প্রতিটি কী-তে আপনার ট্যাপের জায়গার গড়। Labs-এর “Material Keyboard যা শিখেছে তা মুছুন” এটি সরিয়ে দেয়।</string>
     <string name="settings_privacy_lab_fast_taps">দ্রুত ট্যাপ কতটা শিথিলভাবে পড়া হয় তা বোঝানো একটি সংখ্যা, যা আপনার ফিরিয়ে আনা স্বয়ংক্রিয় সংশোধন ও বেছে নেওয়া সংশোধন থেকে সাজানো হয়। এটি বন্ধ করলে, বা Labs-এর “Material Keyboard যা শিখেছে তা মুছুন”, এটি রিসেট হয়।</string>
-    <string name="settings_privacy_lab_clipboard">আপনি যা কপি করেন তা পড়ে এবং সর্বশেষ ২০টি লেখা ও ছবি রাখে, প্রতিটি এক ঘণ্টা ধরে যদি না আপনি পিন করেন, অ্যাপ যা সংবেদনশীল বলে চিহ্নিত করে এবং পাসওয়ার্ড ফিল্ড খোলা থাকলে কপি করা সবকিছু এড়িয়ে যায়। এটি বন্ধ করলে সেগুলো মুছে যায়।</string>
+    <string name="settings_privacy_lab_clipboard">আপনি যা কপি করেন তা পড়ে এবং সর্বশেষ ২০টি লেখা ও ছবি ২৪ ঘণ্টার জন্য রাখে যদি না আপনি পিন করেন, অ্যাপ যা সংবেদনশীল বলে চিহ্নিত করে এবং পাসওয়ার্ড ফিল্ড খোলা থাকলে কপি করা সবকিছু এড়িয়ে যায়। সেগুলো কতক্ষণ থাকবে তা আপনি Labs-এ পরিবর্তন করতে পারেন। এটি বন্ধ করলে সেগুলো মুছে যায়।</string>
     <string name="settings_privacy_lab_words">আপনি আমদানি করতে বেছে নেওয়া ফাইলের শব্দগুলো। এটি বন্ধ করলে প্রস্তাব বন্ধ হয়; “আমদানি করা শব্দ সরান” সেগুলো মুছে দেয়।</string>
     <string name="settings_privacy_lab_learned">আপনি যেমন টাইপ করেছেন সেভাবেই রাখা শব্দ Android-এর ব্যক্তিগত অভিধানে যোগ হয়, যা অন্য কীবোর্ডও পড়তে পারে। সেখান থেকে সরান, অথবা Material Keyboard শব্দ যোগ করার সময় যে লাইন দেখায় তাতে ট্যাপ করুন; Material Keyboard আনইনস্টল করলেও সেগুলো থাকে।</string>
     <string name="settings_privacy_policy">গোপনীয়তা নীতি</string>
@@ -180,7 +180,7 @@
     <string name="adaptive_touch_reset_confirm">টাচ শেখা রিসেট করবেন?</string>
     <string name="adaptive_touch_reset_action">রিসেট করুন</string>
     <string name="clipboard_history">ক্লিপবোর্ড ইতিহাস</string>
-    <string name="clipboard_history_detail">আপনি যা কপি করেন তা পড়ে এবং সর্বশেষ ২০টি লেখা ও ছবি এই ফোনে রাখে, প্রতিটি এক ঘণ্টা ধরে যদি না আপনি পিন করেন। অ্যাপ যা সংবেদনশীল বলে চিহ্নিত করে তা এড়িয়ে যায়। এটি বন্ধ করলে সেগুলো মুছে যায়।</string>
+    <string name="clipboard_history_detail">আপনি যা কপি করেন তা পড়ে এবং সর্বশেষ ২০টি লেখা ও ছবি এই ফোনে ২৪ ঘণ্টার জন্য রাখে যদি না আপনি সেগুলো পিন করেন; «কপি করা আইটেম কতদিন রাখবেন» নির্ধারণ করে সেগুলো কতদিন থাকবে। অ্যাপ যা সংবেদনশীল বলে চিহ্নিত করে তা এড়িয়ে যায়। এটি বন্ধ করলে সেগুলো মুছে যায়।</string>
     <string name="offer_copied">এইমাত্র যা কপি করেছি তা প্রস্তাব করুন</string>
     <string name="offer_copied_detail">ক্লিপবোর্ড ইতিহাস ও কীবোর্ড টুল চালু থাকলে শেষ ২ মিনিটে কপি করা লেখা খালি ফিল্ডের স্ট্রিপে একবার দেখায়। টাইপ করতে তাতে ট্যাপ করুন, বা লুকাতে ✕।</string>
     <string name="password_manager_suggestions">পাসওয়ার্ড ম্যানেজার প্রস্তাব</string>
@@ -381,4 +381,10 @@
     <string name="settings_one_handed_side">পাশ</string>
     <string name="settings_one_handed_side_right">ডানহাতি</string>
     <string name="settings_one_handed_side_left">বাঁহাতি</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">কপি করা আইটেম কতদিন রাখবেন</string>
+    <string name="settings_clipboard_retention_hour">১ ঘণ্টা</string>
+    <string name="settings_clipboard_retention_day">২৪ ঘণ্টা</string>
+    <string name="settings_clipboard_retention_week">৭ দিন</string>
+    <string name="settings_clipboard_retention_never">কখনো নয়</string>
 </resources>

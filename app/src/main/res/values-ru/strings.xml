@@ -65,7 +65,7 @@
     <string name="settings_privacy_labs">Некоторые функции Лаборатории хранят кое-что на этом телефоне и никогда это не отправляют:</string>
     <string name="settings_privacy_lab_touch">Усреднённое место, куда вы нажимаете на каждую клавишу. Его удаляет «Удалить то, чему научился Material Keyboard» в Лаборатории.</string>
     <string name="settings_privacy_lab_fast_taps">Одно число — насколько свободнее читаются быстрые нажатия; оно подстраивается по отменённым автозаменам и выбранным исправлениям. Выключение или «Удалить то, чему научился Material Keyboard» в Лаборатории сбрасывает его.</string>
-    <string name="settings_privacy_lab_clipboard">Читает то, что вы копируете, и хранит последние 20 текстов и изображений, каждый по часу, если вы его не закрепите. Пропускает то, что приложение помечает как конфиденциальное, и всё, что скопировано при открытом поле пароля. Выключение удаляет их.</string>
+    <string name="settings_privacy_lab_clipboard">Читает то, что вы копируете, и хранит последние 20 текстов и изображений 24 часа, если вы их не закрепите. Пропускает то, что приложение помечает как конфиденциальное, и всё, что скопировано при открытом поле пароля. В Лаборатории можно изменить, как долго они хранятся. Выключение удаляет их.</string>
     <string name="settings_privacy_lab_words">Слова из файла, который вы решили импортировать. Выключение отключает подсказки; «Удалить импортированные слова» удаляет их.</string>
     <string name="settings_privacy_lab_learned">Слова, которые вы оставляете как напечатали, добавляются в пользовательский словарь Android, который могут читать и другие клавиатуры. Удаляйте их там или нажмите на строку, которую Material Keyboard показывает, когда добавляет слово; удаление Material Keyboard их не удаляет.</string>
     <string name="settings_privacy_policy">Политика конфиденциальности</string>
@@ -180,7 +180,7 @@
     <string name="adaptive_touch_reset_confirm">Сбросить обучение касаниям?</string>
     <string name="adaptive_touch_reset_action">Сбросить</string>
     <string name="clipboard_history">История буфера обмена</string>
-    <string name="clipboard_history_detail">Читает то, что вы копируете, и хранит последние 20 текстов и изображений на этом телефоне, каждый по часу, если вы его не закрепите. Пропускает то, что приложение помечает как конфиденциальное. Выключение удаляет их.</string>
+    <string name="clipboard_history_detail">Читает то, что вы копируете, и хранит последние 20 текстов и изображений на этом телефоне 24 часа, если вы их не закрепите; «Хранить скопированные элементы» задаёт, как долго они хранятся. Пропускает то, что приложение помечает как конфиденциальное. Выключение удаляет их.</string>
     <string name="offer_copied">Предлагать только что скопированное</string>
     <string name="offer_copied_detail">Когда включены история буфера обмена и инструменты клавиатуры, текст, скопированный за последние 2 минуты, один раз появляется в панели пустого поля. Нажмите, чтобы ввести его, или ✕, чтобы скрыть.</string>
     <string name="password_manager_suggestions">Подсказки менеджера паролей</string>
@@ -402,4 +402,10 @@
     <string name="settings_one_handed_side">Сторона</string>
     <string name="settings_one_handed_side_right">Правша</string>
     <string name="settings_one_handed_side_left">Левша</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">Хранить скопированные элементы</string>
+    <string name="settings_clipboard_retention_hour">1 час</string>
+    <string name="settings_clipboard_retention_day">24 часа</string>
+    <string name="settings_clipboard_retention_week">7 дней</string>
+    <string name="settings_clipboard_retention_never">Никогда</string>
 </resources>

@@ -68,14 +68,12 @@
     <string name="keyboard_action_previous">上一項</string>
     <string name="keyboard_action_search">搜尋</string>
     <string name="keyboard_action_send">傳送</string>
-    <string name="keyboard_menu_feedback">輸入回饋</string>
     <string name="keyboard_menu_accents">更多字元</string>
     <string name="keyboard_menu_clipboard">剪貼簿</string>
     <string name="keyboard_paste_copied">貼上「%1$s」</string>
     <string name="keyboard_clipboard_empty">你複製的文字和圖片會顯示在這裡 · 釘選即可保留</string>
-    <string name="clipboard_limit_note">最多保留 20 則最近及 20 則已釘選的文字和圖片。未釘選的項目會在 1 小時後移除。</string>
+    <string name="clipboard_limit_note">最多保留 20 個最近項目和 20 個已釘選項目；已釘選的項目會永遠保留。</string>
     <string name="clipboard_image">圖片</string>
-    <string name="keyboard_clipboard_hint">點一下即可貼上 · 使用按鈕釘選或刪除</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="other">要清除 %d 個已複製項目嗎？已釘選的會保留。</item>
     </plurals>
@@ -85,8 +83,6 @@
     <string name="keyboard_clipboard_delete">刪除</string>
     <string name="keyboard_clipboard_cancel">取消</string>
     <string name="keyboard_clipboard_clear">清除</string>
-    <string name="keyboard_menu_popups">按鍵預覽</string>
-    <string name="keyboard_menu_haptics">按鍵觸覺回饋</string>
     <string name="keyboard_on">開</string>
     <string name="keyboard_off">關</string>
     <string name="settings_auto_capitalisation">自動大寫</string>
@@ -94,12 +90,6 @@
 
     <!-- UI/action bar (0.1.31) -->
     <string name="keyboard_selected">已選取</string>
-    <plurals name="keyboard_clipboard_recent_count">
-        <item quantity="other">%d 則最近</item>
-    </plurals>
-    <plurals name="keyboard_clipboard_pinned_count">
-        <item quantity="other">%d 則已釘選</item>
-    </plurals>
     <!-- Clipboard overhaul (0.1.33) -->
     <string name="keyboard_clipboard_off">剪貼簿記錄已關閉 · 請在「設定 › 實驗室」中開啟</string>
     <string name="keyboard_clipboard_current">目前</string>
@@ -108,4 +98,9 @@
     <string name="keyboard_one_handed_announce_right">單手鍵盤在右側</string>
     <string name="keyboard_one_handed_announce_left">單手鍵盤在左側</string>
     <string name="keyboard_one_handed_announce_off">單手模式已關閉</string>
+    <!-- Chrome, reorder and action bar (0.1.35) -->
+    <string name="keyboard_one_handed_move_left">將鍵盤左移</string>
+    <string name="keyboard_one_handed_move_right">將鍵盤右移</string>
+    <string name="keyboard_tools_reorder">重新排序工具</string>
+    <string name="keyboard_menu_section_action_bar">動作列</string>
 </resources>

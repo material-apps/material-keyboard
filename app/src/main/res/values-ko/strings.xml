@@ -68,7 +68,7 @@
     <string name="settings_privacy_labs">일부 Labs 기능은 이 휴대전화에 무언가를 저장하며 절대 전송하지 않습니다:</string>
     <string name="settings_privacy_lab_touch">각 키를 탭한 위치의 평균입니다. Labs의 “Material Keyboard가 학습한 내용 삭제”에서 지웁니다.</string>
     <string name="settings_privacy_lab_fast_taps">빠른 탭을 얼마나 넓게 읽을지 나타내는 값으로, 실행 취소한 자동 수정과 선택한 수정에 따라 조정됩니다. 끄거나 Labs의 “Material Keyboard가 학습한 내용 삭제”로 초기화합니다.</string>
-    <string name="settings_privacy_lab_clipboard">복사한 내용을 읽고 마지막 20개 텍스트와 이미지를 각각 고정하지 않으면 한 시간 동안 저장하며, 앱이 민감하다고 표시한 항목과 비밀번호 필드가 열려 있을 때 복사된 내용은 건너뜁니다. 끄면 삭제됩니다.</string>
+    <string name="settings_privacy_lab_clipboard">복사한 내용을 읽고 마지막 20개 텍스트와 이미지를 고정하지 않으면 24시간 동안 저장하며, 앱이 민감하다고 표시한 항목과 비밀번호 필드가 열려 있을 때 복사된 내용은 건너뜁니다. 보관 기간은 Labs에서 변경할 수 있습니다. 끄면 삭제됩니다.</string>
     <string name="settings_privacy_lab_words">가져오기로 선택한 파일의 단어입니다. 끄면 추천이 중단되며 “가져온 단어 삭제”로 지웁니다.</string>
     <string name="settings_privacy_lab_learned">입력한 그대로 둔 단어는 다른 키보드도 읽을 수 있는 Android 개인 사전에 추가됩니다. 거기서 삭제하거나 Material Keyboard가 단어를 추가할 때 표시하는 줄을 탭하세요. Material Keyboard를 제거해도 단어는 남습니다.</string>
     <string name="settings_privacy_policy">개인정보처리방침</string>
@@ -175,7 +175,7 @@
     <string name="adaptive_touch_reset_confirm">터치 학습을 초기화할까요?</string>
     <string name="adaptive_touch_reset_action">초기화</string>
     <string name="clipboard_history">클립보드 기록</string>
-    <string name="clipboard_history_detail">복사한 내용을 읽고 마지막 20개 텍스트와 이미지를 이 휴대전화에 저장합니다. 고정하지 않으면 각각 한 시간 동안 저장됩니다. 앱이 민감하다고 표시한 항목은 건너뜁니다. 끄면 삭제됩니다.</string>
+    <string name="clipboard_history_detail">복사한 내용을 읽고 마지막 20개 텍스트와 이미지를 이 휴대전화에 고정하지 않는 한 24시간 동안 저장합니다. 보관 기간은 ‘복사한 항목 보관 기간’에서 변경할 수 있습니다. 앱이 민감하다고 표시한 항목은 건너뜁니다. 끄면 삭제됩니다.</string>
     <string name="offer_copied">방금 복사한 내용 제안</string>
     <string name="offer_copied_detail">클립보드 기록과 키보드 도구가 켜져 있으면 최근 2분 내에 복사한 텍스트가 빈 필드의 스트립에 한 번 표시됩니다. 탭해 입력하거나 ✕로 숨기세요.</string>
     <string name="password_manager_suggestions">비밀번호 관리자 추천</string>
@@ -370,4 +370,10 @@
     <string name="settings_one_handed_side">방향</string>
     <string name="settings_one_handed_side_right">오른손잡이</string>
     <string name="settings_one_handed_side_left">왼손잡이</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">복사한 항목 보관 기간</string>
+    <string name="settings_clipboard_retention_hour">1시간</string>
+    <string name="settings_clipboard_retention_day">24시간</string>
+    <string name="settings_clipboard_retention_week">7일</string>
+    <string name="settings_clipboard_retention_never">기한 없음</string>
 </resources>

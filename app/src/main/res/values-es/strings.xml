@@ -69,7 +69,7 @@
     <string name="settings_privacy_labs">Algunas funciones de Labs guardan algo en este teléfono y nunca lo envían:</string>
     <string name="settings_privacy_lab_touch">Una media de dónde tocas cada tecla. «Borrar lo que Material Keyboard aprendió» en Labs lo elimina.</string>
     <string name="settings_privacy_lab_fast_taps">Un número sobre cuánto más flexibles se leen las pulsaciones rápidas, ajustado con las autocorrecciones que deshaces y las correcciones que eliges. Desactivarlo o «Borrar lo que Material Keyboard aprendió» en Labs lo reinicia.</string>
-    <string name="settings_privacy_lab_clipboard">Lee lo que copias y guarda los últimos 20 textos e imágenes, cada uno durante una hora salvo que lo fijes, omitiendo lo que una app marca como sensible y lo copiado con un campo de contraseña abierto. Desactivarlo los borra.</string>
+    <string name="settings_privacy_lab_clipboard">Lee lo que copias y guarda los últimos 20 textos e imágenes durante 24 horas salvo que los fijes, omitiendo lo que una app marca como sensible y lo copiado con un campo de contraseña abierto. Puedes cambiar cuánto tiempo se quedan en Labs. Desactivarlo los borra.</string>
     <string name="settings_privacy_lab_words">Las palabras de un archivo que eliges importar. Desactivarlo detiene las sugerencias; «Quitar palabras importadas» las borra.</string>
     <string name="settings_privacy_lab_learned">Las palabras que conservas tal como las escribiste se añaden al diccionario personal de Android, que otros teclados también pueden leer. Quítalas allí o toca la línea que muestra Material Keyboard cuando añade una; desinstalar Material Keyboard no las elimina.</string>
     <string name="settings_privacy_policy">Política de privacidad</string>
@@ -180,7 +180,7 @@
     <string name="adaptive_touch_reset_confirm">¿Restablecer aprendizaje táctil?</string>
     <string name="adaptive_touch_reset_action">Restablecer</string>
     <string name="clipboard_history">Historial del portapapeles</string>
-    <string name="clipboard_history_detail">Lee lo que copias y guarda los últimos 20 textos e imágenes en este teléfono, cada uno durante una hora salvo que lo fijes. Omite lo que una app marca como sensible. Desactivarlo los borra.</string>
+    <string name="clipboard_history_detail">Lee lo que copias y guarda los últimos 20 textos e imágenes en este teléfono durante 24 horas salvo que los fijes; «Guardar elementos copiados durante» cambia cuánto tiempo se quedan. Omite lo que una app marca como sensible. Desactivarlo los borra.</string>
     <string name="offer_copied">Ofrecer lo que acabo de copiar</string>
     <string name="offer_copied_detail">Con el historial del portapapeles y las herramientas del teclado activados, un texto copiado en los últimos 2 minutos aparece una vez en la franja de un campo vacío. Tócalo para escribirlo o ✕ para ocultarlo.</string>
     <string name="password_manager_suggestions">Sugerencias del gestor de contraseñas</string>
@@ -381,4 +381,10 @@
     <string name="settings_one_handed_side">Lado</string>
     <string name="settings_one_handed_side_right">Diestro</string>
     <string name="settings_one_handed_side_left">Zurdo</string>
+    <!-- Clipboard retention (0.1.35) -->
+    <string name="settings_clipboard_retention">Guardar elementos copiados durante</string>
+    <string name="settings_clipboard_retention_hour">1 hora</string>
+    <string name="settings_clipboard_retention_day">24 horas</string>
+    <string name="settings_clipboard_retention_week">7 días</string>
+    <string name="settings_clipboard_retention_never">Nunca</string>
 </resources>
