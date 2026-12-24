@@ -106,6 +106,28 @@ internal class KeyboardEngine(
         val committed get() = replacement + trailing
     }
     private var undo: Undo? = null
+    // The keyboard's own edit history (the Action Bar's Undo and Redo): every edit through the target's
+    // primitives is recorded here, so undo works even in editors that ignore the system's undo.
+    val history = TextEditHistory()
+    // Carets our own edits are expected to leave, so the host's selection echo of an edit is never mistaken
+    // for a manual cursor move that would clear [history].
+    private val ownCarets = ArrayDeque<Int>()
+    // Whether an undo or redo is editing through [history] right now: its selection echoes must not clear it.
+    private var applyingHistory = false
+    // A selection report still to come after an undo or redo whose caret was not known.
+    private var historyGrace = false
+    // Last undo/redo availability the views were told about: edits while both stay the same need no refresh.
+    private var toldCanUndo = false
+    private var toldCanRedo = false
+    init {
+        history.onChange = {
+            if (history.canUndo != toldCanUndo || history.canRedo != toldCanRedo) {
+                toldCanUndo = history.canUndo
+                toldCanRedo = history.canRedo
+                surface?.toolsChanged()
+            }
+        }
+    }
     // Labs › Keyboard › Learn new words: the spelling an undone autocorrection put back, the text before it then
     // ([before]) and right after it ([anchor]). It is learned only once that same word ends unchanged (space or a
     // closing mark); any delete, letter or other edit drops it, so holding Delete never teaches a typo.
@@ -129,6 +151,34 @@ internal class KeyboardEngine(
         if (caret < 0) { pendingCarets.clear(); return }
         if (pendingCarets.size >= 16) pendingCarets.removeFirst()
         pendingCarets.addLast(caret)
+    }
+    private fun recordOwnCaret(caret: Int) {
+        if (caret < 0) return
+        if (ownCarets.size >= 16) ownCarets.removeFirst()
+        ownCarets.addLast(caret)
+    }
+    private fun dropOwnCaret(caret: Int) {
+        if (caret < 0) return
+        if (ownCarets.lastOrNull() == caret) ownCarets.removeLast()
+    }
+    private fun consumeOwnCaret(caret: Int): Boolean {
+        val idx = ownCarets.indexOf(caret)
+        if (idx < 0) return false
+        repeat(idx + 1) { ownCarets.removeFirst() }
+        return true
+    }
+    private fun recordEdit(removed: String, added: String) {
+        if (secure || !target.connected) return
+        history.record(removed, added)
+    }
+    /** The text a delete of [length] characters or code points is about to take from before the cursor. */
+    private fun removedBefore(length: Int, codePoints: Boolean): String {
+        if (secure || length <= 0) return ""
+        if (!codePoints) return target.before(length).orEmpty()
+        val s = target.before(length * 2).orEmpty()
+        var idx = s.length
+        repeat(length) { if (idx > 0) idx = Character.offsetByCodePoints(s, idx, -1) }
+        return s.substring(idx)
     }
 
     private fun advanceBefore(before: String, deleted: Int, inserted: String): String =
@@ -155,11 +205,18 @@ internal class KeyboardEngine(
         val seq = selectionSeq
         val hadKnown = selStart >= 0 && selEnd >= 0
         val base = minOf(selStart, selEnd)
-        if (!target.commit(text)) return false
-        if (selectionSeq == seq && hadKnown) {
-            val caret = base + text.length
-            selStart = caret; selEnd = caret
+        // Text committed over a selection replaces it; that text is what an undo puts back.
+        val removed = if (!secure && selStart >= 0 && selEnd >= 0 && selStart != selEnd) target.selected().orEmpty() else ""
+        val predicted = if (hadKnown) base + text.length else -1
+        if (predicted >= 0) recordOwnCaret(predicted)
+        if (!target.commit(text)) {
+            dropOwnCaret(predicted)
+            return false
         }
+        if (selectionSeq == seq && hadKnown) {
+            selStart = predicted; selEnd = predicted
+        }
+        recordEdit(removed, text)
         return true
     }
 
@@ -167,13 +224,19 @@ internal class KeyboardEngine(
         val seq = selectionSeq
         val hadKnown = selStart >= 0 && selEnd >= 0 && selStart == selEnd
         val beforeCaret = selStart
+        val removed = removedBefore(length, codePoints)
+        val chars = if (codePoints) removed.length.coerceAtLeast(1) else length
+        val predicted = if (hadKnown) (beforeCaret - chars).coerceAtLeast(0) else -1
+        if (predicted >= 0) recordOwnCaret(predicted)
         val ok = if (codePoints) target.deleteCodePointsBefore(length) else target.deleteBefore(length)
-        if (!ok) return false
-        if (selectionSeq == seq && hadKnown) {
-            val delta = if (codePoints) 1 else length
-            val caret = (beforeCaret - delta).coerceAtLeast(0)
-            selStart = caret; selEnd = caret
+        if (!ok) {
+            dropOwnCaret(predicted)
+            return false
         }
+        if (selectionSeq == seq && hadKnown) {
+            selStart = predicted; selEnd = predicted
+        }
+        recordEdit(removed, "")
         return true
     }
 
@@ -183,6 +246,9 @@ internal class KeyboardEngine(
         val seq = selectionSeq
         if (!target.compose(text)) return false
         if (selectionSeq == seq) { selStart = at + text.length; selEnd = selStart }
+        // A physical keyboard's composing text is replaced whole at each letter: the edit history, which
+        // works on committed text, no longer describes what the editor holds.
+        history.clear()
         return true
     }
 
@@ -191,6 +257,7 @@ internal class KeyboardEngine(
         if (!composing) return
         composing = false; composingStart = -1
         target.finishComposing()
+        history.clear()
     }
     // Spaces, each remembered with the text before the cursor it left, so anything else in between
     // (another key, a tap in the text) cancels it: a space for double-space, a picked suggestion's
@@ -223,6 +290,8 @@ internal class KeyboardEngine(
 
     @JvmOverloads
     fun startInput(attribute: EditorInfo, keepState: Boolean = false) {
+        // Another field: its edits are not this keyboard's to undo, and a secure field keeps no history at all.
+        history.clear(); ownCarets.clear(); historyGrace = false
         if (keepState) {
             editor = attribute
             selStart = attribute.initialSelStart; selEnd = attribute.initialSelEnd
@@ -253,15 +322,19 @@ internal class KeyboardEngine(
         selectionSeq++
         selStart = newSelStart; selEnd = newSelEnd
         if (oldSelStart != newSelStart || oldSelEnd != newSelEnd) {
+            var own = newSelStart == newSelEnd && consumeOwnCaret(newSelStart)
+            if (historyGrace) { historyGrace = false; own = true }
             if (expectedCaret >= 0) {
                 if (newSelStart == expectedCaret && newSelEnd == expectedCaret) {
                     pendingCarets.clear()
+                    own = true
                 } else if (newSelStart != newSelEnd || oldSelStart == expectedCaret) {
                     adaptive?.forget(); resetTyping(); showStrip(emptyList())
                 } else {
                     val idx = pendingCarets.indexOf(newSelStart)
                     if (idx >= 0) {
                         repeat(idx + 1) { pendingCarets.removeFirst() }
+                        own = true
                     } else {
                         val lastUndo = undo
                         val activeWord = word?.takeIf { it.token.isNotEmpty() }
@@ -275,9 +348,16 @@ internal class KeyboardEngine(
                         } else {
                             expectedCaret = newSelStart
                             pendingCarets.clear()
+                            own = true
                         }
                     }
                 }
+            }
+            // A cursor move by hand, or any edit Hex did not make, leaves the edit history describing another
+            // place in the text: forgetting it is safer than undoing the wrong words.
+            if (!own && !applyingHistory) {
+                ownCarets.clear()
+                history.clear()
             }
             // The cursor left the word a swipe typed (or the place delete took it back from): its strip goes.
             val s = swiped; val back = takenBack
@@ -790,13 +870,22 @@ internal class KeyboardEngine(
         val seq = selectionSeq
         val hadKnown = selStart >= 0 && selEnd >= 0
         val base = selStart
+        val mid = if (hadKnown) (base - old.length).coerceAtLeast(0) else -1
+        val caret = if (hadKnown) mid + new.length else -1
+        if (hadKnown) {
+            if (old.isNotEmpty() && mid != caret) recordOwnCaret(mid)
+            recordOwnCaret(caret)
+        }
         target.beginBatch()
         val ok = try {
             (old.isEmpty() || target.deleteBefore(old.length)) && target.commit(new)
         } finally { target.endBatch() }
         if (ok && selectionSeq == seq && hadKnown) {
-            val caret = (base - old.length).coerceAtLeast(0) + new.length
             selStart = caret; selEnd = caret
+        }
+        if (ok) recordEdit(old, new) else {
+            dropOwnCaret(caret)
+            if (old.isNotEmpty() && mid != caret) dropOwnCaret(mid)
         }
         return ok
     }
@@ -1073,6 +1162,7 @@ internal class KeyboardEngine(
         // delete is the key press itself, one per call, and a held key repeats the call as Gboard's does.
         if (keyEventEditor) {
             edited(); clearSpaces(); resetTyping(); adaptive?.forget(); showStrip(emptyList())
+            history.clear()
             target.sendKey(KeyEvent.KEYCODE_DEL)
             return
         }
@@ -1100,15 +1190,30 @@ internal class KeyboardEngine(
             // selection during the delete call, and that report must find the word already shorter.
             if (track) { w!!.pop(); if (expectedCaret >= 0) recordExpectedCaret(expectedCaret - 1) }
             if (!(if (cluster > 1) deleteBeforeTarget(cluster) else deleteBeforeTarget(1, codePoints = true))) {
+                history.clear()
                 target.sendKey(KeyEvent.KEYCODE_DEL)
             }
             if (!track) resetTyping()
         }
         if (w != null && w.token.isNotEmpty()) showSuggestions(w) else showStrip(emptyList())
     }
+    /** An edit the editor made itself (its own undo, redo or paste): the word in progress and the keyboard's
+     * edit history no longer match the text before the cursor. */
+    fun externalEdit() {
+        edited(); adaptive?.forget(); resetTyping(); clearSpaces(); showStrip(emptyList()); history.clear()
+    }
     /** Text went in through the editor's own paste (the strip's Paste tool): the word in progress is not
      * what is before the cursor any more. */
-    fun pasted() { edited(); adaptive?.forget(); resetTyping(); clearSpaces(); showStrip(emptyList()) }
+    fun pasted() = externalEdit()
+    /** Text pasted from Hex's own clipboard page or Paste tool, committed as one edit the Action Bar's Undo
+     * takes back: false where the editor refuses it. */
+    fun paste(text: String): Boolean {
+        if (secure || !target.connected || text.isEmpty()) return false
+        keyIn(); edited()
+        endComposing()
+        resetTyping(); clearSpaces(); showStrip(emptyList())
+        return commitToTarget(text)
+    }
 
     fun enter() {
         emojiQuery?.let { it.enter(); return }
@@ -1130,13 +1235,17 @@ internal class KeyboardEngine(
         // Only a multi-line field takes "\n" as text; a one-line field without an action gets the Enter key (#2864).
         when (EnterPress.run(target, info?.inputType ?: (InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE),
             info?.imeOptions ?: 0, info?.actionLabel, info?.actionId ?: 0)) {
-            EnterPress.Action -> Unit
+            // The editor's own action or key press edits the field unseen: its edit history is stale.
+            EnterPress.Action -> history.clear()
             EnterPress.LineBreak -> {
                 if (commitToTarget("\n") && word != null) showPredictions(advanceBefore(afterSwap, 0, "\n"))
                 inputDone()
             }
-            EnterPress.Key -> if (!keyEventEditor) {
-                showPredictions(if (word != null) advanceBefore(afterSwap, 0, "\n") else null); inputDone()
+            EnterPress.Key -> {
+                history.clear()
+                if (!keyEventEditor) {
+                    showPredictions(if (word != null) advanceBefore(afterSwap, 0, "\n") else null); inputDone()
+                }
             }
         }
     }
@@ -1180,7 +1289,40 @@ internal class KeyboardEngine(
         adaptive?.forget(); adaptive?.save()
         shift.reset()
         secure = true; learnsTyping = true
+        history.clear(); ownCarets.clear(); historyGrace = false
         edited(); resetTyping(); clearSpaces(); word = null; showStrip(emptyList())
+    }
+
+    /** Whether the keyboard's own edit history has an edit to undo or put in again (the Action Bar's tools). */
+    val canUndo get() = history.canUndo
+    val canRedo get() = history.canRedo
+    /** The Action Bar's Undo: takes back the last edit Hex made when its history still matches the field. */
+    fun undoEdit(): Boolean = applyHistory(undo = true)
+    /** The Action Bar's Redo: puts back the last edit Hex's Undo took back. */
+    fun redoEdit(): Boolean = applyHistory(undo = false)
+    private fun applyHistory(undo: Boolean): Boolean {
+        if (secure || !target.connected || hasSelection()) return false
+        // A physical keyboard's composing text becomes plain text; that ends the edit history too.
+        endComposing()
+        if (!(if (undo) history.canUndo else history.canRedo)) return false
+        edited(); adaptive?.forget(); resetTyping(); clearSpaces(); forgetSwipe(); showStrip(emptyList())
+        val pre = if (selStart >= 0 && selStart == selEnd) selStart else -1
+        applyingHistory = true
+        val ok = try { if (undo) history.undo(target) else history.redo(target) } finally { applyingHistory = false }
+        if (!ok) return false
+        val predicted = if (pre >= 0) pre + history.lastDelta else -1
+        val caret = when {
+            predicted >= 0 -> predicted
+            selStart >= 0 && selStart == selEnd -> selStart
+            else -> -1
+        }
+        if (caret >= 0) {
+            selStart = caret; selEnd = caret
+            recordExpectedCaret(caret)
+        } else historyGrace = true
+        refreshCaps()
+        surface?.toolsChanged()
+        return true
     }
 
     /** Whether the strip's Undo tool can revert the last autocorrection: it is still right before the

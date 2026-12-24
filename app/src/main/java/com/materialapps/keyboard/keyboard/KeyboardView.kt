@@ -217,7 +217,11 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P && accessibilityPaneTitle != title) accessibilityPaneTitle = title
     }
     override fun shown(slots: List<Suggestion?>) = strip.suggestions(slots)
-    override fun toolsChanged() = strip.update()
+    override fun toolsChanged() {
+        strip.update()
+        // The Action Bar's Undo and Redo follow the keyboard's own edit history.
+        actionBar.updateHistoryEnabled(ime.engine.canUndo, ime.engine.canRedo)
+    }
     fun notice(notice: StripNotice?) = strip.notice(notice)
     /** The strip's notice showing now, if any. */
     val shownNotice get() = strip.shownNotice

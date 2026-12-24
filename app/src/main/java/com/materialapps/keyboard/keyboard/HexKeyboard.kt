@@ -214,7 +214,7 @@ class HexKeyboard : InputMethodService() {
     /** A text from the Hex menu's Clipboard page goes in as typed; never in a password field. */
     internal fun pasteCopied(text: String) {
         if (engine.secure) return
-        if (currentInputConnection?.commitText(text, 1) == true) engine.pasted()
+        engine.paste(text)
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -422,20 +422,38 @@ class HexKeyboard : InputMethodService() {
         return true
     }
 
-    /** An Action Bar shortcut: a Ctrl chord as key events to the editor. */
-    internal fun sendShortcut(keyCode: Int) {
+    /** An Action Bar shortcut: a chord as key events to the editor (Ctrl unless [metaState] says otherwise). */
+    internal fun sendShortcut(keyCode: Int, metaState: Int = KeyEvent.META_CTRL_ON) {
         val connection = currentInputConnection ?: return
         val now = SystemClock.uptimeMillis()
-        connection.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0, KeyEvent.META_CTRL_ON))
-        connection.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0, KeyEvent.META_CTRL_ON))
+        connection.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0, metaState))
+        connection.sendKeyEvent(KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0, metaState))
     }
-    /** The Action Bar's Undo: the editor's own undo first, Ctrl+Z only where it refuses. */
+    /** The editor changed its text itself (its own undo, redo or paste): the word in progress and the
+     * keyboard's edit history no longer describe the field. */
+    private fun afterExternalEdit() {
+        engine.externalEdit()
+        view?.toolsChanged()
+    }
+    /** The Action Bar's Undo: the keyboard's own edit history first (Compose fields and WebViews ignore the
+     * system's undo), then the editor's own undo, Ctrl+Z only where it refuses. */
     internal fun undoText() {
-        if (currentInputConnection?.performContextMenuAction(android.R.id.undo) != true) sendShortcut(KeyEvent.KEYCODE_Z)
+        if (engine.undoEdit()) return
+        if (currentInputConnection?.performContextMenuAction(android.R.id.undo) == true) {
+            afterExternalEdit(); return
+        }
+        sendShortcut(KeyEvent.KEYCODE_Z)
+        afterExternalEdit()
     }
-    /** The Action Bar's Redo: the editor's own redo first, Ctrl+Y only where it refuses. */
+    /** The Action Bar's Redo: the keyboard's own edit history first, then the editor's own redo, Ctrl+Y only
+     * where it refuses. */
     internal fun redoText() {
-        if (currentInputConnection?.performContextMenuAction(android.R.id.redo) != true) sendShortcut(KeyEvent.KEYCODE_Y)
+        if (engine.redoEdit()) return
+        if (currentInputConnection?.performContextMenuAction(android.R.id.redo) == true) {
+            afterExternalEdit(); return
+        }
+        sendShortcut(KeyEvent.KEYCODE_Y)
+        afterExternalEdit()
     }
     /** The Action Bar's Select all: the editor's own select-all first, Ctrl+A only where it refuses. */
     internal fun selectAllText() {
@@ -482,7 +500,7 @@ class HexKeyboard : InputMethodService() {
         if (engine.secure) return
         val connection = currentInputConnection ?: return
         val text = currentClipboard()?.text
-        if (!text.isNullOrEmpty() && connection.commitText(text, 1)) { engine.pasted(); return }
+        if (!text.isNullOrEmpty() && engine.paste(text)) return
         if (connection.performContextMenuAction(android.R.id.paste)) engine.pasted()
     }
     /** The Clipboard page's delete on the current clip: clears Android's primary clip (a blank clip before Android 9,

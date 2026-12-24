@@ -73,9 +73,30 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
 
     /** Whether the tools have been built yet: built lazily on first expand, rebuilt only on pref changes. */
     private var built = false
+    /** The tool buttons by action id (Undo, Redo), to dim or light them without a rebuild. */
+    private val toolButtons = HashMap<String, View>()
+    private var historyCanUndo = false
+    private var historyCanRedo = false
 
     fun ensureBuilt() {
         if (!built) rebuild()
+    }
+
+    /** The Undo and Redo tools follow the keyboard's own edit history: dimmed and non-clickable while there is
+     * nothing to take back or put in again. Remembers the state for a later rebuild. */
+    fun updateHistoryEnabled(canUndo: Boolean, canRedo: Boolean) {
+        if (historyCanUndo == canUndo && historyCanRedo == canRedo) return
+        historyCanUndo = canUndo
+        historyCanRedo = canRedo
+        setToolEnabled(toolButtons["undo"], canUndo)
+        setToolEnabled(toolButtons["redo"], canRedo)
+    }
+
+    private fun setToolEnabled(button: View?, enabled: Boolean) {
+        button ?: return
+        button.isEnabled = enabled
+        button.isClickable = enabled
+        button.alpha = if (enabled) 1f else 0.45f
     }
 
     /** Mirrors the tool order and alignment to the right-hand end when the expand button is on the right.
@@ -103,11 +124,16 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
      * visible); the order is mirrored when the expand button is on the right. */
     fun rebuild() {
         built = true
+        toolButtons.clear()
         row.removeAllViews()
         val f = ime.feedback
+        historyCanUndo = ime.engine.canUndo
+        historyCanRedo = ime.engine.canRedo
         for (id in actionBarToolOrder(f.actionOrder, left = !mirroredSide)) when (id) {
-            "undo" -> if (f.actionUndo) tool(R.drawable.ic_undo, R.string.keyboard_action_undo) { ime.undoText() }
-            "redo" -> if (f.actionRedo) tool(R.drawable.ic_undo, R.string.keyboard_action_redo, mirrored = true) { ime.redoText() }
+            "undo" -> if (f.actionUndo) tool(R.drawable.ic_undo, R.string.keyboard_action_undo,
+                enabled = historyCanUndo, key = "undo") { ime.undoText() }
+            "redo" -> if (f.actionRedo) tool(R.drawable.ic_undo, R.string.keyboard_action_redo,
+                enabled = historyCanRedo, mirrored = true, key = "redo") { ime.redoText() }
             "selectAll" -> if (f.actionSelectAll) tool(R.drawable.ic_select_all, R.string.keyboard_action_select_all) { ime.selectAllText() }
             "copy" -> if (f.actionCopy) tool(R.drawable.ic_copy, R.string.keyboard_tool_copy) { ime.copySelection() }
             "paste" -> if (f.actionPaste) tool(R.drawable.ic_paste, R.string.keyboard_tool_paste) { ime.pasteClipboard() }
@@ -137,7 +163,7 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
     }
 
     /** One Action Bar tool: its icon in a round pressable, named for TalkBack. Disabled tools are dimmed placeholders. */
-    private fun tool(res: Int, label: Int, enabled: Boolean = true, mirrored: Boolean = false, selected: Boolean = false, longPress: (() -> Unit)? = null, action: () -> Unit) {
+    private fun tool(res: Int, label: Int, enabled: Boolean = true, mirrored: Boolean = false, selected: Boolean = false, longPress: (() -> Unit)? = null, key: String? = null, action: () -> Unit) {
         val description = context.getString(label) +
             if (selected && label != R.string.keyboard_one_handed_on) ", " + context.getString(R.string.keyboard_on) else ""
         val button = FrameLayout(context).apply {
@@ -147,7 +173,9 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
             if (!enabled) alpha = 0.45f
             setOnClickListener { action() }
             if (longPress != null) setOnLongClickListener { longPress(); true }
+            isClickable = enabled
         }
+        if (key != null) toolButtons[key] = button
         val pillView = View(context).apply {
             isDuplicateParentStateEnabled = true
             background = pressable(context.getColor(R.color.modifier))
