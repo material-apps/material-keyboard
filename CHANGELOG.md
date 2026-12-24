@@ -10,6 +10,25 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.36] - 2026-12-24
+
+### Fixed
+
+- Selected Action Bar tool pill not drawing (GradientDrawable state
+  drawables were built empty through a shadowed helper) — the one-handed
+  tool icon was invisible when active; the pressed pill now draws too.
+
+### Changed
+
+- Clearer one-handed icon (keyboard outline with keys on one side; the
+  concept is adapted from Fluent UI System Icons, MIT, credited in
+  `licenses/credits.txt` with `licenses/fluent.txt`).
+- Clipboard page Clear moved to the very bottom (its confirm question and
+  Cancel/Clear actions are at the bottom too), and pinned rows are tinted
+  with the sheet colour so they stand apart from recent rows.
+- Action Bar above-suggestions show/hide is now a simple clipped 180ms
+  slide-up (collapsing slides back down) with no fade.
+
 ## [0.1.35] - 2026-12-24
 
 ### Added
@@ -360,7 +379,8 @@ No unreleased changes yet.
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.35...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.36...HEAD
+[0.1.36]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.36
 [0.1.35]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.35
 [0.1.34]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.34
 [0.1.33]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.33

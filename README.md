@@ -38,8 +38,9 @@ packs download only when you choose.
   the keyboard's Tools menu (grouped Keyboard languages and Clipboard rows,
   an Action bar section with in-place tool toggles, and a separate Reorder
   tools page with Reset tools). Copy, clipboard, paste, one-handed and directional
-  icons are redesigned (custom outline and Lucide-derived, ISC licensed; see
-  `docs/style-notes.md`).
+  icons are redesigned (custom outline and Lucide-derived, ISC licensed; the
+  one-handed keyboard icon concept is adapted from Fluent UI System Icons, MIT;
+  see `docs/style-notes.md`).
 - One-handed mode: an 80% floating panel snapped to either side with
   rounded corners, a bottom capsule with move-left, move-right and exit
   controls, a 200ms slide animation, tap the blank area to exit, automatic
@@ -50,7 +51,8 @@ packs download only when you choose.
   unpinned expire after 24 hours by default, with 1 hour, 24 hours, 7 days
   or Never under Labs › Keep copied items for), the current clip
   highlighted first, and a compact single-line list with pin/unpin and
-  delete buttons plus Clear. Also includes an emoji panel with search and
+  delete buttons (pinned rows tinted with the sheet colour) plus Clear at
+  the bottom. Also includes an emoji panel with search and
   favourites, hardware-keyboard support, and inline autofill suggestions
   from password managers.
 - Undo/Redo in the Action Bar backed by the keyboard's own IME-side edit
