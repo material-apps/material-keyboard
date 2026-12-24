@@ -28,4 +28,13 @@ class OneHandedTest {
         assertFalse(leavesOneHanded(Configuration.ORIENTATION_PORTRAIT))
         assertFalse(leavesOneHanded(Configuration.ORIENTATION_UNDEFINED))
     }
+
+    @Test fun sideButtonsOnlyMoveAwayFromTheCurrentAnchor() {
+        // Right-anchored (default): moving left is available, moving right (already there) is disabled.
+        assertTrue(oneHandedCanMove(leftAnchored = false, moveLeft = true))
+        assertFalse(oneHandedCanMove(leftAnchored = false, moveLeft = false))
+        // Left-anchored: moving right is available, moving left is disabled.
+        assertFalse(oneHandedCanMove(leftAnchored = true, moveLeft = true))
+        assertTrue(oneHandedCanMove(leftAnchored = true, moveLeft = false))
+    }
 }

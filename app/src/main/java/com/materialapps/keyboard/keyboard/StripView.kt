@@ -93,7 +93,7 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
 
     // The expand chevron at the strip's trailing end: tap toggles the functions menu (the keys' full-height swap).
     val expandKey = toolButton(R.drawable.ic_chevron_right, R.string.keyboard_expand_actions) {
-        if (choosing) host.closeMenu() else setExpanded(!barOpen)
+        if (choosing) host.closeMenu() else setExpanded(!barOpen, persist = true)
     }
     // The mic placeholder at the strip's far end: disabled, coming soon, never records.
     private val micKey = toolButton(R.drawable.ic_mic, R.string.keyboard_mic_coming_soon) {
@@ -204,10 +204,14 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
     }
 
     /** The Action Bar opened or closed: the bar above the strip slides in or out (growing the IME window
-     * by the bar's height); the chevron's rotation follows the slide's fraction in KeyboardView. */
-    fun setExpanded(expanded: Boolean) {
+     * by the bar's height); the chevron's rotation follows the slide's fraction in KeyboardView.
+     * [persist] is true only for a person's own toggle (the chevron), saving the bar's open state across
+     * keyboard closes; internal hides (menu, emoji, placement restore) leave the preference alone.
+     * [animate] false applies the state instantly (restoring the stored state without a slide). */
+    fun setExpanded(expanded: Boolean, persist: Boolean = false, animate: Boolean = true) {
         barOpen = expanded
-        host.setActionBarVisible(expanded)
+        if (persist) ime.feedback.actionBarOpen = expanded
+        host.setActionBarVisible(expanded, animate)
     }
 
     /** The mic placeholder at its end of the strip (Keyboard › Expand button on the left puts it opposite

@@ -45,6 +45,8 @@
     <string name="keyboard_one_handed_off">One-handed mode off. Tap to turn on</string>
     <string name="keyboard_one_handed_on">One-handed mode on. Tap to turn off, hold to switch side</string>
     <string name="keyboard_one_handed_switch_side">Switch one-handed side</string>
+    <string name="keyboard_one_handed_move_left">Move keyboard left</string>
+    <string name="keyboard_one_handed_move_right">Move keyboard right</string>
     <string name="keyboard_one_handed_exit">Exit one-handed mode</string>
     <string name="keyboard_one_handed_announce_right">One-handed keyboard on the right</string>
     <string name="keyboard_one_handed_announce_left">One-handed keyboard on the left</string>

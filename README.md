@@ -33,14 +33,16 @@ packs download only when you choose.
 - Action Bar placement: Above suggestions (default, its own row above the
   strip) or Over the suggestions, mirrored to either side with a live
   Expand side switch (the collapsed chevron flips, and tool order,
-  alignment and scrolling mirror). Tools can be shown or hidden and reordered in the
-  keyboard's Tools menu. Copy, clipboard, paste and one-handed icons are
-  redesigned (Lucide-derived, ISC licensed; see `docs/style-notes.md`).
+  alignment and scrolling mirror). The expanded Action Bar stays open when
+  the keyboard closes or the field changes. Tools can be shown or hidden and reordered in the
+  keyboard's Tools menu. Copy, clipboard, paste, one-handed and directional
+  icons are redesigned (custom outline and Lucide-derived, ISC licensed; see
+  `docs/style-notes.md`).
 - One-handed mode: an 80% floating panel snapped to either side with
-  rounded corners, a capsule with switch-side and expand controls, a 200ms
-  slide animation, tap the blank area to exit, automatic exit in landscape,
-  and TalkBack announcements. Settings › Keyboard has "One-handed mode" and
-  a "Side" picker (Right-handed default / Left-handed).
+  rounded corners, a bottom capsule with move-left, move-right and exit
+  controls, a 200ms slide animation, tap the blank area to exit, automatic
+  exit in landscape, and TalkBack announcements. Settings › Keyboard has
+  "One-handed mode" and a "Side" picker (Right-handed default / Left-handed).
 - Clipboard history (on by default; toggle in Labs) for copied texts and
   images: up to 20 recent items plus 20 pinned (pinned are permanent,
   unpinned expire after 1 hour), a current-clip tile showing typed text or

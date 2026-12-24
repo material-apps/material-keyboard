@@ -9,6 +9,7 @@ import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.ImageView
@@ -131,6 +132,7 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
             "menu" -> tool(R.drawable.ic_menu, R.string.keyboard_action_menu) { host.openMenu() }
         }
         applyRowAlignment()
+        applyToolSelection()
         scrollToChevronEnd()
     }
 
@@ -143,22 +145,40 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
             isEnabled = enabled
             contentDescription = description
             if (!enabled) alpha = 0.45f
-            addView(View(context).apply {
-                isDuplicateParentStateEnabled = true
-                background = pressable(context.getColor(R.color.modifier))
-            }, LayoutParams(pill, pill, Gravity.CENTER))
-            val icon = ImageView(context).apply {
-                setImageResource(res)
-                imageTintList = iconTint
-                isDuplicateParentStateEnabled = true
-                if (mirrored) scaleX = -1f
-            }
-            addView(icon, LayoutParams(dp(20), dp(20), Gravity.CENTER))
-            isSelected = selected
             setOnClickListener { action() }
             if (longPress != null) setOnLongClickListener { longPress(); true }
         }
+        val pillView = View(context).apply {
+            isDuplicateParentStateEnabled = true
+            background = pressable(context.getColor(R.color.modifier))
+        }
+        button.addView(pillView, LayoutParams(pill, pill, Gravity.CENTER))
+        val icon = ImageView(context).apply {
+            setImageResource(res)
+            imageTintList = iconTint
+            isDuplicateParentStateEnabled = true
+            if (mirrored) scaleX = -1f
+        }
+        button.addView(icon, LayoutParams(dp(20), dp(20), Gravity.CENTER))
+        // Selection is set explicitly on the button, the pill and the icon: the icon's tint and the pill's
+        // background both key off state_selected, so a lost parent-state duplicate can never leave the icon
+        // keyboard-coloured on the modifier pill (invisible) instead of the inverted ink-pill look.
+        button.isSelected = selected
+        pillView.isSelected = selected
+        icon.isSelected = selected
+        button.tag = selected
         row.addView(button, LinearLayout.LayoutParams(dp(48), LayoutParams.MATCH_PARENT))
+    }
+
+    /** Re-applies each tool's selected state to its pill and icon after a rebuild or a tool toggle. */
+    private fun applyToolSelection() {
+        for (i in 0 until row.childCount) {
+            val tool = row.getChildAt(i)
+            val selected = tool.tag as? Boolean ?: continue
+            tool.isSelected = selected
+            val group = tool as? ViewGroup ?: continue
+            for (j in 0 until group.childCount) group.getChildAt(j).isSelected = selected
+        }
     }
 
     /** Aligns the row to the chevron's end, keeping it at least as wide as the viewport so short rows end-align. */
@@ -198,6 +218,7 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
 
     private fun shape(fill: Int, radius: Float) = GradientDrawable().apply { setColor(fill); cornerRadius = radius }
     private fun pressable(fill: Int) = StateListDrawable().apply {
+        // state_selected first: a selected tool stays an ink pill with the inverted (keyboard-coloured) icon.
         addState(intArrayOf(android.R.attr.state_selected), GradientDrawable().apply { shape(ink, pill / 2f) })
         addState(intArrayOf(android.R.attr.state_pressed), GradientDrawable().apply { shape(context.getColor(R.color.pressed), pill / 2f) })
         addState(intArrayOf(), GradientDrawable().apply { shape(fill, pill / 2f) })

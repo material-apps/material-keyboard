@@ -9,6 +9,7 @@ import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.os.Build
+import android.os.SystemClock
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -40,13 +41,25 @@ internal fun oneHandedInsets(extra: Int, leftAnchored: Boolean): Pair<Int, Int> 
  * portrait does not restore it. */
 internal fun leavesOneHanded(orientation: Int): Boolean = orientation == Configuration.ORIENTATION_LANDSCAPE
 
+/** Whether the one-handed capsule's side button is active: moving left is only possible while the keyboard is
+ * anchored right, and moving right only while it is anchored left. */
+internal fun oneHandedCanMove(leftAnchored: Boolean, moveLeft: Boolean): Boolean =
+    if (moveLeft) !leftAnchored else leftAnchored
+
+/** A tap of the blank side right after entering one-handed mode (or during its enter slide) is ignored, so
+ * the thumb that just chose the mode does not immediately leave it. */
+private const val ONE_HANDED_TAP_GUARD_MS = 300L
+
+/** The Action Bar slide's full duration in ms, scaled by the remaining distance. */
+private const val BAR_ANIMATION_MS = 200L
+
 /** The keyboard's root view: the strip, then the keys or the Hex menu in their place. [compact] is Labs › Keyboard ›
  * Hardware keyboard: the strip alone, the keys left out, while a Bluetooth or USB keyboard is attached.
  *
  * The root is a FrameLayout holding one inner panel (the action-bar row, the strip's top container, keys and menu).
  * One-handed mode narrows the panel to 80% on one side with a floating rounded look over a transparent root,
- * plus one tonal control capsule (switch side and exit) at the top of the blank side; otherwise the panel fills
- * the root exactly as before. One-handed mode is portrait only and is ignored in compact mode. */
+ * plus a tonal control capsule (move left, move right, exit) at the bottom of the blank side; otherwise the panel
+ * fills the root exactly as before. One-handed mode is portrait only and is ignored in compact mode. */
 internal class KeyboardView(context: Context, private val ime: HexKeyboard, val compact: Boolean = false) : FrameLayout(context), KeyboardSurface {
     /** Labs › Keyboard › Key colors as these keys were built: another choice builds a new view. */
     val paints = KeyPaints(context, ime.feedback.drawnKeyColor)
@@ -71,8 +84,11 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     /** The Action Bar's slide: its fraction, driven by [barAnimator] (0 collapsed, 1 shown). */
     private var barFraction = 0f
     private var barAnimator: ValueAnimator? = null
-    /** One-handed mode's tonal control capsule in the blank side: switch side, then exit. */
-    private val switchSideKey = oneHandedButton(R.drawable.ic_switch_side, R.string.keyboard_one_handed_switch_side)
+    /** Invalidates a pending pre-draw start of the bar slide when a new toggle, restore or detach arrives first. */
+    private var barAnimGeneration = 0
+    /** One-handed mode's tonal control capsule in the blank side: move left, move right, then exit. */
+    private val moveLeftKey = oneHandedButton(R.drawable.ic_arrow_left, R.string.keyboard_one_handed_move_left)
+    private val moveRightKey = oneHandedButton(R.drawable.ic_arrow_right, R.string.keyboard_one_handed_move_right)
     private val exitOneHandedKey = oneHandedButton(R.drawable.ic_expand, R.string.keyboard_one_handed_exit)
     private val oneHandedControls = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
@@ -80,18 +96,22 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         setPadding(dp(4), dp(4), dp(4), dp(4))
         background = GradientDrawable().apply {
             cornerRadius = dp(28).toFloat()
-            setColor(context.getColor(R.color.sheet))
+            setColor(context.getColor(R.color.modifier))
+            setStroke(dp(1), context.getColor(R.color.rule))
         }
         elevation = dp(2).toFloat()
         isClickable = true
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         setOnClickListener { }
-        addView(switchSideKey, LinearLayout.LayoutParams(dp(48), dp(48)))
+        addView(moveLeftKey, LinearLayout.LayoutParams(dp(48), dp(48)))
+        addView(moveRightKey, LinearLayout.LayoutParams(dp(48), dp(48)))
         addView(exitOneHandedKey, LinearLayout.LayoutParams(dp(48), dp(48)))
         visibility = GONE
     }
     /** One-handed mode's enter/exit animation (panel slide, controls alpha and slide); cancelled on retoggle or detach. */
     private var oneHandedAnimator: ValueAnimator? = null
+    /** Uptime when one-handed mode last entered, guarding the blank-side exit tap for [ONE_HANDED_TAP_GUARD_MS]. */
+    private var oneHandedEnteredAt = 0L
     /** The controls' translation into the blank side, undoing the root padding that shifts the capsule inward. */
     private var controlsBaseX = 0f
     /** The blank side's width as last laid out with the panel floating, for the exit slide. */
@@ -151,7 +171,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         panel.addView(topContainer, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, strip.stripHeight))
         panel.addView(keys, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         if (compact) keys.visibility = GONE
-        menu = KeyboardMenu(context, ime, strip::title, ::closeMenu).apply { visibility = GONE }
+        menu = KeyboardMenu(context, ime, strip::title, { configure -> closeMenu(configure) }).apply { visibility = GONE }
         panel.addView(menu, LinearLayout.LayoutParams(-1, keys.menuHeight))
         addView(panel, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply { gravity = Gravity.BOTTOM })
         addView(oneHandedControls, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
@@ -159,11 +179,16 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         })
         panel.setOnClickListener { }
         panel.isClickable = false
-        setOnClickListener { if (floating) ime.feedback.oneHanded = false }
+        setOnClickListener {
+            if (floating && oneHandedAnimator == null &&
+                SystemClock.uptimeMillis() - oneHandedEnteredAt >= ONE_HANDED_TAP_GUARD_MS) ime.feedback.oneHanded = false
+        }
         isClickable = false
-        switchSideKey.setOnClickListener { ime.feedback.oneHandedLeft = !ime.feedback.oneHandedLeft }
+        moveLeftKey.setOnClickListener { if (!ime.feedback.oneHandedLeft) ime.feedback.oneHandedLeft = true }
+        moveRightKey.setOnClickListener { if (ime.feedback.oneHandedLeft) ime.feedback.oneHandedLeft = false }
         exitOneHandedKey.setOnClickListener { ime.feedback.oneHanded = false }
         status(context.getString(if (compact) R.string.keyboard_hint_hardware else R.string.keyboard_hint_hold))
+        restoreActionBar()
     }
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
@@ -204,14 +229,18 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
      * replaces its toolbar too); ABC brings both back. Never in the strip without keys, which has no page for it. */
     fun openEmoji() {
         if (compact) return
-        closeMenu()
+        closeMenu(restoreBar = false)
+        strip.setExpanded(false, persist = false)
         topContainer.visibility = GONE; keys.openEmoji(strip.stripHeight)
     }
     /** Labs › Keyboard › Emoji search is open: Back leaves it. */
     val searchingEmoji get() = keys.emojiOpen && keys.searching
-    fun closeEmoji() {
+    fun closeEmoji() = closeEmojiPanel(restoreBar = true)
+    /** Leaves the emoji panel; [restoreBar] false leaves the Action Bar for the next panel (the menu) to hide. */
+    private fun closeEmojiPanel(restoreBar: Boolean) {
         if (!keys.emojiOpen) return
         keys.closeEmoji(); topContainer.visibility = VISIBLE; strip.update()
+        if (restoreBar) restoreActionBar()
     }
     /** The menu takes the keys' height for the page, the number row included: opening it never resizes. */
     private fun resizeMenu() {
@@ -222,10 +251,10 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     }
     fun openMenu() {
         if (compact) return
-        closeEmoji()
+        closeEmojiPanel(restoreBar = false)
         resizeMenu()
         keys.visibility = GONE; menu.visibility = VISIBLE
-        strip.choosing = true; strip.setExpanded(false); strip.menuOpened(); menu.tools(); strip.update()
+        strip.choosing = true; strip.setExpanded(false, persist = false); strip.menuOpened(); menu.tools(); strip.update()
     }
     /** The strip's Clipboard tool: the menu's Clipboard page, which going back closes. */
     fun openClipboard() { openMenu(); if (menu.visibility == VISIBLE) menu.clipboardPage(direct = true) }
@@ -245,13 +274,14 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         menu.back()
         return true
     }
-    /** [configure] false: the caller sets typing up next (a new field), so the keys are drawn once. */
-    fun closeMenu(configure: Boolean = true) {
-        strip.setExpanded(false)
+    /** [configure] false: the caller sets typing up next (a new field), so the keys are drawn once.
+     * Closing the menu restores the Action Bar to the stored open state silently, without a slide. */
+    fun closeMenu(configure: Boolean = true, restoreBar: Boolean = true) {
         if (menu.visibility != VISIBLE) return
         menu.visibility = GONE; keys.visibility = VISIBLE
         strip.choosing = false; strip.menuClosed(); keys.refreshSpace()
         if (configure) ime.engine.configureTyping(keepWord = true)
+        if (restoreBar) restoreActionBar()
         strip.update()
         // TalkBack's focus goes back to the key that was held, as on Gboard, not to the first suggestion.
         // By place: typing on a symbol page draws its keys again.
@@ -263,46 +293,71 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             find(keys)?.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
         }
     }
-    /** The Action Bar slides in or out (never in compact, where the chevron is hidden): ~180ms decelerating
-     * from wherever it is, instant when animators are disabled. Only translation moves — no per-frame height
-     * changes or relayout. In row mode the dedicated row becomes visible (one layout, growing the IME window
-     * by the bar's height) before sliding, and goes GONE only once the collapse slide has finished. */
-    fun setActionBarVisible(visible: Boolean) {
+    /** The Action Bar slides in or out (never in compact, where the chevron is hidden): ~200ms decelerating
+     * from wherever it is, one animator driving translation, alpha and the chevron, instant when animators are
+     * disabled or [animate] is false (restoring the stored open state). Only translation/alpha move — no
+     * per-frame height changes or relayout. In row mode the dedicated row becomes visible (one layout, growing
+     * the IME window by the bar's height) and the expand slide starts only after that row is laid out; a
+     * collapse goes GONE when its slide ends. Overlay mode slides the bar inside the strip's container. */
+    fun setActionBarVisible(visible: Boolean, animate: Boolean = true) {
         val show = visible && !compact
         val target = if (show) 1f else 0f
         if (show) actionBar.ensureBuilt()
-        if (!ValueAnimator.areAnimatorsEnabled()) {
-            barAnimator?.cancel(); barAnimator = null
-            barFraction = target
-            if (barInRow) actionBarRow.visibility = if (show) VISIBLE else GONE
-            applyBarFraction(target)
+        barAnimGeneration++
+        if (!animate || !ValueAnimator.areAnimatorsEnabled()) {
+            applyBarInstant(show)
             return
         }
         val from = barFraction
         if (from == target) {
-            if (barInRow) actionBarRow.visibility = if (show) VISIBLE else GONE
-            applyBarFraction(target)
+            applyBarInstant(show)
             return
         }
+        val old = barAnimator
+        barAnimator = null
+        old?.cancel()
+        clearBarLayer()
+        // Put the first frame's visuals in place before the slide starts.
         if (barInRow) actionBarRow.visibility = VISIBLE
         if (show) actionBar.visibility = VISIBLE
-        barAnimator?.cancel()
+        actionBar.translationY = -actionBar.barHeight * (1f - from)
+        actionBar.alpha = from
+        updateChevron(from)
+        val generation = barAnimGeneration
+        if (show && barInRow && from <= 0f) {
+            // The row was GONE and has just become VISIBLE: wait for its layout (and window growth) so the
+            // slide's first frame has the final geometry and never jumps.
+            actionBarRow.doOnPreDraw {
+                if (generation == barAnimGeneration) startBarAnimator(from, target, generation)
+            }
+        } else {
+            startBarAnimator(from, target, generation)
+        }
+    }
+
+    /** Starts the single bar animator (translationY, alpha, chevron) on a hardware layer cleared when it ends. */
+    private fun startBarAnimator(from: Float, target: Float, generation: Int) {
+        if (generation != barAnimGeneration) return
+        actionBar.setLayerType(View.LAYER_TYPE_HARDWARE, null)
         val animator = ValueAnimator.ofFloat(from, target).apply {
-            duration = (180 * abs(target - from)).toLong().coerceAtLeast(1)
+            duration = (BAR_ANIMATION_MS * abs(target - from)).toLong().coerceAtLeast(1)
             interpolator = DecelerateInterpolator()
             addUpdateListener {
-                barFraction = it.animatedValue as Float
-                applyBarFraction(barFraction)
+                val fraction = it.animatedValue as Float
+                barFraction = fraction
+                actionBar.translationY = -actionBar.barHeight * (1f - fraction)
+                actionBar.alpha = fraction
+                updateChevron(fraction)
             }
             addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationCancel(animation: android.animation.Animator) {
+                    clearBarLayer()
+                }
                 override fun onAnimationEnd(animation: android.animation.Animator) {
-                    if (barAnimator === animation) {
-                        barAnimator = null
-                        if (barFraction <= 0f) {
-                            actionBar.visibility = INVISIBLE
-                            if (barInRow) actionBarRow.visibility = GONE
-                        }
-                    }
+                    clearBarLayer()
+                    if (barAnimator !== animation) return
+                    barAnimator = null
+                    if (barFraction <= 0f) finishBarCollapsed() else finishBarExpanded()
                 }
             })
         }
@@ -310,25 +365,50 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         animator.start()
     }
 
-    /** The Action Bar at [fraction] of its slide, and the strip's chevron turned with it. */
-    private fun applyBarFraction(fraction: Float) {
-        if (fraction > 0f) {
-            if (actionBar.visibility != VISIBLE) actionBar.visibility = VISIBLE
-            if (barInRow && actionBarRow.visibility != VISIBLE) actionBarRow.visibility = VISIBLE
-        }
-        actionBar.translationY = -actionBar.barHeight * (1f - fraction)
-        updateChevron()
-        if (fraction <= 0f && barAnimator == null) {
-            actionBar.visibility = INVISIBLE
-            if (barInRow) actionBarRow.visibility = GONE
-        }
+    /** Collapsed exact state: row GONE, bar INVISIBLE, translation/alpha reset for the next expand. */
+    private fun finishBarCollapsed() {
+        barFraction = 0f
+        actionBar.translationY = 0f
+        actionBar.alpha = 1f
+        actionBar.visibility = INVISIBLE
+        actionBarRow.visibility = GONE
+        updateChevron(0f)
+    }
+
+    /** Expanded exact state: row VISIBLE, bar shown at rest. */
+    private fun finishBarExpanded() {
+        barFraction = 1f
+        actionBar.translationY = 0f
+        actionBar.alpha = 1f
+        actionBar.visibility = VISIBLE
+        if (barInRow) actionBarRow.visibility = VISIBLE else actionBarRow.visibility = GONE
+        updateChevron(1f)
+    }
+
+    /** Applies the collapsed or expanded state exactly, cancelling any running or pending slide. */
+    private fun applyBarInstant(show: Boolean) {
+        barAnimGeneration++
+        val old = barAnimator
+        barAnimator = null
+        old?.cancel()
+        clearBarLayer()
+        barFraction = if (show) 1f else 0f
+        actionBar.translationY = 0f
+        actionBar.alpha = 1f
+        actionBar.visibility = if (show) VISIBLE else INVISIBLE
+        actionBarRow.visibility = if (show && barInRow) VISIBLE else GONE
+        updateChevron(barFraction)
+    }
+
+    private fun clearBarLayer() {
+        if (actionBar.layerType != View.LAYER_TYPE_NONE) actionBar.setLayerType(View.LAYER_TYPE_NONE, null)
     }
 
     /** The chevron's direction and name follow its side (left: `>` to `^`, right: `<` to `^`) and the current slide. */
-    private fun updateChevron() {
-        chevronIcon.rotation = chevronRotation(ime.feedback.actionBarLeft, barFraction)
+    private fun updateChevron(fraction: Float = barFraction) {
+        chevronIcon.rotation = chevronRotation(ime.feedback.actionBarLeft, fraction)
         strip.expandKey.contentDescription = context.getString(
-            if (barFraction >= 0.5f) R.string.keyboard_collapse_actions else R.string.keyboard_expand_actions)
+            if (fraction >= 0.5f) R.string.keyboard_collapse_actions else R.string.keyboard_expand_actions)
     }
 
     /** Puts the Action Bar in its own row above the strip ([row]) or over the strip. The bar is INVISIBLE/GONE
@@ -347,6 +427,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         actionBar.setRowMode(row)
         actionBar.setMirrored(!ime.feedback.actionBarLeft)
         applyActionBarGutter()
+        actionBar.alpha = 1f
         actionBar.translationY = -actionBar.barHeight * (1f - barFraction)
         actionBarRow.visibility = if (row && barFraction > 0f) VISIBLE else GONE
         if (!row) actionBar.visibility = if (barFraction > 0f) VISIBLE else INVISIBLE
@@ -370,23 +451,34 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         actionBar.layoutParams = params
     }
 
-    /** Keyboard › Action bar position changed: move the bar to its new place, collapsed; its open state is
-     * not carried across the switch. */
+    /** Keyboard › Action bar position changed: move the bar to its new place and restore the stored open
+     * state silently in that placement. */
     fun refreshActionBarPlacement() {
-        barAnimator?.cancel(); barAnimator = null
-        barFraction = 0f
-        strip.setExpanded(false)
-        applyBarFraction(0f)
+        barAnimGeneration++
+        val old = barAnimator
+        barAnimator = null
+        old?.cancel()
+        clearBarLayer()
         val row = ime.feedback.actionBarMode == ActionBarMode.Row
         if (row != barInRow) attachActionBar(row)
         actionBar.setRowMode(row)
         actionBar.setMirrored(!ime.feedback.actionBarLeft)
         applyActionBarGutter()
-        applyBarFraction(0f)
+        restoreActionBar()
+    }
+
+    /** Restores the Action Bar to the stored open state without a slide (new view, menu/emoji closed,
+     * placement changed). Compact mode ignores the Action Bar as before. */
+    private fun restoreActionBar() {
+        strip.setExpanded(ime.feedback.actionBarOpen && !compact, persist = false, animate = false)
     }
 
     override fun onDetachedFromWindow() {
-        barAnimator?.cancel(); barAnimator = null
+        barAnimGeneration++
+        val bar = barAnimator
+        barAnimator = null
+        bar?.cancel()
+        clearBarLayer()
         oneHandedAnimator?.cancel(); oneHandedAnimator = null
         super.onDetachedFromWindow()
     }
@@ -429,8 +521,9 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
 
     /** The floating panel look while one-handed in portrait: 24dp rounded keyboard-coloured panel with a
      * 1dp rule rim, 8dp elevation clipped to its outline, over a transparent root; the tonal control
-     * capsule sits at the top of the blank side. Entering and exiting animate the panel's translationX
-     * and the capsule's alpha and translation (~200ms decelerate, instant when animators are disabled);
+     * capsule sits at the bottom of the blank side (modifier fill, 1dp rule rim, ink icons). Entering and exiting
+     * animate the panel's translationX and the capsule's alpha and translation (~200ms decelerate, instant when
+     * animators are disabled);
      * the padding itself is applied once per state change, never per frame. Off restores the flat
      * full-width look (root keyboard colour, panel transparent). */
     private fun applyFloating(floatingNow: Boolean, extraPx: Int) {
@@ -464,6 +557,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             panel.isClickable = true
             isClickable = true
             lastExtraPx = extraPx
+            oneHandedEnteredAt = SystemClock.uptimeMillis()
             oneHandedControls.visibility = VISIBLE
             placeControls(extraPx)
             val slide = sideSlide()
@@ -506,18 +600,33 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     /** The direction toward the blank side: left of a right-anchored panel, right of a left-anchored one. */
     private fun sideSlide(): Float = if (ime.feedback.oneHandedLeft) dp(16).toFloat() else -dp(16).toFloat()
 
-    /** Places the capsule at the top of the blank side (opposite the panel's anchor), translated back out of
-     * the root's padded content area into that blank side. */
+    /** Places the capsule at the bottom of the blank side (the thumb zone, opposite the panel's anchor),
+     * translated back out of the root's padded content area into that blank side, and enables the side
+     * button that points away from the current anchor. */
     private fun placeControls(extraPx: Int) {
         val leftAnchored = ime.feedback.oneHandedLeft
         val params = oneHandedControls.layoutParams as? LayoutParams ?: return
-        params.gravity = Gravity.TOP or if (leftAnchored) Gravity.END else Gravity.START
+        params.gravity = Gravity.BOTTOM or if (leftAnchored) Gravity.END else Gravity.START
         params.marginStart = if (leftAnchored) 0 else dp(6)
         params.marginEnd = if (leftAnchored) dp(6) else 0
-        params.topMargin = dp(8)
+        params.topMargin = 0
+        params.bottomMargin = dp(8)
         oneHandedControls.layoutParams = params
+        updateOneHandedControls(leftAnchored)
         controlsBaseX = if (leftAnchored) extraPx.toFloat() else -extraPx.toFloat()
         if (oneHandedAnimator == null) oneHandedControls.translationX = controlsBaseX
+    }
+
+    /** Dims and disables the side button pointing toward the side the keyboard is already anchored on. */
+    private fun updateOneHandedControls(leftAnchored: Boolean) {
+        val canMoveLeft = oneHandedCanMove(leftAnchored, moveLeft = true)
+        val canMoveRight = oneHandedCanMove(leftAnchored, moveLeft = false)
+        moveLeftKey.isEnabled = canMoveLeft
+        moveLeftKey.isClickable = canMoveLeft
+        moveLeftKey.alpha = if (canMoveLeft) 1f else 0.45f
+        moveRightKey.isEnabled = canMoveRight
+        moveRightKey.isClickable = canMoveRight
+        moveRightKey.alpha = if (canMoveRight) 1f else 0.45f
     }
 
     private fun showControlsEnd() {
@@ -599,6 +708,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     }
     fun flushRollover() = keys.flushRollover()
     fun cancelGestures() { keys.cancelGestures() }
-    /** The editor went away: the next one starts on the letters. */
+    /** The editor went away: the next one starts on the letters. The user's expanded Action Bar is kept
+     * (restored silently by [closeMenu]/[closeEmoji] if one of those panels was open). */
     fun reset() { heldAt = null; closeMenu(); closeEmoji() }
 }

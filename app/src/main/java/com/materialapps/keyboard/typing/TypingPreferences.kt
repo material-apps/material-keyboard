@@ -156,6 +156,11 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var actionBarMode: ActionBarMode
         get() = ActionBarMode.of(prefs.getString(ACTION_BAR_MODE, null))
         set(value) { prefs.edit().putString(ACTION_BAR_MODE, value.key).apply() }
+    /** Whether the Action Bar was left expanded: kept across keyboard closes and field changes, restored in
+     * whichever placement (row or overlay) is active. Off by default. */
+    var actionBarOpen: Boolean
+        get() = prefs.getBoolean(ACTION_BAR_OPEN, false)
+        set(value) { prefs.edit().putBoolean(ACTION_BAR_OPEN, value).apply() }
     /** Action Bar tools: which of its tools show. Each on by default; Menu (the tools setup) always shows. */
     var actionUndo: Boolean
         get() = prefs.getBoolean(ACTION_UNDO, true)
@@ -440,6 +445,7 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         const val NUMBER_ROW = "numberRow"
         const val ACTION_BAR_LEFT = "actionBarLeft"
         const val ACTION_BAR_MODE = "actionBarMode"
+        const val ACTION_BAR_OPEN = "actionBarOpen"
         const val ACTION_UNDO = "actionUndo"
         const val ACTION_REDO = "actionRedo"
         const val ACTION_SELECT_ALL = "actionSelectAll"
