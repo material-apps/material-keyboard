@@ -213,9 +213,11 @@ class ClipboardHistoryTest {
         )) {
             assertEquals(CopiedText("old pin", now), unpinned.first())
             assertEquals(now, unpinned.first().copiedAt)
-            // It survives current()/update() and the next expiry is a full lifetime from now, not in the past.
+            // It survives current()/update(); "recent" expires first, then the refreshed pin a full lifetime from now.
             assertEquals(listOf("old pin", "recent"), ClipboardRules.current(unpinned, now).map { it.text })
-            assertEquals(now + ClipboardRules.DEFAULT_LIFETIME_MS, ClipboardRules.nextExpiry(unpinned, now))
+            val recentExpiry = now - hour + ClipboardRules.DEFAULT_LIFETIME_MS
+            assertEquals(recentExpiry, ClipboardRules.nextExpiry(unpinned, now))
+            assertEquals(now + ClipboardRules.DEFAULT_LIFETIME_MS, ClipboardRules.nextExpiry(unpinned, recentExpiry))
             // Pinning it again keeps the copy time.
             assertEquals(CopiedText("old pin", now, pinned = true), ClipboardRules.pinItem(unpinned, unpinned[0], true).first())
         }
