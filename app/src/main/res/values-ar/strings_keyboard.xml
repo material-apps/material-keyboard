@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">اقتراح %1$s</string>
     <string name="keyboard_suggest_emoji">اقتراح الرمز التعبيري %1$s</string>
     <string name="keyboard_menu_open">قائمة لوحة المفاتيح</string>
-    <string name="keyboard_menu_done">تم</string>
     <string name="keyboard_expand_actions">توسيع الإجراءات</string>
     <string name="keyboard_collapse_actions">طي الإجراءات</string>
     <string name="keyboard_action_undo">تراجع</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">وضع اليد الواحدة مفعّل. انقر للإيقاف، واضغط مطولًا لتبديل الجهة</string>
     <string name="keyboard_one_handed_switch_side">تبديل جهة اليد الواحدة</string>
     <string name="keyboard_one_handed_exit">الخروج من وضع اليد الواحدة</string>
-    <string name="keyboard_mic_coming_soon">الإدخال الصوتي قريبًا</string>
     <string name="keyboard_action_menu">القائمة</string>
     <string name="keyboard_menu_tools">الأدوات</string>
     <string name="keyboard_tools_reset">إعادة ضبط الأدوات</string>

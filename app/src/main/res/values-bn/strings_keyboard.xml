@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">%1$s প্রস্তাব করুন</string>
     <string name="keyboard_suggest_emoji">ইমোজি %1$s প্রস্তাব করুন</string>
     <string name="keyboard_menu_open">কীবোর্ড মেনু</string>
-    <string name="keyboard_menu_done">হয়ে গেছে</string>
     <string name="keyboard_expand_actions">অ্যাকশন প্রসারিত করুন</string>
     <string name="keyboard_collapse_actions">অ্যাকশন গুটিয়ে নিন</string>
     <string name="keyboard_action_undo">পূর্বাবস্থায় ফেরান</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">এক হাতের মোড চালু। বন্ধ করতে ট্যাপ করুন, দিক বদলাতে চেপে ধরে রাখুন</string>
     <string name="keyboard_one_handed_switch_side">এক হাতের দিক বদলান</string>
     <string name="keyboard_one_handed_exit">এক হাতের মোড থেকে বেরোন</string>
-    <string name="keyboard_mic_coming_soon">ভয়েস ইনপুট শিগগিরই আসছে</string>
     <string name="keyboard_action_menu">মেনু</string>
     <string name="keyboard_menu_tools">টুল</string>
     <string name="keyboard_tools_reset">টুল রিসেট করুন</string>

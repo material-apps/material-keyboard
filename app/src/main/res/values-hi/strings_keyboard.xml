@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">%1$s सुझाएँ</string>
     <string name="keyboard_suggest_emoji">इमोजी %1$s सुझाएँ</string>
     <string name="keyboard_menu_open">कीबोर्ड मेन्यू</string>
-    <string name="keyboard_menu_done">हो गया</string>
     <string name="keyboard_expand_actions">ऐक्शन फैलाएँ</string>
     <string name="keyboard_collapse_actions">ऐक्शन समेटें</string>
     <string name="keyboard_action_undo">पूर्ववत करें</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">एक हाथ का मोड चालू है। बंद करने के लिए टैप करें, ओर बदलने के लिए दबाकर रखें</string>
     <string name="keyboard_one_handed_switch_side">एक हाथ की ओर बदलें</string>
     <string name="keyboard_one_handed_exit">एक हाथ के मोड से बाहर निकलें</string>
-    <string name="keyboard_mic_coming_soon">वॉइस इनपुट जल्द आ रहा है</string>
     <string name="keyboard_action_menu">मेन्यू</string>
     <string name="keyboard_menu_tools">टूल</string>
     <string name="keyboard_tools_reset">टूल रीसेट करें</string>

@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">Suggerisci %1$s</string>
     <string name="keyboard_suggest_emoji">Suggerisci emoji %1$s</string>
     <string name="keyboard_menu_open">Menu tastiera</string>
-    <string name="keyboard_menu_done">Fatto</string>
     <string name="keyboard_expand_actions">Espandi azioni</string>
     <string name="keyboard_collapse_actions">Comprimi azioni</string>
     <string name="keyboard_action_undo">Annulla</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">Modalità a una mano attiva. Tocca per disattivare, tieni premuto per cambiare lato</string>
     <string name="keyboard_one_handed_switch_side">Cambia lato una mano</string>
     <string name="keyboard_one_handed_exit">Esci dalla modalità a una mano</string>
-    <string name="keyboard_mic_coming_soon">Input vocale in arrivo</string>
     <string name="keyboard_action_menu">Menu</string>
     <string name="keyboard_menu_tools">Strumenti</string>
     <string name="keyboard_tools_reset">Reimposta strumenti</string>

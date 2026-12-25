@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">Sugeruj %1$s</string>
     <string name="keyboard_suggest_emoji">Sugeruj emoji %1$s</string>
     <string name="keyboard_menu_open">Menu klawiatury</string>
-    <string name="keyboard_menu_done">Gotowe</string>
     <string name="keyboard_expand_actions">Rozwiń działania</string>
     <string name="keyboard_collapse_actions">Zwiń działania</string>
     <string name="keyboard_action_undo">Cofnij</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">Tryb jednej ręki włączony. Stuknij, aby wyłączyć, przytrzymaj, aby zmienić stronę</string>
     <string name="keyboard_one_handed_switch_side">Przełącz stronę jednej ręki</string>
     <string name="keyboard_one_handed_exit">Wyjdź z trybu jednej ręki</string>
-    <string name="keyboard_mic_coming_soon">Wprowadzanie głosowe już wkrótce</string>
     <string name="keyboard_action_menu">Menu</string>
     <string name="keyboard_menu_tools">Narzędzia</string>
     <string name="keyboard_tools_reset">Resetuj narzędzia</string>

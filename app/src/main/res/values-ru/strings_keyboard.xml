@@ -15,7 +15,6 @@
     <string name="keyboard_suggest">Подсказка %1$s</string>
     <string name="keyboard_suggest_emoji">Подсказка эмодзи %1$s</string>
     <string name="keyboard_menu_open">Меню клавиатуры</string>
-    <string name="keyboard_menu_done">Готово</string>
     <string name="keyboard_numbers">Цифры и символы</string>
     <string name="keyboard_letters">Буквы</string>
     <string name="keyboard_emoji">Эмодзи</string>
@@ -82,7 +81,6 @@
     <string name="keyboard_one_handed_on">Одноручный режим включён. Нажмите, чтобы выключить, удерживайте, чтобы сменить сторону</string>
     <string name="keyboard_one_handed_switch_side">Сменить сторону одноручного режима</string>
     <string name="keyboard_one_handed_exit">Выйти из одноручного режима</string>
-    <string name="keyboard_mic_coming_soon">Голосовой ввод скоро появится</string>
     <string name="keyboard_action_menu">Меню</string>
     <string name="keyboard_menu_tools">Инструменты</string>
     <string name="keyboard_tools_reset">Сбросить инструменты</string>

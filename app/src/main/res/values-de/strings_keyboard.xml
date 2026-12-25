@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">%1$s vorschlagen</string>
     <string name="keyboard_suggest_emoji">Emoji %1$s vorschlagen</string>
     <string name="keyboard_menu_open">Tastaturmenü</string>
-    <string name="keyboard_menu_done">Fertig</string>
     <string name="keyboard_expand_actions">Aktionen aufklappen</string>
     <string name="keyboard_collapse_actions">Aktionen zuklappen</string>
     <string name="keyboard_action_undo">Rückgängig</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">Einhandmodus an. Tippen zum Ausschalten, halten für Seitenwechsel</string>
     <string name="keyboard_one_handed_switch_side">Einhandseite wechseln</string>
     <string name="keyboard_one_handed_exit">Einhandmodus beenden</string>
-    <string name="keyboard_mic_coming_soon">Spracheingabe kommt bald</string>
     <string name="keyboard_action_menu">Menü</string>
     <string name="keyboard_menu_tools">Werkzeuge</string>
     <string name="keyboard_tools_reset">Werkzeuge zurücksetzen</string>

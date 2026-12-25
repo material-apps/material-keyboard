@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">%1$s 추천</string>
     <string name="keyboard_suggest_emoji">이모지 %1$s 추천</string>
     <string name="keyboard_menu_open">키보드 메뉴</string>
-    <string name="keyboard_menu_done">완료</string>
     <string name="keyboard_expand_actions">작업 펼치기</string>
     <string name="keyboard_collapse_actions">작업 접기</string>
     <string name="keyboard_action_undo">실행 취소</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">한 손 모드가 켜짐. 탭하여 끄고 길게 눌러 방향 전환</string>
     <string name="keyboard_one_handed_switch_side">한 손 방향 전환</string>
     <string name="keyboard_one_handed_exit">한 손 모드 종료</string>
-    <string name="keyboard_mic_coming_soon">음성 입력 곧 제공 예정</string>
     <string name="keyboard_action_menu">메뉴</string>
     <string name="keyboard_menu_tools">도구</string>
     <string name="keyboard_tools_reset">도구 초기화</string>

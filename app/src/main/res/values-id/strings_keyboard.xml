@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">Sarankan %1$s</string>
     <string name="keyboard_suggest_emoji">Sarankan emoji %1$s</string>
     <string name="keyboard_menu_open">Menu keyboard</string>
-    <string name="keyboard_menu_done">Selesai</string>
     <string name="keyboard_expand_actions">Perluas tindakan</string>
     <string name="keyboard_collapse_actions">Ciutkan tindakan</string>
     <string name="keyboard_action_undo">Urungkan</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">Mode satu tangan aktif. Ketuk untuk mematikan, tahan untuk pindah sisi</string>
     <string name="keyboard_one_handed_switch_side">Ganti sisi satu tangan</string>
     <string name="keyboard_one_handed_exit">Keluar dari mode satu tangan</string>
-    <string name="keyboard_mic_coming_soon">Masukan suara segera hadir</string>
     <string name="keyboard_action_menu">Menu</string>
     <string name="keyboard_menu_tools">Alat</string>
     <string name="keyboard_tools_reset">Reset alat</string>

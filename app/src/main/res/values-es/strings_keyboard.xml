@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">Sugerir %1$s</string>
     <string name="keyboard_suggest_emoji">Sugerir emoji %1$s</string>
     <string name="keyboard_menu_open">Menú del teclado</string>
-    <string name="keyboard_menu_done">Hecho</string>
     <string name="keyboard_expand_actions">Expandir acciones</string>
     <string name="keyboard_collapse_actions">Contraer acciones</string>
     <string name="keyboard_action_undo">Deshacer</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">Modo de una mano activado. Toca para desactivar, mantén para cambiar de lado</string>
     <string name="keyboard_one_handed_switch_side">Cambiar lado de una mano</string>
     <string name="keyboard_one_handed_exit">Salir del modo de una mano</string>
-    <string name="keyboard_mic_coming_soon">Entrada por voz próximamente</string>
     <string name="keyboard_action_menu">Menú</string>
     <string name="keyboard_menu_tools">Herramientas</string>
     <string name="keyboard_tools_reset">Restablecer herramientas</string>

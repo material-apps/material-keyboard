@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">建議 %1$s</string>
     <string name="keyboard_suggest_emoji">建議表情符號 %1$s</string>
     <string name="keyboard_menu_open">鍵盤選單</string>
-    <string name="keyboard_menu_done">完成</string>
     <string name="keyboard_expand_actions">展開動作</string>
     <string name="keyboard_collapse_actions">收合動作</string>
     <string name="keyboard_action_undo">復原</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">已開啟單手模式。點一下關閉，長按切換側邊</string>
     <string name="keyboard_one_handed_switch_side">切換單手側邊</string>
     <string name="keyboard_one_handed_exit">結束單手模式</string>
-    <string name="keyboard_mic_coming_soon">語音輸入即將推出</string>
     <string name="keyboard_action_menu">選單</string>
     <string name="keyboard_menu_tools">工具</string>
     <string name="keyboard_tools_reset">重設工具</string>

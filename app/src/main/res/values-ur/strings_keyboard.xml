@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">%1$s تجویز کریں</string>
     <string name="keyboard_suggest_emoji">ایموجی %1$s تجویز کریں</string>
     <string name="keyboard_menu_open">کی بورڈ مینو</string>
-    <string name="keyboard_menu_done">ہو گیا</string>
     <string name="keyboard_expand_actions">ایکشنز پھیلائیں</string>
     <string name="keyboard_collapse_actions">ایکشنز سمیٹیں</string>
     <string name="keyboard_action_undo">کالعدم کریں</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">ایک ہاتھ کا موڈ آن ہے۔ بند کرنے کے لیے ٹیپ کریں، طرف بدلنے کے لیے دبائے رکھیں</string>
     <string name="keyboard_one_handed_switch_side">ایک ہاتھ کی طرف بدلیں</string>
     <string name="keyboard_one_handed_exit">ایک ہاتھ کے موڈ سے نکلیں</string>
-    <string name="keyboard_mic_coming_soon">صوتی ان پٹ جلد آ رہی ہے</string>
     <string name="keyboard_action_menu">مینو</string>
     <string name="keyboard_menu_tools">اوزار</string>
     <string name="keyboard_tools_reset">اوزار ری سیٹ کریں</string>

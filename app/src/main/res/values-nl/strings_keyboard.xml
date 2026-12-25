@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">%1$s voorstellen</string>
     <string name="keyboard_suggest_emoji">Emoji %1$s voorstellen</string>
     <string name="keyboard_menu_open">Toetsenbordmenu</string>
-    <string name="keyboard_menu_done">Klaar</string>
     <string name="keyboard_expand_actions">Acties uitvouwen</string>
     <string name="keyboard_collapse_actions">Acties samenvouwen</string>
     <string name="keyboard_action_undo">Ongedaan maken</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">Eenhandsmodus aan. Tik om uit te zetten, houd ingedrukt om van kant te wisselen</string>
     <string name="keyboard_one_handed_switch_side">Kant van één hand wisselen</string>
     <string name="keyboard_one_handed_exit">Eenhandsmodus afsluiten</string>
-    <string name="keyboard_mic_coming_soon">Spraakinvoer komt binnenkort</string>
     <string name="keyboard_action_menu">Menu</string>
     <string name="keyboard_menu_tools">Hulpmiddelen</string>
     <string name="keyboard_tools_reset">Hulpmiddelen resetten</string>

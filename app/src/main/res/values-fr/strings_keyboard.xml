@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">Suggérer %1$s</string>
     <string name="keyboard_suggest_emoji">Suggérer l’emoji %1$s</string>
     <string name="keyboard_menu_open">Menu du clavier</string>
-    <string name="keyboard_menu_done">Terminé</string>
     <string name="keyboard_expand_actions">Développer les actions</string>
     <string name="keyboard_collapse_actions">Réduire les actions</string>
     <string name="keyboard_action_undo">Annuler</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">Mode une main activé. Touchez pour désactiver, maintenez pour changer de côté</string>
     <string name="keyboard_one_handed_switch_side">Changer de côté en mode une main</string>
     <string name="keyboard_one_handed_exit">Quitter le mode une main</string>
-    <string name="keyboard_mic_coming_soon">Saisie vocale bientôt disponible</string>
     <string name="keyboard_action_menu">Menu</string>
     <string name="keyboard_menu_tools">Outils</string>
     <string name="keyboard_tools_reset">Réinitialiser les outils</string>

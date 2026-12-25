@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">%1$s を候補に表示</string>
     <string name="keyboard_suggest_emoji">絵文字 %1$s を候補に表示</string>
     <string name="keyboard_menu_open">キーボード メニュー</string>
-    <string name="keyboard_menu_done">完了</string>
     <string name="keyboard_expand_actions">アクションを展開</string>
     <string name="keyboard_collapse_actions">アクションを折りたたむ</string>
     <string name="keyboard_action_undo">元に戻す</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">片手モードがオンです。タップでオフ、長押しで左右を切り替え</string>
     <string name="keyboard_one_handed_switch_side">片手モードの左右を切り替え</string>
     <string name="keyboard_one_handed_exit">片手モードを終了</string>
-    <string name="keyboard_mic_coming_soon">音声入力は近日公開</string>
     <string name="keyboard_action_menu">メニュー</string>
     <string name="keyboard_menu_tools">ツール</string>
     <string name="keyboard_tools_reset">ツールをリセット</string>

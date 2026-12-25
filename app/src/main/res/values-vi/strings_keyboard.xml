@@ -17,7 +17,6 @@
     <string name="keyboard_suggest">Gợi ý %1$s</string>
     <string name="keyboard_suggest_emoji">Gợi ý emoji %1$s</string>
     <string name="keyboard_menu_open">Menu bàn phím</string>
-    <string name="keyboard_menu_done">Xong</string>
     <string name="keyboard_expand_actions">Mở rộng thao tác</string>
     <string name="keyboard_collapse_actions">Thu gọn thao tác</string>
     <string name="keyboard_action_undo">Hoàn tác</string>
@@ -27,7 +26,6 @@
     <string name="keyboard_one_handed_on">Đã bật chế độ một tay. Nhấn để tắt, giữ để chuyển bên</string>
     <string name="keyboard_one_handed_switch_side">Chuyển bên một tay</string>
     <string name="keyboard_one_handed_exit">Thoát chế độ một tay</string>
-    <string name="keyboard_mic_coming_soon">Sắp có nhập bằng giọng nói</string>
     <string name="keyboard_action_menu">Menu</string>
     <string name="keyboard_menu_tools">Công cụ</string>
     <string name="keyboard_tools_reset">Đặt lại công cụ</string>
