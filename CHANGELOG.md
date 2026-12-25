@@ -10,6 +10,27 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 No unreleased changes yet.
 
+## [0.1.37] - 2026-12-25
+
+### Changed
+
+- Action Bar tools no longer show a circle pill around the icons: the
+  icons are bare, with only a transient pressed circle, and the active
+  one-handed tool shows a small underline bar.
+- Opening the keyboard menu no longer hides the expanded Action Bar.
+- Removed the Clipboard and Keyboard languages rows from the menu root.
+- Removed the "Done" label while the menu is open (the chevron and Back
+  close it) and removed the voice/mic placeholder from the strip.
+- One-handed mode: blank-side controls (move left, move right, exit) are
+  now actually visible. The capsule had been clipped by the root padding;
+  the blank side is now a real panel margin with a centered capsule at
+  higher elevation. New hand-holding-phone one-handed icon.
+- Clipboard: trash-can delete icon (the backspace erase icon stays on the
+  key). Unpinning an old pinned item now keeps it and moves it to the top
+  of the recent list with its timestamp refreshed, instead of deleting it.
+- Translations cleaned: 442 keys across all 20 locales.
+- Removed the Fluent UI credit and license (`licenses/fluent.txt`).
+
 ## [0.1.36] - 2026-12-24
 
 ### Fixed
@@ -379,7 +400,8 @@ No unreleased changes yet.
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.36...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.37...HEAD
+[0.1.37]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.37
 [0.1.36]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.36
 [0.1.35]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.35
 [0.1.34]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.34

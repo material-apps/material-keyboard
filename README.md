@@ -71,9 +71,7 @@ packs download only when you choose.
   an in-app language picker (System default or any of the 20 languages).
   All 442 translatable strings, including the action bar, one-handed mode,
   clipboard retention, menu and undo/redo strings, are translated across
-  all 20 locales (the removed `keyboard_menu_done` and
-  `keyboard_mic_coming_soon` keys remain in the 19 locale files until the
-  translation batch clears them); missing strings fall back to English.
+  all 20 locales; missing strings fall back to English.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 Everything you type, your words, clipboard history and the bundled English
