@@ -25,7 +25,7 @@ import kotlin.math.roundToInt
 
 /** The strip above the keys, with an expand chevron at its trailing end opening the functions menu.
  * It shows three suggestions (the likeliest, or the autocorrection in a small chip, in the
- * middle) or a hint and the menu title.
+ * middle) or a hint and the menu label (none while the menu is choosing).
  * [compact] is Labs › Keyboard › Hardware keyboard's strip without keys: no menu title, and no tools or emoji
  * panel whose page the keys are needed for. */
 internal class StripView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView,
@@ -95,9 +95,6 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
     val expandKey = toolButton(R.drawable.ic_chevron_right, R.string.keyboard_expand_actions) {
         if (choosing) host.closeMenu() else setExpanded(!barOpen, persist = true)
     }
-    // The mic placeholder at the strip's far end: disabled, coming soon, never records.
-    private val micKey = toolButton(R.drawable.ic_mic, R.string.keyboard_mic_coming_soon) {
-    }.apply { isEnabled = false; alpha = 0.45f }
     /** Whether the Action Bar above the strip is showing. */
     private var barOpen = false
 
@@ -191,15 +188,11 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         menuTitle.apply {
             useInter(550); gravity = Gravity.CENTER; setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f); setTextColor(ink)
             setPadding(dp(8), 0, dp(8), 0); minimumWidth = dp(40)
-            // Only while the menu is choosing is this "Done" the way back: clickable and focusable for TalkBack.
-            setOnClickListener { if (choosing) host.backInMenu() }
-            isClickable = false
         }
         idleRow.addView(menuTitle, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, -1))
         if (compact) menuTitle.visibility = GONE
         addView(idleRow, LayoutParams(-1, -1))
 
-        addView(micKey, LayoutParams(chevronWidth, -1))
         placeSlots()
     }
 
@@ -214,18 +207,16 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         host.setActionBarVisible(expanded, animate)
     }
 
-    /** The mic placeholder at its end of the strip (Keyboard › Expand button on the left puts it opposite
-     * the chevron, which KeyboardView parents above the Action Bar). Hidden in compact. */
+    /** Clears only the chevron's side of the strip for it: the expand chevron sits at the start when Keyboard ›
+     * Expand button on the left is on, else at the end (KeyboardView.positionChevron). Nothing is reserved at
+     * the other end and compact has no chevron. */
     fun placeSlots() {
         val left = ime.feedback.actionBarLeft
-        (micKey.layoutParams as LayoutParams).apply {
-            gravity = if (left) Gravity.END else Gravity.START
-            marginStart = if (left) 0 else side; marginEnd = if (left) side else 0
-        }
         val reserve = if (compact) 0 else chevronWidth
-        (idleRow.layoutParams as LayoutParams).apply { marginStart = side + reserve; marginEnd = side + reserve }
-        val visibility = if (compact) GONE else VISIBLE
-        micKey.visibility = visibility
+        (idleRow.layoutParams as LayoutParams).apply {
+            marginStart = side + (if (left) reserve else 0)
+            marginEnd = side + (if (left) 0 else reserve)
+        }
     }
 
     /** The slots left to right, as placed ([Suggestion.place], [SteadyStrip]): with what was typed among
@@ -349,15 +340,9 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         toolClipboard.visibility = if (StripTool.Clipboard in tools) VISIBLE else GONE
         toolUndo.visibility = if (StripTool.Undo in tools) VISIBLE else GONE
         statusText.visibility = if (!choosing && !show && !chips && !noted && tools.isEmpty() && fresh == null) VISIBLE else GONE
-        menuTitle.text = context.getString(when {
-            choosing -> R.string.keyboard_menu_done
-            show || chips -> R.string.keyboard_menu_more
-            else -> R.string.keyboard_menu_open
-        })
-        // "Done" while choosing is the menu's back control; the other labels are not clickable.
-        menuTitle.isClickable = choosing
-        menuTitle.isFocusable = choosing
-        menuTitle.contentDescription = if (choosing) context.getString(R.string.keyboard_menu_done) else null
+        menuTitle.text = context.getString(if (show || chips) R.string.keyboard_menu_more else R.string.keyboard_menu_open)
+        // No label (and no Done label) while the menu is choosing: the strip's page title is the way back.
+        menuTitle.visibility = if (choosing || compact) GONE else VISIBLE
     }
     /** The copy chip shows [fresh] (or goes), and goes by itself once the copy is 2 minutes old. */
     private fun showCopy(fresh: CopiedText?) {

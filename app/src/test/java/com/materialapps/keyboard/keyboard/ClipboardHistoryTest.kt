@@ -199,7 +199,35 @@ class ClipboardHistoryTest {
         val items = listOf(CopiedText("b", 20), CopiedText("a", 10))
         val pinned = ClipboardRules.pin(items, "a", true)
         assertEquals(listOf(CopiedText("a", 10, pinned = true), CopiedText("b", 20)), pinned)
-        assertEquals(listOf(CopiedText("b", 20), CopiedText("a", 10)), ClipboardRules.pin(pinned, "a", false))
+        // Unpinning refreshes the copy time to now, so "a" lands at the top of the recent (unpinned) list.
+        assertEquals(listOf(CopiedText("a", 30), CopiedText("b", 20)), ClipboardRules.pin(pinned, "a", false, now = 30))
+    }
+
+    @Test fun unpinningAnOldPinnedTextKeepsItAtTheTopOfTheRecentList() {
+        val now = 10 * day
+        val pinned = listOf(CopiedText("old pin", 0, pinned = true), CopiedText("recent", now - hour))
+        // Both the text pin and the item pin refresh the copy time when unpinning.
+        for (unpinned in listOf(
+            ClipboardRules.pinItem(pinned, pinned[0], false, now),
+            ClipboardRules.pin(pinned, "old pin", false, now),
+        )) {
+            assertEquals(CopiedText("old pin", now), unpinned.first())
+            assertEquals(now, unpinned.first().copiedAt)
+            // It survives current()/update() and the next expiry is a full lifetime from now, not in the past.
+            assertEquals(listOf("old pin", "recent"), ClipboardRules.current(unpinned, now).map { it.text })
+            assertEquals(now + ClipboardRules.DEFAULT_LIFETIME_MS, ClipboardRules.nextExpiry(unpinned, now))
+            // Pinning it again keeps the copy time.
+            assertEquals(CopiedText("old pin", now, pinned = true), ClipboardRules.pinItem(unpinned, unpinned[0], true).first())
+        }
+    }
+
+    @Test fun unpinningAnOldPinnedImageRefreshesItsCopyTimeToo() {
+        val now = 10 * day
+        val image = CopiedText("", 0, pinned = true, uri = "/img/a.png", mime = "image/png")
+        val items = listOf(image, CopiedText("recent", now - hour))
+        val unpinned = ClipboardRules.pinItem(items, image, false, now)
+        assertEquals(CopiedText("", now, pinned = false, uri = "/img/a.png", mime = "image/png"), unpinned.first())
+        assertEquals(listOf(unpinned.first(), CopiedText("recent", now - hour)), ClipboardRules.current(unpinned, now))
     }
 
     @Test fun aRepeatedCopyMovesToTheTopAndKeepsItsPin() {

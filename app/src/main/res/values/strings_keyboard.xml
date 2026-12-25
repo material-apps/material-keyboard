@@ -34,7 +34,6 @@
     <string name="keyboard_suggest_emoji">Suggest emoji %1$s</string>
     <string name="keyboard_menu_open">Keyboard menu</string>
     <string name="keyboard_selected">Selected</string>
-    <string name="keyboard_menu_done">Done</string>
     <string name="keyboard_menu_more" translatable="false">⋯</string>
     <string name="keyboard_expand_actions">Expand actions</string>
     <string name="keyboard_collapse_actions">Collapse actions</string>
@@ -51,7 +50,6 @@
     <string name="keyboard_one_handed_announce_right">One-handed keyboard on the right</string>
     <string name="keyboard_one_handed_announce_left">One-handed keyboard on the left</string>
     <string name="keyboard_one_handed_announce_off">One-handed mode off</string>
-    <string name="keyboard_mic_coming_soon">Voice input coming soon</string>
     <string name="keyboard_action_menu">Menu</string>
     <string name="keyboard_menu_tools">Tools</string>
     <string name="keyboard_tools_reorder">Reorder tools</string>

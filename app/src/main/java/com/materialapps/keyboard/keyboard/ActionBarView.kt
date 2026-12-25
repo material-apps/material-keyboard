@@ -4,7 +4,9 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
 import android.view.Gravity
@@ -37,10 +39,13 @@ internal fun actionBarToolOrder(stored: List<String>, left: Boolean): List<Strin
  * puts it either in its own row above the suggestion strip (the default: the keyboard grows upward by the bar's
  * height, and suggestions stay visible below it) or sliding over the strip inside the top container (height
  * unchanged). Collapsed it is hidden. Which tools show is each tool's TypingPreferences action pref; Menu (the
- * tools setup page) always shows and cannot be hidden. When the expand button is on the right the whole tool row
- * mirrors: tools are reversed and end-aligned, scrolled to the chevron's end. */
+ * tools setup page) always shows and cannot be hidden. Tools sit directly on the bar at rest (no circle); a
+ * pressed tool shows a round pressed-colour circle and a selected tool shows a short ink underline bar under
+ * its icon. When the expand button is on the right the whole tool row mirrors: tools are reversed and
+ * end-aligned, scrolled to the chevron's end. */
 internal class ActionBarView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView) : HorizontalScrollView(context) {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
+    private fun dpf(value: Float) = (value * resources.displayMetrics.density).roundToInt()
     private val ink = context.getColor(R.color.ink)
     private val pill = (KeyboardMetrics.PILL * resources.displayMetrics.density).roundToInt()
     private val dividerPaint = Paint().apply { color = context.getColor(R.color.rule); style = Paint.Style.FILL }
@@ -57,9 +62,8 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
     private var mirroredSide = false
     /** Whether a 1px rule separates the bar from the keys below (row placement only). */
     private var drawsDivider = false
-    private val iconTint = ColorStateList(
-        arrayOf(intArrayOf(android.R.attr.state_selected), intArrayOf()),
-        intArrayOf(context.getColor(R.color.keyboard), ink))
+    /** The icon tint: ink in every state (selection is shown by the underline, never an inverted colour). */
+    private val iconTint = ColorStateList.valueOf(ink)
 
     init {
         isHorizontalScrollBarEnabled = false
@@ -162,7 +166,10 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         scrollToChevronEnd()
     }
 
-    /** One Action Bar tool: its icon in a round pressable, named for TalkBack. Disabled tools are dimmed placeholders. */
+    /** One Action Bar tool: its icon in a 48dp cell, named for TalkBack (with ", on" while selected). The cell
+     * has no background at rest; holding it shows a round pressed-colour circle under the icon, and a selected
+     * tool (one-handed mode on) shows a short ink underline bar at the bottom of the cell. Disabled tools are
+     * dimmed placeholders. */
     private fun tool(res: Int, label: Int, enabled: Boolean = true, mirrored: Boolean = false, selected: Boolean = false, longPress: (() -> Unit)? = null, key: String? = null, action: () -> Unit) {
         val description = context.getString(label) +
             if (selected && label != R.string.keyboard_one_handed_on) ", " + context.getString(R.string.keyboard_on) else ""
@@ -178,7 +185,7 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         if (key != null) toolButtons[key] = button
         val pillView = View(context).apply {
             isDuplicateParentStateEnabled = true
-            background = pressable(context.getColor(R.color.modifier))
+            background = pressable()
         }
         button.addView(pillView, LayoutParams(pill, pill, Gravity.CENTER))
         val icon = ImageView(context).apply {
@@ -188,17 +195,22 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
             if (mirrored) scaleX = -1f
         }
         button.addView(icon, LayoutParams(dp(20), dp(20), Gravity.CENTER))
-        // Selection is set explicitly on the button, the pill and the icon: the icon's tint and the pill's
-        // background both key off state_selected, so a lost parent-state duplicate can never leave the icon
-        // keyboard-coloured on the modifier pill (invisible) instead of the inverted ink-pill look.
+        // A selected tool's indicator: a short rounded ink bar under the icon, inside the 48dp cell. Selection
+        // sets the explicit state and this view's visibility; no pill or inverted tint is drawn in either state.
+        val underline = View(context).apply {
+            background = shape(ink, dpf(1.25f).toFloat())
+            visibility = if (selected) VISIBLE else GONE
+        }
+        button.addView(underline, LayoutParams(dp(16), dpf(2.5f), Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL).apply {
+            bottomMargin = dpf(4f)
+        })
         button.isSelected = selected
-        pillView.isSelected = selected
-        icon.isSelected = selected
         button.tag = selected
         row.addView(button, LinearLayout.LayoutParams(dp(48), LayoutParams.MATCH_PARENT))
     }
 
-    /** Re-applies each tool's selected state to its pill and icon after a rebuild or a tool toggle. */
+    /** Re-applies each tool's selected state to its button and children (icon, pressed circle, underline) after
+     * a rebuild or a tool toggle. */
     private fun applyToolSelection() {
         for (i in 0 until row.childCount) {
             val tool = row.getChildAt(i)
@@ -245,12 +257,11 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
     }
 
     private fun shape(fill: Int, radius: Float) = GradientDrawable().apply { setColor(fill); cornerRadius = radius }
-    private fun pressable(fill: Int) = StateListDrawable().apply {
-        // state_selected first: a selected tool stays an ink pill with the inverted (keyboard-coloured) icon.
-        // Each state gets the drawable built by shape(): calling shape() inside GradientDrawable().apply would
-        // resolve to this class's shape() and leave empty, invisible drawables in every state.
-        addState(intArrayOf(android.R.attr.state_selected), shape(ink, pill / 2f))
+    /** A tool's press feedback: nothing at rest, a round pressed-colour circle only while held. Each state is
+     * built by shape() directly: calling shape() inside GradientDrawable().apply would resolve to this class's
+     * shape() and leave empty, invisible drawables in every state. */
+    private fun pressable() = StateListDrawable().apply {
         addState(intArrayOf(android.R.attr.state_pressed), shape(context.getColor(R.color.pressed), pill / 2f))
-        addState(intArrayOf(), shape(fill, pill / 2f))
+        addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
     }
 }

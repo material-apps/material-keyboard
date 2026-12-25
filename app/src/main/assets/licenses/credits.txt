@@ -1,8 +1,7 @@
 Kotlin and AndroidX: Apache License 2.0.
 Material Symbols Rounded glyphs (code, menu_book, open_in_new, star, mail): Apache License 2.0.
-Lucide icons (copy, clipboard-list, import, pin, arrow-left-right, arrow-left, arrow-right, maximize-2; redrawn at 24dp 1.8dp outline): ISC License,
+Lucide icons (copy, clipboard-list, import, pin, arrow-left-right, arrow-left, arrow-right, maximize-2, trash-2; redrawn at 24dp 1.8dp outline): ISC License,
 Copyright (c) 2026 Lucide Icons and Contributors. Full licence: lucide.txt.
-One-handed keyboard icon concept adapted from Fluent UI System Icons (MIT), Copyright (c) Microsoft Corporation. Full licence: fluent.txt.
 About brand marks: Buy Me a Coffee cup logo, Buy Me a Coffee brand asset (https://www.buymeacoffee.com);
 GitHub and X marks from Simple Icons (CC0 1.0); Discord mark from Font Awesome Free 6.7.2
 (icons CC BY 4.0, Copyright 2024 Fonticons, Inc., https://fontawesome.com; scaled and tinted;

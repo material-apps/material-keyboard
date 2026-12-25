@@ -112,11 +112,23 @@ internal object ClipboardRules {
         return pinned.sortedByDescending { it.copiedAt }.take(PINNED) + recent.sortedByDescending { it.copiedAt }.take(RECENT)
     }
 
-    fun pin(items: List<CopiedText>, text: String, on: Boolean) =
-        ordered(items.map { if (it.text == text && it.uri == null) it.copy(pinned = on) else it })
+    /** Pins or unpins the kept text [text]: pinning keeps its copy time; unpinning refreshes [copiedAt] to [now]
+     * so an old pinned text stays kept and moves to the top of the recent (unpinned) list instead of expiring. */
+    fun pin(items: List<CopiedText>, text: String, on: Boolean, now: Long = System.currentTimeMillis()) =
+        ordered(items.map {
+            if (it.text == text && it.uri == null) {
+                if (on) it.copy(pinned = true) else it.copy(pinned = false, copiedAt = now)
+            } else it
+        })
     fun delete(items: List<CopiedText>, text: String) = items.filter { !(it.text == text && it.uri == null) }
-    fun pinItem(items: List<CopiedText>, item: CopiedText, on: Boolean) =
-        ordered(items.map { if (same(it, item)) it.copy(pinned = on) else it })
+    /** Pins or unpins the kept [item] (text or image): pinning keeps its copy time; unpinning sets its copy time
+     * to [now] so it stays kept and sorts to the top of the recent list. */
+    fun pinItem(items: List<CopiedText>, item: CopiedText, on: Boolean, now: Long = System.currentTimeMillis()) =
+        ordered(items.map {
+            if (same(it, item)) {
+                if (on) it.copy(pinned = true) else it.copy(pinned = false, copiedAt = now)
+            } else it
+        })
     fun deleteItem(items: List<CopiedText>, item: CopiedText) = items.filter { !same(it, item) }
     /** Clear: every unpinned text goes, pinned ones stay. */
     fun clear(items: List<CopiedText>) = items.filter { it.pinned }
@@ -297,10 +309,10 @@ internal object ClipboardHistory {
     @Synchronized fun offered(copiedAt: Long) { offered = maxOf(offered, copiedAt) }
 
     @Synchronized fun pin(context: Context, text: String, on: Boolean) =
-        update(context, ClipboardRules.pin(items(context), text, on))
+        update(context, ClipboardRules.pin(items(context), text, on, System.currentTimeMillis()))
     @Synchronized fun delete(context: Context, text: String) = update(context, ClipboardRules.delete(items(context), text))
     @Synchronized fun pinItem(context: Context, item: CopiedText, on: Boolean) =
-        update(context, ClipboardRules.pinItem(items(context), item, on))
+        update(context, ClipboardRules.pinItem(items(context), item, on, System.currentTimeMillis()))
     @Synchronized fun deleteItem(context: Context, item: CopiedText) =
         update(context, ClipboardRules.deleteItem(items(context), item))
 

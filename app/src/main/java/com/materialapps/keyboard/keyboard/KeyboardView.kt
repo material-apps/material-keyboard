@@ -32,8 +32,8 @@ import com.materialapps.keyboard.typing.Suggestion
 internal fun oneHandedExtra(fullWidth: Int, oneHanded: Boolean, portrait: Boolean, compact: Boolean): Int =
     if (oneHanded && portrait && !compact) fullWidth / 5 else 0
 
-/** Which side's insets carry [extra] in one-handed mode: the right when the panel anchors left ([leftAnchored]),
- * else the left (the default: the panel on the right, the blank side on the left). */
+/** Which side's extra panel margin carries [extra] in one-handed mode (the blank side): the right when the panel
+ * anchors left ([leftAnchored]), else the left (the default: the panel on the right, the blank side on the left). */
 internal fun oneHandedInsets(extra: Int, leftAnchored: Boolean): Pair<Int, Int> =
     if (leftAnchored) 0 to extra else extra to 0
 
@@ -57,9 +57,10 @@ private const val BAR_ANIMATION_MS = 180L
  * Hardware keyboard: the strip alone, the keys left out, while a Bluetooth or USB keyboard is attached.
  *
  * The root is a FrameLayout holding one inner panel (the action-bar row, the strip's top container, keys and menu).
- * One-handed mode narrows the panel to 80% on one side with a floating rounded look over a transparent root,
- * plus a tonal control capsule (move left, move right, exit) at the bottom of the blank side; otherwise the panel
- * fills the root exactly as before. One-handed mode is portrait only and is ignored in compact mode. */
+ * One-handed mode narrows the panel to 80% on one side with a floating rounded look over a transparent root
+ * (the blank side's width is a real margin on the panel, not root padding), plus a tonal control capsule
+ * (move left, move right, exit) vertically centred in that blank column; otherwise the panel fills the root
+ * exactly as before. One-handed mode is portrait only and is ignored in compact mode. */
 internal class KeyboardView(context: Context, private val ime: HexKeyboard, val compact: Boolean = false) : FrameLayout(context), KeyboardSurface {
     /** Labs › Keyboard › Key colors as these keys were built: another choice builds a new view. */
     val paints = KeyPaints(context, ime.feedback.drawnKeyColor)
@@ -99,7 +100,8 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             setColor(context.getColor(R.color.modifier))
             setStroke(dp(1), context.getColor(R.color.rule))
         }
-        elevation = dp(2).toFloat()
+        // Above the floating panel's 8dp elevation, so the capsule is never drawn behind it on narrow screens.
+        elevation = dp(12).toFloat()
         isClickable = true
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         setOnClickListener { }
@@ -108,12 +110,10 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         addView(exitOneHandedKey, LinearLayout.LayoutParams(dp(48), dp(48)))
         visibility = GONE
     }
-    /** One-handed mode's enter/exit animation (panel slide, controls alpha and slide); cancelled on retoggle or detach. */
+    /** One-handed mode's enter/exit animation (panel slide and controls alpha); cancelled on retoggle or detach. */
     private var oneHandedAnimator: ValueAnimator? = null
     /** Uptime when one-handed mode last entered, guarding the blank-side exit tap for [ONE_HANDED_TAP_GUARD_MS]. */
     private var oneHandedEnteredAt = 0L
-    /** The controls' translation into the blank side, undoing the root padding that shifts the capsule inward. */
-    private var controlsBaseX = 0f
     /** The blank side's width as last laid out with the panel floating, for the exit slide. */
     private var lastExtraPx = 0
     /** What TalkBack last heard about one-handed mode, so only real mode/side changes are announced. */
@@ -258,7 +258,10 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         closeEmojiPanel(restoreBar = false)
         resizeMenu()
         keys.visibility = GONE; menu.visibility = VISIBLE
-        strip.choosing = true; strip.setExpanded(false, persist = false); strip.menuOpened(); menu.tools(); strip.update()
+        strip.choosing = true; strip.menuOpened(); menu.tools(); strip.update()
+        // The real Action Bar stays visible above the menu (the panel gains its row like a normally expanded
+        // bar), restoring the stored expanded state silently; closing the menu keeps that state as it is.
+        restoreActionBar()
     }
     /** The strip's Clipboard tool: the menu's Clipboard page, which going back closes. */
     fun openClipboard() { openMenu(); if (menu.visibility == VISIBLE) menu.clipboardPage(direct = true) }
@@ -494,23 +497,20 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     /** One-handed mode changed: compose its narrowing over the stored system insets. */
     fun applyOneHanded() = applyPadding()
 
-    /** The window padding: the system bars, plus 20% of the width on the blank side while one-handed
-     * mode narrows the panel to 80% in portrait (never in landscape or compact), plus an 8dp bottom gap
-     * while floating so the panel's rounded bottom corners and shadow show. Unchanged padding is not re-set
-     * (one layout pass per state change; padding is never animated per frame). */
+    /** The root's padding carries only the system-bar insets (never the one-handed narrowing). The blank side's
+     * 20% becomes the panel's margin in portrait while one-handed (never in landscape or compact), plus an 8dp
+     * bottom margin while floating so the rounded bottom corners and shadow show. Unchanged values are not
+     * re-set (one layout pass per state change; nothing is animated per frame). */
     private fun applyPadding() {
         val fullWidth = if (width > 0) width else resources.displayMetrics.widthPixels
         val portrait = resources.configuration.orientation != Configuration.ORIENTATION_LANDSCAPE
         val extra = oneHandedExtra(fullWidth, ime.feedback.oneHanded, portrait, compact)
         val leftAnchored = ime.feedback.oneHandedLeft
-        val (leftExtra, rightExtra) = oneHandedInsets(extra, leftAnchored)
-        val newLeft = baseLeft + leftExtra
-        val newRight = baseRight + rightExtra
         val floatingNow = extra > 0
-        val newBottom = baseBottom + if (floatingNow) dp(8) else 0
-        if (paddingLeft != newLeft || paddingRight != newRight || paddingBottom != newBottom) {
-            setPadding(newLeft, 0, newRight, newBottom)
+        if (paddingLeft != baseLeft || paddingRight != baseRight || paddingBottom != baseBottom) {
+            setPadding(baseLeft, 0, baseRight, baseBottom)
         }
+        applyPanelMargins(floatingNow, extra)
         applyFloating(floatingNow, extra)
         positionChevron()
         if (floatingNow != announcedOneHanded || (floatingNow && leftAnchored != announcedLeft)) {
@@ -527,13 +527,29 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         announcedLeft = leftAnchored
     }
 
+    /** Gives the panel its one-handed narrowing as a margin on the blank side (and the 8dp bottom gap while
+     * floating), so the blank column is real layout space where the controls sit instead of root padding. */
+    private fun applyPanelMargins(floatingNow: Boolean, extraPx: Int) {
+        val (leftExtra, rightExtra) = oneHandedInsets(extraPx, ime.feedback.oneHandedLeft)
+        val bottom = if (floatingNow) dp(8) else 0
+        val params = panel.layoutParams as? LayoutParams ?: return
+        if (params.marginStart != leftExtra || params.marginEnd != rightExtra ||
+            params.topMargin != 0 || params.bottomMargin != bottom) {
+            params.marginStart = leftExtra
+            params.marginEnd = rightExtra
+            params.topMargin = 0
+            params.bottomMargin = bottom
+            panel.layoutParams = params
+        }
+    }
+
     /** The floating panel look while one-handed in portrait: 24dp rounded keyboard-coloured panel with a
      * 1dp rule rim, 8dp elevation clipped to its outline, over a transparent root; the tonal control
-     * capsule sits at the bottom of the blank side (modifier fill, 1dp rule rim, ink icons). Entering and exiting
-     * animate the panel's translationX and the capsule's alpha and translation (~200ms decelerate, instant when
-     * animators are disabled);
-     * the padding itself is applied once per state change, never per frame. Off restores the flat
-     * full-width look (root keyboard colour, panel transparent). */
+     * capsule sits vertically centred in the blank side (modifier fill, 1dp rule rim, ink icons, above the
+     * panel). Entering and exiting animate the panel's translationX and the capsule's alpha (~200ms decelerate,
+     * instant when animators are disabled); the panel's margins and the root padding are applied once per state
+     * change, never per frame. Off restores the flat full-width look (root keyboard colour, panel transparent,
+     * no margins). */
     private fun applyFloating(floatingNow: Boolean, extraPx: Int) {
         if (floatingNow == floating) {
             // Already floating (or not): the side may still have switched, so re-place the capsule.
@@ -568,12 +584,11 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             oneHandedEnteredAt = SystemClock.uptimeMillis()
             oneHandedControls.visibility = VISIBLE
             placeControls(extraPx)
-            val slide = sideSlide()
             if (ValueAnimator.areAnimatorsEnabled()) {
+                val slide = sideSlide()
                 panel.translationX = -slide
                 oneHandedControls.alpha = 0f
-                oneHandedControls.translationX = controlsBaseX + slide
-                animateOneHanded(enter = true, slide, -slide)
+                animateOneHanded(enter = true, panelFrom = -slide)
             } else {
                 panel.translationX = 0f
                 showControlsEnd()
@@ -587,18 +602,13 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             panel.isClickable = false
             isClickable = false
             panel.translationX = 0f
-            // The padding change already puts the capsule in the blank side's edge (no compensation needed),
-            // so it fades out in place while sliding toward that side.
-            controlsBaseX = 0f
+            // The panel's margins are already back to the full width; the capsule fades out in place on the
+            // blank side while the panel slides from it toward its anchored position.
             if (oneHandedControls.visibility == VISIBLE && ValueAnimator.areAnimatorsEnabled()) {
-                val slide = sideSlide()
-                // The full-width layout starts shifted toward the anchored side by the blank side's width,
-                // matching the floating panel's edge, then slides open to full width.
                 val panelFrom = if (ime.feedback.oneHandedLeft) -lastExtraPx.toFloat() else lastExtraPx.toFloat()
                 panel.translationX = panelFrom
                 oneHandedControls.alpha = 1f
-                oneHandedControls.translationX = 0f
-                animateOneHanded(enter = false, slide, panelFrom)
+                animateOneHanded(enter = false, panelFrom = panelFrom)
             } else {
                 showControlsGone()
             }
@@ -608,21 +618,26 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     /** The direction toward the blank side: left of a right-anchored panel, right of a left-anchored one. */
     private fun sideSlide(): Float = if (ime.feedback.oneHandedLeft) dp(16).toFloat() else -dp(16).toFloat()
 
-    /** Places the capsule at the bottom of the blank side (the thumb zone, opposite the panel's anchor),
-     * translated back out of the root's padded content area into that blank side, and enables the side
-     * button that points away from the current anchor. */
+    /** Places the capsule vertically centred in the blank side (opposite the panel's anchor), directly in that
+     * side's layout space (no translation): its gravity and side margin follow the blank side, its horizontal
+     * padding shrinks on very narrow blanks so the 48dp buttons still fit, and the side button that points away
+     * from the current anchor is enabled. */
     private fun placeControls(extraPx: Int) {
         val leftAnchored = ime.feedback.oneHandedLeft
-        val params = oneHandedControls.layoutParams as? LayoutParams ?: return
-        params.gravity = Gravity.BOTTOM or if (leftAnchored) Gravity.END else Gravity.START
-        params.marginStart = if (leftAnchored) 0 else dp(6)
-        params.marginEnd = if (leftAnchored) dp(6) else 0
+        val controls = oneHandedControls
+        val button = dp(48)
+        val available = extraPx.coerceAtLeast(0)
+        val horizontal = ((available - button) / 2).coerceIn(0, dp(4))
+        controls.setPadding(horizontal, dp(4), horizontal, dp(4))
+        val sideMargin = (available - (button + 2 * horizontal)).coerceIn(0, dp(6))
+        val params = controls.layoutParams as? LayoutParams ?: return
+        params.gravity = Gravity.CENTER_VERTICAL or (if (leftAnchored) Gravity.END else Gravity.START)
+        params.marginStart = if (leftAnchored) 0 else sideMargin
+        params.marginEnd = if (leftAnchored) sideMargin else 0
         params.topMargin = 0
-        params.bottomMargin = dp(8)
-        oneHandedControls.layoutParams = params
+        params.bottomMargin = 0
+        controls.layoutParams = params
         updateOneHandedControls(leftAnchored)
-        controlsBaseX = if (leftAnchored) extraPx.toFloat() else -extraPx.toFloat()
-        if (oneHandedAnimator == null) oneHandedControls.translationX = controlsBaseX
     }
 
     /** Dims and disables the side button pointing toward the side the keyboard is already anchored on. */
@@ -638,42 +653,31 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     }
 
     private fun showControlsEnd() {
-        oneHandedControls.translationX = controlsBaseX
         oneHandedControls.alpha = 1f
         oneHandedControls.visibility = VISIBLE
     }
 
     private fun showControlsGone() {
-        oneHandedControls.translationX = controlsBaseX
         oneHandedControls.alpha = 1f
         oneHandedControls.visibility = GONE
     }
 
     /** One-handed mode's slide: the panel settles from the blank side while the capsule fades in or out. */
-    private fun animateOneHanded(enter: Boolean, slide: Float, panelFrom: Float) {
+    private fun animateOneHanded(enter: Boolean, panelFrom: Float) {
         val animator = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 200
             interpolator = DecelerateInterpolator()
             addUpdateListener {
                 val t = it.animatedValue as Float
                 val remaining = 1f - t
-                // The panel starts toward its anchored side (clipped there) and settles; the capsule starts
-                // or ends farther toward the blank side.
                 panel.translationX = panelFrom * remaining
-                if (enter) {
-                    oneHandedControls.alpha = t
-                    oneHandedControls.translationX = controlsBaseX + slide * remaining
-                } else {
-                    oneHandedControls.alpha = remaining
-                    oneHandedControls.translationX = controlsBaseX + slide * t
-                }
+                oneHandedControls.alpha = if (enter) t else remaining
             }
             addListener(object : android.animation.AnimatorListenerAdapter() {
                 override fun onAnimationEnd(animation: android.animation.Animator) {
                     if (oneHandedAnimator === animation) {
                         oneHandedAnimator = null
                         panel.translationX = 0f
-                        oneHandedControls.translationX = controlsBaseX
                         oneHandedControls.alpha = 1f
                         oneHandedControls.visibility = if (floating) VISIBLE else GONE
                     }

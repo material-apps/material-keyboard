@@ -8,21 +8,47 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** The Hex menu's structure: root navigation rows for the language chooser and Clipboard, the Action Bar's
- * tools toggled in place, reorder on its own page, the announced language rows and no dead Typing feedback page. */
+/** The Hex menu's structure: the Action Bar's tools toggled in place, reorder on its own page, the announced
+ * language rows, no root navigation rows for Keyboard languages or Clipboard and no dead Typing feedback page. */
 class KeyboardMenuRowsTest {
     private val source = File("src/main/java/com/materialapps/keyboard/keyboard/KeyboardMenu.kt").readText()
     private val view = File("src/main/java/com/materialapps/keyboard/keyboard/KeyboardView.kt").readText()
+    private val strip = File("src/main/java/com/materialapps/keyboard/keyboard/StripView.kt").readText()
     private val strings = File("src/main/res/values/strings_keyboard.xml").readText()
 
-    @Test fun theRootPageOpensTheLanguageChooserAndReturnsToTheRoot() {
-        assertTrue(source.contains("languagesPage(direct = false)"))
+    @Test fun theRootPageHasNoLanguageOrClipboardRows() {
+        assertFalse(source.contains("languagesPage(direct = false)"))
+        assertFalse(source.contains("clipboardPage(direct = false)"))
+        assertFalse(source.contains("R.string.settings_keyboard_languages) {"))
+        assertFalse(source.contains("navRow(R.drawable.ic_keyboard"))
+        assertFalse(source.contains("navRow(R.drawable.ic_clipboard"))
+        // Both pages stay reachable directly from the keyboard: held space and the Clipboard tool.
         assertTrue(view.contains("menu.languagesPage(direct = true)"))
+        assertTrue(view.contains("menu.clipboardPage(direct = true)"))
+        assertTrue(source.contains("fun languagesPage(direct: Boolean)"))
+        assertTrue(source.contains("fun clipboardPage(direct: Boolean)"))
+        assertTrue(source.contains("Page.Languages, Page.Clipboard -> if (direct) close(true) else tools()"))
     }
 
-    @Test fun theRootPageOpensTheClipboardAsASubpage() {
-        assertTrue(source.contains("clipboardPage(direct = false)"))
-        assertTrue(view.contains("menu.clipboardPage(direct = true)"))
+    @Test fun theMenuKeepsTheRealActionBarVisibleAndRestoresTheStoredState() {
+        val openMenu = view.substringAfter("fun openMenu()").substringBefore("fun openClipboard")
+        assertTrue(openMenu.contains("restoreActionBar()"))
+        assertFalse(openMenu.contains("setExpanded(false"))
+        // Emoji still hides the bar for its panel; the menu no longer collapses it.
+        val openEmoji = view.substringAfter("fun openEmoji()").substringBefore("val searchingEmoji")
+        assertTrue(openEmoji.contains("strip.setExpanded(false, persist = false)"))
+    }
+
+    @Test fun thereIsNoDoneLabelWhileChoosingAndOnlyTheChevronSideIsReserved() {
+        assertFalse(strings.contains("name=\"keyboard_menu_done\""))
+        assertFalse(source.contains("keyboard_menu_done"))
+        assertFalse(strip.contains("keyboard_menu_done"))
+        assertTrue(strip.contains("menuTitle.visibility = if (choosing || compact) GONE else VISIBLE"))
+        // No mic placeholder remains in the strip; the chevron's width is reserved on its own side only.
+        assertFalse(strip.contains("micKey"))
+        assertFalse(strip.contains("keyboard_mic_coming_soon"))
+        assertTrue(strip.contains("marginStart = side + (if (left) reserve else 0)"))
+        assertTrue(strip.contains("marginEnd = side + (if (left) 0 else reserve)"))
     }
 
     @Test fun theRepeatedHeaderAndDeadTypingFeedbackPageAreGone() {

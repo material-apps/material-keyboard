@@ -180,7 +180,7 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
             row.addView(tileAction(if (pinned) R.string.keyboard_clipboard_unpin else R.string.keyboard_clipboard_pin,
                 R.drawable.ic_pin, pinned) { togglePin(entry) }, LinearLayout.LayoutParams(dp(48f), dp(48f)))
         }
-        row.addView(tileAction(R.string.keyboard_clipboard_delete, R.drawable.ic_delete, false) { delete(entry) },
+        row.addView(tileAction(R.string.keyboard_clipboard_delete, R.drawable.ic_trash, false) { delete(entry) },
             LinearLayout.LayoutParams(dp(48f), dp(48f)))
         body.addView(row, LinearLayout.LayoutParams(-1, -2).apply {
             val side = dp(KeyboardMetrics.SIDE + KeyboardMetrics.GAP / 2)

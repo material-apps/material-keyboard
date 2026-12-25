@@ -35,24 +35,27 @@ packs download only when you choose.
   Expand side switch (the collapsed chevron flips, and tool order,
   alignment and scrolling mirror). The expanded Action Bar stays open when
   the keyboard closes or the field changes. Tools can be shown or hidden in
-  the keyboard's Tools menu (grouped Keyboard languages and Clipboard rows,
-  an Action bar section with in-place tool toggles, and a separate Reorder
-  tools page with Reset tools). Copy, clipboard, paste, one-handed and directional
-  icons are redesigned (custom outline and Lucide-derived, ISC licensed; the
-  one-handed keyboard icon concept is adapted from Fluent UI System Icons, MIT;
-  see `docs/style-notes.md`).
+  the keyboard's Tools menu (an Action bar section with in-place tool
+  toggles, plus a separate Reorder tools page and Reset tools; the real
+  Action Bar stays visible above the open menu). Copy, clipboard, paste,
+  one-handed and directional icons are redesigned (custom outline and
+  Lucide-derived, ISC licensed; the one-handed icon is a hand holding a
+  phone; see `docs/style-notes.md`).
 - One-handed mode: an 80% floating panel snapped to either side with
-  rounded corners, a bottom capsule with move-left, move-right and exit
-  controls, a 200ms slide animation, tap the blank area to exit, automatic
-  exit in landscape, and TalkBack announcements. Settings › Keyboard has
-  "One-handed mode" and a "Side" picker (Right-handed default / Left-handed).
+  rounded corners, a control capsule vertically centred in the blank side
+  with move-left, move-right and exit controls, a 200ms slide animation,
+  tap the blank area to exit, automatic exit in landscape, and TalkBack
+  announcements. Settings › Keyboard has "One-handed mode" and a "Side"
+  picker (Right-handed default / Left-handed).
 - Clipboard history (on by default; toggle in Labs) for copied texts and
   images: up to 20 recent items plus 20 pinned (pinned always stay;
   unpinned expire after 24 hours by default, with 1 hour, 24 hours, 7 days
   or Never under Labs › Keep copied items for), the current clip
   highlighted first, and a compact single-line list with pin/unpin and
-  delete buttons (pinned rows tinted with the sheet colour) plus Clear at
-  the bottom. Also includes an emoji panel with search and
+  trash delete buttons (pinned rows tinted with the sheet colour) plus
+  Clear at the bottom. Unpinning an old pinned item refreshes its copy time
+  so it moves to the top of the recent list instead of expiring. Also
+  includes an emoji panel with search and
   favourites, hardware-keyboard support, and inline autofill suggestions
   from password managers.
 - Undo/Redo in the Action Bar backed by the keyboard's own IME-side edit
@@ -66,9 +69,11 @@ packs download only when you choose.
   an About page with privacy, support, contact, and license links.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  All 444 translatable strings, including the action bar, one-handed mode,
+  All 442 translatable strings, including the action bar, one-handed mode,
   clipboard retention, menu and undo/redo strings, are translated across
-  all 20 locales; missing strings fall back to English.
+  all 20 locales (the removed `keyboard_menu_done` and
+  `keyboard_mic_coming_soon` keys remain in the 19 locale files until the
+  translation batch clears them); missing strings fall back to English.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 Everything you type, your words, clipboard history and the bundled English

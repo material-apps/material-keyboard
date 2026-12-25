@@ -67,7 +67,8 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
             Page.Languages, Page.Clipboard -> if (direct) close(true) else tools()
         }
     }
-    /** [direct]: opened from the strip's Clipboard tool, so going back leaves the menu instead of returning to Tools. */
+    /** [direct]: opened from the strip's Clipboard tool or the Action Bar's Clipboard tool, so going back leaves
+     * the menu instead of returning to Tools. */
     fun clipboardPage(direct: Boolean) {
         this.direct = direct; clipboard.clearing = false; show(Page.Clipboard)
     }
@@ -94,14 +95,10 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         }
     }
 
-    /** The menu's root: two navigation rows, then the Action Bar's tools toggled in place and their two actions. */
+    /** The menu's root: the Action Bar's tools toggled in place and their two actions (Reorder, Reset). The
+     * Keyboard languages and Clipboard pages open directly from elsewhere (held space / the strip's Clipboard
+     * tool), never as rows here. */
     private fun fillTools() {
-        body.addView(navRow(R.drawable.ic_keyboard, s(R.string.settings_keyboard_languages)) {
-            languagesPage(direct = false)
-        })
-        body.addView(navRow(R.drawable.ic_clipboard, s(R.string.keyboard_menu_clipboard)) {
-            clipboardPage(direct = false)
-        })
         body.addView(sectionLabel(s(R.string.keyboard_menu_section_action_bar)))
         // One row per Action Bar tool, in the bar's current order: the row or its switch toggles its visibility.
         ime.feedback.actionOrder.forEach { id -> body.addView(toggleRow(id)) }
