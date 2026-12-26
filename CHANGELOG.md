@@ -8,7 +8,21 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- Action Bar: now shown inline in the suggestion strip's row, on the
+  strip side of the expand button (mirrored with the chevron), in both
+  placement modes, so opening or closing it never changes the keyboard's
+  height and its background no longer pops. The expand button becomes an
+  X while the bar is open or the Hex menu is choosing. Opening the Hex
+  menu hides the inline bar while choosing and restores the stored state
+  when it closes.
+- Hex menu: the current page's title (e.g. Clipboard) shows inline with
+  the close X, in Unbounded medium; tapping the title goes back a page,
+  and the menu label uses the same style.
+- Clipboard: pinned rows are highlighted in the modifier colour; the
+  current/latest clip is no longer highlighted (still ordered first and
+  announced as Current).
 
 ## [0.1.37] - 2026-12-25
 

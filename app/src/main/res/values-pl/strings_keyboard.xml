@@ -19,6 +19,7 @@
     <string name="keyboard_menu_open">Menu klawiatury</string>
     <string name="keyboard_expand_actions">Rozwiń działania</string>
     <string name="keyboard_collapse_actions">Zwiń działania</string>
+    <string name="keyboard_close">Zamknij</string>
     <string name="keyboard_action_undo">Cofnij</string>
     <string name="keyboard_action_redo">Ponów</string>
     <string name="keyboard_action_select_all">Zaznacz wszystko</string>

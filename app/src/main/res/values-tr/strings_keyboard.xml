@@ -73,6 +73,7 @@
     <!-- New in 0.1.17 -->
     <string name="keyboard_expand_actions">İşlemleri genişlet</string>
     <string name="keyboard_collapse_actions">İşlemleri daralt</string>
+    <string name="keyboard_close">Kapat</string>
     <string name="keyboard_action_undo">Geri al</string>
     <string name="keyboard_action_redo">Yinele</string>
     <string name="keyboard_action_select_all">Tümünü seç</string>

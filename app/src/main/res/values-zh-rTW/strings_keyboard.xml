@@ -19,6 +19,7 @@
     <string name="keyboard_menu_open">鍵盤選單</string>
     <string name="keyboard_expand_actions">展開動作</string>
     <string name="keyboard_collapse_actions">收合動作</string>
+    <string name="keyboard_close">關閉</string>
     <string name="keyboard_action_undo">復原</string>
     <string name="keyboard_action_redo">重做</string>
     <string name="keyboard_action_select_all">全選</string>

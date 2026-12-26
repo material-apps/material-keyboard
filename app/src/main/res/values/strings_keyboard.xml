@@ -37,6 +37,8 @@
     <string name="keyboard_menu_more" translatable="false">⋯</string>
     <string name="keyboard_expand_actions">Expand actions</string>
     <string name="keyboard_collapse_actions">Collapse actions</string>
+    <!-- The expand button's ✕ while the Hex menu (Clipboard, Tools, …) is open. -->
+    <string name="keyboard_close">Close</string>
     <string name="keyboard_action_undo">Undo</string>
     <string name="keyboard_action_redo">Redo</string>
     <string name="keyboard_action_select_all">Select all</string>

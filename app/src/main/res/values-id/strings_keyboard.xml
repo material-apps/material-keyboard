@@ -19,6 +19,7 @@
     <string name="keyboard_menu_open">Menu keyboard</string>
     <string name="keyboard_expand_actions">Perluas tindakan</string>
     <string name="keyboard_collapse_actions">Ciutkan tindakan</string>
+    <string name="keyboard_close">Tutup</string>
     <string name="keyboard_action_undo">Urungkan</string>
     <string name="keyboard_action_redo">Ulangi</string>
     <string name="keyboard_action_select_all">Pilih semua</string>

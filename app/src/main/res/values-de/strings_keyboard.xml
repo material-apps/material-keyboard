@@ -19,6 +19,7 @@
     <string name="keyboard_menu_open">Tastaturmenü</string>
     <string name="keyboard_expand_actions">Aktionen aufklappen</string>
     <string name="keyboard_collapse_actions">Aktionen zuklappen</string>
+    <string name="keyboard_close">Schließen</string>
     <string name="keyboard_action_undo">Rückgängig</string>
     <string name="keyboard_action_redo">Wiederholen</string>
     <string name="keyboard_action_select_all">Alles auswählen</string>

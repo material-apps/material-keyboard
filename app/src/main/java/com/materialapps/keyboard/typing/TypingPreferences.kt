@@ -163,9 +163,9 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var actionBarLeft: Boolean
         get() = prefs.getBoolean(ACTION_BAR_LEFT, true)
         set(value) { prefs.edit().putBoolean(ACTION_BAR_LEFT, value).apply() }
-    /** Keyboard › Action bar position: the Action Bar's own row above the suggestion strip ([ActionBarMode.Row],
-     * the default, suggestions stay visible), or sliding over the suggestion strip ([ActionBarMode.Overlay]).
-     * Unknown or missing values read back as [ActionBarMode.Row]. */
+    /** Keyboard › Action bar position: both values ([ActionBarMode.Row], [ActionBarMode.Overlay]) now show the
+     * Action Bar inline in the suggestion strip's row, left of the expand button; the stored preference is kept
+     * for compatibility. Unknown or missing values read back as [ActionBarMode.Row]. */
     var actionBarMode: ActionBarMode
         get() = ActionBarMode.of(prefs.getString(ACTION_BAR_MODE, null))
         set(value) { prefs.edit().putString(ACTION_BAR_MODE, value.key).apply() }

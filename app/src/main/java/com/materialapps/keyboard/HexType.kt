@@ -102,3 +102,19 @@ internal fun TextView.useInter(weight: Int) {
     }
     fontFeatureSettings = "tnum"
 }
+
+// The Unbounded Variable instance for a native header/title TextView, one per weight like Inter. Scripts it does
+// not cover (Greek, Arabic, Bengali, Hindi, Urdu, CJK, Korean) fall back to system Noto sans, as in Compose.
+private val unboundedWeights = HashMap<Int, Typeface>()
+internal fun TextView.useUnbounded(weight: Int = 500) {
+    typeface = unboundedWeights.getOrPut(weight) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val font = NativeFont.Builder(resources, R.font.unbounded_variable).setWeight(weight).build()
+            Typeface.CustomFallbackBuilder(NativeFontFamily.Builder(font).build()).setSystemFallback("sans-serif").build()
+        } else {
+            val base = resources.getFont(R.font.unbounded_variable)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) Typeface.create(base, weight, false)
+            else Typeface.create(base, if (weight >= 600) Typeface.BOLD else Typeface.NORMAL)
+        }
+    }
+}

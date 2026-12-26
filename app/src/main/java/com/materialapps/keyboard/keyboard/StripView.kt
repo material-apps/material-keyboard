@@ -20,14 +20,15 @@ import android.widget.TextView
 import com.materialapps.keyboard.R
 import com.materialapps.keyboard.typing.Suggestion
 import com.materialapps.keyboard.useInter
+import com.materialapps.keyboard.useUnbounded
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
-/** The strip above the keys, with an expand chevron at its trailing end opening the functions menu.
- * It shows three suggestions (the likeliest, or the autocorrection in a small chip, in the
- * middle) or a hint and the menu label (none while the menu is choosing).
- * [compact] is Labs › Keyboard › Hardware keyboard's strip without keys: no menu title, and no tools or emoji
- * panel whose page the keys are needed for. */
+/** The strip above the keys, with an expand button at its preferred end opening the functions menu (the
+ * Action Bar inline in the strip's line, or the Hex menu). It shows three suggestions (the likeliest, or the
+ * autocorrection in a small chip, in the middle) or a hint and the menu label; while the menu is choosing, its
+ * page title shows beside the expand button, which becomes a close X. [compact] is Labs › Keyboard › Hardware
+ * keyboard's strip without keys: no menu title, and no tools or emoji panel whose page the keys are needed for. */
 internal class StripView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView,
                          private val compact: Boolean = false) : FrameLayout(context) {
     private val density = resources.displayMetrics.density
@@ -91,12 +92,16 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
     /** The Hex menu replaces the keys. */
     var choosing = false
 
-    // The expand chevron at the strip's trailing end: tap toggles the functions menu (the keys' full-height swap).
+    /** The expand button: an X while the menu is choosing (closes it), else toggles the Action Bar. */
     val expandKey = toolButton(R.drawable.ic_chevron_right, R.string.keyboard_expand_actions) {
         if (choosing) host.closeMenu() else setExpanded(!barOpen, persist = true)
     }
-    /** Whether the Action Bar above the strip is showing. */
-    private var barOpen = false
+    /** Whether the inline Action Bar in the strip's line is showing. */
+    var barOpen = false
+        private set
+
+    /** The current menu page's title, shown beside the expand button while choosing. */
+    private var pageTitle = ""
 
     init {
         // Everything centres on the line Gboard's toolbar icons sit on, a little above the middle.
@@ -186,8 +191,11 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         copyRow.visibility = GONE
         idleRow.addView(copyRow, LinearLayout.LayoutParams(0, -1, 1f))
         menuTitle.apply {
-            useInter(550); gravity = Gravity.CENTER; setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f); setTextColor(ink)
+            useUnbounded(500); gravity = Gravity.CENTER; setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f); setTextColor(ink)
             setPadding(dp(8), 0, dp(8), 0); minimumWidth = dp(40)
+            maxLines = 1; ellipsize = TextUtils.TruncateAt.END
+            // While choosing, tapping the page title goes back a page (the status line is hidden then).
+            setOnClickListener { if (choosing) host.backInMenu() }
         }
         idleRow.addView(menuTitle, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, -1))
         if (compact) menuTitle.visibility = GONE
@@ -196,8 +204,9 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         placeSlots()
     }
 
-    /** The Action Bar opened or closed: the bar above the strip slides in or out (growing the IME window
-     * by the bar's height); the chevron's rotation follows the slide's fraction in KeyboardView.
+    /** The Action Bar opened or closed: the bar slides in or out inline in the strip's row (the keyboard's height
+     * never changes); the expand button shows the static close X while the bar or menu is open, and otherwise
+     * the chevron's rotation follows the slide in KeyboardView.
      * [persist] is true only for a person's own toggle (the chevron), saving the bar's open state across
      * keyboard closes; internal hides (menu, emoji, placement restore) leave the preference alone.
      * [animate] false applies the state instantly (restoring the stored state without a slide). */
@@ -217,6 +226,7 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
             marginStart = side + (if (left) reserve else 0)
             marginEnd = side + (if (left) 0 else reserve)
         }
+        placeTitle()
     }
 
     /** The slots left to right, as placed ([Suggestion.place], [SteadyStrip]): with what was typed among
@@ -340,9 +350,21 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         toolClipboard.visibility = if (StripTool.Clipboard in tools) VISIBLE else GONE
         toolUndo.visibility = if (StripTool.Undo in tools) VISIBLE else GONE
         statusText.visibility = if (!choosing && !show && !chips && !noted && tools.isEmpty() && fresh == null) VISIBLE else GONE
-        menuTitle.text = context.getString(if (show || chips) R.string.keyboard_menu_more else R.string.keyboard_menu_open)
-        // No label (and no Done label) while the menu is choosing: the strip's page title is the way back.
-        menuTitle.visibility = if (choosing || compact) GONE else VISIBLE
+        // While the menu is choosing, the page's title sits inline beside the close button (next to the expand
+        // button's side of the strip) instead of the menu label; the title ellipsizes if a locale runs long.
+        menuTitle.text = if (choosing) pageTitle else context.getString(if (show || chips) R.string.keyboard_menu_more else R.string.keyboard_menu_open)
+        menuTitle.visibility = if (compact) GONE else VISIBLE
+    }
+    /** Snaps the inline page title to the expand button's side: start with the chevron on the left, end with it
+     * on the right (only while choosing; otherwise the weighted status line pushes the menu label to the end).
+     * While choosing the title is tappable/focusable and goes back a page, named "<page>, Back" for TalkBack;
+     * otherwise it is the inert menu label. */
+    private fun placeTitle() {
+        idleRow.gravity = if (choosing && !ime.feedback.actionBarLeft) Gravity.CENTER_VERTICAL or Gravity.END
+            else Gravity.CENTER_VERTICAL or Gravity.START
+        menuTitle.isClickable = choosing
+        menuTitle.isFocusable = choosing
+        menuTitle.contentDescription = if (choosing) pageTitle + ", " + context.getString(R.string.back) else null
     }
     /** The copy chip shows [fresh] (or goes), and goes by itself once the copy is 2 minutes old. */
     private fun showCopy(fresh: CopiedText?) {
@@ -358,12 +380,22 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         }
         copyRow.visibility = if (fresh != null) VISIBLE else GONE
     }
-    /** The menu opened: the hint line shows its page's title and goes back a page when tapped. */
-    fun menuOpened() { statusText.isClickable = true }
-    fun menuClosed() { statusText.isClickable = false; statusText.text = hint }
-    fun title(text: String) { statusText.text = text }
+    /** The menu opened: the hint line shows its page's title and goes back a page when tapped, and the expand
+     * button turns into the close X. */
+    fun menuOpened() { statusText.isClickable = true; placeTitle(); host.refreshChevron() }
+    fun menuClosed() { statusText.isClickable = false; statusText.text = hint; placeTitle(); host.refreshChevron() }
+    /** A menu page's title: stored for the inline label beside the close button and kept on the status line;
+     * while choosing it also updates the title's accessible "Back" name. */
+    fun title(text: String) {
+        pageTitle = text
+        statusText.text = text
+        if (choosing) {
+            menuTitle.text = text
+            menuTitle.contentDescription = text + ", " + context.getString(R.string.back)
+        }
+    }
 
-    /** The hint line's text: [hint] unless the menu is choosing, when its page title shows instead. */
+    /** The hint line's text: [hint] unless the menu is choosing (when its page title sits on [menuTitle]). */
     fun status(hint: String) {
         this.hint = hint
         if (!choosing) { statusText.isClickable = false; statusText.text = hint }

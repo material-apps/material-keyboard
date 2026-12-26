@@ -72,6 +72,7 @@
     <!-- New in 0.1.17 -->
     <string name="keyboard_expand_actions">展开操作</string>
     <string name="keyboard_collapse_actions">收起操作</string>
+    <string name="keyboard_close">关闭</string>
     <string name="keyboard_action_undo">撤销</string>
     <string name="keyboard_action_redo">重做</string>
     <string name="keyboard_action_select_all">全选</string>

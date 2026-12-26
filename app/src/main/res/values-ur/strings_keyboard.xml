@@ -19,6 +19,7 @@
     <string name="keyboard_menu_open">کی بورڈ مینو</string>
     <string name="keyboard_expand_actions">ایکشنز پھیلائیں</string>
     <string name="keyboard_collapse_actions">ایکشنز سمیٹیں</string>
+    <string name="keyboard_close">بند کریں</string>
     <string name="keyboard_action_undo">کالعدم کریں</string>
     <string name="keyboard_action_redo">دوبارہ کریں</string>
     <string name="keyboard_action_select_all">سب منتخب کریں</string>

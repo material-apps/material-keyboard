@@ -30,14 +30,16 @@ packs download only when you choose.
   language matches one, and stays silent for English or unsupported
   languages.
 - Number row: off by default, turned on in Settings › Keyboard.
-- Action Bar placement: Above suggestions (default, its own row above the
-  strip) or Over the suggestions, mirrored to either side with a live
-  Expand side switch (the collapsed chevron flips, and tool order,
-  alignment and scrolling mirror). The expanded Action Bar stays open when
-  the keyboard closes or the field changes. Tools can be shown or hidden in
-  the keyboard's Tools menu (an Action bar section with in-place tool
-  toggles, plus a separate Reorder tools page and Reset tools; the real
-  Action Bar stays visible above the open menu). Copy, clipboard, paste,
+- Action Bar: shown inline in the strip's row on the strip side of the
+  expand button (both stored placement values keep the keyboard's height
+  unchanged), mirrored to either side with a live Expand side switch
+  (the collapsed chevron flips, and tool order, alignment and scrolling
+  mirror). The expanded Action Bar stays open when the keyboard closes or
+  the field changes. Tools can be shown or hidden in the keyboard's Tools
+  menu (an Action bar section with in-place tool toggles, plus a separate
+  Reorder tools page and Reset tools; while the Hex menu is choosing the
+  inline Action Bar hides so the page title shows beside the close X, and
+  it returns when the menu closes). Copy, clipboard, paste,
   one-handed and directional icons are redesigned (custom outline and
   Lucide-derived, ISC licensed; the one-handed icon is a hand holding a
   phone; see `docs/style-notes.md`).
@@ -69,7 +71,7 @@ packs download only when you choose.
   an About page with privacy, support, contact, and license links.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  All 442 translatable strings, including the action bar, one-handed mode,
+  All 443 translatable strings, including the action bar, one-handed mode,
   clipboard retention, menu and undo/redo strings, are translated across
   all 20 locales; missing strings fall back to English.
 

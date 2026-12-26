@@ -30,11 +30,14 @@ class KeyboardMenuRowsTest {
         assertTrue(source.contains("Page.Languages, Page.Clipboard -> if (direct) close(true) else tools()"))
     }
 
-    @Test fun theMenuKeepsTheRealActionBarVisibleAndRestoresTheStoredState() {
+    @Test fun theMenuHidesTheInlineBarWhileChoosingAndRestoresItAfter() {
         val openMenu = view.substringAfter("fun openMenu()").substringBefore("fun openClipboard")
         assertTrue(openMenu.contains("restoreActionBar()"))
         assertFalse(openMenu.contains("setExpanded(false"))
-        // Emoji still hides the bar for its panel; the menu no longer collapses it.
+        // Choosing keeps the inline Action Bar collapsed so the page title shows; closing restores the stored state.
+        val restore = view.substringAfter("private fun restoreActionBar()").substringBefore("override fun onDetachedFromWindow")
+        assertTrue(restore.contains("ime.feedback.actionBarOpen && !compact && !strip.choosing"))
+        // Emoji still hides the bar for its panel; the menu no longer collapses it via setExpanded.
         val openEmoji = view.substringAfter("fun openEmoji()").substringBefore("val searchingEmoji")
         assertTrue(openEmoji.contains("strip.setExpanded(false, persist = false)"))
     }
@@ -43,7 +46,11 @@ class KeyboardMenuRowsTest {
         assertFalse(strings.contains("name=\"keyboard_menu_done\""))
         assertFalse(source.contains("keyboard_menu_done"))
         assertFalse(strip.contains("keyboard_menu_done"))
-        assertTrue(strip.contains("menuTitle.visibility = if (choosing || compact) GONE else VISIBLE"))
+        assertTrue(strip.contains("menuTitle.visibility = if (compact) GONE else VISIBLE"))
+        assertTrue(strip.contains("if (choosing) pageTitle else"))
+        assertTrue(Regex("if \\(choosing\\) \\{\\s+menuTitle\\.text = text").containsMatchIn(strip))
+        assertTrue(strip.contains("useUnbounded(500)"))
+        assertTrue(strip.contains("if (choosing) host.backInMenu()"))
         // No mic placeholder remains in the strip; the chevron's width is reserved on its own side only.
         assertFalse(strip.contains("micKey"))
         assertFalse(strip.contains("keyboard_mic_coming_soon"))

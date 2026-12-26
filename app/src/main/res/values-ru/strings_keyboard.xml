@@ -74,6 +74,7 @@
     <string name="keyboard_hint_hold">Введите или проведите</string>
     <string name="keyboard_expand_actions">Развернуть действия</string>
     <string name="keyboard_collapse_actions">Свернуть действия</string>
+    <string name="keyboard_close">Закрыть</string>
     <string name="keyboard_action_undo">Отменить</string>
     <string name="keyboard_action_redo">Повторить</string>
     <string name="keyboard_action_select_all">Выделить всё</string>

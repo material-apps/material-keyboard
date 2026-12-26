@@ -19,6 +19,7 @@
     <string name="keyboard_menu_open">Menu bàn phím</string>
     <string name="keyboard_expand_actions">Mở rộng thao tác</string>
     <string name="keyboard_collapse_actions">Thu gọn thao tác</string>
+    <string name="keyboard_close">Đóng</string>
     <string name="keyboard_action_undo">Hoàn tác</string>
     <string name="keyboard_action_redo">Làm lại</string>
     <string name="keyboard_action_select_all">Chọn tất cả</string>

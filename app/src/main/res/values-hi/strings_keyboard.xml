@@ -19,6 +19,7 @@
     <string name="keyboard_menu_open">कीबोर्ड मेन्यू</string>
     <string name="keyboard_expand_actions">ऐक्शन फैलाएँ</string>
     <string name="keyboard_collapse_actions">ऐक्शन समेटें</string>
+    <string name="keyboard_close">बंद करें</string>
     <string name="keyboard_action_undo">पूर्ववत करें</string>
     <string name="keyboard_action_redo">फिर से करें</string>
     <string name="keyboard_action_select_all">सब चुनें</string>

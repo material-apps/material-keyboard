@@ -3,9 +3,7 @@ package com.materialapps.keyboard.keyboard
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.Configuration
-import android.graphics.Canvas
 import android.graphics.Color
-import android.graphics.Paint
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.StateListDrawable
@@ -35,20 +33,19 @@ internal fun actionBarToolOrder(stored: List<String>, left: Boolean): List<Strin
     return if (left) order else order.asReversed()
 }
 
-/** The Action Bar: a row of tool icons opened by the strip's expand chevron. Keyboard › Action bar position
- * puts it either in its own row above the suggestion strip (the default: the keyboard grows upward by the bar's
- * height, and suggestions stay visible below it) or sliding over the strip inside the top container (height
- * unchanged). Collapsed it is hidden. Which tools show is each tool's TypingPreferences action pref; Menu (the
- * tools setup page) always shows and cannot be hidden. Tools sit directly on the bar at rest (no circle); a
- * pressed tool shows a round pressed-colour circle and a selected tool shows a short ink underline bar under
- * its icon. When the expand button is on the right the whole tool row mirrors: tools are reversed and
- * end-aligned, scrolled to the chevron's end. */
+/** The Action Bar: a row of tool icons opened by the strip's expand button, shown inline in the strip's line on
+ * the strip side of the chevron (both stored Keyboard › Action bar position values use this inline placement, so
+ * opening the bar never changes the keyboard's height). Its own background is the opaque keyboard colour,
+ * sliding over the strip inside the fixed-height top container; collapsed it is hidden. Which tools show is each
+ * tool's TypingPreferences action pref; Menu (the tools setup page) always shows and cannot be hidden. Tools sit
+ * directly on the bar at rest (no circle); a pressed tool shows a round pressed-colour circle and a selected tool
+ * shows a short ink underline bar under its icon. When the expand button is on the right the whole tool row
+ * mirrors: tools are reversed and end-aligned, scrolled to the chevron's end. */
 internal class ActionBarView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView) : HorizontalScrollView(context) {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
     private fun dpf(value: Float) = (value * resources.displayMetrics.density).roundToInt()
     private val ink = context.getColor(R.color.ink)
     private val pill = (KeyboardMetrics.PILL * resources.displayMetrics.density).roundToInt()
-    private val dividerPaint = Paint().apply { color = context.getColor(R.color.rule); style = Paint.Style.FILL }
     /** This bar's height: the strip's, portrait or landscape as the strip uses. */
     val barHeight = (if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
         KeyboardMetrics.STRIP_LANDSCAPE else KeyboardMetrics.STRIP) * resources.displayMetrics.density
@@ -60,8 +57,6 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
     }
     /** Whether the tool row is mirrored to the right-hand end (Keyboard › Expand button on the left off). */
     private var mirroredSide = false
-    /** Whether a 1px rule separates the bar from the keys below (row placement only). */
-    private var drawsDivider = false
     /** The icon tint: ink in every state (selection is shown by the underline, never an inverted colour). */
     private val iconTint = ColorStateList.valueOf(ink)
 
@@ -104,7 +99,7 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
     }
 
     /** Mirrors the tool order and alignment to the right-hand end when the expand button is on the right.
-     * Applies in both placements; switching side while the bar is open rebuilds in the new order. */
+     * Switching side while the bar is open rebuilds in the new order. */
     fun setMirrored(mirrored: Boolean) {
         if (mirroredSide != mirrored) {
             mirroredSide = mirrored
@@ -114,14 +109,6 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         }
         applyRowAlignment()
         scrollToChevronEnd()
-    }
-
-    /** Row placement draws a 1px divider below the bar (above the strip); overlay placement sits over the strip without one. */
-    fun setRowMode(inRow: Boolean) {
-        if (drawsDivider != inRow) {
-            drawsDivider = inRow
-            invalidate()
-        }
     }
 
     /** Rebuilds the tools from the preferences, in the stored order (Menu always shows at the far end, always
@@ -249,11 +236,6 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         } else if (scrollX != 0) {
             scrollTo(0, 0)
         }
-    }
-
-    override fun dispatchDraw(canvas: Canvas) {
-        super.dispatchDraw(canvas)
-        if (drawsDivider && height > 0) canvas.drawRect(0f, (height - 1).toFloat(), width.toFloat(), height.toFloat(), dividerPaint)
     }
 
     private fun shape(fill: Int, radius: Float) = GradientDrawable().apply { setColor(fill); cornerRadius = radius }

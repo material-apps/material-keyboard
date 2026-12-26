@@ -19,6 +19,7 @@
     <string name="keyboard_menu_open">키보드 메뉴</string>
     <string name="keyboard_expand_actions">작업 펼치기</string>
     <string name="keyboard_collapse_actions">작업 접기</string>
+    <string name="keyboard_close">닫기</string>
     <string name="keyboard_action_undo">실행 취소</string>
     <string name="keyboard_action_redo">다시 실행</string>
     <string name="keyboard_action_select_all">모두 선택</string>

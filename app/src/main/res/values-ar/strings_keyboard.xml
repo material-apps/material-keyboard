@@ -19,6 +19,7 @@
     <string name="keyboard_menu_open">قائمة لوحة المفاتيح</string>
     <string name="keyboard_expand_actions">توسيع الإجراءات</string>
     <string name="keyboard_collapse_actions">طي الإجراءات</string>
+    <string name="keyboard_close">إغلاق</string>
     <string name="keyboard_action_undo">تراجع</string>
     <string name="keyboard_action_redo">إعادة</string>
     <string name="keyboard_action_select_all">تحديد الكل</string>

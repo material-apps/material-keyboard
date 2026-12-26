@@ -19,6 +19,7 @@
     <string name="keyboard_menu_open">Menu do teclado</string>
     <string name="keyboard_expand_actions">Expandir ações</string>
     <string name="keyboard_collapse_actions">Recolher ações</string>
+    <string name="keyboard_close">Fechar</string>
     <string name="keyboard_action_undo">Desfazer</string>
     <string name="keyboard_action_redo">Refazer</string>
     <string name="keyboard_action_select_all">Selecionar tudo</string>

@@ -19,6 +19,7 @@
     <string name="keyboard_menu_open">Toetsenbordmenu</string>
     <string name="keyboard_expand_actions">Acties uitvouwen</string>
     <string name="keyboard_collapse_actions">Acties samenvouwen</string>
+    <string name="keyboard_close">Sluiten</string>
     <string name="keyboard_action_undo">Ongedaan maken</string>
     <string name="keyboard_action_redo">Opnieuw</string>
     <string name="keyboard_action_select_all">Alles selecteren</string>

@@ -27,9 +27,10 @@ import java.lang.ref.WeakReference
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 
-/** The Hex menu's Clipboard page (Labs › Keyboard › Clipboard history): a compact list of the current clip
- * highlighted in the modifier colour and each kept text or image on one 48dp row (pinned first, pinned rows in
- * the sheet tint), followed by the quiet limit note and Clear at the very bottom (asking first,
+/** The Hex menu's Clipboard page (Labs › Keyboard › Clipboard history): a compact list of the current clip and
+ * each kept text or image on one 48dp row (pinned first, pinned rows filled in the modifier colour and unpinned
+ * rows in the key colour; the current clip is not highlighted, only ordered first and named "Current" for
+ * TalkBack), followed by the quiet limit note and Clear at the very bottom (asking first,
  * and saying that pinned items stay). A tap types the text or pastes the image and closes the menu; each row
  * ends in 48dp Pin/Unpin (while history is on) and Delete buttons. The rows take the system's key colour, as
  * the emoji panel does, whatever the key colours. */
@@ -138,7 +139,7 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
             gravity = Gravity.CENTER_VERTICAL
             minimumHeight = dp(48f)
             setPadding(dp(12f), 0, dp(4f), 0)
-            background = tileShape(entry.current, pinned)
+            background = tileShape(pinned)
             isFocusable = true
             contentDescription = describe(entry)
             setOnClickListener {
@@ -320,28 +321,24 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         }
     }
 
-    /** A row's own look: key colour and corner, the current clip in the modifier colour (even while pinned),
-     * pinned rows in the sheet tint, darker while pressed. */
-    private fun tileShape(current: Boolean, pinned: Boolean): StateListDrawable {
+    /** A row's own look: unpinned rows in the key colour, pinned rows highlighted in the modifier colour
+     * (current/latest copies are not highlighted, pinned or not), darker while pressed. */
+    private fun tileShape(pinned: Boolean): StateListDrawable {
         fun shape(c: Int) = GradientDrawable().apply { cornerRadius = KeyboardMetrics.CORNER * density; setColor(color(c)) }
-        val rest = when {
-            current -> R.color.modifier
-            pinned -> R.color.sheet
-            else -> R.color.key
-        }
+        val rest = if (pinned) R.color.modifier else R.color.key
         return StateListDrawable().apply {
             addState(intArrayOf(android.R.attr.state_pressed), shape(R.color.pressed))
             addState(intArrayOf(), shape(rest))
         }
     }
 
-    /** A tile button's look: pressed darkens it, a selected pin keeps the modifier colour, otherwise it sits on the
-     * tile without a background. */
+    /** A tile button's look: pressed darkens it, a selected pin sits on a key-coloured circle (visible against
+     * the modifier pinned row) with an ink icon, otherwise it sits on the tile without a background. */
     private fun iconShape(selected: Boolean): StateListDrawable {
         fun shape(c: Int) = GradientDrawable().apply { cornerRadius = KeyboardMetrics.CORNER * density; setColor(color(c)) }
         return StateListDrawable().apply {
             addState(intArrayOf(android.R.attr.state_pressed), shape(R.color.pressed))
-            if (selected) addState(intArrayOf(android.R.attr.state_selected), shape(R.color.modifier))
+            if (selected) addState(intArrayOf(android.R.attr.state_selected), shape(R.color.key))
             addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
         }
     }
