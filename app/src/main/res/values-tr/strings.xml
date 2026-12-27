@@ -286,6 +286,9 @@
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Açık</string>
     <string name="theme_dark">Koyu</string>
+    <string name="settings_keyboard_theme">Klavye teması</string>
+    <string name="settings_keyboard_theme_app">Uygulama temasıyla eşleş</string>
+    <string name="settings_keyboard_theme_classic">Klasik</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Duvar kağıdınızdan uyarlanabilir renkler kullanın (Android 12+).</string>
     <string name="dynamic_color_unavailable">Android 12 veya üzeri gerektirir</string>

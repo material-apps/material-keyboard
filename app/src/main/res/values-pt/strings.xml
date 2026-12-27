@@ -288,6 +288,9 @@
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Escuro</string>
+    <string name="settings_keyboard_theme">Tema do teclado</string>
+    <string name="settings_keyboard_theme_app">Seguir o tema do app</string>
+    <string name="settings_keyboard_theme_classic">Clássico</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Use cores adaptáveis do seu papel de parede (Android 12+).</string>
     <string name="dynamic_color_unavailable">Requer Android 12 ou mais recente</string>

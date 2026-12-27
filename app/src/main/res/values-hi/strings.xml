@@ -288,6 +288,9 @@
     <string name="theme_system">सिस्टम</string>
     <string name="theme_light">हल्का</string>
     <string name="theme_dark">गहरा</string>
+    <string name="settings_keyboard_theme">कीबोर्ड थीम</string>
+    <string name="settings_keyboard_theme_app">ऐप की थीम का अनुसरण करें</string>
+    <string name="settings_keyboard_theme_classic">क्लासिक</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">अपने वॉलपेपर से अनुकूली रंग उपयोग करें (Android 12+)।</string>
     <string name="dynamic_color_unavailable">Android 12 या बाद के संस्करण की आवश्यकता है</string>

@@ -288,6 +288,9 @@
     <string name="theme_system">সিস্টেম</string>
     <string name="theme_light">হালকা</string>
     <string name="theme_dark">গাঢ়</string>
+    <string name="settings_keyboard_theme">কীবোর্ড থিম</string>
+    <string name="settings_keyboard_theme_app">অ্যাপের থিম অনুসরণ করুন</string>
+    <string name="settings_keyboard_theme_classic">ক্লাসিক</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">আপনার ওয়ালপেপার থেকে অ্যাডাপ্টিভ রঙ ব্যবহার করুন (Android 12+)।</string>
     <string name="dynamic_color_unavailable">Android 12 বা তার পরবর্তী সংস্করণ প্রয়োজন</string>

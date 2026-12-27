@@ -310,6 +310,9 @@
     <string name="theme_system">Systemowy</string>
     <string name="theme_light">Jasny</string>
     <string name="theme_dark">Ciemny</string>
+    <string name="settings_keyboard_theme">Motyw klawiatury</string>
+    <string name="settings_keyboard_theme_app">Zgodny z motywem aplikacji</string>
+    <string name="settings_keyboard_theme_classic">Klasyczny</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Używaj kolorów adaptacyjnych z tapety (Android 12+).</string>
     <string name="dynamic_color_unavailable">Wymaga Androida 12 lub nowszego</string>

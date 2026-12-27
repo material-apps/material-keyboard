@@ -288,6 +288,9 @@
     <string name="theme_system">سسٹم</string>
     <string name="theme_light">ہلکا</string>
     <string name="theme_dark">گہرا</string>
+    <string name="settings_keyboard_theme">کی بورڈ تھیم</string>
+    <string name="settings_keyboard_theme_app">ایپ تھیم کے مطابق</string>
+    <string name="settings_keyboard_theme_classic">کلاسک</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">اپنے وال پیپر سے موافق رنگ استعمال کریں (Android 12+)۔</string>
     <string name="dynamic_color_unavailable">Android 12 یا اس سے نیا درکار ہے</string>

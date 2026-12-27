@@ -288,6 +288,9 @@
     <string name="theme_system">Systeem</string>
     <string name="theme_light">Licht</string>
     <string name="theme_dark">Donker</string>
+    <string name="settings_keyboard_theme">Toetsenbordthema</string>
+    <string name="settings_keyboard_theme_app">Volg app-thema</string>
+    <string name="settings_keyboard_theme_classic">Klassiek</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Gebruik adaptieve kleuren van je achtergrond (Android 12+).</string>
     <string name="dynamic_color_unavailable">Vereist Android 12 of nieuwer</string>

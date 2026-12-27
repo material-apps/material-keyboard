@@ -275,6 +275,9 @@
     <string name="theme_system">跟随系统</string>
     <string name="theme_light">浅色</string>
     <string name="theme_dark">深色</string>
+    <string name="settings_keyboard_theme">键盘主题</string>
+    <string name="settings_keyboard_theme_app">跟随应用主题</string>
+    <string name="settings_keyboard_theme_classic">经典</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">使用壁纸中的自适应颜色（Android 12 及更高版本）。</string>
     <string name="dynamic_color_unavailable">需要 Android 12 或更高版本</string>

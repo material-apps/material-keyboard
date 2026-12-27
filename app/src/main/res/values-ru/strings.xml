@@ -309,6 +309,9 @@
     <string name="theme_system">Системная</string>
     <string name="theme_light">Светлая</string>
     <string name="theme_dark">Тёмная</string>
+    <string name="settings_keyboard_theme">Тема клавиатуры</string>
+    <string name="settings_keyboard_theme_app">Как в приложении</string>
+    <string name="settings_keyboard_theme_classic">Классическая</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Использовать адаптивные цвета обоев (Android 12+).</string>
     <string name="dynamic_color_unavailable">Требуется Android 12 или новее</string>

@@ -277,6 +277,9 @@
     <string name="theme_system">시스템</string>
     <string name="theme_light">라이트</string>
     <string name="theme_dark">다크</string>
+    <string name="settings_keyboard_theme">키보드 테마</string>
+    <string name="settings_keyboard_theme_app">앱 테마 따르기</string>
+    <string name="settings_keyboard_theme_classic">클래식</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">배경화면의 색상을 사용해 테마를 조정합니다 (Android 12 이상).</string>
     <string name="dynamic_color_unavailable">Android 12 이상이 필요합니다</string>

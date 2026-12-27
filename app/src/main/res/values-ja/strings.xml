@@ -277,6 +277,9 @@
     <string name="theme_system">システム</string>
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>
+    <string name="settings_keyboard_theme">キーボードのテーマ</string>
+    <string name="settings_keyboard_theme_app">アプリのテーマに合わせる</string>
+    <string name="settings_keyboard_theme_classic">クラシック</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">壁紙の色に合わせて配色します（Android 12以降）。</string>
     <string name="dynamic_color_unavailable">Android 12 以降が必要です</string>

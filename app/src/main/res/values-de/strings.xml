@@ -288,6 +288,9 @@
     <string name="theme_system">System</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
+    <string name="settings_keyboard_theme">Tastaturdesign</string>
+    <string name="settings_keyboard_theme_app">App-Design übernehmen</string>
+    <string name="settings_keyboard_theme_classic">Klassisch</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Adaptive Farben aus deinem Hintergrundbild verwenden (Android 12+).</string>
     <string name="dynamic_color_unavailable">Erfordert Android 12 oder neuer</string>
