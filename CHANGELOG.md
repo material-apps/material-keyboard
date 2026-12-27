@@ -8,18 +8,31 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [0.1.40] - 2026-12-27
+
 ### Added
 
-- Keyboard theme palette: the keys, keyboard background, one-handed panel
-  and navigation bar now draw in a Material You palette matching the app
-  theme (seed colour, Dynamic colour approximated from the system accent on
-  Android 12+, theme mode), and the suggestion strip, Action Bar, Hex menu,
-  Clipboard page, popups, emoji search and emoji panels now use the same
-  palette too. Settings › Theme has a Keyboard theme choice: Match app
-  theme (default) or Classic, which keeps the previous neutral light/dark
+- Keyboard theme: Settings › Theme › Keyboard theme chooses Match app
+  theme (default) or Classic. Match app theme draws the keyboard in a
+  Material You palette from the app theme (seed colour, Dynamic colour
+  approximated from the system accent on Android 12+, light/dark/system
+  theme mode), applied across the keyboard background, keys and modifiers,
+  the action (enter) key, popups, suggestion strip, Action Bar, Hex menu,
+  Clipboard page, emoji search, emoji panels and one-handed mode, and the
+  navigation bar matches it. Classic keeps the previous neutral light/dark
   colours. Labs › Keyboard › Key colors presets still override the key
-  colours. The in-keyboard views rebuild when the theme preferences or the
-  system night mode change.
+  colours. The in-keyboard views rebuild live when the theme preferences
+  or the system night mode change.
+
+### Fixed
+
+- Clipboard ordering: the unpinned (recent) group is sorted by copy time
+  newest first, with the current clip winning equal timestamps and a live
+  clip without a timestamp last, while pinned items still always come
+  first; an old pinned item that is unpinned (copy time refreshed) now
+  sorts above an older live current clip instead of sitting below it.
 
 ## [0.1.39] - 2026-12-27
 
@@ -447,7 +460,8 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.39...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.40...HEAD
+[0.1.40]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.40
 [0.1.39]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.39
 [0.1.38]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.38
 [0.1.37]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.37

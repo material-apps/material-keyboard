@@ -86,9 +86,9 @@ packs download only when you choose.
   an About page with privacy, support, contact, and license links.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  All 443 translatable strings, including the action bar, one-handed mode,
-  clipboard retention, menu and undo/redo strings, are translated across
-  all 20 locales; missing strings fall back to English.
+  All 446 translatable strings, including the action bar, one-handed mode,
+  clipboard retention, menu, undo/redo and keyboard theme strings, are
+  translated across all 20 locales; missing strings fall back to English.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 Everything you type, your words, clipboard history and the bundled English
