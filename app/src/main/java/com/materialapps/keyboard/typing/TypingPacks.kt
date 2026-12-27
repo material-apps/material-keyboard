@@ -70,12 +70,12 @@ internal object TypingPacks {
     fun modelInstalled(context: Context, language: Spoken): Boolean =
         language == Spoken.English || (language.hasModel && isInstalled(context, language.layoutCode))
 
-    /** Pure availability rule: English and layout-only languages need no pack; model languages need
-     * their pack installed ([installed] answers by layout code). The Labs Arabic rule is separate. */
+    /** Pure availability rule: English needs no pack; other model languages need their pack installed
+     * ([installed] answers by layout code). */
     fun available(language: Spoken, installed: (String) -> Boolean): Boolean =
         language == Spoken.English || !language.hasModel || installed(language.layoutCode)
 
-    /** Whether a layout can be chosen now: layout-only languages always, model languages only when installed. */
+    /** Whether a layout can be chosen now: English always, other languages only when their pack is installed. */
     fun available(context: Context, language: Spoken): Boolean =
         available(language) { isInstalled(context, it) }
 }

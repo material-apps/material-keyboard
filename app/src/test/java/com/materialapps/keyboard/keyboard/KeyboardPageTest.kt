@@ -17,17 +17,6 @@ class KeyboardPageTest {
         assertEquals("1234567890", page(numberRow = true).digits)
     }
 
-    @Test fun russianIsYcukenWithShiftAndDeleteOneLetterWide() {
-        val russian = page(numberRow = false, language = Spoken.Russian)
-        assertEquals(listOf("йцукенгшщзх", "фывапролджэ", "ячсмитьбю"), russian.lines)
-        assertEquals(1f, KeyboardMetrics.sideWidth(russian, russian.lines))
-        // ё and ъ have no keys: they are held on е and ь, capitals too.
-        assertEquals(listOf("е", "ё"), LetterFeedback.options('е', "ru"))
-        assertEquals(listOf("Е", "Ё"), LetterFeedback.options('Е', "ru"))
-        assertEquals(listOf("ь", "ъ"), LetterFeedback.options('ь', "ru"))
-        assertEquals(emptyList<String>(), LetterFeedback.options('к', "ru"))
-    }
-
     @Test fun offThereIsNoNumberRow() {
         assertNull(page(numberRow = false).digits)
     }
@@ -117,18 +106,6 @@ class KeyboardPageTest {
         assertEquals("|", LetterFeedback.letterSymbol('e', topRow = true)?.toString())
         assertEquals("@", LetterFeedback.letterSymbol('a', topRow = true)?.toString())
         assertEquals("*", LetterFeedback.letterSymbol('z', topRow = true)?.toString())
-    }
-
-    @Test fun turkishDotlessIHoldsTheTopRowSymbolShiftedOrNot() {
-        // Türkçe Q draws ı where QWERTY draws i, and shift gives it I: both hold i's >, in Gboard's and
-        // SwiftKey's symbols alike. Row 2's dotted i is not on the top row and keeps none.
-        for (c in listOf('ı', 'I')) {
-            assertEquals(">", LetterFeedback.letterSymbol(c, topRow = true)?.toString())
-            assertEquals(">", LetterFeedback.swiftKeySymbol(c, topRow = true)?.toString())
-            assertEquals(">", LetterFeedback.holds(c, "tr", null, symbolsOnLetters = true, topRow = true).first())
-        }
-        assertNull(LetterFeedback.letterSymbol('i', topRow = false))
-        assertNull(LetterFeedback.letterSymbol('İ', topRow = false))
     }
 
     @Test fun theHomeAndBottomRowsShowGboardsSymbols() {

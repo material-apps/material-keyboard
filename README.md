@@ -9,14 +9,15 @@ packs download only when you choose.
 
 - Tap typing with autocorrection and next-word predictions for English
   (bundled HXTM v3 word-pair model, memory-mapped from assets).
-- Downloadable language packs for the other six original Hex languages:
-  Spanish, German, French, Italian, Norwegian Bokmål and Portuguese. Each
-  pack adds that language's HXTM v3 model, autocorrect, next-word
+- Downloadable language packs for the other seven Hex HXTM v3 languages:
+  Spanish, German, French, Italian, Norwegian Bokmål, Polish and Portuguese.
+  Each pack adds that language's HXTM v3 model, autocorrect, next-word
   suggestions and swipe typing; packs are listed in `typing-packs.json`
   and hosted as GitHub Releases assets under `lang-packs-4`.
-- Layout-only keyboards for Russian, Hungarian, Swedish and Turkish, and
-  Arabic as a Labs option; their letters type as tapped, and layouts stay
-  built in with no download.
+- Every keyboard language has an HXTM v3 typing model (English is bundled;
+  the other seven download on request). There are no layout-only languages
+  without a model, and no Labs Arabic layout; Polish's standard QWERTY layout
+  holds its nine diacritics on the base letters.
 - Swipe typing on the bundled and downloaded models, with
   personal-dictionary words and imported word lists.
 - Multi-language keyboards: turn installed/downloaded languages on in
@@ -24,7 +25,7 @@ packs download only when you choose.
   them; the space bar shows the active language. Uninstalled model
   languages are not selectable until their pack is installed, and
   deleting a pack clears its pinned layout and enabled entry.
-- Settings › Languages lists the built-in English keyboard and the six
+- Settings › Languages lists the built-in English keyboard and the seven
   downloadable packs with size, download/percentage/cancel, installed and
   delete states. The setup screen suggests a pack when the phone's system
   language matches one, and stays silent for English or unsupported
@@ -86,7 +87,7 @@ packs download only when you choose.
   an About page with privacy, support, contact, and license links.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  All 446 translatable strings, including the action bar, one-handed mode,
+  All 442 translatable strings, including the action bar, one-handed mode,
   clipboard retention, menu, undo/redo and keyboard theme strings, are
   translated across all 20 locales; missing strings fall back to English.
 
@@ -98,13 +99,17 @@ tracking, accounts, or background network use.
 
 ## Language packs
 
-English is bundled in the APK. The other six original Hex languages
-(Spanish, German, French, Italian, Norwegian Bokmål and Portuguese) are
-built from the source files in `typing-packs/<code>/` and published as
+English is bundled in the APK. The other seven Hex HXTM v3 languages
+(Spanish, German, French, Italian, Norwegian Bokmål, Polish and Portuguese)
+are built from the source files in `typing-packs/<code>/` and published as
 deterministic ZIP files by `.github/workflows/packs.yml` to the
 `lang-packs-4` GitHub Release of this repository. The app lists them in
 `app/src/main/assets/typing-packs.json` with each pack's size, SHA-256,
-HTTPS release URL and `hxtm-v3` engine.
+HTTPS release URL and `hxtm-v3` engine. Polish's `pl.hextm` and
+`pl.capitals` come from upstream Hex iOS (`pl.validb`'s membership list is
+converted to the Android newline-delimited `pl.valid`); its pack is about
+9.8 MB because that validity list has 525k words, and it downloads only
+when chosen.
 
 Downloads are strictly user-initiated from Settings › Languages or the
 setup suggestion. Each download must match the index's size and SHA-256,

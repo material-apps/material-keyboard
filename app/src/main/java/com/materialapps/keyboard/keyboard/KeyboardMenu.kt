@@ -76,8 +76,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard, priv
     fun languagesPage(direct: Boolean) {
         this.direct = direct; show(Page.Languages)
     }
-    /** The enabled languages or the Labs Arabic layout changed while the chooser is open: draw its list again;
-     * closed, nothing to do. */
+    /** The enabled languages changed while the chooser is open: draw its list again; closed, nothing to do. */
     fun languageChooserChanged() { if (visibility == VISIBLE && page == Page.Languages) show(Page.Languages) }
     /** Clipboard history's retention changed: an open Clipboard page lists what is still kept again. */
     fun clipboardChanged() { if (visibility == VISIBLE && page == Page.Clipboard) show(Page.Clipboard) }
@@ -137,7 +136,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard, priv
 
     private fun fillLanguages() {
         val f = ime.feedback
-        val available = Spoken.available(f.arabicLayout).filter { TypingPacks.available(context, it) }
+        val available = Spoken.available().filter { TypingPacks.available(context, it) }
         val enabled = f.effectiveEnabledLayouts(available).filter { it in available }
         val pin = f.layout
         val activePinned = pin?.takeIf { it in enabled }

@@ -36,6 +36,15 @@
     "engine": "hxtm-v3"
   },
   {
+    "code": "pl",
+    "name": "Polish",
+    "asset": "pl.zip",
+    "sizeBytes": 9824231,
+    "sha256": "469f3ee5b58f4e0a8bb79273f157af8f84b664ee38b671e61c73cebb85df2863",
+    "url": "https://github.com/material-apps/material-keyboard/releases/download/lang-packs-4/pl.zip",
+    "engine": "hxtm-v3"
+  },
+  {
     "code": "pt",
     "name": "Portuguese",
     "asset": "pt.zip",

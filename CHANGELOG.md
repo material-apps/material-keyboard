@@ -8,7 +8,31 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- Polish language pack: Polski downloads as an HXTM v3 pack (`lang-packs-4/pl.zip`,
+  listed in `typing-packs.json`), built from upstream Hex iOS `pl.hextm` and
+  `pl.capitals` plus `pl.valid` converted from iOS's `pl.validb` word list.
+  Polish's standard QWERTY layout holds its nine diacritics on the base letters
+  (a→ą, c→ć, e→ę, l→ł, n→ń, o→ó, s→ś, z→ź/ż); setup suggests the pack for Polish
+  phones, and Polish appears in Settings › Languages, Keyboard languages and
+  the language chooser once its pack is installed.
+
+### Changed
+
+- Keyboard languages are now only those with an HXTM v3 typing model: English
+  (bundled) plus the downloadable Spanish, German, French, Italian, Norwegian
+  Bokmål, Polish and Portuguese packs. Removed the layout-only Russian, Hungarian,
+  Swedish and Turkish layouts and the Labs Arabic layout option, along with the
+  Labs Hungarian QWERTY and Arabic layout toggles; those letters no longer type
+  as tapped without a model.
+
+### Removed
+
+- Removed the default strings `arabic_layout`, `arabic_layout_detail`,
+  `hungarian_qwerty`, `hungarian_qwerty_detail`, `keyboard_numbers_label_arabic`
+  and `keyboard_letters_label_arabic`; translated copies in the locale files stay
+  for a later locale cleanup.
 
 ## [0.1.40] - 2026-12-27
 

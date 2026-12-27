@@ -56,8 +56,8 @@ class LanguageSelectionTest {
         assertEquals(Spoken.German, resolveLayout(listOf("de", "en"), Spoken.Spanish,
             listOf(Spoken.English, Spoken.German), all))
         // A pinned layout that is unavailable behaves the same.
-        assertEquals(Spoken.English, resolveLayout(listOf("en", "de"), Spoken.Arabic,
-            listOf(Spoken.English, Spoken.Arabic)) { it != Spoken.Arabic })
+        assertEquals(Spoken.English, resolveLayout(listOf("en", "de"), Spoken.Polish,
+            listOf(Spoken.English, Spoken.Polish)) { it != Spoken.Polish })
     }
 
     @Test fun resolverPicksThePhonesFirstEnabledAndAvailableLanguage() {
@@ -73,7 +73,7 @@ class LanguageSelectionTest {
             listOf(Spoken.English, Spoken.Italian), all))
         // Unavailable enabled languages are skipped.
         assertEquals(Spoken.Portuguese, resolveLayout(emptyList(), null,
-            listOf(Spoken.Arabic, Spoken.Portuguese)) { it != Spoken.Arabic })
+            listOf(Spoken.Polish, Spoken.Portuguese)) { it != Spoken.Polish })
     }
 
     @Test fun resolverFallsBackToEnglishWhenNothingEnabledIsAvailable() {
@@ -83,7 +83,7 @@ class LanguageSelectionTest {
 
     @Test fun effectiveEnabledLayoutsDerivesLegacyAutomaticAndPinnedLayouts() {
         val prefs = TypingPreferences(MemoryPrefs())
-        val available = listOf(Spoken.English, Spoken.Spanish, Spoken.Hungarian)
+        val available = listOf(Spoken.English, Spoken.Spanish, Spoken.Polish)
         // Never set: Automatic behaves as every available language.
         assertNull(prefs.enabledLayouts)
         assertEquals(available, prefs.effectiveEnabledLayouts(available))
@@ -91,18 +91,19 @@ class LanguageSelectionTest {
         prefs.layout = Spoken.Spanish
         assertEquals(listOf(Spoken.Spanish), prefs.effectiveEnabledLayouts(available))
         // Explicit list wins over both.
-        prefs.enabledLayouts = listOf(Spoken.English, Spoken.Hungarian)
-        assertEquals(listOf(Spoken.English, Spoken.Hungarian), prefs.effectiveEnabledLayouts(available))
+        prefs.enabledLayouts = listOf(Spoken.English, Spoken.Polish)
+        assertEquals(listOf(Spoken.English, Spoken.Polish), prefs.effectiveEnabledLayouts(available))
     }
 
     @Test fun enabledLayoutsPrefStoresCanonicalCodesAndParsesAliasesDedupedInOrder() {
         val store = MemoryPrefs()
         val prefs = TypingPreferences(store)
-        prefs.enabledLayouts = listOf(Spoken.Norwegian, Spoken.Hungarian, Spoken.Spanish)
-        assertEquals("nb,hu,es", store.getString(TypingPreferences.ENABLED_LAYOUTS, null))
-        // Stale and alias codes: unknown dropped, aliases resolved to the same canonical layout, first kept.
-        store.edit().putString(TypingPreferences.ENABLED_LAYOUTS, " es , nb, zh, es , nn , hu , ").apply()
-        assertEquals(listOf(Spoken.Spanish, Spoken.Norwegian, Spoken.Hungarian), prefs.enabledLayouts)
+        prefs.enabledLayouts = listOf(Spoken.Norwegian, Spoken.Polish, Spoken.Spanish)
+        assertEquals("nb,pl,es", store.getString(TypingPreferences.ENABLED_LAYOUTS, null))
+        // Stale and alias codes: unknown dropped (including the removed hu), aliases resolved to the same
+        // canonical layout, first kept.
+        store.edit().putString(TypingPreferences.ENABLED_LAYOUTS, " es , nb, zh, es , nn , pl , hu , ").apply()
+        assertEquals(listOf(Spoken.Spanish, Spoken.Norwegian, Spoken.Polish), prefs.enabledLayouts)
         // An explicit empty list, never a crash.
         store.edit().putString(TypingPreferences.ENABLED_LAYOUTS, "zh").apply()
         assertEquals(emptyList<Spoken>(), prefs.enabledLayouts)
@@ -111,24 +112,24 @@ class LanguageSelectionTest {
     @Test fun materialiseAddAndRemoveEditTheExplicitList() {
         val store = MemoryPrefs()
         val prefs = TypingPreferences(store)
-        val available = listOf(Spoken.English, Spoken.Spanish, Spoken.Hungarian)
+        val available = listOf(Spoken.English, Spoken.Spanish, Spoken.Polish)
         // Legacy Automatic materialises as all available, then removes Spanish.
-        assertEquals(listOf(Spoken.English, Spoken.Spanish, Spoken.Hungarian),
+        assertEquals(listOf(Spoken.English, Spoken.Spanish, Spoken.Polish),
             prefs.materializeEnabledLayouts(available))
         assertTrue(store.contains(TypingPreferences.ENABLED_LAYOUTS))
-        assertEquals(listOf(Spoken.English, Spoken.Hungarian),
+        assertEquals(listOf(Spoken.English, Spoken.Polish),
             prefs.removeEnabledLayout(Spoken.Spanish, available))
         // Removing one that is not there changes nothing and keeps the order.
-        assertEquals(listOf(Spoken.English, Spoken.Hungarian),
+        assertEquals(listOf(Spoken.English, Spoken.Polish),
             prefs.removeEnabledLayout(Spoken.Spanish, available))
 
         // Legacy pinned layout materialises as that language alone; adding appends in order.
         val pinnedStore = MemoryPrefs()
         val pinned = TypingPreferences(pinnedStore)
-        pinned.layout = Spoken.Hungarian
-        assertEquals(listOf(Spoken.Hungarian, Spoken.Spanish),
+        pinned.layout = Spoken.Polish
+        assertEquals(listOf(Spoken.Polish, Spoken.Spanish),
             pinned.addEnabledLayout(Spoken.Spanish, available))
-        assertEquals("hu,es", pinnedStore.getString(TypingPreferences.ENABLED_LAYOUTS, null))
+        assertEquals("pl,es", pinnedStore.getString(TypingPreferences.ENABLED_LAYOUTS, null))
     }
 
     @Test fun pruneLayoutClearsDeletedPackFromPinnedAndExplicitEnabledLists() {

@@ -274,11 +274,6 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
      * someone who turned it on keeps the trackpad. The choice below has its row now. */
     private val legacyHoldSpaceCursor: Boolean
         get() = prefs.getBoolean(SPACE_HOLD_CURSOR, false)
-    /** Labs › Keyboard › Arabic layout: العربية's keys join Keyboard › Keyboard layout (Arabic types as tapped, with
-     * no typing model, as Русский does). Off by default; the chosen layout is kept while it is off. */
-    var arabicLayout: Boolean
-        get() = prefs.getBoolean(ARABIC_LAYOUT, false)
-        set(value) { prefs.edit().putBoolean(ARABIC_LAYOUT, value).apply() }
     /** Labs › Keyboard › SwiftKey words: the words imported from another keyboard's export ([ImportedWords])
      * join your own words in suggestions. Off by default; the imported list stays on the phone while off. */
     var importedWords: Boolean
@@ -321,11 +316,6 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var compactGerman: Boolean
         get() = prefs.getBoolean(COMPACT_GERMAN, false)
         set(value) { prefs.edit().putBoolean(COMPACT_GERMAN, value).apply() }
-    /** Labs › Keyboard › Hungarian QWERTY layout: Magyar's letters on QWERTY (iPhone Hex's "QWERTY – Magyar") instead of
-     * the standard Hungarian QWERTZ, with the same held accents. Off by default. */
-    var hungarianQwerty: Boolean
-        get() = prefs.getBoolean(HUNGARIAN_QWERTY, false)
-        set(value) { prefs.edit().putBoolean(HUNGARIAN_QWERTY, value).apply() }
     /** Labs › Keyboard › Learn new words: a spelling no dictionary knows that you keep as typed (its chip tapped over a
      * correction, or the correction undone) joins Android's personal dictionary ([LearnedWords], #3020). Off by default. */
     var learnWords: Boolean
@@ -495,8 +485,6 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
         const val CLOSING_QUOTE_TAKES_SPACE = "closingQuoteTakesSpace"
         const val SWIFTKEY_LAYOUT = "swiftKeyLayout"
         const val COMPACT_GERMAN = "compactGerman"
-        const val HUNGARIAN_QWERTY = "hungarianQwerty"
-        const val ARABIC_LAYOUT = "arabicLayout"
         const val LEARN_WORDS = "learnWords"
         const val ADAPTIVE_TOUCH = "adaptiveTouch"
         const val FAST_TAPS = "fastTaps"

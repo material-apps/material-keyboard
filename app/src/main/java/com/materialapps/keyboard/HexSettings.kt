@@ -451,9 +451,8 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
         TypingPackInstaller.addListener(listener)
         onDispose { TypingPackInstaller.removeListener(listener) }
     }
-    val arabicLayout = remember(revision) { typing.arabicLayout }
-    val availableLayouts = remember(revision, packRevision, arabicLayout) {
-        Spoken.available(arabicLayout).filter { TypingPacks.available(context, it) }
+    val availableLayouts = remember(revision, packRevision) {
+        Spoken.available().filter { TypingPacks.available(context, it) }
     }
     val enabledLayouts = remember(revision, packRevision, availableLayouts) {
         typing.effectiveEnabledLayouts(availableLayouts)
@@ -487,7 +486,6 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     val closingQuoteTakesSpace = remember(revision) { typing.closingQuoteTakesSpace }
     val swiftKeyLayout = remember(revision) { typing.swiftKeyLayout }
     val compactGerman = remember(revision) { typing.compactGerman }
-    val hungarianQwerty = remember(revision) { typing.hungarianQwerty }
     val learnWords = remember(revision) { typing.learnWords }
     val adaptiveTouch = remember(revision) { typing.adaptiveTouch }
     val fastTaps = remember(revision) { typing.fastTaps }
@@ -1112,22 +1110,6 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                     supporting = stringResource(R.string.compact_german_detail),
                                     checked = compactGerman,
                                     onCheckedChange = { typing.compactGerman = it },
-                                )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
-                                    title = stringResource(R.string.hungarian_qwerty),
-                                    supporting = stringResource(R.string.hungarian_qwerty_detail),
-                                    checked = hungarianQwerty,
-                                    onCheckedChange = { typing.hungarianQwerty = it },
-                                )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                // Labs › Keyboard › Arabic layout: off, العربية is not listed in Keyboard › Keyboard layout,
-                                // and a layout chosen before is kept until the lab is on again.
-                                SwitchRow(
-                                    title = stringResource(R.string.arabic_layout),
-                                    supporting = stringResource(R.string.arabic_layout_detail),
-                                    checked = arabicLayout,
-                                    onCheckedChange = { typing.arabicLayout = it },
                                 )
                                 HorizontalDivider(Modifier.padding(start = 16.dp))
                                 SwitchRow(

@@ -26,10 +26,10 @@ class LanguagePacksTest {
     private fun sha256(file: File): String =
         MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }
 
-    @Test fun indexListsTheSixHxtmV3PacksSortedByEnglishName() {
+    @Test fun indexListsTheSevenHxtmV3PacksSortedByEnglishName() {
         val entries = indexObjects()
-        assertEquals(listOf("fr", "de", "it", "nb", "pt", "es"), entries.map { it["code"] })
-        assertEquals(listOf("French", "German", "Italian", "Norwegian", "Portuguese", "Spanish"),
+        assertEquals(listOf("fr", "de", "it", "nb", "pl", "pt", "es"), entries.map { it["code"] })
+        assertEquals(listOf("French", "German", "Italian", "Norwegian", "Polish", "Portuguese", "Spanish"),
             entries.map { it["name"] })
         for (entry in entries) {
             val code = entry.getValue("code")
@@ -53,7 +53,7 @@ class LanguagePacksTest {
             .filter { it.isNotBlank() }
             .map { it.trim().split(Regex("\\s+")) }
             .associate { it.last() to it.first() }
-        assertEquals(21, entries.size)
+        assertEquals(24, entries.size)
         assertEquals(6, typingDir.listFiles().orEmpty().size)
         val bundled = setOf("SHA256SUMS", "never-suggest.tsv",
             "en.hextm", "en.valid", "en.capitals", "en.spellings")
@@ -68,22 +68,19 @@ class LanguagePacksTest {
         }
     }
 
-    @Test fun availabilityKeepsEnglishAndLayoutOnlyAndRequiresInstalledModels() {
-        for (language in listOf(Spoken.Russian, Spoken.Hungarian, Spoken.Swedish, Spoken.Turkish, Spoken.Arabic)) {
-            assertFalse(language.hasModel)
-            assertTrue(TypingPacks.available(language) { false })
-        }
+    @Test fun availabilityKeepsEnglishBundledAndRequiresInstalledModels() {
+        assertTrue(Spoken.English.hasModel)
         assertTrue(TypingPacks.available(Spoken.English) { false })
         for (language in listOf(Spoken.Spanish, Spoken.German, Spoken.French,
-            Spoken.Italian, Spoken.Norwegian, Spoken.Portuguese)) {
+            Spoken.Italian, Spoken.Norwegian, Spoken.Portuguese, Spoken.Polish)) {
             assertTrue(language.hasModel)
             assertFalse(TypingPacks.available(language) { false })
             assertTrue(TypingPacks.available(language) { it == language.layoutCode })
             assertFalse(TypingPacks.available(language) { it == "other" })
         }
-        // Arabic is layout-only in Labs: availability itself is true; Spoken.available() enforces the lab.
-        assertTrue(TypingPacks.available(Spoken.Arabic) { false })
-        assertFalse(Spoken.Arabic in Spoken.available())
+        // Only the HXTM-model languages are offered: English plus the seven packs.
+        assertEquals(listOf(Spoken.English, Spoken.Spanish, Spoken.German, Spoken.Norwegian,
+            Spoken.French, Spoken.Italian, Spoken.Portuguese, Spoken.Polish), Spoken.available())
     }
 
     @Test fun resolverFallsBackToEnglishUntilSpanishPackIsInstalled() {

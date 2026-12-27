@@ -63,11 +63,11 @@ class HexKeyboard : InputMethodService() {
     internal val feedback by lazy { TypingPreferences(this) }
     /** The layout the keys draw, resolved among the enabled languages ([resolveLayout]): the pinned one
      * when it is enabled and available, else the phone's first enabled available language, else the first
-     * enabled available one, else English. العربية is available only while Labs › Keyboard › Arabic layout is on;
-     * model languages other than English are available only once their pack is installed. */
+     * enabled available one, else English. Languages other than English are available only once their pack
+     * is installed. */
     internal val layoutLanguage: Spoken
         get() {
-            val available = Spoken.available(feedback.arabicLayout).filter { TypingPacks.available(this, it) }
+            val available = Spoken.available().filter { TypingPacks.available(this, it) }
             return resolveLayout(
                 systemLocales(this).map { it.language },
                 feedback.layout,
@@ -120,8 +120,7 @@ class HexKeyboard : InputMethodService() {
         if (key == TypingPreferences.SUGGEST_SWEAR_WORDS) engine.swearWordsChanged()
         if (key == TypingPreferences.KEY_COLORS || key == TypingPreferences.KEY_COLOR) recolor()
         if (key == TypingPreferences.NUMBER_ROW) engine.numberRowChanged()
-        if (key == TypingPreferences.LAYOUT || key == TypingPreferences.ENABLED_LAYOUTS ||
-            key == TypingPreferences.ARABIC_LAYOUT) layoutChanged()
+        if (key == TypingPreferences.LAYOUT || key == TypingPreferences.ENABLED_LAYOUTS) layoutChanged()
         if (key == TypingPreferences.ACTION_BAR_LEFT) view?.refreshStripSides()
         if (key == TypingPreferences.ACTION_BAR_MODE) view?.refreshActionBarPlacement()
         if (key == TypingPreferences.ONE_HANDED || key == TypingPreferences.ONE_HANDED_LEFT) view?.applyOneHanded()
@@ -132,7 +131,6 @@ class HexKeyboard : InputMethodService() {
             key == TypingPreferences.ACTION_SETTINGS || key == TypingPreferences.ACTION_ORDER) view?.refreshActionBar()
         if (key == TypingPreferences.SWIFTKEY_LAYOUT) engine.swiftKeyLayoutChanged()
         if (key == TypingPreferences.COMPACT_GERMAN) engine.compactGermanChanged()
-        if (key == TypingPreferences.HUNGARIAN_QWERTY) engine.hungarianQwertyChanged()
         if (key == TypingPreferences.LOCAL_CURRENCY) engine.localCurrencyChanged()
         if (key == TypingPreferences.EMOJI_SUGGESTIONS) engine.emojiSuggestionsChanged()
         if (key == TypingPreferences.KEYBOARD_TOOLS) { engine.keyboardToolsChanged(); watchClipboard() }

@@ -3,6 +3,7 @@ package com.materialapps.keyboard.typing
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** Automatic layout (Spoken.automatic): the caller passes each system locale's language subtag
@@ -18,6 +19,7 @@ class SpokenTest {
         assertEquals(Spoken.Spanish, Spoken.automatic(listOf("es")))
         assertEquals(Spoken.Norwegian, Spoken.automatic(listOf("nb")))
         assertEquals(Spoken.Norwegian, Spoken.automatic(listOf("nn", "en")))
+        assertEquals(Spoken.Polish, Spoken.automatic(listOf("pl", "en")))
     }
 
     @Test fun automaticTypingLayoutResolvesThroughTheAutomaticLayout() {
@@ -26,6 +28,7 @@ class SpokenTest {
         assertEquals(Spoken.English, typingLayout(Spoken.automatic(listOf("en"))))
         assertNotNull(typingLayout(Spoken.automatic(listOf("en"))))
         assertEquals(Spoken.German, typingLayout(Spoken.automatic(listOf("de"))))
+        assertEquals(Spoken.Polish, typingLayout(Spoken.automatic(listOf("pl"))))
     }
 
     @Test fun automaticWithNoMatchingLocaleFallsBackToEnglishWithAModel() {
@@ -35,12 +38,19 @@ class SpokenTest {
         assertEquals(Spoken.English, typingLayout(Spoken.automatic(listOf("ja"))))
     }
 
-    @Test fun automaticForALayoutWithoutAModelTypesAsTapped() {
-        // Русский has keys but no typing model yet: the automatic layout is Russian, and its typing
-        // layout is null (letters type as tapped, with no suggestions from another language).
-        assertEquals(Spoken.Russian, Spoken.automatic(listOf("ru")))
-        assertNull(typingLayout(Spoken.automatic(listOf("ru"))))
-        // A pinned layout with a model still wins over the automatic one.
-        assertEquals(Spoken.English, typingLayout(Spoken.English))
+    @Test fun everyOfferedLanguageHasAModelAndRemovedLayoutsAreGone() {
+        // Only HXTM-model languages are offered: English, Spanish, German, Norwegian, French, Italian,
+        // Portuguese and Polish.
+        assertEquals(listOf("en", "es", "de", "nb", "fr", "it", "pt", "pl"),
+            Spoken.available().map { it.layoutCode })
+        for (language in Spoken.available()) {
+            assertTrue(language.hasModel)
+            assertEquals(language, typingLayout(language))
+            assertNull(swipeUnreadableIn(language))
+        }
+        // The layout-only languages, Arabic layout and their Labs settings are gone.
+        for (code in listOf("ru", "hu", "sv", "tr", "ar")) assertNull(Spoken.matching(code))
+        assertNull(Spoken.matching("pl-PL"))
+        assertEquals(Spoken.Polish, Spoken.matching("pl"))
     }
 }

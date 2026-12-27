@@ -133,7 +133,8 @@ val verifyTypingModels = tasks.register("verifyTypingModels") {
         "fr.hextm" to pack("fr"), "fr.valid" to pack("fr"), "fr.capitals" to pack("fr"),
         "it.hextm" to pack("it"), "it.valid" to pack("it"), "it.capitals" to pack("it"),
         "nb.hextm" to pack("nb"), "nb.valid" to pack("nb"),
-        "pt.hextm" to pack("pt"), "pt.valid" to pack("pt"), "pt.capitals" to pack("pt"))
+        "pt.hextm" to pack("pt"), "pt.valid" to pack("pt"), "pt.capitals" to pack("pt"),
+        "pl.hextm" to pack("pl"), "pl.valid" to pack("pl"), "pl.capitals" to pack("pl"))
     val manifest = dir.resolve("SHA256SUMS")
     inputs.files(files.map { (name, d) -> d.resolve(name) } + manifest)
     doLast {

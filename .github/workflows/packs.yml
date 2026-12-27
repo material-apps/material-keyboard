@@ -48,7 +48,7 @@ jobs:
               --repo "$GITHUB_REPOSITORY" \
               --target "$GITHUB_SHA" \
               --title "Language packs 4" \
-              --notes "HXTM v3 typing packs for Material Keyboard: French, German, Italian, Norwegian Bokmål, Portuguese and Spanish. English is bundled in the app; download packs from Settings › Languages or the setup suggestion."
+              --notes "HXTM v3 typing packs for Material Keyboard: French, German, Italian, Norwegian Bokmål, Polish, Portuguese and Spanish. English is bundled in the app; download packs from Settings › Languages or the setup suggestion."
           fi
           gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json tagName,name,assets \
             --jq '.tagName + " " + .name + ": " + ([.assets[] | .name + "=" + (.size|tostring)] | join(", "))'
