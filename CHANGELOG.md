@@ -8,6 +8,10 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [0.1.39] - 2026-12-27
+
 ### Changed
 
 - Launcher icon: new white-plate blue key logo (user-supplied artwork),
@@ -432,7 +436,8 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.38...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.39...HEAD
+[0.1.39]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.39
 [0.1.38]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.38
 [0.1.37]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.37
 [0.1.36]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.36
