@@ -25,10 +25,11 @@ import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 /** The strip above the keys, with an expand button at its preferred end opening the functions menu (the
- * Action Bar inline in the strip's line, or the Hex menu). It shows three suggestions (the likeliest, or the
- * autocorrection in a small chip, in the middle) or a hint and the menu label; while the menu is choosing, its
- * page title shows beside the expand button, which becomes a close X. [compact] is Labs › Keyboard › Hardware
- * keyboard's strip without keys: no menu title, and no tools or emoji panel whose page the keys are needed for. */
+ * Action Bar in its own row above the strip or inline over it, or the Hex menu). It shows three suggestions
+ * (the likeliest, or the autocorrection in a small chip, in the middle) or a hint and the menu label; while
+ * the menu is choosing, its page title shows left-aligned beside the expand button, which becomes a close X.
+ * [compact] is Labs › Keyboard › Hardware keyboard's strip without keys: no menu title, and no tools or emoji
+ * panel whose page the keys are needed for. */
 internal class StripView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView,
                          private val compact: Boolean = false) : FrameLayout(context) {
     private val density = resources.displayMetrics.density
@@ -204,9 +205,9 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         placeSlots()
     }
 
-    /** The Action Bar opened or closed: the bar slides in or out inline in the strip's row (the keyboard's height
-     * never changes); the expand button shows the static close X while the bar or menu is open, and otherwise
-     * the chevron's rotation follows the slide in KeyboardView.
+    /** The Action Bar opened or closed: the bar slides up into its row above the strip or over the strip as
+     * Keyboard › Action bar position chooses; the expand button stays a chevron (rotated by the slide in
+     * KeyboardView) and becomes the close X only while the Hex menu is choosing.
      * [persist] is true only for a person's own toggle (the chevron), saving the bar's open state across
      * keyboard closes; internal hides (menu, emoji, placement restore) leave the preference alone.
      * [animate] false applies the state instantly (restoring the stored state without a slide). */
@@ -350,18 +351,17 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         toolClipboard.visibility = if (StripTool.Clipboard in tools) VISIBLE else GONE
         toolUndo.visibility = if (StripTool.Undo in tools) VISIBLE else GONE
         statusText.visibility = if (!choosing && !show && !chips && !noted && tools.isEmpty() && fresh == null) VISIBLE else GONE
-        // While the menu is choosing, the page's title sits inline beside the close button (next to the expand
-        // button's side of the strip) instead of the menu label; the title ellipsizes if a locale runs long.
+        // While the menu is choosing, the page's title sits inline left-aligned beside the close button instead
+        // of the menu label; the title ellipsizes if a locale runs long.
         menuTitle.text = if (choosing) pageTitle else context.getString(if (show || chips) R.string.keyboard_menu_more else R.string.keyboard_menu_open)
         menuTitle.visibility = if (compact) GONE else VISIBLE
     }
-    /** Snaps the inline page title to the expand button's side: start with the chevron on the left, end with it
-     * on the right (only while choosing; otherwise the weighted status line pushes the menu label to the end).
+    /** Aligns the inline page title to the left: while choosing it stays start-aligned regardless of which side
+     * the expand button is on; otherwise the weighted status line pushes the menu label to the end.
      * While choosing the title is tappable/focusable and goes back a page, named "<page>, Back" for TalkBack;
      * otherwise it is the inert menu label. */
     private fun placeTitle() {
-        idleRow.gravity = if (choosing && !ime.feedback.actionBarLeft) Gravity.CENTER_VERTICAL or Gravity.END
-            else Gravity.CENTER_VERTICAL or Gravity.START
+        idleRow.gravity = Gravity.CENTER_VERTICAL or Gravity.START
         menuTitle.isClickable = choosing
         menuTitle.isFocusable = choosing
         menuTitle.contentDescription = if (choosing) pageTitle + ", " + context.getString(R.string.back) else null

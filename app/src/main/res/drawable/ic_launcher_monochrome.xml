@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icon layer: a single-colour silhouette of the blue key glyph, tinted by Android 13+ launchers.
+     Overlapping shapes are solid black, so the space bar's drop layer simply merges into its silhouette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#000000"
+        android:pathData="M31,31 H37 A5,5 0 0 1 42,36 V39 A5,5 0 0 1 37,44 H31 A5,5 0 0 1 26,39 V36 A5,5 0 0 1 31,31 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M51,31 H57 A5,5 0 0 1 62,36 V39 A5,5 0 0 1 57,44 H51 A5,5 0 0 1 46,39 V36 A5,5 0 0 1 51,31 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M71,31 H77 A5,5 0 0 1 82,36 V39 A5,5 0 0 1 77,44 H71 A5,5 0 0 1 66,39 V36 A5,5 0 0 1 71,31 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M32,47.5 H49 A6,6 0 0 1 55,53.5 V54.5 A6,6 0 0 1 49,60.5 H32 A6,6 0 0 1 26,54.5 V53.5 A6,6 0 0 1 32,47.5 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M65,47.5 H76 A6,6 0 0 1 82,53.5 V54.5 A6,6 0 0 1 76,60.5 H65 A6,6 0 0 1 59,54.5 V53.5 A6,6 0 0 1 65,47.5 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M32.5,65.69 H75.5 A6.5,6.5 0 0 1 82,72.19 V72.19 A6.5,6.5 0 0 1 75.5,78.69 H32.5 A6.5,6.5 0 0 1 26,72.19 V72.19 A6.5,6.5 0 0 1 32.5,65.69 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M32.5,64 H75.5 A6.5,6.5 0 0 1 82,70.5 V70.5 A6.5,6.5 0 0 1 75.5,77 H32.5 A6.5,6.5 0 0 1 26,70.5 V70.5 A6.5,6.5 0 0 1 32.5,64 Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M46,68.5 H62 A2,2 0 0 1 64,70.5 V70.5 A2,2 0 0 1 62,72.5 H46 A2,2 0 0 1 44,70.5 V70.5 A2,2 0 0 1 46,68.5 Z" />
+</vector>

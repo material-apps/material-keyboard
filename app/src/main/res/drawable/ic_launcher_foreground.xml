@@ -1,11 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher foreground: the blue keyboard key glyph from the user-supplied Material Keyboard logo,
+     centred in the 66dp adaptive-icon safe zone on the white ic_launcher_background plate. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Keyboard glyph centred in the 66dp adaptive-icon safe zone: solid body with the keys and space bar cut out. -->
     <path
-        android:fillColor="#191C20"
-        android:fillType="evenOdd"
-        android:pathData="M33,38 H75 A5,5 0 0 1 80,43 V65 A5,5 0 0 1 75,70 H33 A5,5 0 0 1 28,65 V43 A5,5 0 0 1 33,38 Z M36,44 H42 V48 H36 Z M46,44 H52 V48 H46 Z M56,44 H62 V48 H56 Z M66,44 H72 V48 H66 Z M36,52 H42 V56 H36 Z M46,52 H52 V56 H46 Z M56,52 H62 V56 H56 Z M66,52 H72 V56 H66 Z M40,60 H68 V64 H40 Z" />
+        android:fillColor="#7AA7F5"
+        android:pathData="M31,31 H37 A5,5 0 0 1 42,36 V39 A5,5 0 0 1 37,44 H31 A5,5 0 0 1 26,39 V36 A5,5 0 0 1 31,31 Z" />
+    <path
+        android:fillColor="#1A6BF5"
+        android:pathData="M51,31 H57 A5,5 0 0 1 62,36 V39 A5,5 0 0 1 57,44 H51 A5,5 0 0 1 46,39 V36 A5,5 0 0 1 51,31 Z" />
+    <path
+        android:fillColor="#CEDFFD"
+        android:pathData="M71,31 H77 A5,5 0 0 1 82,36 V39 A5,5 0 0 1 77,44 H71 A5,5 0 0 1 66,39 V36 A5,5 0 0 1 71,31 Z" />
+    <path
+        android:fillColor="#1A6BF5"
+        android:pathData="M32,47.5 H49 A6,6 0 0 1 55,53.5 V54.5 A6,6 0 0 1 49,60.5 H32 A6,6 0 0 1 26,54.5 V53.5 A6,6 0 0 1 32,47.5 Z" />
+    <path
+        android:fillColor="#0741A6"
+        android:pathData="M65,47.5 H76 A6,6 0 0 1 82,53.5 V54.5 A6,6 0 0 1 76,60.5 H65 A6,6 0 0 1 59,54.5 V53.5 A6,6 0 0 1 65,47.5 Z" />
+    <path
+        android:fillColor="#0741A6"
+        android:pathData="M32.5,65.69 H75.5 A6.5,6.5 0 0 1 82,72.19 V72.19 A6.5,6.5 0 0 1 75.5,78.69 H32.5 A6.5,6.5 0 0 1 26,72.19 V72.19 A6.5,6.5 0 0 1 32.5,65.69 Z" />
+    <path
+        android:fillColor="#1A6BF5"
+        android:pathData="M32.5,64 H75.5 A6.5,6.5 0 0 1 82,70.5 V70.5 A6.5,6.5 0 0 1 75.5,77 H32.5 A6.5,6.5 0 0 1 26,70.5 V70.5 A6.5,6.5 0 0 1 32.5,64 Z" />
+    <path
+        android:fillColor="#41CAFB"
+        android:pathData="M46,68.5 H62 A2,2 0 0 1 64,70.5 V70.5 A2,2 0 0 1 62,72.5 H46 A2,2 0 0 1 44,70.5 V70.5 A2,2 0 0 1 46,68.5 Z" />
 </vector>

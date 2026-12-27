@@ -27,13 +27,58 @@ import java.lang.ref.WeakReference
 import java.util.concurrent.Executors
 import kotlin.math.roundToInt
 
-/** The Hex menu's Clipboard page (Labs › Keyboard › Clipboard history): a compact list of the current clip and
- * each kept text or image on one 48dp row (pinned first, pinned rows filled in the modifier colour and unpinned
- * rows in the key colour; the current clip is not highlighted, only ordered first and named "Current" for
- * TalkBack), followed by the quiet limit note and Clear at the very bottom (asking first,
- * and saying that pinned items stay). A tap types the text or pastes the image and closes the menu; each row
- * ends in 48dp Pin/Unpin (while history is on) and Delete buttons. The rows take the system's key colour, as
- * the emoji panel does, whatever the key colours. */
+/** One row of the Clipboard page: a stored copy (marked current when it matches the clipboard) or a live
+ * current clip not stored in history yet. */
+internal sealed interface ClipboardEntry {
+    val current: Boolean
+    val pinned: Boolean
+    data class Stored(val item: CopiedText, override val current: Boolean = false) : ClipboardEntry {
+        override val pinned get() = item.pinned
+    }
+    data class LiveText(val text: String, val copiedAt: Long) : ClipboardEntry {
+        override val current get() = true
+        override val pinned get() = false
+    }
+    data class LiveImage(val uri: String, val mime: String?, val copiedAt: Long) : ClipboardEntry {
+        override val current get() = true
+        override val pinned get() = false
+    }
+}
+
+/** The Clipboard page's row order: pinned copies first (in their stored order), then unpinned recent copies
+ * newest first. The current clip is marked current in its own group: a pinned match keeps its pinned position,
+ * an unpinned match leads the recent group, and a live (not yet stored) current clip sits at the top of the
+ * recent group, after the pinned items. */
+internal fun clipboardEntries(history: List<CopiedText>, clip: CurrentClip?): List<ClipboardEntry> {
+    val pinned = history.filter { it.pinned }
+    val recent = history.filterNot { it.pinned }.sortedByDescending { it.copiedAt }
+    if (clip == null) return pinned.map { ClipboardEntry.Stored(it) } + recent.map { ClipboardEntry.Stored(it) }
+    val match = if (clip.isImage) {
+        if (clip.copiedAt > 0) history.indexOfFirst { it.isImage && it.copiedAt == clip.copiedAt } else -1
+    } else history.indexOfFirst { !it.isImage && it.text == clip.text }
+    if (match < 0) {
+        val live: ClipboardEntry = if (clip.isImage) ClipboardEntry.LiveImage(clip.imageUri!!, clip.mime, clip.copiedAt)
+        else ClipboardEntry.LiveText(clip.text!!, clip.copiedAt)
+        return pinned.map { ClipboardEntry.Stored(it) } + live + recent.map { ClipboardEntry.Stored(it) }
+    }
+    val matched = history[match]
+    if (matched.pinned) {
+        return pinned.map { ClipboardEntry.Stored(it, current = it === matched) } +
+            recent.map { ClipboardEntry.Stored(it) }
+    }
+    return pinned.map { ClipboardEntry.Stored(it) } +
+        ClipboardEntry.Stored(matched, current = true) +
+        recent.filter { it !== matched }.map { ClipboardEntry.Stored(it) }
+}
+
+/** The Hex menu's Clipboard page (Labs › Keyboard › Clipboard history): a compact list of each kept text or
+ * image on one 48dp row (pinned first, pinned rows filled in the modifier colour and unpinned rows in the key
+ * colour), plus the live current clip at the top of the recent group when it is not stored yet; the current
+ * clip is marked current in its own group (a pinned match stays among pinned, an unpinned or live one leads
+ * the recent group) and named "Current" for TalkBack, not highlighted. Followed by the quiet limit note and
+ * Clear at the very bottom (asking first, and saying that pinned items stay). A tap types the text or pastes
+ * the image and closes the menu; each row ends in 48dp Pin/Unpin (while history is on) and Delete buttons.
+ * The rows take the system's key colour, as the emoji panel does, whatever the key colours. */
 internal class ClipboardPage(private val context: Context, private val body: LinearLayout,
                              private val paste: (String) -> Unit, private val redraw: () -> Unit,
                              private val current: () -> CurrentClip? = { null },
@@ -48,26 +93,10 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
     private fun s(id: Int) = context.getString(id)
     private fun color(id: Int) = context.getColor(id)
 
-    private sealed interface Entry {
-        val current: Boolean
-        val pinned: Boolean
-    }
-    private data class Stored(val item: CopiedText, override val current: Boolean = false) : Entry {
-        override val pinned get() = item.pinned
-    }
-    private data class LiveText(val text: String, val copiedAt: Long) : Entry {
-        override val current get() = true
-        override val pinned get() = false
-    }
-    private data class LiveImage(val uri: String, val mime: String?, val copiedAt: Long) : Entry {
-        override val current get() = true
-        override val pinned get() = false
-    }
-
     fun fill() {
         val on = historyOn()
         val history = if (on) ClipboardHistory.items(context) else emptyList()
-        val entries = entries(history, current())
+        val entries = clipboardEntries(history, current())
         if (!on) {
             body.addView(text(s(R.string.keyboard_clipboard_off), 14f, 450, R.color.quiet).apply {
                 setPadding(dp(16f), dp(16f), dp(16f), if (entries.isEmpty()) dp(24f) else dp(6f))
@@ -89,22 +118,6 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         }, LinearLayout.LayoutParams(-1, -2))
         footer(history.count { !it.pinned })
         body.addView(View(context), LinearLayout.LayoutParams(-1, dp(KeyboardMetrics.GAP)))
-    }
-
-    /** The current clip first (matching a kept item shows that one first, marked current), then pinned items, then the
-     * recent ones; a matching text is compared by its text, an image by Android's copy timestamp. */
-    private fun entries(history: List<CopiedText>, clip: CurrentClip?): List<Entry> {
-        if (clip == null) return history.map { Stored(it) }
-        val match = if (clip.isImage) {
-            if (clip.copiedAt > 0) history.indexOfFirst { it.isImage && it.copiedAt == clip.copiedAt } else -1
-        } else history.indexOfFirst { !it.isImage && it.text == clip.text }
-        if (match >= 0) {
-            return listOf(Stored(history[match], current = true)) +
-                history.filterIndexed { index, _ -> index != match }.map { Stored(it) }
-        }
-        val live: Entry = if (clip.isImage) LiveImage(clip.imageUri!!, clip.mime, clip.copiedAt)
-        else LiveText(clip.text!!, clip.copiedAt)
-        return listOf(live) + history.map { Stored(it) }
     }
 
     /** The bottom Clear area below the limit note: while Clear asks, the question padded 16dp sideways on its
@@ -131,9 +144,9 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         }
     }
 
-    private fun tile(entry: Entry) {
+    private fun tile(entry: ClipboardEntry) {
         val pinned = entry.pinned
-        val showPin = entry is Stored || historyOn()
+        val showPin = entry is ClipboardEntry.Stored || historyOn()
         val row = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -145,29 +158,29 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
             setOnClickListener {
                 clearing = false
                 when (entry) {
-                    is Stored -> if (entry.item.isImage) {
+                    is ClipboardEntry.Stored -> if (entry.item.isImage) {
                         if (entry.current) pasteCurrent() else pasteImage(entry.item.uri!!)
                     } else paste(entry.item.text)
-                    is LiveText -> paste(entry.text)
-                    is LiveImage -> pasteCurrent()
+                    is ClipboardEntry.LiveText -> paste(entry.text)
+                    is ClipboardEntry.LiveImage -> pasteCurrent()
                 }
             }
         }
         when (entry) {
-            is Stored -> if (entry.item.isImage) {
+            is ClipboardEntry.Stored -> if (entry.item.isImage) {
                 row.addView(imageHolder(path = entry.item.uri!!),
                     LinearLayout.LayoutParams(dp(40f), dp(40f)).apply { marginEnd = dp(10f) })
             }
-            is LiveImage -> {
+            is ClipboardEntry.LiveImage -> {
                 row.addView(imageHolder(uri = Uri.parse(entry.uri)),
                     LinearLayout.LayoutParams(dp(40f), dp(40f)).apply { marginEnd = dp(10f) })
             }
-            is LiveText -> Unit
+            is ClipboardEntry.LiveText -> Unit
         }
         val preview = when (entry) {
-            is Stored -> if (entry.item.isImage) null else ClipboardRules.preview(entry.item.text)
-            is LiveText -> ClipboardRules.preview(entry.text)
-            is LiveImage -> null
+            is ClipboardEntry.Stored -> if (entry.item.isImage) null else ClipboardRules.preview(entry.item.text)
+            is ClipboardEntry.LiveText -> ClipboardRules.preview(entry.text)
+            is ClipboardEntry.LiveImage -> null
         }
         if (preview != null) {
             row.addView(text(preview.replace('\n', ' '), 15f, 450, R.color.ink).apply {
@@ -189,27 +202,27 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         })
     }
 
-    private fun describe(entry: Entry): String {
+    private fun describe(entry: ClipboardEntry): String {
         val parts = ArrayList<String>()
         parts.add(when (entry) {
-            is Stored -> if (entry.item.isImage) s(R.string.clipboard_image) else ClipboardRules.preview(entry.item.text)
-            is LiveText -> ClipboardRules.preview(entry.text)
-            is LiveImage -> s(R.string.clipboard_image)
+            is ClipboardEntry.Stored -> if (entry.item.isImage) s(R.string.clipboard_image) else ClipboardRules.preview(entry.item.text)
+            is ClipboardEntry.LiveText -> ClipboardRules.preview(entry.text)
+            is ClipboardEntry.LiveImage -> s(R.string.clipboard_image)
         })
         if (entry.current) parts.add(s(R.string.keyboard_clipboard_current))
         if (entry.pinned) parts.add(s(R.string.keyboard_clipboard_pinned))
         return parts.filter { it.isNotEmpty() }.joinToString(", ")
     }
 
-    private fun togglePin(entry: Entry) {
+    private fun togglePin(entry: ClipboardEntry) {
         clearing = false
         when (entry) {
-            is Stored -> ClipboardHistory.pinItem(context, entry.item, !entry.item.pinned)
-            is LiveText -> if (historyOn()) {
+            is ClipboardEntry.Stored -> ClipboardHistory.pinItem(context, entry.item, !entry.item.pinned)
+            is ClipboardEntry.LiveText -> if (historyOn()) {
                 ClipboardHistory.pinCurrentText(context, entry.text,
                     entry.copiedAt.takeIf { it > 0 } ?: System.currentTimeMillis())
             }
-            is LiveImage -> if (historyOn()) {
+            is ClipboardEntry.LiveImage -> if (historyOn()) {
                 val at = entry.copiedAt.takeIf { it > 0 } ?: System.currentTimeMillis()
                 ClipboardHistory.keepImage(context, Uri.parse(entry.uri), entry.mime, at) { mainHandler.post { redraw() } }
             }
@@ -217,11 +230,11 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
         redraw()
     }
 
-    private fun delete(entry: Entry) {
+    private fun delete(entry: ClipboardEntry) {
         clearing = false
         when (entry) {
-            is Stored -> ClipboardHistory.deleteItem(context, entry.item)
-            is LiveText, is LiveImage -> clearCurrent()
+            is ClipboardEntry.Stored -> ClipboardHistory.deleteItem(context, entry.item)
+            is ClipboardEntry.LiveText, is ClipboardEntry.LiveImage -> clearCurrent()
         }
         redraw()
     }

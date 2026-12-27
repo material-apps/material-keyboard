@@ -14,6 +14,7 @@ class KeyboardMenuRowsTest {
     private val source = File("src/main/java/com/materialapps/keyboard/keyboard/KeyboardMenu.kt").readText()
     private val view = File("src/main/java/com/materialapps/keyboard/keyboard/KeyboardView.kt").readText()
     private val strip = File("src/main/java/com/materialapps/keyboard/keyboard/StripView.kt").readText()
+    private val actionBar = File("src/main/java/com/materialapps/keyboard/keyboard/ActionBarView.kt").readText()
     private val strings = File("src/main/res/values/strings_keyboard.xml").readText()
 
     @Test fun theRootPageHasNoLanguageOrClipboardRows() {
@@ -34,12 +35,34 @@ class KeyboardMenuRowsTest {
         val openMenu = view.substringAfter("fun openMenu()").substringBefore("fun openClipboard")
         assertTrue(openMenu.contains("restoreActionBar()"))
         assertFalse(openMenu.contains("setExpanded(false"))
-        // Choosing keeps the inline Action Bar collapsed so the page title shows; closing restores the stored state.
+        // Choosing keeps the Action Bar hidden in both placements so the page title shows; closing restores the stored state.
         val restore = view.substringAfter("private fun restoreActionBar()").substringBefore("override fun onDetachedFromWindow")
         assertTrue(restore.contains("ime.feedback.actionBarOpen && !compact && !strip.choosing"))
         // Emoji still hides the bar for its panel; the menu no longer collapses it via setExpanded.
         val openEmoji = view.substringAfter("fun openEmoji()").substringBefore("val searchingEmoji")
         assertTrue(openEmoji.contains("strip.setExpanded(false, persist = false)"))
+    }
+
+    @Test fun theMenuTitleIsAlwaysLeftAlignedWhileChoosingAndOnlyChoosingShowsTheCloseX() {
+        val placeTitle = strip.substringAfter("private fun placeTitle()").substringBefore("fun showCopy")
+        assertTrue(placeTitle.contains("idleRow.gravity = Gravity.CENTER_VERTICAL or Gravity.START"))
+        assertFalse(placeTitle.contains("Gravity.END"))
+        val chevron = view.substringAfter("private fun updateChevron(").substringBefore("fun refreshChevron")
+        assertTrue(chevron.contains("val close = strip.choosing"))
+        assertFalse(chevron.contains("strip.barOpen"))
+        assertTrue(chevron.contains("R.string.keyboard_close"))
+    }
+
+    @Test fun theActionBarHasItsOwnRowAboveTheStripInRowMode() {
+        assertTrue(view.contains("private val actionBarRow = FrameLayout(context)"))
+        assertTrue(view.contains("barInRow = ime.feedback.actionBarMode == ActionBarMode.Row"))
+        assertTrue(view.contains("attachActionBar(barInRow)"))
+        assertTrue(view.contains("panel.addView(actionBarRow"))
+        assertTrue(view.contains("actionBar.setRowMode(row)"))
+        assertTrue(view.contains("if (barInRow) actionBarRow.visibility = VISIBLE"))
+        assertTrue(view.contains("if (show && barInRow && from <= 0f)"))
+        assertTrue(actionBar.contains("fun setRowMode(inRow: Boolean)"))
+        assertTrue(actionBar.contains("override fun dispatchDraw(canvas: Canvas)"))
     }
 
     @Test fun thereIsNoDoneLabelWhileChoosingAndOnlyTheChevronSideIsReserved() {

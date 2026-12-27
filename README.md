@@ -30,16 +30,19 @@ packs download only when you choose.
   language matches one, and stays silent for English or unsupported
   languages.
 - Number row: off by default, turned on in Settings › Keyboard.
-- Action Bar: shown inline in the strip's row on the strip side of the
-  expand button (both stored placement values keep the keyboard's height
-  unchanged), mirrored to either side with a live Expand side switch
-  (the collapsed chevron flips, and tool order, alignment and scrolling
-  mirror). The expanded Action Bar stays open when the keyboard closes or
-  the field changes. Tools can be shown or hidden in the keyboard's Tools
-  menu (an Action bar section with in-place tool toggles, plus a separate
-  Reorder tools page and Reset tools; while the Hex menu is choosing the
-  inline Action Bar hides so the page title shows beside the close X, and
-  it returns when the menu closes). Copy, clipboard, paste,
+- Action Bar: Keyboard › Action bar position offers Above suggestions
+  (default: its own row above the suggestion strip, growing the keyboard
+  upward while suggestions stay visible) and Overlay (inline over the
+  strip, keyboard height unchanged). Mirrored to either side with a live
+  Expand side switch (the chevron flips, and tool order, alignment and
+  scrolling mirror). The expanded Action Bar stays open when the keyboard
+  closes or the field changes; the expand button is a rotating chevron
+  (the close X shows only while the Hex menu is choosing). Tools can be
+  shown or hidden in the keyboard's Tools menu (an Action bar section with
+  in-place tool toggles, plus a separate Reorder tools page and Reset
+  tools; while the Hex menu is choosing the Action Bar hides so the page
+  title shows left-aligned beside the close X, and it returns when the
+  menu closes). Copy, clipboard, paste,
   one-handed and directional icons are redesigned (custom outline and
   Lucide-derived, ISC licensed; the one-handed icon is a hand holding a
   phone; see `docs/style-notes.md`).
@@ -52,8 +55,10 @@ packs download only when you choose.
 - Clipboard history (on by default; toggle in Labs) for copied texts and
   images: up to 20 recent items plus 20 pinned (pinned always stay;
   unpinned expire after 24 hours by default, with 1 hour, 24 hours, 7 days
-  or Never under Labs › Keep copied items for), ordered current
-  first (named "Current" for TalkBack, not visually highlighted), and a
+  or Never under Labs › Keep copied items for), pinned items always
+  first then recent newest first (the current clip is marked "Current"
+  for TalkBack only, not visually highlighted, and never hoisted above
+  pinned items), and a
   compact single-line list with pin/unpin and trash delete buttons
   (pinned rows highlighted in the modifier colour) plus Clear at the
   bottom. Unpinning an old pinned item refreshes its copy time
@@ -147,7 +152,9 @@ Language packs are published separately to the `lang-packs-4` release by
 ## License and upstream
 
 This app is GPLv3 (see `LICENSE`). The Material Keyboard app icon and
-branding are original to this project (not Hex's). It is a typing-only
+branding are original to this project (not Hex's): the white-plate blue
+key logo is user-supplied artwork, shipped as adaptive foreground and
+monochrome layers (with a white plate in day and night). It is a typing-only
 port of the Android app from upstream Hex
 (https://github.com/anomalyco/hex), pinned at commit
 `3c6589b3d9acc3aa86aa38c4d270c67f60186f84` — see `UPSTREAM.md`.

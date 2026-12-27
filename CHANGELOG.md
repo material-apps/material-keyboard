@@ -8,7 +8,21 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Changed
+
+- Launcher icon: new white-plate blue key logo (user-supplied artwork),
+  with adaptive foreground and monochrome layers and a round icon.
+- Hex menu: the page title is left-aligned while choosing regardless of
+  which side the expand button is on.
+- Expand button: the close X shows only while the Hex menu is choosing;
+  with the Action Bar open the button stays the rotating chevron.
+- Action Bar: Keyboard › Action bar position works again. "Above
+  suggestions" (default) gives the Action Bar its own row above the
+  suggestion strip and grows the keyboard upward; "Overlay" slides it
+  inline over the strip with the keyboard height unchanged.
+- Clipboard: pinned items always come before the current/latest clip:
+  pinned rows keep their stored order, then recent rows newest first, and
+  the current clip is marked in its own group.
 
 ## [0.1.38] - 2026-12-27
 
