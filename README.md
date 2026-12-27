@@ -52,10 +52,11 @@ packs download only when you choose.
 - Clipboard history (on by default; toggle in Labs) for copied texts and
   images: up to 20 recent items plus 20 pinned (pinned always stay;
   unpinned expire after 24 hours by default, with 1 hour, 24 hours, 7 days
-  or Never under Labs › Keep copied items for), the current clip
-  highlighted first, and a compact single-line list with pin/unpin and
-  trash delete buttons (pinned rows tinted with the sheet colour) plus
-  Clear at the bottom. Unpinning an old pinned item refreshes its copy time
+  or Never under Labs › Keep copied items for), ordered current
+  first (named "Current" for TalkBack, not visually highlighted), and a
+  compact single-line list with pin/unpin and trash delete buttons
+  (pinned rows highlighted in the modifier colour) plus Clear at the
+  bottom. Unpinning an old pinned item refreshes its copy time
   so it moves to the top of the recent list instead of expiring. Also
   includes an emoji panel with search and
   favourites, hardware-keyboard support, and inline autofill suggestions

@@ -16,8 +16,8 @@ val releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
 val allowUnsignedRelease = providers.gradleProperty("allowUnsignedRelease").orNull == "true"
 
 // Pre-1.0 0.1.x line. Bump both together; versionCode = 10000 + patch.
-val appVersionName = "0.1.37"
-val appVersionCode = 10037
+val appVersionName = "0.1.38"
+val appVersionCode = 10038
 
 val missingReleaseSigning = buildList {
     val keystore = releaseKeystoreFile
