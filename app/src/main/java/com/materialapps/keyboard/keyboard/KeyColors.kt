@@ -59,24 +59,28 @@ internal class KeyColorSet(val darkLabels: Boolean = false, keyFill: Int, keyPre
     private companion object { fun opaque(rgb: Int) = rgb or 0xFF000000.toInt() }
 }
 
-/** What the keys are drawn with: a theme's colours, or Automatic's own (the resources, light or dark with the phone). */
-internal class KeyPaints(context: Context, val color: KeyColor) {
+/** What the keys are drawn with: the app theme's keyboard palette ([KeyboardPalette]), overlaid by a Labs
+ * key-colour theme's own colours when one is chosen (the preset keeps today's colours exactly). */
+internal class KeyPaints(@Suppress("UNUSED_PARAMETER") context: Context, val color: KeyColor, palette: KeyboardPalette) {
     private val set = color.keys
-    val key = set?.keyFill ?: context.getColor(R.color.key)
+    val key = set?.keyFill ?: palette.key
     /** Shift, delete, ?123, enter and the other special keys: one colour with the letters under a theme, as on iPhone. */
-    val modifier = set?.keyFill ?: context.getColor(R.color.modifier)
-    val pressed = set?.keyPressedFill ?: context.getColor(R.color.pressed)
-    val ink = set?.ink ?: context.getColor(R.color.ink)
-    val quiet = set?.quiet ?: context.getColor(R.color.quiet)
-    val popup = set?.bubbleFill ?: context.getColor(R.color.sheet)
-    val popupRim = set?.functionHeldFill ?: context.getColor(R.color.modifier)
-    /** A held key's chosen option: Automatic inverts it; a theme puts it on a lighter square, as on iPhone. */
-    val choice = set?.accentSelectFill ?: context.getColor(R.color.ink)
-    val choiceInk = set?.ink ?: context.getColor(R.color.page)
-    /** Enter in a field whose action is Send, Go, Search or Done (iPhone Hex's action keys): the theme's action
-     * colour under a white symbol. Null for Automatic, whose enter key stays a special key. */
-    fun action(editorAction: Int): Int? = set?.actionFill?.takeIf { isAction(editorAction) }
-    val actionPressed get() = set?.actionPressedFill ?: pressed
+    val modifier = set?.keyFill ?: palette.modifier
+    val pressed = set?.keyPressedFill ?: palette.pressed
+    val ink = set?.ink ?: palette.ink
+    val quiet = set?.quiet ?: palette.quiet
+    val popup = set?.bubbleFill ?: palette.popup
+    val popupRim = set?.functionHeldFill ?: palette.popupRim
+    /** A held key's chosen option: the palette's choice tone; a theme puts it on a lighter square, as on iPhone. */
+    val choice = set?.accentSelectFill ?: palette.choice
+    val choiceInk = set?.ink ?: palette.choiceInk
+    /** Enter's fill, pressed tone and symbol in a Send, Go, Search or Done field: the theme's action colour under
+     * white, or the palette's action role (Classic keeps the modifier tone, so enter stays a special key). */
+    private val actionFill = set?.actionFill ?: palette.action
+    val actionPressed = set?.actionPressedFill ?: palette.actionPressed
+    val actionInk = if (set != null) Color.WHITE else palette.actionInk
+    /** [actionFill] for [editorAction] when it is Send, Go, Search or Done, else null. */
+    fun action(editorAction: Int): Int? = actionFill.takeIf { isAction(editorAction) }
 
     companion object {
         fun isAction(editorAction: Int) = editorAction == EditorInfo.IME_ACTION_SEND || editorAction == EditorInfo.IME_ACTION_GO ||

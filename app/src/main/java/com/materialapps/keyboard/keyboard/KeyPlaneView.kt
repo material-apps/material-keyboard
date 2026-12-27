@@ -1151,13 +1151,12 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
         (shiftIcon?.parent?.parent as? View)?.contentDescription = shiftDescription(page)
     }
 
-    /** Labs › Key colors: in a Send, Go, Search or Done field a theme's enter key takes its action colour under a
-     * white symbol or label, as iPhone Hex's; elsewhere, and always with Automatic, it is a special key. */
+    /** Enter in a Send, Go, Search or Done field takes the palette's action colour under its action ink (a Labs
+     * key-colour theme's action colour under white, as iPhone Hex's); in other fields it is a special key. */
     private fun actionColors(enter: KeyCap, page: KeyboardPage, fill: Int = modifier) {
-        if (caps.paints.color == KeyColor.Automatic) return
         val action = caps.paints.action(page.enter.action)
         enter.fill(action ?: fill, if (action != null) caps.paints.actionPressed else caps.paints.pressed)
-        val tint = if (action != null) Color.WHITE else ink
+        val tint = if (action != null) caps.paints.actionInk else ink
         for (v in enter.face.children) when (v) {
             is ImageView -> v.imageTintList = ColorStateList.valueOf(tint)
             is TextView -> v.setTextColor(tint)

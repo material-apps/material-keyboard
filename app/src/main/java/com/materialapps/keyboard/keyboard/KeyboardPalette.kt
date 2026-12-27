@@ -1,0 +1,206 @@
+package com.materialapps.keyboard.keyboard
+
+import android.content.Context
+import android.content.res.Configuration
+import android.graphics.Color
+import android.os.Build
+import com.materialapps.keyboard.R
+import com.materialapps.keyboard.ThemeMode
+import com.materialapps.keyboard.ThemePreferences
+import com.materialapps.keyboard.materialScheme
+import com.materialkolor.dynamiccolor.DynamicColor
+import com.materialkolor.dynamiccolor.MaterialDynamicColors
+import kotlin.math.roundToInt
+
+/** Which palette the keyboard's custom Views draw in. [App] follows the app's Material theme (seed colour,
+ * Dynamic colour, theme mode and the "theme" preferences' scheme), so the keyboard matches the app's Material You
+ * surfaces. [Classic] keeps the keyboard's own neutral light/dark resources (values/ and values-night/colors.xml)
+ * exactly as before the app palette existed. */
+internal enum class KeyboardTheme(val key: String) {
+    App("app"),
+    Classic("classic");
+
+    companion object {
+        fun of(key: String?): KeyboardTheme = entries.firstOrNull { it.key == key } ?: App
+    }
+}
+
+/**
+ * One resolved keyboard palette: every colour the keyboard's Views draw with, as ARGB ints (possibly with alpha
+ * for [emojiPressed]), plus the theme it came from, whether it is the dark scheme ([dark]) and whether the
+ * navigation bar needs light icons ([lightBars]).
+ *
+ * The ten resource-named roles ([page] … [pressed]) mirror `res/values/colors.xml`; the extra key-path roles
+ * ([popup], [popupRim], [choice], [choiceInk], [action], [actionPressed], [actionInk]) name the surfaces and
+ * states the key views and feedback draw that have no resource of their own in Classic.
+ */
+internal data class KeyboardPalette(
+    val theme: KeyboardTheme,
+    val page: Int,
+    val sheet: Int,
+    val ink: Int,
+    val quiet: Int,
+    val rule: Int,
+    val keyboard: Int,
+    val key: Int,
+    val modifier: Int,
+    val emojiPressed: Int,
+    val pressed: Int,
+    val popup: Int,
+    val popupRim: Int,
+    val choice: Int,
+    val choiceInk: Int,
+    val action: Int,
+    val actionPressed: Int,
+    val actionInk: Int,
+    val dark: Boolean,
+    val lightBars: Boolean,
+) {
+    /**
+     * The palette colour for one of the keyboard's `R.color` ids: [R.color.page], [R.color.sheet],
+     * [R.color.ink], [R.color.quiet], [R.color.rule], [R.color.keyboard], [R.color.key], [R.color.modifier],
+     * [R.color.emoji_pressed] and [R.color.pressed]. Any other id yields 0 (transparent).
+     */
+    fun color(resId: Int): Int = when (resId) {
+        R.color.page -> page
+        R.color.sheet -> sheet
+        R.color.ink -> ink
+        R.color.quiet -> quiet
+        R.color.rule -> rule
+        R.color.keyboard -> keyboard
+        R.color.key -> key
+        R.color.modifier -> modifier
+        R.color.emoji_pressed -> emojiPressed
+        R.color.pressed -> pressed
+        else -> 0
+    }
+}
+
+/** Resolves the keyboard's palette from the app's "theme" preferences and the phone's night mode. */
+internal object KeyboardPalettes {
+    /** Whether the phone is in night mode right now (the system's uiMode, regardless of the app's theme mode). */
+    fun systemDark(context: Context): Boolean =
+        (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+
+    /** Whether [mode] asks for the dark scheme with this phone's night setting. */
+    fun isDark(context: Context, mode: ThemeMode): Boolean = when (mode) {
+        ThemeMode.SYSTEM -> systemDark(context)
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+
+    /** The palette the keyboard draws with now, from the app's "theme" preferences. */
+    fun resolve(context: Context): KeyboardPalette = when (ThemePreferences.keyboardTheme(context)) {
+        KeyboardTheme.Classic -> classic(context)
+        KeyboardTheme.App -> app(context)
+    }
+
+    /** Classic: the keyboard's own neutral resources, light or dark with the phone (values-night), as before.
+     * [KeyboardPalette.action] is the modifier colour, so enter keys stay special keys and the palette matches
+     * the neutral look exactly. */
+    private fun classic(context: Context): KeyboardPalette {
+        fun c(id: Int) = context.getColor(id)
+        val sheet = c(R.color.sheet)
+        val page = c(R.color.page)
+        val ink = c(R.color.ink)
+        val rule = c(R.color.rule)
+        val key = c(R.color.key)
+        val modifier = c(R.color.modifier)
+        val pressed = c(R.color.pressed)
+        return KeyboardPalette(
+            theme = KeyboardTheme.Classic,
+            page = page,
+            sheet = sheet,
+            ink = ink,
+            quiet = c(R.color.quiet),
+            rule = rule,
+            keyboard = c(R.color.keyboard),
+            key = key,
+            modifier = modifier,
+            emojiPressed = c(R.color.emoji_pressed),
+            pressed = pressed,
+            popup = sheet,
+            popupRim = rule,
+            choice = key,
+            choiceInk = page,
+            action = modifier,
+            actionPressed = pressed,
+            actionInk = ink,
+            dark = systemDark(context),
+            lightBars = context.resources.getBoolean(R.bool.light_bars),
+        )
+    }
+
+    /**
+     * App: a Material You keyboard palette from the app theme's source colour, Dynamic colour and light/dark
+     * mode, using the same Material Color Utilities HCT scheme as Compose's `HexTheme` ([materialScheme]):
+     * `surfaceContainer` keyboard (light) / `surfaceContainerLowest` (dark), `surfaceContainerLowest` /
+     * `surfaceContainerHigh` keys, `surfaceContainerHighest` modifier keys, `onSurface` ink, `onSurfaceVariant`
+     * quiet, `outlineVariant` rules and pop-up rims, `secondaryContainer`/`onSecondaryContainer` held-key
+     * choices, `primary`/`onPrimary` action keys, and `surfaceContainerHigh` sheets and pop-ups.
+     *
+     * This View layer has no Compose, so Dynamic colour on Android 12+ (API 31) is approximated from the
+     * phone's system accent (`android.R.color.system_accent1_500`) as the `SchemeTonalSpot` seed; if that
+     * resource is unavailable it falls back to the app's seed colour. The platform exposes accent tones, not
+     * a Material scheme, so the app's Compose surfaces use the platform's dynamic scheme while the keyboard
+     * derives a matching tonal-spot scheme from the same accent family.
+     */
+    private fun app(context: Context): KeyboardPalette {
+        val dark = isDark(context, ThemePreferences.themeMode(context))
+        val seed = if (ThemePreferences.dynamicColor(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            dynamicSeed(context)
+        } else ThemePreferences.seedColor(context)
+        val scheme = materialScheme(seed, dark)
+        val colors = MaterialDynamicColors()
+        fun role(color: DynamicColor): Int = color.getArgb(scheme)
+        val surface = role(colors.surface())
+        val onSurface = role(colors.onSurface())
+        val key = if (dark) role(colors.surfaceContainerHigh()) else role(colors.surfaceContainerLowest())
+        val primary = role(colors.primary())
+        return KeyboardPalette(
+            theme = KeyboardTheme.App,
+            page = surface,
+            sheet = role(colors.surfaceContainerHigh()),
+            ink = onSurface,
+            quiet = role(colors.onSurfaceVariant()),
+            rule = role(colors.outlineVariant()),
+            keyboard = if (dark) role(colors.surfaceContainerLowest()) else role(colors.surfaceContainer()),
+            key = key,
+            modifier = role(colors.surfaceContainerHighest()),
+            emojiPressed = onSurface.withAlpha(if (dark) 0x40 else 0x33),
+            pressed = blend(key, onSurface, 0.16f),
+            popup = role(colors.surfaceContainerHigh()),
+            popupRim = role(colors.outlineVariant()),
+            choice = role(colors.secondaryContainer()),
+            choiceInk = role(colors.onSecondaryContainer()),
+            action = primary,
+            actionPressed = blend(primary, if (dark) Color.WHITE else Color.BLACK, 0.12f),
+            actionInk = role(colors.onPrimary()),
+            dark = dark,
+            lightBars = !dark,
+        )
+    }
+
+    /** The phone's system accent as the Dynamic colour seed (API 31+), or the app's seed if it is missing. */
+    @Suppress("NewApi")
+    private fun dynamicSeed(context: Context): Int = try {
+        context.getColor(android.R.color.system_accent1_500)
+    } catch (_: RuntimeException) {
+        ThemePreferences.seedColor(context)
+    }
+}
+
+/** [over] drawn over [base] at [alpha] (0..1), per ARGB channel; opaque inputs give an opaque result. */
+internal fun blend(base: Int, over: Int, alpha: Float): Int {
+    val a = alpha.coerceIn(0f, 1f)
+    fun channel(shift: Int): Int {
+        val b = (base shr shift) and 0xFF
+        val o = (over shr shift) and 0xFF
+        return (b + (o - b) * a).roundToInt().coerceIn(0, 255)
+    }
+    return Color.argb(channel(24), channel(16), channel(8), channel(0))
+}
+
+/** The same colour with [alpha] (0..255) as its alpha channel. */
+private fun Int.withAlpha(alpha: Int): Int = (this and 0x00FFFFFF) or (alpha shl 24)

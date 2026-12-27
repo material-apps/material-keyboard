@@ -8,7 +8,16 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- Keyboard theme palette: the keys, keyboard background, one-handed panel
+  and navigation bar now draw in a Material You palette matching the app
+  theme (seed colour, Dynamic colour approximated from the system accent on
+  Android 12+, theme mode), with a Classic option keeping the previous
+  neutral light/dark colours; Labs › Keyboard › Key colors presets still
+  override the key colours. The in-keyboard views rebuild when the theme
+  preferences or the system night mode change. The keyboard theme setting UI
+  and the remaining chrome views follow in a later change.
 
 ## [0.1.39] - 2026-12-27
 

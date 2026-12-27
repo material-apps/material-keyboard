@@ -44,6 +44,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.materialapps.keyboard.keyboard.KeyboardTheme
 import com.materialkolor.dynamiccolor.DynamicColor
 import com.materialkolor.dynamiccolor.MaterialDynamicColors
 import com.materialkolor.hct.Hct
@@ -63,9 +64,11 @@ internal enum class ThemeMode {
  */
 internal object ThemePreferences {
     private const val FILE = "theme"
-    private const val KEY_THEME = "theme_mode"
-    private const val KEY_DYNAMIC = "dynamic_color"
-    private const val KEY_SEED = "seed_color"
+    // Shared with HexKeyboard: its listener hears the keyboard palette's inputs change.
+    const val KEY_THEME = "theme_mode"
+    const val KEY_DYNAMIC = "dynamic_color"
+    const val KEY_SEED = "seed_color"
+    const val KEY_KEYBOARD_THEME = "keyboard_theme"
     private const val KEY_TEXT_SCALE = "text_scale_percent"
 
     const val DEFAULT_SEED_COLOR = 0xFFFFC107.toInt()
@@ -112,6 +115,15 @@ internal object ThemePreferences {
         prefs(context).edit().putInt(KEY_SEED, color).apply()
     }
 
+    /** The keyboard's palette theme: [KeyboardTheme.App] (match the app's Material theme) by default,
+     * [KeyboardTheme.Classic] for the keyboard's own neutral light/dark colours. */
+    fun keyboardTheme(context: Context): KeyboardTheme =
+        KeyboardTheme.of(prefs(context).getString(KEY_KEYBOARD_THEME, null))
+
+    fun setKeyboardTheme(context: Context, theme: KeyboardTheme) {
+        prefs(context).edit().putString(KEY_KEYBOARD_THEME, theme.key).apply()
+    }
+
     fun textScalePercent(context: Context): Int =
         prefs(context).getInt(KEY_TEXT_SCALE, DEFAULT_TEXT_SCALE)
             .coerceIn(MIN_TEXT_SCALE, MAX_TEXT_SCALE)
@@ -131,6 +143,7 @@ internal data class HexThemeState(
     val dynamicColor: Boolean,
     val seedColor: Int,
     val textScalePercent: Int,
+    val keyboardTheme: KeyboardTheme,
 ) {
     companion object {
         fun load(context: Context) = HexThemeState(
@@ -138,9 +151,20 @@ internal data class HexThemeState(
             dynamicColor = ThemePreferences.dynamicColor(context),
             seedColor = ThemePreferences.seedColor(context),
             textScalePercent = ThemePreferences.textScalePercent(context),
+            keyboardTheme = ThemePreferences.keyboardTheme(context),
         )
     }
 }
+
+/** The Material Color Utilities scheme for [seedArgb] at standard contrast 0.0: [SchemeTonalSpot] (the
+ * default Material You variant) for every seed, or [SchemeMonochrome] for the collection's monochrome seed.
+ * Shared by Compose's [schemeFromSeed] and the keyboard's Material You palette. */
+internal fun materialScheme(seedArgb: Int, dark: Boolean) =
+    if (seedArgb == ThemePreferences.MONOCHROME_SEED_COLOR) {
+        SchemeMonochrome(Hct.fromInt(seedArgb), dark, 0.0)
+    } else {
+        SchemeTonalSpot(Hct.fromInt(seedArgb), dark, 0.0)
+    }
 
 /**
  * Builds the app scheme from a seed with the official Material Color Utilities HCT engine.
@@ -151,12 +175,7 @@ internal data class HexThemeState(
  * platform on Android 12+; this runs when Dynamic Color is off or unavailable.
  */
 private fun schemeFromSeed(seed: Color, dark: Boolean): ColorScheme {
-    val seedArgb = seed.toArgb()
-    val scheme = if (seedArgb == ThemePreferences.MONOCHROME_SEED_COLOR) {
-        SchemeMonochrome(Hct.fromInt(seedArgb), dark, 0.0)
-    } else {
-        SchemeTonalSpot(Hct.fromInt(seedArgb), dark, 0.0)
-    }
+    val scheme = materialScheme(seed.toArgb(), dark)
     val colors = MaterialDynamicColors()
     fun role(color: DynamicColor): Color = Color(color.getArgb(scheme))
 

@@ -40,6 +40,7 @@ import kotlin.math.roundToInt
 import com.materialapps.keyboard.AppLocale
 import com.materialapps.keyboard.MainActivity
 import com.materialapps.keyboard.R
+import com.materialapps.keyboard.ThemePreferences
 import com.materialapps.keyboard.typing.Spoken
 import com.materialapps.keyboard.typing.resolveLayout
 import com.materialapps.keyboard.typing.swipeUnreadableIn
@@ -107,6 +108,14 @@ class HexKeyboard : InputMethodService() {
     }
     /** Labs › Keyboard › Emoji search's index, read the first time a search opens. */
     internal val emojiSearchIndex by lazy { EmojiSearchIndex(assets, words) }
+    /** Settings › Theme or Keyboard › Keyboard theme changed (mode, Dynamic colour, seed or Classic/App): the
+     * keyboard is built again in the new palette, and the navigation bar matches it. */
+    private val themeChanged = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == ThemePreferences.KEY_THEME || key == ThemePreferences.KEY_DYNAMIC ||
+            key == ThemePreferences.KEY_SEED || key == ThemePreferences.KEY_KEYBOARD_THEME) retheme()
+    }
+    /** The phone's night mode as last seen, so a night switch rebuilds the keyboard in the new palette. */
+    private var nightMode = false
     private val typingChanged = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == TypingPreferences.SUGGEST_SWEAR_WORDS) engine.swearWordsChanged()
         if (key == TypingPreferences.KEY_COLORS || key == TypingPreferences.KEY_COLOR) recolor()
@@ -232,6 +241,8 @@ class HexKeyboard : InputMethodService() {
         super.onCreate()
         active = this
         getSharedPreferences("typing", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(typingChanged)
+        getSharedPreferences(ThemePreferences.STORE, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(themeChanged)
+        nightMode = KeyboardPalettes.systemDark(this)
         contentResolver.registerContentObserver(UserDictionary.Words.CONTENT_URI, true, dictionaryChanged)
         ClipboardHistory.lifetimeMs = feedback.clipboardRetention.ms
         clipKeeper.sync()
@@ -241,6 +252,9 @@ class HexKeyboard : InputMethodService() {
     override fun onEvaluateFullscreenMode() = false
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
+        val night = (newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        val nightChanged = night != nightMode
+        nightMode = night
         matchNavigationBar()
         // One-handed mode works in portrait only: rotating to landscape leaves it and persists the switch off,
         // so Settings reflects it; rotating back to portrait does not restore it.
@@ -248,6 +262,9 @@ class HexKeyboard : InputMethodService() {
         // A keyboard attached or folded away, or Android's "Show on-screen keyboard" changed: the strip or the keys.
         view?.applyOneHanded()
         if (view != null && compactShown != hardwareStrip()) rebuildView()
+        // The phone switched between day and night: the keyboard palette (Classic's resources, or the App palette
+        // following the system) changes with it, once the new configuration has settled.
+        else if (view != null && nightChanged) view?.post { retheme() }
     }
 
     /** The strip and the keys swapped while the same field stays open ([KeyboardView] built again at once). */
@@ -260,20 +277,24 @@ class HexKeyboard : InputMethodService() {
         viewing = true; watchClipboard()
     }
 
+    /** The palette the keyboard draws in now: the app theme's Material You palette, or Classic. */
+    private fun currentPalette(): KeyboardPalette = KeyboardPalettes.resolve(this)
+
     /** HexIme's navigation bar colour and icon tint reach the window once, in the light or dark mode it was made in;
-     * the keys follow a later switch, so the bar under them (Android's back and switcher) is set again to match. */
-    private fun matchNavigationBar() {
+     * the keys follow a later switch, so the bar under them (Android's back and switcher) is set again to match
+     * the current palette. */
+    private fun matchNavigationBar(palette: KeyboardPalette = currentPalette()) {
         val w = window?.window ?: return
         @Suppress("DEPRECATION") // Still the colour Android draws under the IME's back and switcher buttons.
-        w.navigationBarColor = getColor(R.color.keyboard)
+        w.navigationBarColor = palette.keyboard
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             val light = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-            w.insetsController?.setSystemBarsAppearance(if (resources.getBoolean(R.bool.light_bars)) light else 0, light)
+            w.insetsController?.setSystemBarsAppearance(if (palette.lightBars) light else 0, light)
         } else {
             @Suppress("DEPRECATION")
             val flags = w.decorView.systemUiVisibility
             @Suppress("DEPRECATION")
-            w.decorView.systemUiVisibility = if (resources.getBoolean(R.bool.light_bars))
+            w.decorView.systemUiVisibility = if (palette.lightBars)
                 flags or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
             else flags and View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR.inv()
         }
@@ -308,7 +329,7 @@ class HexKeyboard : InputMethodService() {
     private fun inputView(): View {
         val compact = hardwareStrip()
         compactShown = compact
-        return KeyboardView(this, this, compact).also {
+        return KeyboardView(this, this, compact, currentPalette()).also {
             it.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
                 override fun onViewAttachedToWindow(v: View) = Unit
                 override fun onViewDetachedFromWindow(v: View) { viewing = false; watchClipboard() }
@@ -319,11 +340,18 @@ class HexKeyboard : InputMethodService() {
 
     /** Labs › Keyboard › Key colors changed (tried in Hex's own settings, the keyboard may be showing): the keys are
      * built again in the new colours. */
-    private fun recolor() {
+    private fun recolor() = refreshAppearance()
+
+    /** Settings › Theme or Keyboard › Keyboard theme changed: the keyboard is built again in the new palette. */
+    private fun retheme() = refreshAppearance()
+
+    /** The keys' colours (key color or palette) differ from the live view: build it again in the current colours. */
+    private fun refreshAppearance() {
         val old = view ?: return
-        if (old.colored(feedback.drawnKeyColor)) return
+        if (old.colored(feedback.drawnKeyColor, currentPalette())) return
         old.cancelGestures(); old.reset()
         setInputView(inputView())
+        matchNavigationBar()
         if (!isInputViewShown) return
         engine.configureTyping(keepWord = true); view?.status(idleHint())
         viewing = true; watchClipboard()
@@ -341,12 +369,14 @@ class HexKeyboard : InputMethodService() {
     }
     override fun onStartInputView(info: EditorInfo, restarting: Boolean) {
         super.onStartInputView(info, restarting)
-        matchNavigationBar()
+        val palette = currentPalette()
+        matchNavigationBar(palette)
         ClipboardHistory.lifetimeMs = feedback.clipboardRetention.ms
         expireClips()
-        // Settings › Keyboard › Height or Labs › Keyboard › Key colors changed while a dictation ran: the new keys
-        // now, before they show. Labs › Keyboard › Hardware keyboard's lab may have changed too: the strip or the keys.
-        if (view?.sized(feedback.height) == false || view?.colored(feedback.drawnKeyColor) == false ||
+        // Settings › Keyboard › Height, Labs › Keyboard › Key colors or Settings › Theme changed while a dictation
+        // ran: the new keys now, before they show. Labs › Keyboard › Hardware keyboard's lab may have changed too:
+        // the strip or the keys.
+        if (view?.sized(feedback.height) == false || view?.colored(feedback.drawnKeyColor, palette) == false ||
             (view != null && view?.compact != hardwareStrip())) setInputView(inputView())
         view?.cancelGestures()
         // Another type in the same box: back to its keys, as a new field opens (configureTyping draws them).
@@ -666,6 +696,7 @@ class HexKeyboard : InputMethodService() {
     override fun onDestroy() {
         if (active === this) active = null
         getSharedPreferences("typing", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(typingChanged)
+        getSharedPreferences(ThemePreferences.STORE, MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(themeChanged)
         contentResolver.unregisterContentObserver(dictionaryChanged); words.shutdownNow()
         viewing = false; watchClipboard()
         clipKeeper.stop()

@@ -62,9 +62,10 @@ private const val BAR_ANIMATION_MS = 180L
  * (the blank side's width is a real margin on the panel, not root padding), plus a tonal control capsule
  * (move left, move right, exit) vertically centred in that blank column; otherwise the panel fills the root
  * exactly as before. One-handed mode is portrait only and is ignored in compact mode. */
-internal class KeyboardView(context: Context, private val ime: HexKeyboard, val compact: Boolean = false) : FrameLayout(context), KeyboardSurface {
+internal class KeyboardView(context: Context, private val ime: HexKeyboard, val compact: Boolean = false,
+                            val palette: KeyboardPalette) : FrameLayout(context), KeyboardSurface {
     /** Labs › Keyboard › Key colors as these keys were built: another choice builds a new view. */
-    val paints = KeyPaints(context, ime.feedback.drawnKeyColor)
+    val paints = KeyPaints(context, ime.feedback.drawnKeyColor, palette)
     private val feedback = LetterFeedback(this, paints)
     /** The rows' height these keys were built at (Settings › Keyboard › Height on this screen). */
     private val size = KeySize.of(resources, ime.feedback.height)
@@ -102,8 +103,8 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         setPadding(dp(4), dp(4), dp(4), dp(4))
         background = GradientDrawable().apply {
             cornerRadius = dp(28).toFloat()
-            setColor(context.getColor(R.color.modifier))
-            setStroke(dp(1), context.getColor(R.color.rule))
+            setColor(palette.modifier)
+            setStroke(dp(1), palette.rule)
         }
         // Above the floating panel's 8dp elevation, so the capsule is never drawn behind it on narrow screens.
         elevation = dp(12).toFloat()
@@ -163,7 +164,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             }
             insets
         }
-        setBackgroundColor(context.getColor(R.color.keyboard))
+        setBackgroundColor(palette.keyboard)
         topContainer.addView(strip, FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
         topContainer.addView(strip.expandKey, FrameLayout.LayoutParams(
             (KeyboardMetrics.EXPAND_KEY * resources.displayMetrics.density).roundToInt(), strip.stripHeight))
@@ -202,17 +203,18 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     private fun oneHandedButton(res: Int, label: Int): FrameLayout = FrameLayout(context).apply {
         isFocusable = true
         contentDescription = context.getString(label)
-        background = RippleDrawable(ColorStateList.valueOf(context.getColor(R.color.pressed)), null,
+        background = RippleDrawable(ColorStateList.valueOf(palette.pressed), null,
             GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(android.graphics.Color.WHITE) })
         addView(ImageView(context).apply {
             setImageResource(res)
-            imageTintList = ColorStateList.valueOf(context.getColor(R.color.ink))
+            imageTintList = ColorStateList.valueOf(palette.ink)
         }, FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER))
     }
 
-    /** Whether these keys are still the size Settings asks for: a new height needs a new view. */
+    /** Whether these keys are still the size Settings asks for and in the colours the given key choice and palette
+     * draw: a new height, key color or palette needs a new view. */
     fun sized(height: KeyboardHeight) = size.height == height
-    fun colored(color: KeyColor) = paints.color == color
+    fun colored(color: KeyColor, palette: KeyboardPalette) = paints.color == color && this.palette == palette
 
     override fun showPage(page: KeyboardPage) {
         keys.showPage(page)
@@ -594,8 +596,8 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
             setBackgroundColor(android.graphics.Color.TRANSPARENT)
             panel.background = GradientDrawable().apply {
                 cornerRadius = dp(24).toFloat()
-                setColor(context.getColor(R.color.keyboard))
-                setStroke(dp(1), context.getColor(R.color.rule))
+                setColor(palette.keyboard)
+                setStroke(dp(1), palette.rule)
             }
             panel.elevation = dp(8).toFloat()
             panel.outlineProvider = object : ViewOutlineProvider() {
@@ -620,7 +622,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
                 showControlsEnd()
             }
         } else {
-            setBackgroundColor(context.getColor(R.color.keyboard))
+            setBackgroundColor(palette.keyboard)
             panel.background = null
             panel.elevation = 0f
             panel.clipToOutline = false
