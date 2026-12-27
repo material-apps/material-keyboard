@@ -66,11 +66,11 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
                             val palette: KeyboardPalette) : FrameLayout(context), KeyboardSurface {
     /** Labs › Keyboard › Key colors as these keys were built: another choice builds a new view. */
     val paints = KeyPaints(context, ime.feedback.drawnKeyColor, palette)
-    private val feedback = LetterFeedback(this, paints)
+    private val feedback = LetterFeedback(this, paints, palette)
     /** The rows' height these keys were built at (Settings › Keyboard › Height on this screen). */
     private val size = KeySize.of(resources, ime.feedback.height)
-    private val strip = StripView(context, ime, this, compact)
-    private val actionBar = ActionBarView(context, ime, this)
+    private val strip = StripView(context, ime, this, palette, compact)
+    private val actionBar = ActionBarView(context, ime, this, palette)
     /** The expand chevron's icon (the expand button lives in the top container, above the Action Bar). */
     private val chevronIcon: ImageView by lazy { strip.expandKey.getChildAt(1) as ImageView }
     private val keys = KeyPlaneView(context, ime, this, feedback, size)
@@ -177,7 +177,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         panel.addView(topContainer, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, strip.stripHeight))
         panel.addView(keys, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         if (compact) keys.visibility = GONE
-        menu = KeyboardMenu(context, ime, strip::title, { configure -> closeMenu(configure) }).apply { visibility = GONE }
+        menu = KeyboardMenu(context, ime, palette, strip::title, { configure -> closeMenu(configure) }).apply { visibility = GONE }
         panel.addView(menu, LinearLayout.LayoutParams(-1, keys.menuHeight))
         addView(panel, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply { gravity = Gravity.BOTTOM })
         addView(oneHandedControls, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {

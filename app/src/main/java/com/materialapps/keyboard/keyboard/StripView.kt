@@ -31,11 +31,11 @@ import kotlin.math.roundToInt
  * [compact] is Labs › Keyboard › Hardware keyboard's strip without keys: no menu title, and no tools or emoji
  * panel whose page the keys are needed for. */
 internal class StripView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView,
-                         private val compact: Boolean = false) : FrameLayout(context) {
+                         private val palette: KeyboardPalette, private val compact: Boolean = false) : FrameLayout(context) {
     private val density = resources.displayMetrics.density
     private fun dp(value: Int) = (value * density).roundToInt()
     private fun px(value: Float) = (value * density).roundToInt()
-    private fun color(id: Int) = context.getColor(id)
+    private fun color(id: Int) = palette.color(id)
     private val ink = color(R.color.ink)
     private val quiet = color(R.color.quiet)
     private val key = color(R.color.key)

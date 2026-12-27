@@ -43,12 +43,13 @@ internal fun actionBarToolOrder(stored: List<String>, left: Boolean): List<Strin
  * directly on the bar at rest (no circle); a pressed tool shows a round pressed-colour circle and a selected tool
  * shows a short ink underline bar under its icon. When the expand button is on the right the whole tool row
  * mirrors: tools are reversed and end-aligned, scrolled to the chevron's end. */
-internal class ActionBarView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView) : HorizontalScrollView(context) {
+internal class ActionBarView(context: Context, private val ime: HexKeyboard, private val host: KeyboardView,
+                             private val palette: KeyboardPalette) : HorizontalScrollView(context) {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
     private fun dpf(value: Float) = (value * resources.displayMetrics.density).roundToInt()
-    private val ink = context.getColor(R.color.ink)
+    private val ink = palette.color(R.color.ink)
     private val pill = (KeyboardMetrics.PILL * resources.displayMetrics.density).roundToInt()
-    private val dividerPaint = Paint().apply { color = context.getColor(R.color.rule); style = Paint.Style.FILL }
+    private val dividerPaint = Paint().apply { color = palette.color(R.color.rule); style = Paint.Style.FILL }
     /** This bar's height: the strip's, portrait or landscape as the strip uses. */
     val barHeight = (if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE)
         KeyboardMetrics.STRIP_LANDSCAPE else KeyboardMetrics.STRIP) * resources.displayMetrics.density
@@ -70,7 +71,7 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         isHorizontalFadingEdgeEnabled = true
         setFadingEdgeLength(dp(12))
         isFillViewport = true
-        setBackgroundColor(context.getColor(R.color.keyboard))
+        setBackgroundColor(palette.color(R.color.keyboard))
         addView(row, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT))
         visibility = INVISIBLE
     }
@@ -261,7 +262,7 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
      * built by shape() directly: calling shape() inside GradientDrawable().apply would resolve to this class's
      * shape() and leave empty, invisible drawables in every state. */
     private fun pressable() = StateListDrawable().apply {
-        addState(intArrayOf(android.R.attr.state_pressed), shape(context.getColor(R.color.pressed), pill / 2f))
+        addState(intArrayOf(android.R.attr.state_pressed), shape(palette.color(R.color.pressed), pill / 2f))
         addState(intArrayOf(), ColorDrawable(Color.TRANSPARENT))
     }
 }

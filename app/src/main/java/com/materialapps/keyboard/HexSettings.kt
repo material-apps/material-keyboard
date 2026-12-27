@@ -54,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import com.materialapps.keyboard.keyboard.ActionBarMode
+import com.materialapps.keyboard.keyboard.KeyboardTheme
 import com.materialapps.keyboard.keyboard.KeyColor
 import com.materialapps.keyboard.keyboard.ClipboardHistory
 import com.materialapps.keyboard.keyboard.HoldDelay
@@ -527,6 +528,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     val dynamicColor = remember(revision) { ThemePreferences.dynamicColor(context) }
     val seedColor = remember(revision) { ThemePreferences.seedColor(context) }
     val textScalePercent = remember(revision) { ThemePreferences.textScalePercent(context) }
+    val keyboardTheme = remember(revision) { ThemePreferences.keyboardTheme(context) }
     fun open(next: Page) {
         forward = true
         history = if (history.isEmpty()) page.name else history + "," + page.name
@@ -935,12 +937,14 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                         dynamicColor = dynamicColor,
                         seedColor = seedColor,
                         textScalePercent = textScalePercent,
+                        keyboardTheme = keyboardTheme,
                         onThemeMode = { sheet = "theme" },
                         onDynamicColor = { ThemePreferences.setDynamicColor(context, it) },
                         onSeedColor = {
                             ThemePreferences.setSeedColor(context, it.toArgb())
                             ThemePreferences.setDynamicColor(context, false)
                         },
+                        onKeyboardTheme = { sheet = "keyboardTheme" },
                         onTextScale = { ThemePreferences.setTextScalePercent(context, it) },
                     )
                     Page.Privacy -> {
@@ -1400,6 +1404,19 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
             },
             onDismiss = { sheet = "" },
         )
+        "keyboardTheme" -> ChoiceSheet(
+            title = stringResource(R.string.settings_keyboard_theme),
+            options = listOf(
+                ChoiceOption(KeyboardTheme.App, stringResource(R.string.settings_keyboard_theme_app)),
+                ChoiceOption(KeyboardTheme.Classic, stringResource(R.string.settings_keyboard_theme_classic)),
+            ),
+            selected = keyboardTheme,
+            onSelect = {
+                ThemePreferences.setKeyboardTheme(context, it)
+                sheet = ""
+            },
+            onDismiss = { sheet = "" },
+        )
         "height" -> ChoiceSheet(
             title = stringResource(R.string.settings_keyboard_height),
             options = KeyboardHeight.entries.map { ChoiceOption(it, stringResource(it.label)) },
@@ -1580,15 +1597,22 @@ private fun themeModeLabel(mode: ThemeMode): Int = when (mode) {
     ThemeMode.DARK -> R.string.theme_dark
 }
 
+private fun keyboardThemeLabel(theme: KeyboardTheme): Int = when (theme) {
+    KeyboardTheme.App -> R.string.settings_keyboard_theme_app
+    KeyboardTheme.Classic -> R.string.settings_keyboard_theme_classic
+}
+
 @Composable
 private fun ThemePage(
     themeMode: ThemeMode,
     dynamicColor: Boolean,
     seedColor: Int,
     textScalePercent: Int,
+    keyboardTheme: KeyboardTheme,
     onThemeMode: () -> Unit,
     onDynamicColor: (Boolean) -> Unit,
     onSeedColor: (Color) -> Unit,
+    onKeyboardTheme: () -> Unit,
     onTextScale: (Int) -> Unit,
 ) {
     val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -1606,7 +1630,7 @@ private fun ThemePage(
                     onClick = onThemeMode,
                 )
             }
-            SettingsCard(position = CardPosition.Bottom) {
+            SettingsCard(position = CardPosition.Middle) {
                 ListItem(
                     modifier = Modifier.toggleable(
                         value = dynamicAvailable && dynamicColor,
@@ -1635,6 +1659,13 @@ private fun ThemePage(
                             enabled = dynamicAvailable,
                         )
                     },
+                )
+            }
+            SettingsCard(position = CardPosition.Bottom) {
+                ClickableRow(
+                    title = stringResource(R.string.settings_keyboard_theme),
+                    value = stringResource(keyboardThemeLabel(keyboardTheme)),
+                    onClick = onKeyboardTheme,
                 )
             }
         }

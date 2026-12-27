@@ -30,7 +30,7 @@ internal fun movedTool(order: List<String>, index: Int, delta: Int): List<String
 }
 
 /** Stays inside the IME window; opening a choice never changes the active editor. */
-internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
+internal class KeyboardMenu(context: Context, private val ime: HexKeyboard, private val palette: KeyboardPalette,
                           private val title: (String) -> Unit, private val close: (Boolean) -> Unit) : ScrollView(context) {
     private enum class Page(val title: Int) {
         Tools(R.string.keyboard_menu_tools), Reorder(R.string.keyboard_tools_reorder),
@@ -42,7 +42,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
     /** The current page was opened straight from a key or strip tool, so going back leaves the menu. */
     private var direct = false
     /** Clipboard history's page. */
-    private val clipboard = ClipboardPage(context, body,
+    private val clipboard = ClipboardPage(context, palette, body,
         paste = { close(true); ime.pasteCopied(it) }, redraw = { show(Page.Clipboard) },
         current = { ime.currentClipboard() },
         pasteImage = { close(true); ime.pasteImage(ClipboardHistory.contentUri(context, it)) },
@@ -205,13 +205,13 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
 
     private fun text(value: String, size: Float, weight: Int, color: Int) = TextView(context).apply {
         text = value; setTextSize(TypedValue.COMPLEX_UNIT_DIP, size); useInter(weight); includeFontPadding = false
-        setTextColor(context.getColor(color))
+        setTextColor(palette.color(color))
     }
     private fun labelText(value: String, weight: Int, color: Int) = text(value, 15f, weight, color).apply {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
     }
     private fun clickRipple() = RippleDrawable(
-        ColorStateList.valueOf(ColorUtils.setAlphaComponent(context.getColor(R.color.pressed), 0x40)), null, null)
+        ColorStateList.valueOf(ColorUtils.setAlphaComponent(palette.color(R.color.pressed), 0x40)), null, null)
 
     /** A 48dp row's frame: start/end padding, centred contents, never shorter than a touch target. */
     private fun rowBase(start: Int = 16, end: Int = 16) = LinearLayout(context).apply {
@@ -224,7 +224,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
     }
     private fun iconView(icon: Int, mirrored: Boolean = false) = ImageView(context).apply {
         setImageResource(icon)
-        imageTintList = ColorStateList.valueOf(context.getColor(R.color.ink))
+        imageTintList = ColorStateList.valueOf(palette.color(R.color.ink))
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         if (mirrored) scaleX = -1f
     }
@@ -243,7 +243,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         line.addView(labelText(label, 500, R.color.ink), LinearLayout.LayoutParams(0, -2, 1f))
         if (chevron) line.addView(ImageView(context).apply {
             setImageResource(R.drawable.ic_chevron_right)
-            imageTintList = ColorStateList.valueOf(context.getColor(R.color.quiet))
+            imageTintList = ColorStateList.valueOf(palette.color(R.color.quiet))
             importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         }, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginStart = dp(6) })
         line.setOnClickListener { click() }
@@ -259,7 +259,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         val line = clickableRow("")
         line.addView(iconView(icon, mirrored = mirrored), iconParams())
         line.addView(labelText(label, 500, R.color.ink), LinearLayout.LayoutParams(0, -2, 1f))
-        val toggle = MenuSwitch(context)
+        val toggle = MenuSwitch(context, palette)
         line.addView(toggle, LinearLayout.LayoutParams(dp(40), dp(24)).apply { marginStart = dp(12) })
         fun bind() {
             val on = toolOn(id)
@@ -286,7 +286,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
             LinearLayout.LayoutParams(-2, -2).apply { marginStart = dp(8) })
         if (checked) line.addView(ImageView(context).apply {
             setImageResource(R.drawable.ic_check)
-            imageTintList = ColorStateList.valueOf(context.getColor(R.color.ink))
+            imageTintList = ColorStateList.valueOf(palette.color(R.color.ink))
             importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         }, LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginStart = dp(6) })
         line.setOnClickListener { click() }
@@ -300,7 +300,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
         background = clickRipple()
         addView(ImageView(context).apply {
             setImageResource(R.drawable.ic_chevron_right)
-            imageTintList = ColorStateList.valueOf(context.getColor(R.color.ink))
+            imageTintList = ColorStateList.valueOf(palette.color(R.color.ink))
             rotation = if (up) -90f else 90f
             importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
         }, FrameLayout.LayoutParams(dp(18), dp(18), Gravity.CENTER))
@@ -311,7 +311,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard,
 /** A small custom switch on the Action Bar tools' rows: 40×24dp track, 16dp thumb, ink when on and
  * modifier grey when off. The whole row carries the click and TalkBack state, so it stays out of the
  * accessibility tree. */
-private class MenuSwitch(context: Context) : FrameLayout(context) {
+private class MenuSwitch(context: Context, private val palette: KeyboardPalette) : FrameLayout(context) {
     private val density = context.resources.displayMetrics.density
     private fun dp(n: Float) = (density * n).roundToInt()
     private val track = View(context)
@@ -328,11 +328,11 @@ private class MenuSwitch(context: Context) : FrameLayout(context) {
     private fun bind() {
         track.background = GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE; cornerRadius = dp(12f).toFloat()
-            setColor(context.getColor(if (checked) R.color.ink else R.color.modifier))
+            setColor(palette.color(if (checked) R.color.ink else R.color.modifier))
         }
         thumb.background = GradientDrawable().apply {
             shape = GradientDrawable.OVAL
-            setColor(context.getColor(if (checked) R.color.key else R.color.quiet))
+            setColor(palette.color(if (checked) R.color.key else R.color.quiet))
         }
         val lp = thumb.layoutParams as FrameLayout.LayoutParams
         lp.marginStart = dp(if (checked) 20f else 4f)

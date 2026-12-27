@@ -11,7 +11,7 @@ import kotlin.math.roundToInt
 
 /** Labs › Keyboard › Emoji favourites' row ([EmojiFavourites]): the pinned emoji first, a rule, then the ones you use
  * most, in one line above the picker's grid. A tap types one; a hold pins it, or unpins a pinned one. */
-internal class EmojiFavouritesRow(context: Context, private val quiet: Int) : HorizontalScrollView(context) {
+internal class EmojiFavouritesRow(context: Context, private val palette: KeyboardPalette) : HorizontalScrollView(context) {
     private val line = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
@@ -56,7 +56,7 @@ internal class EmojiFavouritesRow(context: Context, private val quiet: Int) : Ho
 
     /** The hairline between the pinned emoji and the most used ones. */
     private fun rule() = View(context).apply {
-        setBackgroundColor(quiet)
+        setBackgroundColor(palette.color(R.color.quiet))
         alpha = 0.35f
         layoutParams = LinearLayout.LayoutParams(dp(1), dp(18)).apply { marginStart = dp(4); marginEnd = dp(4) }
     }

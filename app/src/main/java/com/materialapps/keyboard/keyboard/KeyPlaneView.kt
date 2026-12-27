@@ -785,7 +785,7 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
         searchGrow = grow; searchStrip = extra
         // Labs › Keyboard › Emoji search: its bar takes the top of the panel, the grid the rest.
         val bar = if (ime.feedback.emojiSearch) px(EmojiSearchBar.HEIGHT) else 0
-        val bars = searchBar ?: if (bar > 0) EmojiSearchBar(context, quiet, caps.key) { beginSearch() }.also { searchBar = it; addView(it, 0, LayoutParams(LayoutParams.MATCH_PARENT, bar)) } else null
+        val bars = searchBar ?: if (bar > 0) EmojiSearchBar(context, host.palette) { beginSearch() }.also { searchBar = it; addView(it, 0, LayoutParams(LayoutParams.MATCH_PARENT, bar)) } else null
         bars?.visibility = if (bar > 0) VISIBLE else GONE
         // Labs › Keyboard › Emoji favourites: one row of emoji above the grid, the panel's height unchanged; nothing to
         // offer yet, and the grid keeps the whole panel.
@@ -834,7 +834,7 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
      * hold pins or unpins it. */
     private fun favouritesRow(height: Int): EmojiFavouritesRow? {
         if (ime.feedback.emojiFavourites) {
-            val row = favourites ?: EmojiFavouritesRow(context, quiet).also { row ->
+            val row = favourites ?: EmojiFavouritesRow(context, host.palette).also { row ->
                 row.onPick = { emoji ->
                     tap(context, ime.feedback.haptics, Tap.Press, ime.feedback.vibrationPercent)
                     ime.engine.type(emoji)
@@ -864,7 +864,7 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
     private fun beginSearch() {
         if (!emojiOpen || searching) return
         cancelGestures()
-        val view = search ?: EmojiSearchView(context, ink, quiet, caps.key, pick = { emoji ->
+        val view = search ?: EmojiSearchView(context, host.palette, pick = { emoji ->
             tap(context, ime.feedback.haptics, Tap.Press, ime.feedback.vibrationPercent)
             ime.engine.typeIntoField(emoji)
             recents.recordSelection(emoji)

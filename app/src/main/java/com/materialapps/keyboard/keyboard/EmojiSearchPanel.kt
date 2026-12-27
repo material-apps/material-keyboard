@@ -87,12 +87,13 @@ internal fun searchBoost(recent: List<String>): (String) -> Float {
 /** The emoji panel's search: the results in two rows above the field, where the panel's extra height is, and the field
  * in the strip's place, with the keys below it typing into it. [pick] inserts an emoji into the app's field; [close]
  * ends the search, back to the panel. */
-internal class EmojiSearchView(context: Context, ink: Int, quiet: Int, fill: Int,
+internal class EmojiSearchView(context: Context, private val palette: KeyboardPalette,
                                private val pick: (String) -> Unit, close: () -> Unit) : LinearLayout(context) {
     private val density = resources.displayMetrics.density
     private fun dp(value: Float) = (value * density).roundToInt()
-    private val ink = ink
-    private val quiet = quiet
+    private val ink = palette.color(R.color.ink)
+    private val quiet = palette.color(R.color.quiet)
+    private val fill = palette.color(R.color.key)
     private val results = GridLayout(context).apply { orientation = GridLayout.VERTICAL }
     private val scroller = HorizontalScrollView(context).apply {
         isHorizontalScrollBarEnabled = false; overScrollMode = OVER_SCROLL_NEVER; addView(results)
@@ -166,7 +167,7 @@ internal class EmojiSearchView(context: Context, ink: Int, quiet: Int, fill: Int
             setTextColor(ink); contentDescription = name(e) ?: e; isFocusable = true
             background = GradientDrawable().apply { cornerRadius = dp(8f).toFloat() }.let { shape ->
                 android.graphics.drawable.StateListDrawable().apply {
-                    addState(intArrayOf(android.R.attr.state_pressed), GradientDrawable().apply { cornerRadius = dp(8f).toFloat(); setColor(context.getColor(R.color.emoji_pressed)) })
+                    addState(intArrayOf(android.R.attr.state_pressed), GradientDrawable().apply { cornerRadius = dp(8f).toFloat(); setColor(palette.color(R.color.emoji_pressed)) })
                     addState(intArrayOf(), shape)
                 }
             }
@@ -178,9 +179,11 @@ internal class EmojiSearchView(context: Context, ink: Int, quiet: Int, fill: Int
 }
 
 /** The panel's top line with the lab on: a field-like bar that opens the search. */
-internal class EmojiSearchBar(context: Context, quiet: Int, fill: Int, open: () -> Unit) : FrameLayout(context) {
+internal class EmojiSearchBar(context: Context, private val palette: KeyboardPalette, open: () -> Unit) : FrameLayout(context) {
     private val density = resources.displayMetrics.density
     private fun dp(value: Float) = (value * density).roundToInt()
+    private val quiet = palette.color(R.color.quiet)
+    private val fill = palette.color(R.color.key)
     init {
         val pill = LinearLayout(context).apply {
             gravity = Gravity.CENTER_VERTICAL; setPadding(dp(12f), 0, dp(12f), 0)

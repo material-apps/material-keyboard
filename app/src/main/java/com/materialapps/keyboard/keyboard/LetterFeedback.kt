@@ -13,7 +13,8 @@ import com.materialapps.keyboard.useInter
 import kotlin.math.roundToInt
 
 /** Both callouts live inside the input window. No popup takes focus away from the editor. */
-internal class LetterFeedback(private val host: ViewGroup, private val paints: KeyPaints) {
+internal class LetterFeedback(private val host: ViewGroup, private val paints: KeyPaints,
+                              private val palette: KeyboardPalette) {
     private val context = host.context
     private fun dp(n: Int) = (context.resources.displayMetrics.density * n).roundToInt()
     private fun face(color: Int, radius: Int, border: Boolean = false) = GradientDrawable().apply {
@@ -24,7 +25,7 @@ internal class LetterFeedback(private val host: ViewGroup, private val paints: K
     // While a held key's list is open the keys behind it fade, as Gboard's do, so the list's edges never
     // sit against half a key.
     private val scrim = View(context).apply {
-        setBackgroundColor(context.getColor(R.color.keyboard)); alpha = 0.67f
+        setBackgroundColor(palette.color(R.color.keyboard)); alpha = 0.67f
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }
     private var dimmed = false

@@ -415,14 +415,15 @@ class HexKeyboard : InputMethodService() {
         // UiVersions they know; its text follows the strip's. The chip's background is set too,
         // tinted with the key colour: left out, the service draws its own white pill, and the
         // strip's light dark-mode text on it was unreadable (#2888).
+        val palette = currentPalette()
         val chip = ViewStyle.Builder().setBackground(
-            Icon.createWithResource(this, R.drawable.autofill_chip).setTint(getColor(R.color.key)))
+            Icon.createWithResource(this, R.drawable.autofill_chip).setTint(palette.color(R.color.key)))
             .build()
         val style = InlineSuggestionUi.newStyleBuilder()
             .setChipStyle(chip)
-            .setTitleStyle(TextViewStyle.Builder().setTextColor(getColor(R.color.ink))
+            .setTitleStyle(TextViewStyle.Builder().setTextColor(palette.color(R.color.ink))
                 .setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f).build())
-            .setSubtitleStyle(TextViewStyle.Builder().setTextColor(getColor(R.color.quiet))
+            .setSubtitleStyle(TextViewStyle.Builder().setTextColor(palette.color(R.color.quiet))
                 .setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f).build())
             .build()
         val spec = InlinePresentationSpec.Builder(Size(widths.first, height), Size(widths.last, height))

@@ -1,7 +1,10 @@
 package com.materialapps.keyboard.keyboard
 
 import com.materialapps.keyboard.R
+import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The keyboard palette's pure pieces: the theme preference parse, the ARGB blend used for pressed/action tones,
@@ -68,5 +71,34 @@ class KeyboardPaletteTest {
         assertEquals(0xFF336699.toInt(), blend(0xFF336699.toInt(), 0xFFFFFFFF.toInt(), -1f))
         assertEquals(0xFFFFFFFF.toInt(), blend(0xFF336699.toInt(), 0xFFFFFFFF.toInt(), 2f))
         assertEquals(0xFF808080.toInt(), blend(0xFFFFFFFF.toInt(), 0xFF000000.toInt(), 0.5f))
+    }
+
+    @Test fun keyboardChromeViewsReadColorsThroughThePalette() {
+        val views = listOf("StripView.kt", "ActionBarView.kt", "KeyboardMenu.kt", "ClipboardPage.kt",
+            "LetterFeedback.kt", "EmojiSearchPanel.kt", "EmojiFavouritesRow.kt", "HexKeyboard.kt")
+        val direct = Regex("\\bgetColor\\s*\\(\\s*(?:android\\.)?R\\.color\\.")
+        for (name in views) {
+            val source = File("src/main/java/com/materialapps/keyboard/keyboard/$name").readText()
+            assertFalse("$name still resolves a palette colour directly", direct.containsMatchIn(source))
+            assertTrue("$name should read colours via KeyboardPalette", source.contains("palette"))
+        }
+        val palette = File("src/main/java/com/materialapps/keyboard/keyboard/KeyboardPalette.kt").readText()
+        assertTrue(palette.contains("fun color(resId: Int): Int"))
+    }
+
+    @Test fun themeSettingsOfferAndPersistKeyboardTheme() {
+        val settings = File("src/main/java/com/materialapps/keyboard/HexSettings.kt").readText()
+        assertTrue(settings.contains("ThemePreferences.keyboardTheme(context)"))
+        assertTrue(settings.contains("ThemePreferences.setKeyboardTheme(context, it)"))
+        assertTrue(settings.contains("sheet = \"keyboardTheme\""))
+        for (key in listOf("settings_keyboard_theme", "settings_keyboard_theme_app", "settings_keyboard_theme_classic")) {
+            assertTrue("HexSettings should use R.string.$key", settings.contains("R.string.$key"))
+        }
+        val strings = File("src/main/res/values/strings.xml").readText()
+        assertTrue(strings.contains("<string name=\"settings_keyboard_theme\">Keyboard theme</string>"))
+        assertTrue(strings.contains("<string name=\"settings_keyboard_theme_app\">Match app theme</string>"))
+        assertTrue(strings.contains("<string name=\"settings_keyboard_theme_classic\">Classic</string>"))
+        assertTrue(settings.contains("KeyboardTheme.App"))
+        assertTrue(settings.contains("KeyboardTheme.Classic"))
     }
 }

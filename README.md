@@ -74,6 +74,14 @@ packs download only when you choose.
 - Material 3 Expressive setup/settings theme with HCT seed schemes
   (22 presets), light/dark/system mode, Dynamic Color on Android 12+,
   Unbounded and Inter typography, and a text-size control with live preview.
+- Keyboard theme under Settings › Theme: Match app theme (default) draws
+  the keyboard's Material You palette from the app's seed colour, Dynamic
+  colour and light/dark mode, and Classic keeps the previous neutral
+  light/dark colours. The keyboard background, keys, modifiers, suggestion
+  strip, Action Bar, Hex menu, Clipboard page, popups, emoji search and
+  panels all follow the palette; it updates with the seed, Material You,
+  theme mode and system night mode, and Labs › Key colors presets still
+  override the key colours.
 - Stock Material 3 settings rows, shared bottom-sheet choice pickers, and
   an About page with privacy, support, contact, and license links.
 - 20 UI locales supported by the collection's locale infrastructure, with

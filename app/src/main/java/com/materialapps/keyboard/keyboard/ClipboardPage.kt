@@ -98,7 +98,7 @@ private class RecentEntry(val entry: ClipboardEntry, val copiedAt: Long, val cur
  * the text or pastes the image and closes the menu; each row ends in 48dp Pin/Unpin (while history is on) and
  * Delete buttons.
  * The rows take the system's key colour, as the emoji panel does, whatever the key colours. */
-internal class ClipboardPage(private val context: Context, private val body: LinearLayout,
+internal class ClipboardPage(private val context: Context, private val palette: KeyboardPalette, private val body: LinearLayout,
                              private val paste: (String) -> Unit, private val redraw: () -> Unit,
                              private val current: () -> CurrentClip? = { null },
                              private val pasteImage: (String) -> Unit = {},
@@ -110,7 +110,7 @@ internal class ClipboardPage(private val context: Context, private val body: Lin
     private val density = context.resources.displayMetrics.density
     private fun dp(n: Float) = (density * n).roundToInt()
     private fun s(id: Int) = context.getString(id)
-    private fun color(id: Int) = context.getColor(id)
+    private fun color(id: Int) = palette.color(id)
 
     fun fill() {
         val on = historyOn()
