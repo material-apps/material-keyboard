@@ -62,7 +62,8 @@ packs download only when you choose.
   compact single-line list with pin/unpin and trash delete buttons
   (pinned rows highlighted in the modifier colour) plus Clear at the
   bottom. Unpinning an old pinned item refreshes its copy time
-  so it moves to the top of the recent list instead of expiring. Also
+  so it moves to the top of the recent list, above an older current
+  clip, instead of expiring. Also
   includes an emoji panel with search and
   favourites, hardware-keyboard support, and inline autofill suggestions
   from password managers.

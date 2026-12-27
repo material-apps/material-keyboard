@@ -45,39 +45,58 @@ internal sealed interface ClipboardEntry {
     }
 }
 
-/** The Clipboard page's row order: pinned copies first (in their stored order), then unpinned recent copies
- * newest first. The current clip is marked current in its own group: a pinned match keeps its pinned position,
- * an unpinned match leads the recent group, and a live (not yet stored) current clip sits at the top of the
- * recent group, after the pinned items. */
+/** The Clipboard page's row order: pinned copies first (in their stored order), then the recent group newest
+ * first by copy time. The recent group combines the unpinned stored copies and the live (not yet stored) current
+ * clip, sorted by copiedAt descending (the live clip's missing timestamp sorts last), with the current copy
+ * before equal-timestamp rows. The current clip is marked current in its own group: a pinned match keeps its
+ * pinned position and is never hoisted above pinned items, while an unpinned match takes its copy time's place
+ * in the recent group. An item unpinned later (its copiedAt refreshed to now) therefore sorts above an older
+ * live current clip. */
 internal fun clipboardEntries(history: List<CopiedText>, clip: CurrentClip?): List<ClipboardEntry> {
     val pinned = history.filter { it.pinned }
-    val recent = history.filterNot { it.pinned }.sortedByDescending { it.copiedAt }
-    if (clip == null) return pinned.map { ClipboardEntry.Stored(it) } + recent.map { ClipboardEntry.Stored(it) }
+    val unpinned = history.filterNot { it.pinned }
+    if (clip == null) {
+        return pinned.map { ClipboardEntry.Stored(it) } +
+            unpinned.sortedByDescending { it.copiedAt }.map { ClipboardEntry.Stored(it) }
+    }
     val match = if (clip.isImage) {
         if (clip.copiedAt > 0) history.indexOfFirst { it.isImage && it.copiedAt == clip.copiedAt } else -1
     } else history.indexOfFirst { !it.isImage && it.text == clip.text }
-    if (match < 0) {
+    val matched = if (match >= 0) history[match] else null
+    if (matched != null && matched.pinned) {
+        return pinned.map { ClipboardEntry.Stored(it, current = it === matched) } +
+            unpinned.sortedByDescending { it.copiedAt }.map { ClipboardEntry.Stored(it) }
+    }
+    val recent = ArrayList<RecentEntry>()
+    for (item in unpinned) {
+        val current = item === matched
+        recent.add(RecentEntry(ClipboardEntry.Stored(item, current = current), item.copiedAt, current, recent.size))
+    }
+    if (matched == null) {
         val live: ClipboardEntry = if (clip.isImage) ClipboardEntry.LiveImage(clip.imageUri!!, clip.mime, clip.copiedAt)
         else ClipboardEntry.LiveText(clip.text!!, clip.copiedAt)
-        return pinned.map { ClipboardEntry.Stored(it) } + live + recent.map { ClipboardEntry.Stored(it) }
+        recent.add(RecentEntry(live, clip.copiedAt.coerceAtLeast(0L), true, recent.size))
     }
-    val matched = history[match]
-    if (matched.pinned) {
-        return pinned.map { ClipboardEntry.Stored(it, current = it === matched) } +
-            recent.map { ClipboardEntry.Stored(it) }
-    }
-    return pinned.map { ClipboardEntry.Stored(it) } +
-        ClipboardEntry.Stored(matched, current = true) +
-        recent.filter { it !== matched }.map { ClipboardEntry.Stored(it) }
+    val orderedRecent = recent.sortedWith(
+        compareByDescending<RecentEntry> { it.copiedAt }
+            .thenByDescending { it.current }
+            .thenBy { it.order }
+    )
+    return pinned.map { ClipboardEntry.Stored(it) } + orderedRecent.map { it.entry }
 }
+
+/** One row of the recent group while it is being ordered: its copy time, whether it is the current clip (to win
+ * equal timestamps) and its stored order (to stay deterministic). */
+private class RecentEntry(val entry: ClipboardEntry, val copiedAt: Long, val current: Boolean, val order: Int)
 
 /** The Hex menu's Clipboard page (Labs › Keyboard › Clipboard history): a compact list of each kept text or
  * image on one 48dp row (pinned first, pinned rows filled in the modifier colour and unpinned rows in the key
- * colour), plus the live current clip at the top of the recent group when it is not stored yet; the current
- * clip is marked current in its own group (a pinned match stays among pinned, an unpinned or live one leads
- * the recent group) and named "Current" for TalkBack, not highlighted. Followed by the quiet limit note and
- * Clear at the very bottom (asking first, and saying that pinned items stay). A tap types the text or pastes
- * the image and closes the menu; each row ends in 48dp Pin/Unpin (while history is on) and Delete buttons.
+ * colour); the current clip is marked current in its own group (a pinned match stays among pinned, while an
+ * unpinned match or a live not-yet-stored clip sits in the recent group ordered by copy time, so a later
+ * unpin sorts above an older current clip) and named "Current" for TalkBack, not highlighted. Followed by the
+ * quiet limit note and Clear at the very bottom (asking first, and saying that pinned items stay). A tap types
+ * the text or pastes the image and closes the menu; each row ends in 48dp Pin/Unpin (while history is on) and
+ * Delete buttons.
  * The rows take the system's key colour, as the emoji panel does, whatever the key colours. */
 internal class ClipboardPage(private val context: Context, private val body: LinearLayout,
                              private val paste: (String) -> Unit, private val redraw: () -> Unit,
