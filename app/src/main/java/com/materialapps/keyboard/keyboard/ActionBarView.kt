@@ -79,7 +79,7 @@ internal class ActionBarView(context: Context, private val ime: HexKeyboard, pri
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         setBackgroundColor(palette.color(R.color.keyboard))
-        scroll.addView(row, HorizontalScrollView.LayoutParams(
+        scroll.addView(row, FrameLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.MATCH_PARENT))
         applySideOrder()
         visibility = INVISIBLE
