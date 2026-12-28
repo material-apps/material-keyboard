@@ -81,6 +81,7 @@
     <string name="settings_languages_detail">English is built in; download others for tap and swipe typing</string>
     <string name="languages_intro">English is built in. Download another language to add its typing model, autocorrect and swipe typing. Packs stay on this phone and can be deleted here.</string>
     <string name="languages_english_builtin">Built in · no download needed</string>
+    <string name="languages_add">Add languages…</string>
     <string name="languages_download">Download</string>
     <string name="languages_cancel">Cancel</string>
     <string name="languages_delete">Delete</string>

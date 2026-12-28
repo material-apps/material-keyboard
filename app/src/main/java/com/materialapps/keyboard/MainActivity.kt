@@ -71,9 +71,10 @@ internal enum class Next(val label: Int) {
 
 class MainActivity : ComponentActivity() {
     companion object {
-        /** The keyboard's Settings tool opens Hex on this page, not Home: [PAGE_KEYBOARD] names it. */
+        /** The keyboard's Settings tool opens Hex on this page, not Home: [PAGE_KEYBOARD] or [PAGE_LANGUAGES] names it. */
         const val EXTRA_PAGE = "com.materialapps.keyboard.extra.page"
         const val PAGE_KEYBOARD = "keyboard"
+        const val PAGE_LANGUAGES = "languages"
     }
     override fun attachBaseContext(newBase: Context) {
         // Android 12L and older: apply the stored in-app language before the activity inflates.

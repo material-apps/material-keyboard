@@ -38,12 +38,14 @@ packs download only when you choose.
   Expand side switch (the chevron flips, and tool order, alignment and
   scrolling mirror). The expanded Action Bar stays open when the keyboard
   closes or the field changes; the expand button is a rotating chevron
-  (the close X shows only while the Hex menu is choosing). Tools can be
-  shown or hidden in the keyboard's Tools menu (an Action bar section with
-  in-place tool toggles, plus a separate Reorder tools page and Reset
-  tools; while the Hex menu is choosing the Action Bar hides so the page
-  title shows left-aligned beside the close X, and it returns when the
-  menu closes). Copy, clipboard, paste,
+  (the close X shows only while the Hex menu is choosing, and submenu titles
+  show a back arrow). Menu is pinned outside the scrolling tool row on the
+  chevron side; tools can be shown or hidden in the keyboard's Keyboard menu
+  (an Action bar section, plus Keyboard settings, Clipboard and Languages
+  rows; a separate Reorder tools page and Reset tools; while the Hex menu is
+  choosing the Action Bar hides so the page title shows left-aligned beside
+  the close X, and it returns when the menu closes). Undo, Redo, Copy and
+  Paste dim when unavailable. Copy, clipboard, paste,
   one-handed and directional icons are redesigned (custom outline and
   Lucide-derived, ISC licensed; the one-handed icon is a hand holding a
   phone; see `docs/style-notes.md`).
@@ -57,12 +59,14 @@ packs download only when you choose.
   images: up to 20 recent items plus 20 pinned (pinned always stay;
   unpinned expire after 24 hours by default, with 1 hour, 24 hours, 7 days
   or Never under Labs › Keep copied items for), pinned items always
-  first then recent newest first (the current clip is marked "Current"
-  for TalkBack only, not visually highlighted, and never hoisted above
-  pinned items), and a
+  first then recent newest first (the current clip shows a quiet "Current"
+  label and is named "Current" for TalkBack, not highlighted, and is never
+  hoisted above pinned items), and a
   compact single-line list with pin/unpin and trash delete buttons
   (pinned rows highlighted in the modifier colour) plus Clear at the
-  bottom. Unpinning an old pinned item refreshes its copy time
+  bottom; the live current row's delete says "Clear clipboard" and confirms
+  before clearing Android's clipboard, while a stored row's delete removes
+  only its history entry. Unpinning an old pinned item refreshes its copy time
   so it moves to the top of the recent list, above an older current
   clip, instead of expiring. Also
   includes an emoji panel with search and
@@ -72,6 +76,8 @@ packs download only when you choose.
   history (paste included), with a fallback to the editor's undo action or
   Ctrl+Z / Ctrl+Y; history resets on field change, manual cursor move, and
   secure fields, and the tools dim when there is nothing to undo or redo.
+  Autocorrection undo also appears as a compact strip Undo chip beside the
+  menu label even when Keyboard tools are off or suggestions are showing.
 - Material 3 Expressive setup/settings theme with HCT seed schemes
   (22 presets), light/dark/system mode, Dynamic Color on Android 12+,
   Unbounded and Inter typography, and a text-size control with live preview.

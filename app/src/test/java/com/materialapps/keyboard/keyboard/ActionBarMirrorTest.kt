@@ -82,20 +82,42 @@ class ActionBarMirrorTest {
         }
     }
 
-    @Test fun leftBarKeepsStoredOrderThenMenu() {
+    @Test fun leftBarKeepsStoredOrderWithoutMenuInTheScrollRow() {
         val stored = listOf("undo", "redo", "copy", "settings")
-        assertEquals(listOf("undo", "redo", "copy", "settings", "menu"), actionBarToolOrder(stored, left = true))
+        assertEquals(listOf("undo", "redo", "copy", "settings"), actionBarToolOrder(stored, left = true))
+        assertFalse(actionBarToolOrder(stored, left = true).contains("menu"))
     }
 
-    @Test fun rightBarReversesTheWholeRowSoFirstStoredToolMeetsTheChevron() {
+    @Test fun rightBarReversesTheScrollRowSoFirstStoredToolMeetsTheChevronAndPinnedMenu() {
         val stored = listOf("undo", "redo", "copy", "settings")
-        assertEquals(listOf("menu", "settings", "copy", "redo", "undo"), actionBarToolOrder(stored, left = false))
+        assertEquals(listOf("settings", "copy", "redo", "undo"), actionBarToolOrder(stored, left = false))
         val mirrored = actionBarToolOrder(stored, left = false)
         assertEquals("undo", mirrored.last())
-        assertEquals("menu", mirrored.first())
+        assertFalse(mirrored.contains("menu"))
     }
 
     @Test fun singleStoredToolStillSitsByTheRightChevron() {
-        assertEquals(listOf("menu", "copy"), actionBarToolOrder(listOf("copy"), left = false))
+        assertEquals(listOf("copy"), actionBarToolOrder(listOf("copy"), left = false))
+    }
+
+    @Test fun thePinnedMenuIsBuiltOutsideTheScrollableRow() {
+        val source = java.io.File("src/main/java/com/materialapps/keyboard/keyboard/ActionBarView.kt").readText()
+        assertTrue(source.contains("private val scroll = HorizontalScrollView(context)"))
+        assertTrue(source.contains("private val menuSlot = FrameLayout(context)"))
+        assertTrue(source.contains("menuSlot.addView(tool(R.drawable.ic_menu"))
+        assertTrue(source.contains("applySideOrder()"))
+        assertTrue(source.contains("if (scrollFirst)"))
+        assertFalse(source.contains("stored + \"menu\""))
+    }
+
+    @Test fun copyAndPasteAvailabilityIsCarriedAndDimmedLikeUndoAndRedo() {
+        val source = java.io.File("src/main/java/com/materialapps/keyboard/keyboard/ActionBarView.kt").readText()
+        assertTrue(source.contains("fun updateToolAvailability(canUndo: Boolean, canRedo: Boolean, canCopy: Boolean, canPaste: Boolean)"))
+        assertTrue(source.contains("setToolEnabled(toolButtons[\"copy\"], canCopy)"))
+        assertTrue(source.contains("setToolEnabled(toolButtons[\"paste\"], canPaste)"))
+        assertTrue(source.contains("enabled = toolCanCopy, key = \"copy\""))
+        assertTrue(source.contains("enabled = toolCanPaste, key = \"paste\""))
+        val view = java.io.File("src/main/java/com/materialapps/keyboard/keyboard/KeyboardView.kt").readText()
+        assertTrue(view.contains("ime.engine.canCopy, ime.hasClipboard()"))
     }
 }

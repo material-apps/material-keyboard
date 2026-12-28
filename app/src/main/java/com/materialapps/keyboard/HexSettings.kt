@@ -423,6 +423,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     var page by rememberSaveable {
         mutableStateOf(when (startPage) {
             MainActivity.PAGE_KEYBOARD -> Page.Keyboard
+            MainActivity.PAGE_LANGUAGES -> Page.Languages
             else -> Page.Home
         })
     }

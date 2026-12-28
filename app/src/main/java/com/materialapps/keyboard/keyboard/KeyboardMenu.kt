@@ -31,7 +31,7 @@ internal fun movedTool(order: List<String>, index: Int, delta: Int): List<String
 
 /** Stays inside the IME window; opening a choice never changes the active editor. */
 internal class KeyboardMenu(context: Context, private val ime: HexKeyboard, private val palette: KeyboardPalette,
-                          private val title: (String) -> Unit, private val close: (Boolean) -> Unit) : ScrollView(context) {
+                          private val title: (String, Boolean) -> Unit, private val close: (Boolean) -> Unit) : ScrollView(context) {
     private enum class Page(val title: Int) {
         Tools(R.string.keyboard_menu_tools), Reorder(R.string.keyboard_tools_reorder),
         Accents(R.string.keyboard_menu_accents), Clipboard(R.string.keyboard_menu_clipboard),
@@ -39,6 +39,8 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard, priv
     }
     private val body = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private var page = Page.Tools
+    /** Whether the menu is on its root page (no parent to go back to). */
+    val atRoot: Boolean get() = page == Page.Tools
     /** The current page was opened straight from a key or strip tool, so going back leaves the menu. */
     private var direct = false
     /** Clipboard history's page. */
@@ -55,7 +57,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard, priv
     private fun onOff(on: Boolean) = s(if (on) R.string.keyboard_on else R.string.keyboard_off)
     fun tools() { direct = false; show(Page.Tools) }
     fun accents(values: List<String>, pick: (String) -> Unit) {
-        page = Page.Accents; direct = true; title(s(page.title)); body.removeAllViews(); scrollTo(0, 0)
+        page = Page.Accents; direct = true; title(s(page.title), atRoot); body.removeAllViews(); scrollTo(0, 0)
         values.forEach { v -> choiceRow(v, "") { pick(v) } }
     }
 
@@ -70,7 +72,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard, priv
     /** [direct]: opened from the strip's Clipboard tool or the Action Bar's Clipboard tool, so going back leaves
      * the menu instead of returning to Tools. */
     fun clipboardPage(direct: Boolean) {
-        this.direct = direct; clipboard.clearing = false; show(Page.Clipboard)
+        this.direct = direct; clipboard.resetConfirms(); show(Page.Clipboard)
     }
     /** [direct]: opened by a held space bar, so going back leaves the menu instead of returning to Tools. */
     fun languagesPage(direct: Boolean) {
@@ -84,7 +86,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard, priv
     private fun show(next: Page) {
         // The Clipboard page redraws in place after a hold, Pin or Clear: it keeps its scroll.
         val again = next == Page.Clipboard && page == Page.Clipboard
-        page = next; title(s(next.title)); body.removeAllViews(); if (!again) scrollTo(0, 0)
+        page = next; title(s(next.title), atRoot); body.removeAllViews(); if (!again) scrollTo(0, 0)
         when (next) {
             Page.Tools -> fillTools()
             Page.Reorder -> fillReorder()
@@ -94,10 +96,13 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard, priv
         }
     }
 
-    /** The menu's root: the Action Bar's tools toggled in place and their two actions (Reorder, Reset). The
-     * Keyboard languages and Clipboard pages open directly from elsewhere (held space / the strip's Clipboard
-     * tool), never as rows here. */
+    /** The menu's root: navigation rows to Keyboard settings, Clipboard and Languages, then the Action Bar's
+     * tools toggled in place and their two actions (Reorder, Reset). Clipboard and Languages opened here return to
+     * this root with Back; opened directly from a key or tool they close the menu with Back. */
     private fun fillTools() {
+        body.addView(navRow(R.drawable.ic_settings, s(R.string.keyboard_tool_settings)) { ime.openKeyboardSettings() })
+        body.addView(navRow(R.drawable.ic_clipboard, s(R.string.keyboard_menu_clipboard)) { clipboardPage(direct = false) })
+        body.addView(navRow(R.drawable.ic_keyboard, s(R.string.settings_languages)) { languagesPage(direct = false) })
         body.addView(sectionLabel(s(R.string.keyboard_menu_section_action_bar)))
         // One row per Action Bar tool, in the bar's current order: the row or its switch toggles its visibility.
         ime.feedback.actionOrder.forEach { id -> body.addView(toggleRow(id)) }
@@ -153,6 +158,8 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard, priv
                 close(false)
             })
         }
+        // Settings › Languages: download another language pack (or delete one).
+        body.addView(navRow(R.drawable.ic_open_in_new, s(R.string.languages_add)) { ime.openLanguageSettings() })
     }
 
     /** A reorderable tool's row label. */

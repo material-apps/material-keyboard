@@ -4,13 +4,16 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.Configuration
+import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
 import android.text.TextPaint
 import android.text.TextUtils
 import android.util.DisplayMetrics
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
@@ -56,7 +59,7 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
     private val inlineChips = LinearLayout(context)
     // Pinned suggestions may not scroll (Android's inline contract), so they sit at the area's edge.
     private val inlinePinned = LinearLayout(context)
-    private val slotViews = List(3) { FrameLayout(context) }
+    private val slotViews = List(3) { TouchFrameLayout(context, px(48f)) }
     private val words = List(3) { Word(context) }
     private val measurePaint = TextPaint()
     private val dividers = List(2) { View(context) }
@@ -70,6 +73,9 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
     private val toolClipboard = toolButton(R.drawable.ic_clipboard, R.string.keyboard_menu_clipboard) { host.openClipboard() }
     private val toolSettings = toolButton(R.drawable.ic_settings, R.string.keyboard_tool_settings) { ime.openKeyboardSettings() }
     private val toolUndo = toolButton(R.drawable.ic_undo, R.string.keyboard_tool_undo) { ime.engine.undoAutocorrection() }
+    // The always-available undo of the last autocorrection, beside the menu label whatever the Keyboard tools lab
+    // or suggestions show; also present while the suggestions that follow an autocorrection fill the slots.
+    private val undoChip = toolButton(R.drawable.ic_undo, R.string.keyboard_tool_undo) { ime.engine.undoAutocorrection() }
     private val clipboard = context.getSystemService(ClipboardManager::class.java)
     // Labs › Keyboard › Keyboard tools between words: a key at the line's start that swaps the suggestions for the
     // tools and back. The tools stay until the suggestions change (typing, a pick, another field).
@@ -78,12 +84,12 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
     // A dismissible line in the hint's place (Hex Preview's update): it goes for this field once typing starts.
     private val noticeRow = LinearLayout(context)
     private val noticeText = TextView(context)
-    private val noticeClose = FrameLayout(context)
+    private val noticeClose = TouchFrameLayout(context, px(48f))
     private var notice: StripNotice? = null
     // Labs › Keyboard › Offer what I just copied: the text copied in the last 2 minutes, once, in the tools' place.
     private val copyRow = LinearLayout(context)
     private val copyChip = TextView(context)
-    private val copyClose = FrameLayout(context)
+    private val copyClose = TouchFrameLayout(context, px(48f))
     private var copy: CopiedText? = null
     private val copyExpired = Runnable { update() }
 
@@ -92,6 +98,12 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         private set
     /** The Hex menu replaces the keys. */
     var choosing = false
+    /** The strip control a touch in an expanded hit area went to, kept for its gesture. */
+    private var expandedTarget: View? = null
+    private var expandedDownX = 0f
+    private var expandedDownY = 0f
+    private var expandedCanceled = false
+    private val hitRect = Rect()
 
     /** The expand button: an X while the menu is choosing (closes it), else toggles the Action Bar. */
     val expandKey = toolButton(R.drawable.ic_chevron_right, R.string.keyboard_expand_actions) {
@@ -103,6 +115,8 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
 
     /** The current menu page's title, shown beside the expand button while choosing. */
     private var pageTitle = ""
+    /** Whether the current menu page is the root (its title is plain text, not a back action). */
+    private var pageAtRoot = false
 
     init {
         // Everything centres on the line Gboard's toolbar icons sit on, a little above the middle.
@@ -194,10 +208,15 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         menuTitle.apply {
             useUnbounded(500); gravity = Gravity.CENTER; setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14f); setTextColor(ink)
             setPadding(dp(8), 0, dp(8), 0); minimumWidth = dp(40)
+            compoundDrawablePadding = dp(4)
             maxLines = 1; ellipsize = TextUtils.TruncateAt.END
-            // While choosing, tapping the page title goes back a page (the status line is hidden then).
-            setOnClickListener { if (choosing) host.backInMenu() }
+            // While choosing, a subpage's title/arrow goes back a page; closed, the label opens the keyboard menu.
+            setOnClickListener {
+                if (choosing) { if (!pageAtRoot) host.backInMenu() } else host.openMenu()
+            }
         }
+        idleRow.addView(undoChip, LinearLayout.LayoutParams(dp(40), -1))
+        undoChip.visibility = GONE
         idleRow.addView(menuTitle, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, -1))
         if (compact) menuTitle.visibility = GONE
         addView(idleRow, LayoutParams(-1, -1))
@@ -350,6 +369,9 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         toolPaste.visibility = if (StripTool.Paste in tools) VISIBLE else GONE
         toolClipboard.visibility = if (StripTool.Clipboard in tools) VISIBLE else GONE
         toolUndo.visibility = if (StripTool.Undo in tools) VISIBLE else GONE
+        // An autocorrection still to revert always has its compact Undo chip beside the menu label, unless the
+        // tools row already shows the Undo tool in the same state.
+        undoChip.visibility = if (!choosing && ime.engine.canUndoAutocorrection && StripTool.Undo !in tools) VISIBLE else GONE
         statusText.visibility = if (!choosing && !show && !chips && !noted && tools.isEmpty() && fresh == null) VISIBLE else GONE
         // While the menu is choosing, the page's title sits inline left-aligned beside the close button instead
         // of the menu label; the title ellipsizes if a locale runs long.
@@ -358,13 +380,41 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
     }
     /** Aligns the inline page title to the left: while choosing it stays start-aligned regardless of which side
      * the expand button is on; otherwise the weighted status line pushes the menu label to the end.
-     * While choosing the title is tappable/focusable and goes back a page, named "<page>, Back" for TalkBack;
-     * otherwise it is the inert menu label. */
+     * Closed, the menu label is tappable/focusable and opens the keyboard menu root ("Keyboard menu"). While
+     * choosing, a subpage title shows a back arrow, is tappable/focusable and named "<page>, Back"; the root
+     * title is plain non-clickable text (the close X and system Back still leave the menu). */
     private fun placeTitle() {
         idleRow.gravity = Gravity.CENTER_VERTICAL or Gravity.START
-        menuTitle.isClickable = choosing
-        menuTitle.isFocusable = choosing
-        menuTitle.contentDescription = if (choosing) pageTitle + ", " + context.getString(R.string.back) else null
+        val back = choosing && !pageAtRoot
+        val tappable = !choosing || back
+        menuTitle.isClickable = tappable
+        menuTitle.isFocusable = tappable
+        when {
+            !choosing -> {
+                menuTitle.contentDescription = context.getString(R.string.keyboard_menu_open)
+                setTitleBackArrow(false)
+            }
+            back -> {
+                menuTitle.contentDescription = pageTitle + ", " + context.getString(R.string.back)
+                setTitleBackArrow(true)
+            }
+            else -> {
+                menuTitle.contentDescription = null
+                setTitleBackArrow(false)
+            }
+        }
+    }
+    /** The chosen subpage's small back arrow before its title (auto-mirrored by the drawable). */
+    private fun setTitleBackArrow(show: Boolean) {
+        if (show) {
+            val arrow = context.getDrawable(R.drawable.ic_back)?.mutate()?.apply {
+                setTint(ink)
+                setBounds(0, 0, dp(16), dp(16))
+            }
+            menuTitle.setCompoundDrawablesRelative(arrow, null, null, null)
+        } else {
+            menuTitle.setCompoundDrawablesRelative(null, null, null, null)
+        }
     }
     /** The copy chip shows [fresh] (or goes), and goes by itself once the copy is 2 minutes old. */
     private fun showCopy(fresh: CopiedText?) {
@@ -385,13 +435,14 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
     fun menuOpened() { statusText.isClickable = true; placeTitle(); host.refreshChevron() }
     fun menuClosed() { statusText.isClickable = false; statusText.text = hint; placeTitle(); host.refreshChevron() }
     /** A menu page's title: stored for the inline label beside the close button and kept on the status line;
-     * while choosing it also updates the title's accessible "Back" name. */
-    fun title(text: String) {
+     * while choosing it also updates the title's accessible "Back" name and back arrow (not on the root). */
+    fun title(text: String, atRoot: Boolean = false) {
         pageTitle = text
+        pageAtRoot = atRoot
         statusText.text = text
         if (choosing) {
             menuTitle.text = text
-            menuTitle.contentDescription = text + ", " + context.getString(R.string.back)
+            placeTitle()
         }
     }
 
@@ -404,6 +455,94 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
     override fun onDetachedFromWindow() {
         removeCallbacks(copyExpired)
         super.onDetachedFromWindow()
+    }
+
+    /** The strip's own controls that get a 48dp touch target (the expand key is overlaid by KeyboardView). */
+    private fun touchTargets(): List<View> = listOf<View>(
+        toolsKey, toolEmoji, toolPaste, toolClipboard, toolSettings, toolUndo, undoChip,
+        slotViews[0], slotViews[1], slotViews[2], noticeClose, copyClose, menuTitle,
+    )
+
+    /** Touches just outside a compact strip control (still inside the strip) in its expanded 48dp hit area are
+     * routed to that control; a point already inside any control's real bounds uses normal dispatch so adjacent
+     * controls never steal each other's taps. */
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                expandedTarget = null
+                expandedCanceled = false
+                if (ev.pointerCount == 1) {
+                    val target = expandedTouchTarget(ev.x, ev.y)
+                    if (target != null && dispatchToStripTarget(target, ev)) {
+                        expandedTarget = target
+                        expandedDownX = ev.x
+                        expandedDownY = ev.y
+                        return true
+                    }
+                }
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val target = expandedTarget ?: return super.dispatchTouchEvent(ev)
+                if (!expandedCanceled) {
+                    val slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
+                    val dx = ev.x - expandedDownX
+                    val dy = ev.y - expandedDownY
+                    if (dx * dx + dy * dy > slop * slop) {
+                        val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
+                        dispatchToStripTarget(target, cancel)
+                        cancel.recycle()
+                        expandedCanceled = true
+                    } else {
+                        dispatchToStripTarget(target, ev)
+                    }
+                }
+                return true
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                val target = expandedTarget ?: return super.dispatchTouchEvent(ev)
+                if (!expandedCanceled && ev.actionMasked == MotionEvent.ACTION_UP) dispatchToStripTarget(target, ev)
+                expandedTarget = null
+                expandedCanceled = false
+                return true
+            }
+        }
+        if (expandedTarget != null) return dispatchToStripTarget(expandedTarget!!, ev)
+        return super.dispatchTouchEvent(ev)
+    }
+
+    private fun expandedTouchTarget(x: Float, y: Float): View? {
+        val targets = touchTargets()
+        val blockers = targets + listOf<View>(copyChip, statusText, noticeText, inlineArea)
+        for (target in blockers) {
+            if (!target.isShown) continue
+            if (!boundsInRoot(target, this, hitRect)) continue
+            if (x >= hitRect.left && x < hitRect.right && y >= hitRect.top && y < hitRect.bottom) return null
+        }
+        val minTouch = px(48f)
+        var best: View? = null
+        var bestDistance = Float.MAX_VALUE
+        for (target in targets) {
+            if (!target.isShown || !target.isEnabled || !target.isClickable) continue
+            if (!expandedBoundsIn(target, this, minTouch, hitRect)) continue
+            if (x >= hitRect.left && x < hitRect.right && y >= hitRect.top && y < hitRect.bottom) {
+                val cx = (hitRect.left + hitRect.right) / 2f
+                val cy = (hitRect.top + hitRect.bottom) / 2f
+                val distance = (x - cx) * (x - cx) + (y - cy) * (y - cy)
+                if (distance < bestDistance) { bestDistance = distance; best = target }
+            }
+        }
+        return best
+    }
+
+    private fun dispatchToStripTarget(target: View, ev: MotionEvent): Boolean {
+        boundsInRoot(target, this, hitRect)
+        val localX = (ev.x - hitRect.left).coerceIn(0f, (target.width - 1).coerceAtLeast(0).toFloat())
+        val localY = (ev.y - hitRect.top).coerceIn(0f, (target.height - 1).coerceAtLeast(0).toFloat())
+        val copy = MotionEvent.obtain(ev)
+        copy.setLocation(localX, localY)
+        val handled = target.dispatchTouchEvent(copy)
+        copy.recycle()
+        return handled
     }
 
     /** A slot's word: [StripText.SIZE] when it fits, smaller (down to [StripText.MIN]) before the
@@ -425,12 +564,13 @@ internal class StripView(context: Context, private val ime: HexKeyboard, private
         }
     }
 
-    /** One of the strip's tools: its icon on the strip's line, with the cancel key's round press. */
-    private fun toolButton(res: Int, label: Int, action: () -> Unit) = FrameLayout(context).apply {
+    /** One of the strip's tools: its icon on the strip's line, with the cancel key's round press; its touch
+     * target reaches at least 48dp in each direction without changing the cell layout. */
+    private fun toolButton(res: Int, label: Int, action: () -> Unit) = TouchFrameLayout(context, px(48f)).apply {
         isFocusable = true; contentDescription = context.getString(label)
         addView(View(context).apply { isDuplicateParentStateEnabled = true; background = pressable(android.graphics.Color.TRANSPARENT) },
-            LayoutParams(pill, pill, Gravity.CENTER))
-        addView(icon(res), LayoutParams(dp(19), dp(19), Gravity.CENTER))
+            FrameLayout.LayoutParams(pill, pill, Gravity.CENTER))
+        addView(icon(res), FrameLayout.LayoutParams(dp(19), dp(19), Gravity.CENTER))
         setOnClickListener { host.flushRollover(); action() }
     }
     private fun icon(res: Int) = ImageView(context).apply { setImageResource(res); imageTintList = ColorStateList.valueOf(ink) }

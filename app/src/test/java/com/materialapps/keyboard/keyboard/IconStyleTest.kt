@@ -46,4 +46,10 @@ class IconStyleTest {
             }
         }
     }
+
+    @Test fun theDirectionalBackArrowAutoMirrors() {
+        val ns = "http://schemas.android.com/apk/res/android"
+        assertEquals("true", root("ic_back").getAttributeNS(ns, "autoMirrored"))
+        assertEquals("true", root("ic_chevron_right").getAttributeNS(ns, "autoMirrored"))
+    }
 }

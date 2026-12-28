@@ -10,6 +10,24 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ### Added
 
+- Keyboard menu root rows: Keyboard settings (opens Settings › Keyboard), Clipboard
+  and Languages, with Back returning to the root; the Languages chooser ends with
+  Add languages…, which opens Settings › Languages (language packs) via a new
+  `PAGE_LANGUAGES` launch extra. The root page title is now "Keyboard menu"
+  (default string `keyboard_menu_tools` updated). The strip's closed-menu label is
+  now tappable/focusable and opens the keyboard menu root directly, and submenu
+  titles show a small back arrow (the root title is plain non-tappable text).
+- Strip Undo chip: while an autocorrection can be reverted, a compact Undo button
+  appears beside the menu label regardless of the Keyboard tools lab or the
+  suggestions showing, and disappears when no undo is available.
+- Clipboard page: the current clip gets a quiet visible "Current" label; deleting
+  the live current row now reads "Clear clipboard" and asks for confirmation at
+  the bottom before clearing the system clipboard, while stored rows still delete
+  immediately from history only. Empty and limit notes now say unpinned items
+  expire automatically and pins stay (no hardcoded retention time).
+- 48dp touch targets: strip tool/slot/close/expand controls and Action Bar cells
+  expand their touch areas (including a vertical band below the strip/Action Bar
+  rows and hit-rect expansion) without changing the drawn layout or height.
 - Polish language pack: Polski downloads as an HXTM v3 pack (`lang-packs-4/pl.zip`,
   listed in `typing-packs.json`), built from upstream Hex iOS `pl.hextm` and
   `pl.capitals` plus `pl.valid` converted from iOS's `pl.validb` word list.
@@ -20,6 +38,13 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ### Changed
 
+- Action bar: Menu is pinned outside the horizontally scrollable tool row on the
+  chevron's side (left-anchored pinned left; mirrored pinned right), so the nine
+  default tools no longer hide Menu/Settings off-screen; the remaining tools still
+  scroll with fading edges and mirror order. Undo, Redo, Copy and Paste now dim
+  (alpha 0.45) and stop taking taps while unavailable, refreshing on history,
+  selection and primary-clipboard changes. Copy needs a selection; Paste needs a
+  primary clip.
 - Setup and settings copy: replaced the leftover dictation wording in setup
   (welcome title, try step) and settings (expand button, SwiftKey layout,
   hardware keyboard) with typing-only wording; the welcome title is now

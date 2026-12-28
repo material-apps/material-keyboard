@@ -92,11 +92,12 @@ private class RecentEntry(val entry: ClipboardEntry, val copiedAt: Long, val cur
 /** The Hex menu's Clipboard page (Labs › Keyboard › Clipboard history): a compact list of each kept text or
  * image on one 48dp row (pinned first, pinned rows filled in the modifier colour and unpinned rows in the key
  * colour); the current clip is marked current in its own group (a pinned match stays among pinned, while an
- * unpinned match or a live not-yet-stored clip sits in the recent group ordered by copy time, so a later
- * unpin sorts above an older current clip) and named "Current" for TalkBack, not highlighted. Followed by the
- * quiet limit note and Clear at the very bottom (asking first, and saying that pinned items stay). A tap types
- * the text or pastes the image and closes the menu; each row ends in 48dp Pin/Unpin (while history is on) and
- * Delete buttons.
+ * unpinned match or a live not-yet-stored clip sits in the recent group ordered by copy time, so a later unpin
+ * sorts above an older current clip), shows a quiet "Current" label and is named "Current" for TalkBack.
+ * Followed by the quiet limit note and Clear at the very bottom (asking first, and saying that pinned items
+ * stay). A tap types the text or pastes the image and closes the menu; each row ends in 48dp Pin/Unpin (while
+ * history is on) and Delete buttons (the live current row's reads "Clear clipboard" and confirms at the bottom
+ * before clearing the system clipboard, while a stored row's Delete removes only its history entry at once).
  * The rows take the system's key colour, as the emoji panel does, whatever the key colours. */
 internal class ClipboardPage(private val context: Context, private val palette: KeyboardPalette, private val body: LinearLayout,
                              private val paste: (String) -> Unit, private val redraw: () -> Unit,
@@ -105,8 +106,14 @@ internal class ClipboardPage(private val context: Context, private val palette: 
                              private val pasteCurrent: () -> Unit = {},
                              private val clearCurrent: () -> Unit = {},
                              private val historyOn: () -> Boolean = { true }) {
-    /** Whether Clear is asking; reset when the page opens. */
-    var clearing = false
+    /** Whether Clear is asking for confirmation; reset when the page opens. */
+    private var clearing = false
+    /** Whether clearing the live current clip is asking for confirmation; reset when the page opens. */
+    private var confirmingCurrent = false
+
+    /** Any pending confirmation is dropped when the page opens afresh. */
+    fun resetConfirms() { clearing = false; confirmingCurrent = false }
+
     private val density = context.resources.displayMetrics.density
     private fun dp(n: Float) = (density * n).roundToInt()
     private fun s(id: Int) = context.getString(id)
@@ -116,12 +123,15 @@ internal class ClipboardPage(private val context: Context, private val palette: 
         val on = historyOn()
         val history = if (on) ClipboardHistory.items(context) else emptyList()
         val entries = clipboardEntries(history, current())
+        val hasLive = entries.any { it is ClipboardEntry.LiveText || it is ClipboardEntry.LiveImage }
+        if (confirmingCurrent && !hasLive) confirmingCurrent = false
         if (!on) {
             body.addView(text(s(R.string.keyboard_clipboard_off), 14f, 450, R.color.quiet).apply {
                 setPadding(dp(16f), dp(16f), dp(16f), if (entries.isEmpty()) dp(24f) else dp(6f))
             }, LinearLayout.LayoutParams(-1, -2))
             if (entries.isEmpty()) return
             entries.forEach(::tile)
+            footer(unpinned = 0, hasLive = hasLive)
             body.addView(View(context), LinearLayout.LayoutParams(-1, dp(KeyboardMetrics.GAP)))
             return
         }
@@ -135,32 +145,45 @@ internal class ClipboardPage(private val context: Context, private val palette: 
         body.addView(text(s(R.string.clipboard_limit_note), 12f, 450, R.color.quiet).apply {
             setPadding(dp(16f), dp(12f), dp(16f), 0)
         }, LinearLayout.LayoutParams(-1, -2))
-        footer(history.count { !it.pinned })
+        footer(history.count { !it.pinned }, hasLive)
         body.addView(View(context), LinearLayout.LayoutParams(-1, dp(KeyboardMetrics.GAP)))
     }
 
-    /** The bottom Clear area below the limit note: while Clear asks, the question padded 16dp sideways on its
-     * own line with end-aligned Cancel and Clear actions under it; otherwise a centered full-width Clear action
-     * while anything unpinned can go. Nothing while every kept copy is pinned. */
-    private fun footer(unpinned: Int) {
-        if (clearing && unpinned > 0) {
-            body.addView(text(context.resources.getQuantityString(R.plurals.keyboard_clipboard_clear_confirm, unpinned, unpinned),
-                13f, 500, R.color.ink).apply {
-                    maxLines = 2; setPadding(dp(16f), dp(12f), dp(16f), 0)
-                }, LinearLayout.LayoutParams(-1, -2))
-            val actions = LinearLayout(context).apply {
-                gravity = Gravity.CENTER_VERTICAL or Gravity.END; setPadding(dp(4f), 0, dp(4f), 0)
+    /** The bottom Clear area below the limit note: while a confirmation asks, the question padded 16dp sideways
+     * on its own line with end-aligned Cancel and Clear/Clear clipboard actions under it; otherwise a centered
+     * full-width Clear action while anything unpinned can go. Nothing while every kept copy is pinned. */
+    private fun footer(unpinned: Int, hasLive: Boolean) {
+        if (confirmingCurrent && hasLive) {
+            confirm(s(R.string.keyboard_clipboard_clear_current_confirm), R.string.keyboard_clipboard_clear) {
+                confirmingCurrent = false
+                clearCurrent()
+                redraw()
             }
-            actions.addView(action(R.string.keyboard_clipboard_cancel) { clearing = false; redraw() }
-                .apply { minimumHeight = dp(48f) })
-            actions.addView(action(R.string.keyboard_clipboard_clear) {
-                ClipboardHistory.clearUnpinned(context); clearing = false; redraw()
-            }.apply { minimumHeight = dp(48f) })
-            body.addView(actions, LinearLayout.LayoutParams(-1, -2))
+        } else if (clearing && unpinned > 0) {
+            confirm(context.resources.getQuantityString(R.plurals.keyboard_clipboard_clear_confirm, unpinned, unpinned),
+                R.string.keyboard_clipboard_clear) {
+                ClipboardHistory.clearUnpinned(context)
+                clearing = false
+                redraw()
+            }
         } else if (unpinned > 0) {
-            body.addView(action(R.string.keyboard_clipboard_clear) { clearing = true; redraw() }
+            body.addView(action(R.string.keyboard_clipboard_clear) { clearing = true; confirmingCurrent = false; redraw() }
                 .apply { minimumHeight = dp(48f) }, LinearLayout.LayoutParams(-1, -2))
         }
+    }
+
+    /** A bottom in-page confirmation: a quiet question line then end-aligned Cancel and confirm actions. */
+    private fun confirm(question: String, confirmLabel: Int, confirm: () -> Unit) {
+        body.addView(text(question, 13f, 500, R.color.ink).apply {
+            maxLines = 2; setPadding(dp(16f), dp(12f), dp(16f), 0)
+        }, LinearLayout.LayoutParams(-1, -2))
+        val actions = LinearLayout(context).apply {
+            gravity = Gravity.CENTER_VERTICAL or Gravity.END; setPadding(dp(4f), 0, dp(4f), 0)
+        }
+        actions.addView(action(R.string.keyboard_clipboard_cancel) { clearing = false; confirmingCurrent = false; redraw() }
+            .apply { minimumHeight = dp(48f) })
+        actions.addView(action(confirmLabel) { confirm() }.apply { minimumHeight = dp(48f) })
+        body.addView(actions, LinearLayout.LayoutParams(-1, -2))
     }
 
     private fun tile(entry: ClipboardEntry) {
@@ -175,7 +198,7 @@ internal class ClipboardPage(private val context: Context, private val palette: 
             isFocusable = true
             contentDescription = describe(entry)
             setOnClickListener {
-                clearing = false
+                clearing = false; confirmingCurrent = false
                 when (entry) {
                     is ClipboardEntry.Stored -> if (entry.item.isImage) {
                         if (entry.current) pasteCurrent() else pasteImage(entry.item.uri!!)
@@ -196,6 +219,13 @@ internal class ClipboardPage(private val context: Context, private val palette: 
             }
             is ClipboardEntry.LiveText -> Unit
         }
+        // A quiet visible "Current" marker before the preview; the row's TalkBack name already carries it too.
+        if (entry.current) {
+            row.addView(text(s(R.string.keyboard_clipboard_current), 11f, 550, R.color.quiet).apply {
+                maxLines = 1
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }, LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8f) })
+        }
         val preview = when (entry) {
             is ClipboardEntry.Stored -> if (entry.item.isImage) null else ClipboardRules.preview(entry.item.text)
             is ClipboardEntry.LiveText -> ClipboardRules.preview(entry.text)
@@ -213,8 +243,11 @@ internal class ClipboardPage(private val context: Context, private val palette: 
             row.addView(tileAction(if (pinned) R.string.keyboard_clipboard_unpin else R.string.keyboard_clipboard_pin,
                 R.drawable.ic_pin, pinned) { togglePin(entry) }, LinearLayout.LayoutParams(dp(48f), dp(48f)))
         }
-        row.addView(tileAction(R.string.keyboard_clipboard_delete, R.drawable.ic_trash, false) { delete(entry) },
-            LinearLayout.LayoutParams(dp(48f), dp(48f)))
+        // The live current row's delete clears Android's clipboard, so it says so and asks first; a stored row's
+        // delete removes only its history entry immediately (even when it matches the current clip).
+        val live = entry is ClipboardEntry.LiveText || entry is ClipboardEntry.LiveImage
+        row.addView(tileAction(if (live) R.string.keyboard_clipboard_clear_current else R.string.keyboard_clipboard_delete,
+            R.drawable.ic_trash, false) { delete(entry) }, LinearLayout.LayoutParams(dp(48f), dp(48f)))
         body.addView(row, LinearLayout.LayoutParams(-1, -2).apply {
             val side = dp(KeyboardMetrics.SIDE + KeyboardMetrics.GAP / 2)
             marginStart = side; marginEnd = side; topMargin = dp(KeyboardMetrics.GAP)
@@ -234,7 +267,7 @@ internal class ClipboardPage(private val context: Context, private val palette: 
     }
 
     private fun togglePin(entry: ClipboardEntry) {
-        clearing = false
+        clearing = false; confirmingCurrent = false
         when (entry) {
             is ClipboardEntry.Stored -> ClipboardHistory.pinItem(context, entry.item, !entry.item.pinned)
             is ClipboardEntry.LiveText -> if (historyOn()) {
@@ -252,10 +285,17 @@ internal class ClipboardPage(private val context: Context, private val palette: 
     private fun delete(entry: ClipboardEntry) {
         clearing = false
         when (entry) {
-            is ClipboardEntry.Stored -> ClipboardHistory.deleteItem(context, entry.item)
-            is ClipboardEntry.LiveText, is ClipboardEntry.LiveImage -> clearCurrent()
+            is ClipboardEntry.Stored -> {
+                confirmingCurrent = false
+                ClipboardHistory.deleteItem(context, entry.item)
+                redraw()
+            }
+            // The live clip is Android's primary clipboard: ask at the bottom before clearing it.
+            is ClipboardEntry.LiveText, is ClipboardEntry.LiveImage -> {
+                confirmingCurrent = true
+                redraw()
+            }
         }
-        redraw()
     }
 
     /** A 48dp tile button with its own accessible name; selected fills its background and darkens its icon. Pressing

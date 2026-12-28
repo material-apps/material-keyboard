@@ -128,7 +128,10 @@ class HexKeyboard : InputMethodService() {
             key == TypingPreferences.ACTION_SELECT_ALL || key == TypingPreferences.ACTION_COPY ||
             key == TypingPreferences.ACTION_PASTE || key == TypingPreferences.ACTION_CLIPBOARD ||
             key == TypingPreferences.ACTION_ONE_HANDED ||
-            key == TypingPreferences.ACTION_SETTINGS || key == TypingPreferences.ACTION_ORDER) view?.refreshActionBar()
+            key == TypingPreferences.ACTION_SETTINGS || key == TypingPreferences.ACTION_ORDER) {
+            view?.refreshActionBar()
+            watchClipboard()
+        }
         if (key == TypingPreferences.SWIFTKEY_LAYOUT) engine.swiftKeyLayoutChanged()
         if (key == TypingPreferences.COMPACT_GERMAN) engine.compactGermanChanged()
         if (key == TypingPreferences.LOCAL_CURRENCY) engine.localCurrencyChanged()
@@ -151,8 +154,9 @@ class HexKeyboard : InputMethodService() {
         }
         if (key == TypingPreferences.OFFER_COPIED || key == TypingPreferences.CLIPBOARD_HISTORY) view?.toolsChanged()
     }
-    // The strip's Paste tool comes and goes with the clipboard (Labs › Keyboard › Keyboard tools): the
-    // listener exists only while the lab is on and the input view is shown.
+    // The strip's Paste tool (Labs › Keyboard › Keyboard tools) and the Action Bar's Paste tool follow the
+    // clipboard: the listener exists while the input view is shown and either the lab or the Action Bar Paste
+    // tool is enabled.
     private val clipboard by lazy { getSystemService(ClipboardManager::class.java) }
     @Volatile private var hasClip = false
     private val clipboardChanged = ClipboardManager.OnPrimaryClipChangedListener {
@@ -166,7 +170,8 @@ class HexKeyboard : InputMethodService() {
     /** The keys Hex took in [onKeyDown], so their lift goes with them. */
     private val taken = HashSet<Int>()
     private fun watchClipboard() {
-        val watch = viewing && feedback.keyboardTools
+        // The Action Bar's Paste tool follows the primary clipboard too (not only the Keyboard tools lab).
+        val watch = viewing && (feedback.keyboardTools || feedback.actionPaste)
         if (watch == watchingClipboard) return
         watchingClipboard = watch
         if (watch) {
@@ -388,6 +393,8 @@ class HexKeyboard : InputMethodService() {
                                    candidatesStart: Int, candidatesEnd: Int) {
         super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
         engine.updateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd)
+        // Copy availability and the strip's Undo chip follow the selection.
+        view?.toolsChanged()
     }
 
     // Android 11's inline autofill suggestions (Labs › Keyboard › Password manager suggestions): the
@@ -546,6 +553,8 @@ class HexKeyboard : InputMethodService() {
         val manager = clipboard ?: return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) manager.clearPrimaryClip()
         else manager.setPrimaryClip(ClipData.newPlainText("", ""))
+        hasClip = manager.hasPrimaryClip()
+        engine.clipboardChanged()
     }
     /** The Clipboard page's image paste: the stored image becomes the primary clip and the editor is asked
      * to paste it; where it refuses, the clip stays set for the person's own paste. Never in a password field. */
@@ -553,11 +562,16 @@ class HexKeyboard : InputMethodService() {
         if (engine.secure) return
         val connection = currentInputConnection ?: return
         clipboard?.setPrimaryClip(ClipData.newUri(contentResolver, "image", uri))
+        hasClip = true
+        engine.clipboardChanged()
         connection.performContextMenuAction(android.R.id.paste)
     }
     /** The strip's Settings tool: Hex opens on its Keyboard page, not Home. */
-    internal fun openKeyboardSettings() = startActivity(Intent(this, MainActivity::class.java)
-        .putExtra(MainActivity.EXTRA_PAGE, MainActivity.PAGE_KEYBOARD)
+    internal fun openKeyboardSettings() = openSettingsPage(MainActivity.PAGE_KEYBOARD)
+    /** The keyboard menu's Languages › Add languages… row: Hex opens on Settings › Languages (language packs). */
+    internal fun openLanguageSettings() = openSettingsPage(MainActivity.PAGE_LANGUAGES)
+    private fun openSettingsPage(page: String) = startActivity(Intent(this, MainActivity::class.java)
+        .putExtra(MainActivity.EXTRA_PAGE, page)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP))
 
     /** Settings › Keyboard › Keyboard layout or languages changed: the keys' language, rows and suggestions

@@ -366,8 +366,9 @@ internal class KeyboardEngine(
                 forgetSwipe(); retries.forget(); showStrip(emptyList())
             }
             refreshCaps()
-            // The strip's Undo tool follows the autocorrection still being right before the cursor.
-            if (feedback.keyboardTools && undo != null) surface?.toolsChanged()
+            // The strip's Undo chip follows the autocorrection still being right before the cursor, regardless of
+            // the Keyboard tools lab.
+            if (undo != null) surface?.toolsChanged()
         }
     }
 
@@ -1040,7 +1041,7 @@ internal class KeyboardEngine(
                     teachEnd(b, fix); w.reset()
                     afterSpace(now, advanceBefore(b, fix.original.length, fix.replacement + " "))
                     if (feedback.marksTakeFixSpace) fixedAnchor = spaceAnchor
-                    if (feedback.keyboardTools) surface?.toolsChanged()
+                    surface?.toolsChanged()
                     return
                 }
             }
@@ -1137,7 +1138,7 @@ internal class KeyboardEngine(
                     undo = Undo(lang, fix.original, fix.replacement, speed, trailing = value)
                     if (caretBase >= 0) recordExpectedCaret(caretBase + fix.replacement.length + value.length - fix.original.length)
                     showPredictions(advanceBefore(text, fix.original.length, fix.replacement + value))
-                    if (feedback.keyboardTools) surface?.toolsChanged()
+                    surface?.toolsChanged()
                     inputDone()
                     return
                 }
@@ -1174,7 +1175,7 @@ internal class KeyboardEngine(
         val last = undo
         undo = null
         if (last != null && revert(last)) {
-            if (feedback.keyboardTools) surface?.toolsChanged()
+            surface?.toolsChanged()
             showStrip(listOf(Suggestion(last.original.substringAfterLast(' '), Suggestion.Kind.Typed))); return
         }
         val w = word
@@ -1295,6 +1296,8 @@ internal class KeyboardEngine(
     /** Whether the keyboard's own edit history has an edit to undo or put in again (the Action Bar's tools). */
     val canUndo get() = history.canUndo
     val canRedo get() = history.canRedo
+    /** Whether the editor has a selection the Action Bar's Copy tool can copy. */
+    val canCopy get() = !secure && target.connected && hasSelection()
     /** The Action Bar's Undo: takes back the last edit Hex made when its history still matches the field. */
     fun undoEdit(): Boolean = applyHistory(undo = true)
     /** The Action Bar's Redo: puts back the last edit Hex's Undo took back. */

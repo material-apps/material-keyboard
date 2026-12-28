@@ -53,7 +53,7 @@
     <string name="keyboard_one_handed_announce_left">One-handed keyboard on the left</string>
     <string name="keyboard_one_handed_announce_off">One-handed mode off</string>
     <string name="keyboard_action_menu">Menu</string>
-    <string name="keyboard_menu_tools">Tools</string>
+    <string name="keyboard_menu_tools">Keyboard menu</string>
     <string name="keyboard_tools_reorder">Reorder tools</string>
     <string name="keyboard_menu_section_action_bar">Action bar</string>
     <string name="keyboard_tools_reset">Reset tools</string>
@@ -105,11 +105,13 @@
     <string name="keyboard_menu_accents">More characters</string>
     <string name="keyboard_menu_clipboard">Clipboard</string>
     <string name="keyboard_paste_copied">Paste “%1$s”</string>
-    <string name="keyboard_clipboard_empty">Text and images you copy appear here · pin to keep them</string>
+    <string name="keyboard_clipboard_empty">Text and images you copy appear here · unpinned items expire; pin to keep them</string>
     <string name="keyboard_clipboard_off">Clipboard history is off · turn it on in Settings › Labs</string>
-    <string name="clipboard_limit_note">Keeps up to 20 recent and 20 pinned items; pinned items always stay.</string>
+    <string name="clipboard_limit_note">Keeps up to 20 recent and 20 pinned items; unpinned items are removed automatically. Pinned items stay.</string>
     <string name="clipboard_image">Image</string>
     <string name="keyboard_clipboard_current">Current</string>
+    <string name="keyboard_clipboard_clear_current">Clear clipboard</string>
+    <string name="keyboard_clipboard_clear_current_confirm">Clear the clipboard?</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">Clear %d copied item? Pinned ones stay.</item>
         <item quantity="other">Clear %d copied items? Pinned ones stay.</item>

@@ -11,7 +11,9 @@ import android.graphics.drawable.RippleDrawable
 import android.os.Build
 import android.os.SystemClock
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.view.WindowInsets
@@ -177,7 +179,7 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         panel.addView(topContainer, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, strip.stripHeight))
         panel.addView(keys, LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         if (compact) keys.visibility = GONE
-        menu = KeyboardMenu(context, ime, palette, strip::title, { configure -> closeMenu(configure) }).apply { visibility = GONE }
+        menu = KeyboardMenu(context, ime, palette, { text, atRoot -> strip.title(text, atRoot) }, { configure -> closeMenu(configure) }).apply { visibility = GONE }
         panel.addView(menu, LinearLayout.LayoutParams(-1, keys.menuHeight))
         addView(panel, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT).apply { gravity = Gravity.BOTTOM })
         addView(oneHandedControls, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
@@ -195,6 +197,131 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
         exitOneHandedKey.setOnClickListener { ime.feedback.oneHanded = false }
         status(context.getString(if (compact) R.string.keyboard_hint_hardware else R.string.keyboard_hint_hold))
         restoreActionBar()
+    }
+
+    /** A pointer that went down in the strip's or Action Bar's extra hit band, kept for its whole gesture. */
+    private var bandTarget: View? = null
+    private var bandDownX = 0f
+    private var bandDownY = 0f
+    private var bandCanceled = false
+
+    /** Touches just below the strip or Action Bar rows are routed back into those rows, so their controls get a
+     * 48dp-tall touch target without growing the layout. */
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                bandTarget = null
+                bandCanceled = false
+                if (ev.pointerCount == 1) {
+                    val target = bandRouteTarget(ev.x, ev.y) ?: expandKeyHit(ev.x, ev.y)
+                    if (target != null && dispatchToBandTarget(target, ev)) {
+                        bandTarget = target
+                        bandDownX = ev.x
+                        bandDownY = ev.y
+                        return true
+                    }
+                }
+            }
+            MotionEvent.ACTION_MOVE -> {
+                val target = bandTarget ?: return super.dispatchTouchEvent(ev)
+                if (!bandCanceled) {
+                    val slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
+                    val dx = ev.x - bandDownX
+                    val dy = ev.y - bandDownY
+                    if (dx * dx + dy * dy > slop * slop) {
+                        val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
+                        dispatchToBandTarget(target, cancel)
+                        cancel.recycle()
+                        bandCanceled = true
+                    } else {
+                        dispatchToBandTarget(target, ev)
+                    }
+                }
+                return true
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                val target = bandTarget ?: return super.dispatchTouchEvent(ev)
+                if (!bandCanceled && ev.actionMasked == MotionEvent.ACTION_UP) dispatchToBandTarget(target, ev)
+                bandTarget = null
+                bandCanceled = false
+                return true
+            }
+        }
+        if (bandTarget != null) return dispatchToBandTarget(bandTarget!!, ev)
+        return super.dispatchTouchEvent(ev)
+    }
+
+    /** The chevron's expanded 48dp-wide hit area inside the strip row (the chevron overlays the strip and its
+     * reserved gutter); touches in the extra band below the row are handled by [bandRouteTarget]. */
+    private fun expandKeyHit(x: Float, y: Float): View? {
+        if (compact) return null
+        val key = strip.expandKey
+        if (!topContainer.isShown || topContainer.height <= 0) return null
+        val stripRect = Rect()
+        if (!boundsInRoot(topContainer, this, stripRect)) return null
+        if (y < stripRect.top || y >= stripRect.bottom || x < stripRect.left || x >= stripRect.right) return null
+        val expanded = Rect()
+        if (!expandedBoundsIn(key, this, dp(48), expanded)) return null
+        return if (x >= expanded.left && x < expanded.right && y >= expanded.top && y < expanded.bottom) key else null
+    }
+
+    /** The row whose 48dp-tall touch target continues below its drawn bounds at ([x], [y]), or null. */
+    private fun bandRouteTarget(x: Float, y: Float): View? {
+        // Only while the normal keys sit below the strip (not the menu, emoji panel or compact strip).
+        if (compact || keys.visibility != VISIBLE || keys.emojiOpen) return null
+        val minTouch = dp(48)
+        // Bound how far a row may reach into the keys row so the first key row stays usable in landscape.
+        val maxBand = dp(9)
+        val bar = if (actionBar.isShown && actionBar.height > 0) actionBar else null
+        var barExtra = 0
+        if (bar != null) {
+            val barRect = Rect()
+            if (boundsInRoot(bar, this, barRect)) {
+                val needed = (minTouch - barRect.height()).coerceAtLeast(0)
+                barExtra = needed.coerceAtMost(maxBand)
+                if (barRect.height() < minTouch && barExtra > 0 &&
+                    y >= barRect.bottom && y < barRect.bottom + barExtra &&
+                    x >= barRect.left && x < barRect.right) return bar
+            }
+        }
+        if (!topContainer.isShown || topContainer.height <= 0) return null
+        val stripRect = Rect()
+        if (!boundsInRoot(topContainer, this, stripRect)) return null
+        // When the Action Bar's own row sits above the strip, its expansion takes the top band of the strip;
+        // the strip continues below its drawn bottom by enough to keep its whole target 48dp tall.
+        val barRowShown = barInRow && actionBarRow.visibility == VISIBLE && actionBar.visibility == VISIBLE && bar != null
+        val contentHeight = strip.height - strip.paddingBottom
+        val stripBand = (if (barRowShown) barExtra else 0) +
+            (minTouch - contentHeight).coerceAtLeast(0)
+        val band = stripBand.coerceAtMost(maxBand)
+        val contentBottom = stripRect.top + contentHeight
+        val targetBottom = contentBottom + band
+        if (band > 0 && y >= contentBottom && y < targetBottom &&
+            x >= stripRect.left && x < stripRect.right) {
+            val key = strip.expandKey
+            val keyRect = Rect()
+            if (expandedBoundsIn(key, this, minTouch, keyRect) && x >= keyRect.left && x < keyRect.right) return key
+            return topContainer
+        }
+        return null
+    }
+
+    /** Dispatches [ev] to [target] with its coordinates mapped into the target's own bounds (clamped inside the
+     * drawn row for touches in the extra band). */
+    private fun dispatchToBandTarget(target: View, ev: MotionEvent): Boolean {
+        val rect = Rect()
+        boundsInRoot(target, this, rect)
+        val maxX = (target.width - 1).coerceAtLeast(0).toFloat()
+        val maxY = if (target === topContainer) {
+            (strip.height - strip.paddingBottom - 1).coerceAtLeast(0).toFloat()
+        } else (target.height - 1).coerceAtLeast(0).toFloat()
+        val localX = (ev.x - rect.left).coerceIn(0f, maxX)
+        val localY = (ev.y - rect.top).coerceIn(0f, maxY)
+        val copy = MotionEvent.obtain(ev)
+        copy.setLocation(localX, localY)
+        val handled = target.dispatchTouchEvent(copy)
+        copy.recycle()
+        return handled
     }
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).roundToInt()
@@ -226,8 +353,9 @@ internal class KeyboardView(context: Context, private val ime: HexKeyboard, val 
     override fun shown(slots: List<Suggestion?>) = strip.suggestions(slots)
     override fun toolsChanged() {
         strip.update()
-        // The Action Bar's Undo and Redo follow the keyboard's own edit history.
-        actionBar.updateHistoryEnabled(ime.engine.canUndo, ime.engine.canRedo)
+        // The Action Bar's tools follow the edit history, selection, clipboard and keyboard mode.
+        actionBar.updateToolAvailability(ime.engine.canUndo, ime.engine.canRedo,
+            ime.engine.canCopy, ime.hasClipboard())
     }
     fun notice(notice: StripNotice?) = strip.notice(notice)
     /** The strip's notice showing now, if any. */
