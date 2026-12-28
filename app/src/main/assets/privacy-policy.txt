@@ -16,7 +16,7 @@ Clipboard history
 Clipboard history is on by default and can be turned off in Labs. When enabled, it reads what you copy and keeps up to 20 recent items, plus any you pin, on this device only. It skips content that an app marks as sensitive and anything copied while a password field is open. Turning it off deletes the saved items.
 
 Labs features
-Labs features are off unless you turn them on. Each one keeps only local data on this device and never sends it anywhere. This includes adaptive touch averages used to adjust key centers, the fast-taps adjustment, imported words and your own vocabulary, and words you keep as typed.
+Labs features keep only local data on this device and never send it anywhere. Clipboard history is on by default and can be turned off in Labs; the other Labs features are off unless you turn them on. This includes adaptive touch averages used to adjust key centers, the fast-taps adjustment, imported words and your own vocabulary, and words you keep as typed.
 
 Imported words and the personal dictionary
 Words you import from a file or keep as typed stay on this device. Words you keep are added to Android's personal dictionary, which is stored by Android on this device and may be readable by other keyboards. Removing Material Keyboard does not remove those entries; you can delete them in Android's dictionary settings.

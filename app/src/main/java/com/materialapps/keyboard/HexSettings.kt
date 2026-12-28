@@ -1876,7 +1876,7 @@ private fun PracticeField(practice: String, mod: Modifier = Modifier, change: (S
         value = practice,
         onValueChange = change,
         modifier = mod.fillMaxWidth(),
-        placeholder = { Text(stringResource(R.string.settings_test_keyboard)) },
+        label = { Text(stringResource(R.string.settings_test_keyboard)) },
         maxLines = 4,
     )
 }

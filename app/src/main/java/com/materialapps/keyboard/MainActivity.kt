@@ -83,7 +83,12 @@ class MainActivity : ComponentActivity() {
     private val prefs by lazy { getSharedPreferences("setup", MODE_PRIVATE) }
     private val imm by lazy { getSystemService(InputMethodManager::class.java) }
     private var setup by mutableStateOf(Setup())
+    // Transient on purpose: setup pages are never stored, so a re-run cannot leave the next launch in setup.
     private var page by mutableIntStateOf(0)
+    /** Setup was opened from Home's Run setup again, so Back on its first page returns Home. */
+    private var fromHome by mutableStateOf(false)
+    /** Page 1 moves on to Try by itself once the keyboard is ready; off when Back returns from Try. */
+    private var autoAdvance by mutableStateOf(true)
     private val typing by lazy { TypingPreferences(this) }
     private var enabling: Boolean
         get() = prefs.getBoolean("enabling", false)
@@ -96,7 +101,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // Setup is page 1 and its try page 2 (page 0, the welcome before them, is now part of page 1); Home is 3.
-        page = prefs.getInt("page", 1).coerceIn(1, 3)
         // The keyboard's Settings tool opens Hex on its Keyboard page for the launch that carried the extra.
         // The task keeps its base intent, so a Recents relaunch still carries it: a restored or history
         // launch ignores it.
@@ -106,10 +110,13 @@ class MainActivity : ComponentActivity() {
         for (name in listOf(Settings.Secure.DEFAULT_INPUT_METHOD, Settings.Secure.ENABLED_INPUT_METHODS))
             contentResolver.registerContentObserver(Settings.Secure.getUriFor(name), false, changed)
         refresh()
+        // A normal launch opens Home once setup is complete, otherwise setup page 1; only Run setup again
+        // (Home's setupPage(1)) enters setup from here on.
+        page = if (setup.ready) 3 else 1
         setContent {
             HexTheme {
                 BackHandler(page == 2) { go(1) }
-                BackHandler(page == 1 && setup.ready) { go(3) }
+                BackHandler(page == 1 && fromHome) { go(3) }
                 val motion = MaterialTheme.motionScheme
                 val spatial = motion.defaultSpatialSpec<Float>()
                 val effects = motion.fastEffectsSpec<Float>()
@@ -135,6 +142,9 @@ class MainActivity : ComponentActivity() {
                                 startPage = startPage)
                         } else {
                             SetupScreen(currentPage, setup, ::go,
+                                autoAdvance = autoAdvance,
+                                showUp = currentPage == 2 || fromHome,
+                                up = { if (currentPage == 2) go(1) else go(3) },
                                 enable = { enabling = true; startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
                                 choose = { imm.showInputMethodPicker() })
                         }
@@ -146,8 +156,14 @@ class MainActivity : ComponentActivity() {
 
     private fun go(target: Int) {
         val next = target.coerceIn(1, 3)
+        if (next == 1) {
+            if (page == 3) { fromHome = true; autoAdvance = true }
+            if (page == 2) autoAdvance = false
+        } else if (next == 3) {
+            fromHome = false
+            autoAdvance = false
+        }
         page = next
-        prefs.edit().putInt("page", next).apply()
     }
     private fun refresh() {
         val id = imm.enabledInputMethodList.firstOrNull { it.packageName == packageName }?.id
@@ -175,7 +191,8 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, enable: () -> Unit, choose: () -> Unit) {
+private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, autoAdvance: Boolean,
+                        showUp: Boolean, up: () -> Unit, enable: () -> Unit, choose: () -> Unit) {
     var text by remember(page) { mutableStateOf("") }
     val context = LocalContext.current
     val suggestedPack = remember { suggestedLanguagePack(context) }
@@ -212,8 +229,8 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, enable: () -
                         }
                     },
                     navigationIcon = {
-                        if (practice) {
-                            IconButton(onClick = { go(1) }) {
+                        if (showUp) {
+                            IconButton(onClick = up) {
                                 Icon(
                                     painter = painterResource(R.drawable.ic_back),
                                     contentDescription = stringResource(R.string.back),
@@ -250,12 +267,10 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, enable: () -
                         if (practice) {
                             Practice(text, { text = it }, setup, choose)
                         } else {
-                            // Moves on by itself once the last step is done here, as iPhone Hex's setup does
-                            // (not when Back returns to a page that was already done).
-                            var wasReady by remember { mutableStateOf(setup.ready) }
-                            LaunchedEffect(setup.ready) {
-                                if (setup.ready && !wasReady) { delay(800); go(2) }
-                                wasReady = setup.ready
+                            // Moves on by itself once the keyboard is ready (also when setup is re-run with it
+                            // already enabled); not after Back returns from Try, so Back stays on this page.
+                            LaunchedEffect(setup.ready, autoAdvance) {
+                                if (autoAdvance && setup.ready) { delay(800); go(2) }
                             }
                             Welcome(setup)
                             suggestedPack?.let { pack ->
@@ -266,32 +281,43 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, enable: () -
                             }
                         }
                     }
-                    if (practice && text.isBlank()) {
-                        Row(
+                    if (practice) {
+                        Button(
+                            onClick = { keyboard?.hide(); go(3) },
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.End,
                         ) {
-                            TextButton(onClick = { keyboard?.hide(); go(3) }) {
-                                Text(stringResource(R.string.setup_skip))
+                            Text(stringResource(R.string.setup_done))
+                        }
+                    } else if (setup.ready) {
+                        // Setup already done here: Done leaves for Home, Try it stays as the secondary way in.
+                        Column(Modifier.fillMaxWidth()) {
+                            Button(
+                                onClick = { go(3) },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(stringResource(R.string.setup_done))
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            OutlinedButton(
+                                onClick = { go(2) },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text(stringResource(R.string.setup_next_try))
                             }
                         }
                     } else {
                         val next = setup.next
                         Button(
                             onClick = {
-                                if (practice) {
-                                    keyboard?.hide(); go(3)
-                                } else {
-                                    when (next) {
-                                        Next.Keyboard -> enable()
-                                        Next.Choose -> choose()
-                                        Next.Try -> go(2)
-                                    }
+                                when (next) {
+                                    Next.Keyboard -> enable()
+                                    Next.Choose -> choose()
+                                    Next.Try -> go(2)
                                 }
                             },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Text(stringResource(if (practice) R.string.setup_done else next.label))
+                            Text(stringResource(next.label))
                         }
                     }
                     Spacer(Modifier.height(12.dp))
@@ -368,7 +394,7 @@ private fun Welcome(setup: Setup) {
     )
 }
 
-/** The try page: a field with Hex's keyboard up, to type in before choosing it for good. */
+/** The try page: a field with Material Keyboard up, to type in before choosing it for good. */
 @Composable
 private fun Practice(text: String, change: (String) -> Unit, setup: Setup, choose: () -> Unit) {
     val keyboard = LocalSoftwareKeyboardController.current
@@ -378,12 +404,31 @@ private fun Practice(text: String, change: (String) -> Unit, setup: Setup, choos
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
+    if (!setup.chosen) {
+        // Nothing to type on yet: ask for Material Keyboard first instead of bringing up whichever keyboard is
+        // currently active.
+        Spacer(Modifier.height(12.dp))
+        Text(
+            text = stringResource(R.string.setup_choose_hex_detail),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Spacer(Modifier.height(8.dp))
+        Button(
+            onClick = choose,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.setup_choose_hex))
+        }
+    }
     Spacer(Modifier.height(20.dp))
     val focus = remember { FocusRequester() }
     OutlinedTextField(
         value = text,
         onValueChange = change,
         modifier = Modifier.fillMaxWidth().focusRequester(focus),
+        enabled = setup.chosen,
+        label = { Text(stringResource(R.string.setup_try_label)) },
         placeholder = { Text(stringResource(R.string.setup_try_hint)) },
         minLines = 2,
         maxLines = 4,
@@ -393,13 +438,8 @@ private fun Practice(text: String, change: (String) -> Unit, setup: Setup, choos
         ),
     )
     val windowFocused = LocalWindowInfo.current.isWindowFocused
-    LaunchedEffect(windowFocused) {
-        if (windowFocused) { focus.requestFocus(); keyboard?.show() }
-    }
-    if (!setup.chosen) {
-        TextButton(onClick = choose) {
-            Text(stringResource(R.string.setup_choose_hex))
-        }
+    LaunchedEffect(setup.chosen, windowFocused) {
+        if (setup.chosen && windowFocused) { focus.requestFocus(); keyboard?.show() }
     }
 }
 

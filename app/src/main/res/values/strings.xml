@@ -9,7 +9,7 @@
 
     <!-- Setup -->
     <string name="setup_on_device" formatted="false">On-device typing</string>
-    <string name="setup_welcome_title">Talk instead of type,\nin any app.</string>
+    <string name="setup_welcome_title">Type in any app,\nprivately.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Current keyboard</string>
     <string name="setup_keyboard_enabled">Choose Material Keyboard in the list</string>
@@ -23,14 +23,15 @@
     <string name="setup_next_choose">Choose keyboard</string>
     <string name="setup_next_try">Try it</string>
     <string name="setup_try_title">Try the keyboard</string>
-    <string name="setup_try_detail">Hold the microphone key, say a few words, then let go.</string>
+    <string name="setup_try_detail">Tap or swipe a few words here to try it.</string>
+    <string name="setup_try_label">Type here to try it</string>
     <string name="setup_try_hint">Your words appear here</string>
     <string name="setup_choose_hex">Choose Material Keyboard</string>
+    <string name="setup_choose_hex_detail">Choose Material Keyboard to start typing.</string>
     <string name="setup_language_pack_title">Add %1$s keyboard?</string>
     <string name="setup_language_pack_detail">%1$s · downloads once and stays on this phone</string>
     <string name="setup_language_pack_installed">%1$s keyboard installed</string>
     <string name="setup_language_pack_not_now">Not now</string>
-    <string name="setup_skip">Skip for now</string>
     <string name="setup_done">Done</string>
 
     <!-- The speech model, in setup and in Dictation -->
@@ -89,7 +90,7 @@
     <string name="languages_retry">Retry</string>
     <string name="settings_active_language">Active language</string>
     <string name="settings_enabled_languages">Languages on this keyboard</string>
-    <string name="settings_enabled_languages_detail">Turn languages on here, then hold the space bar to switch between them.</string>
+    <string name="settings_enabled_languages_detail">Turn languages on here, then switch between them by holding the space bar (with Hold space set to Change language) or from the keyboard menu.</string>
     <string name="settings_last_language_hint">At least one language stays on</string>
     <string name="settings_layout_follows">Follows your phone · %1$s</string>
     <string name="settings_keyboard_height">Height</string>
@@ -118,9 +119,9 @@
     <string name="settings_privacy_line">Your words stay on this phone</string>
     <string name="settings_privacy_detail">Material Keyboard keeps what you type and its typing data on this phone; suggestions and corrections run on the device. It uploads nothing you type. The only network use is the language pack you choose to download from GitHub Releases.</string>
     <string name="settings_privacy_labs">Some labs keep something on this phone and never send it:</string>
-    <string name="settings_privacy_lab_touch">An average of where you tap each key. Delete what Material Keyboard learned in Labs removes it.</string>
-    <string name="settings_privacy_lab_fast_taps">One number for how much looser fast taps are read, tuned from the autocorrections you undo and the fixes you pick. Turning it off, or Delete what Material Keyboard learned in Labs, resets it.</string>
-    <string name="settings_privacy_lab_clipboard">Reads what you copy and keeps the last 20 texts and images for 24 hours unless you pin it, skipping what an app marks as sensitive and anything copied while a password field is open. You can change how long they stay in Labs. Turning it off deletes them.</string>
+    <string name="settings_privacy_lab_touch">An average of where you tap each key. Reset touch learning removes it.</string>
+    <string name="settings_privacy_lab_fast_taps">One number for how much looser fast taps are read, tuned from the autocorrections you undo and the fixes you pick. Turning it off resets it.</string>
+    <string name="settings_privacy_lab_clipboard">Reads what you copy and keeps the last 20 texts and images until they expire, 24 hours by default unless you pin them (Keep copied items for changes how long they stay), skipping what an app marks as sensitive and anything copied while a password field is open. Turning it off deletes them.</string>
     <string name="settings_privacy_lab_words">The words from a file you choose to import. Turning it off stops the suggestions; Remove imported words deletes them.</string>
     <string name="settings_privacy_lab_learned">Words you keep as typed, added to Android’s personal dictionary, which other keyboards can read too. Remove them there, or tap the line Material Keyboard shows when it adds one; uninstalling Material Keyboard leaves them.</string>
     <string name="settings_privacy_policy">Privacy policy</string>
@@ -191,7 +192,7 @@
     <string name="number_row">Number row</string>
     <string name="number_row_detail">Shows 1–0 above the letters</string>
     <string name="settings_expand_left">Expand button on the left</string>
-    <string name="settings_expand_left_detail">Puts the expand button, its chevron and the Action Bar tools at the left end of the strip, with the mic placeholder at the right; off mirrors them to the right end</string>
+    <string name="settings_expand_left_detail">Puts the expand button, its chevron and the Action Bar tools at the left end of the strip; off mirrors them to the right end</string>
     <string name="settings_action_bar_mode">Action bar position</string>
     <string name="settings_action_bar_mode_row">Above suggestions</string>
     <string name="settings_action_bar_mode_overlay">Over the suggestions</string>
@@ -272,7 +273,7 @@
     <string name="closing_quote_takes_space">Closing quotes take the space</string>
     <string name="closing_quote_takes_space_detail">A closing quote typed while a quote is open goes against the word before it</string>
     <string name="swiftkey_layout">SwiftKey layout</string>
-    <string name="swiftkey_layout_detail">SwiftKey\'s held symbols, bottom row and symbol pages; hold comma to talk</string>
+    <string name="swiftkey_layout_detail">SwiftKey\'s held symbols, bottom row and symbol pages</string>
     <string name="compact_german">Compact German layout</string>
     <string name="compact_german_detail">German QWERTZ without the ü, ö and ä keys; hold a, o or u for them</string>
     <string name="learn_words">Learn new words</string>
@@ -291,7 +292,7 @@
     <string name="adaptive_touch_reset_confirm">Reset touch learning?</string>
     <string name="adaptive_touch_reset_action">Reset</string>
     <string name="clipboard_history">Clipboard history</string>
-    <string name="clipboard_history_detail">Reads what you copy and keeps the last 20 texts and images on this phone for 24 hours unless you pin them; Keep copied items for changes how long they stay. Skips what an app marks as sensitive. Turning it off deletes them.</string>
+    <string name="clipboard_history_detail">Reads what you copy and keeps the last 20 texts and images on this phone until they expire, 24 hours by default unless you pin them; Keep copied items for changes how long they stay. Skips what an app marks as sensitive. Turning it off deletes them.</string>
     <string name="settings_clipboard_retention">Keep copied items for</string>
     <string name="settings_clipboard_retention_hour">1 hour</string>
     <string name="settings_clipboard_retention_day">24 hours</string>
@@ -302,7 +303,7 @@
     <string name="password_manager_suggestions">Password manager suggestions</string>
     <string name="password_manager_suggestions_detail">Show logins, codes and cards from your autofill service in the suggestion strip</string>
     <string name="hardware_keyboard">Hardware keyboard</string>
-    <string name="hardware_keyboard_detail">With a Bluetooth or USB keyboard connected, keeps a strip with the mic and suggestions instead of hiding the keyboard, and corrects what you type on it</string>
+    <string name="hardware_keyboard_detail">With a Bluetooth or USB keyboard connected, keeps a strip with suggestions instead of hiding the keyboard, and corrects what you type on it</string>
 <string name="volume_in_menu">Volume in the keyboard menu</string>
     <string name="volume_in_menu_detail">Adds Volume to the keyboard menu, which opens the phone’s volume controls</string>
     <string name="key_click_volume">Key click volume</string>

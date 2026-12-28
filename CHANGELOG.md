@@ -20,6 +20,27 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ### Changed
 
+- Setup and settings copy: replaced the leftover dictation wording in setup
+  (welcome title, try step) and settings (expand button, SwiftKey layout,
+  hardware keyboard) with typing-only wording; the welcome title is now
+  "Type in any app, privately." and the try step invites typing or swiping.
+- Setup flow: a normal launch opens Home once setup is complete; setup pages
+  are no longer stored, so "Run setup again" cannot leave the next launch in
+  setup. On a ready first page Done is the primary button and Try it is
+  secondary, the enable step keeps advancing when the keyboard is already
+  enabled (but Back from Try stays on the first page), and Back/Up work on
+  every page (first page returns Home when setup was re-run, otherwise leaves
+  the app).
+- Setup practice: the try field has a label, isn't focused and doesn't bring up
+  the keyboard until Material Keyboard is chosen, shows a prominent Choose
+  Material Keyboard button with a supporting line otherwise, and is disabled
+  until then; the settings practice field is now labelled instead of only
+  showing a placeholder.
+- Copy consistency: Hold space and language-switching lines no longer imply a
+  space-bar hold always switches languages, clipboard retention text no longer
+  hard-codes 24 hours (it stays the default), the privacy policy now says
+  clipboard history is on by default while the other Labs are off, and the
+  Labs learning lines name Reset touch learning instead of a removed row.
 - Keyboard languages are now only those with an HXTM v3 typing model: English
   (bundled) plus the downloadable Spanish, German, French, Italian, Norwegian
   Bokmål, Polish and Portuguese packs. Removed the layout-only Russian, Hungarian,
@@ -33,6 +54,8 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
   `hungarian_qwerty`, `hungarian_qwerty_detail`, `keyboard_numbers_label_arabic`
   and `keyboard_letters_label_arabic`; translated copies in the locale files stay
   for a later locale cleanup.
+- Removed the default string `setup_skip` ("Skip for now"); Done replaces it on
+  the try page. Locale copies stay for the later locale cleanup.
 
 ## [0.1.40] - 2026-12-27
 
