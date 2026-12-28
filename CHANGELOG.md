@@ -8,6 +8,10 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [0.1.41] - 2026-12-28
+
 ### Added
 
 - Settings › Keyboard gained the standard controls that had lived in Labs:
@@ -110,6 +114,11 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
   Swedish and Turkish layouts and the Labs Arabic layout option, along with the
   Labs Hungarian QWERTY and Arabic layout toggles; those letters no longer type
   as tapped without a model.
+
+- Translations: all 471 default translatable keys (459 strings and 12 plurals)
+  are translated across all 20 locales (English default plus the 19 locale
+  folders), including the onboarding, chrome, settings, language-pack, licence
+  and Polish strings added or changed since 0.1.40.
 
 ### Removed
 
@@ -576,7 +585,8 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.40...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.41...HEAD
+[0.1.41]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.41
 [0.1.40]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.40
 [0.1.39]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.39
 [0.1.38]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.38

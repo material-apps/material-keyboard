@@ -9,8 +9,9 @@ packs download only when you choose.
 
 - Tap typing with autocorrection and next-word predictions for English
   (bundled HXTM v3 word-pair model, memory-mapped from assets).
-- Downloadable language packs for the other seven Hex HXTM v3 languages:
-  Spanish, German, French, Italian, Norwegian Bokmål, Polish and Portuguese.
+- Downloadable language packs for the other seven HXTM v3 languages:
+  Spanish, German, French, Italian, Norwegian Bokmål, Polish and Portuguese
+  (Polish's model comes from upstream Hex iOS).
   Each pack adds that language's HXTM v3 model, autocorrect, next-word
   suggestions and swipe typing; packs are listed in `typing-packs.json`
   and hosted as GitHub Releases assets under `lang-packs-4`.
@@ -120,11 +121,11 @@ packs download only when you choose.
   › Typing › Words.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  The previously shipped translatable strings, including the action bar,
-  one-handed mode, clipboard retention, menu, undo/redo and keyboard theme
-  strings, are translated across all 20 locales; default-English strings
-  added or changed in this slice (listed in docs/style-notes.md) fall back to
-  English until the next translation batch.
+  All 471 default translatable strings (459 strings and 12 plurals),
+  including the action bar, one-handed mode, clipboard retention, menu,
+  undo/redo, keyboard theme, onboarding, settings, language-pack and licence
+  strings, are translated across all 20 locales; missing future strings fall
+  back to English.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 Everything you type, your words, clipboard history and the bundled English
@@ -134,7 +135,7 @@ tracking, accounts, or background network use.
 
 ## Language packs
 
-English is bundled in the APK. The other seven Hex HXTM v3 languages
+English is bundled in the APK. The other seven HXTM v3 languages
 (Spanish, German, French, Italian, Norwegian Bokmål, Polish and Portuguese)
 are built from the source files in `typing-packs/<code>/` and published as
 deterministic ZIP files by `.github/workflows/packs.yml` to the
