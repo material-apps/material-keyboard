@@ -1,6 +1,7 @@
 @file:OptIn(
     androidx.compose.material3.ExperimentalMaterial3Api::class,
     androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+    androidx.compose.foundation.layout.ExperimentalLayoutApi::class,
 )
 
 package com.materialapps.keyboard
@@ -55,6 +56,18 @@ import com.materialapps.keyboard.typing.TypingPackInstaller
 import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.TypingPreferences
 import com.materialapps.keyboard.typing.systemLocales
+
+/** Setup's remembered choices: the language-pack suggestion dismissed for a language code, so it does not come
+ * back on every fresh launch. Nothing else is stored. */
+private object SetupPrefs {
+    private const val FILE = "setup"
+    private const val DISMISSED_PACK = "dismissedLanguagePack"
+    fun dismissedPack(context: Context): String? =
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).getString(DISMISSED_PACK, null)
+    fun dismissPack(context: Context, code: String) {
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putString(DISMISSED_PACK, code).apply()
+    }
+}
 
 internal data class Setup(val enabled: Boolean = false, val chosen: Boolean = false) {
     val ready get() = enabled && chosen
@@ -197,7 +210,8 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, autoAdvance:
     var text by remember(page) { mutableStateOf("") }
     val context = LocalContext.current
     val suggestedPack = remember { suggestedLanguagePack(context) }
-    var dismissedPack by rememberSaveable { mutableStateOf(false) }
+    // Remembered per language code on this phone, not just for the session.
+    var dismissedPack by rememberSaveable { mutableStateOf(SetupPrefs.dismissedPack(context)) }
     val keyboard = LocalSoftwareKeyboardController.current
     val practice = page == 2
     Surface(Modifier.fillMaxSize(), color = keyboardPageColor()) {
@@ -209,7 +223,7 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, autoAdvance:
                         if (practice) {
                             Text(
                                 text = stringResource(R.string.setup_try_title),
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         } else {
@@ -275,9 +289,12 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, autoAdvance:
                             }
                             Welcome(setup)
                             suggestedPack?.let { pack ->
-                                if (!dismissedPack) {
+                                if (pack.code != dismissedPack) {
                                     Spacer(Modifier.height(16.dp))
-                                    LanguagePackSuggestion(pack) { dismissedPack = true }
+                                    LanguagePackSuggestion(pack) {
+                                        dismissedPack = pack.code
+                                        SetupPrefs.dismissPack(context, pack.code)
+                                    }
                                 }
                             }
                         }
@@ -512,10 +529,11 @@ private fun LanguagePackSuggestion(pack: PackInfo, onDismiss: () -> Unit) {
                     )
                 }
                 Spacer(Modifier.height(8.dp))
-                Row(
+                // Wraps at 320dp or large fonts instead of clipping a translated button label.
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     if (state is PackInstallState.Downloading) {
                         TextButton(onClick = { TypingPackInstaller.cancel(pack.code) }) {
@@ -525,7 +543,6 @@ private fun LanguagePackSuggestion(pack: PackInfo, onDismiss: () -> Unit) {
                         TextButton(onClick = onDismiss) {
                             Text(stringResource(R.string.setup_language_pack_not_now))
                         }
-                        Spacer(Modifier.width(8.dp))
                         Button(onClick = { TypingPackInstaller.install(context, pack) }) {
                             Text(stringResource(
                                 if (state is PackInstallState.Error) R.string.languages_retry

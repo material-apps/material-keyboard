@@ -9,6 +9,8 @@ import kotlin.math.pow
  * Android's own level-less click, which itself follows Touch sounds. On, it is played at [scalar]'s level; Android's
  * volume overload doesn't check Touch sounds, so Hex checks it here first. The system volume still scales both. */
 internal object KeyClick {
+    /** Key click turned off (Keyboard › Keys & feedback › Key click): [play] makes no sound. */
+    const val OFF = 0
     const val MIN = 5
     const val MAX = 100
     const val STEP = 5
@@ -22,6 +24,7 @@ internal object KeyClick {
     fun scalar(percent: Int): Float = 10f.pow((clamp(percent) - MAX) / 10f * DB_PER_TEN / 20f)
 
     fun play(context: Context, sound: Int, percent: Int?) {
+        if (percent == OFF) return
         val audio = context.getSystemService(AudioManager::class.java) ?: return
         if (percent == null) { audio.playSoundEffect(sound); return }
         if (touchSounds(context)) audio.playSoundEffect(sound, scalar(percent))

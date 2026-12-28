@@ -102,7 +102,7 @@ internal class KeyboardMenu(context: Context, private val ime: HexKeyboard, priv
     private fun fillTools() {
         body.addView(navRow(R.drawable.ic_settings, s(R.string.keyboard_tool_settings)) { ime.openKeyboardSettings() })
         body.addView(navRow(R.drawable.ic_clipboard, s(R.string.keyboard_menu_clipboard)) { clipboardPage(direct = false) })
-        body.addView(navRow(R.drawable.ic_keyboard, s(R.string.settings_languages)) { languagesPage(direct = false) })
+        body.addView(navRow(R.drawable.ic_keyboard, s(R.string.settings_keyboard_languages)) { languagesPage(direct = false) })
         body.addView(sectionLabel(s(R.string.keyboard_menu_section_action_bar)))
         // One row per Action Bar tool, in the bar's current order: the row or its switch toggles its visibility.
         ime.feedback.actionOrder.forEach { id -> body.addView(toggleRow(id)) }

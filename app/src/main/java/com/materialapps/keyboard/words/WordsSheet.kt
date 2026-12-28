@@ -76,7 +76,7 @@ internal fun WordsSheet(model: WordsModel, done: () -> Unit) {
                 title = {
                     Text(
                         text = title,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
@@ -359,6 +359,7 @@ private fun text(read: WordsRead.Read, path: String): String {
 }
 
 private fun refusal(reason: String) = when (reason) {
+    "noFile" -> R.string.words_no_file
     "tooLarge" -> R.string.words_refused_too_large
     "notUTF8" -> R.string.words_refused_not_utf8
     "empty" -> R.string.words_refused_empty

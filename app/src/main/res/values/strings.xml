@@ -77,7 +77,7 @@
     <string name="language_option_vi" translatable="false">Tiếng Việt</string>
     <string name="settings_keyboard_layout">Keyboard layout</string>
     <string name="settings_keyboard_languages">Keyboard languages</string>
-    <string name="settings_languages">Languages</string>
+    <string name="settings_languages">Download languages</string>
     <string name="settings_languages_detail">English is built in; download others for tap and swipe typing</string>
     <string name="languages_intro">English is built in. Download another language to add its typing model, autocorrect and swipe typing. Packs stay on this phone and can be deleted here.</string>
     <string name="languages_english_builtin">Built in · no download needed</string>
@@ -85,6 +85,7 @@
     <string name="languages_download">Download</string>
     <string name="languages_cancel">Cancel</string>
     <string name="languages_delete">Delete</string>
+    <string name="languages_delete_confirm">Delete %1$s?</string>
     <string name="languages_installed">Installed</string>
     <string name="languages_downloading">Downloading… %1$d%%</string>
     <string name="languages_download_failed">Download failed</string>
@@ -108,10 +109,16 @@
     <string name="settings_spatial_detail">Uses where you tap to fix typos</string>
     <string name="settings_swipe">Swipe typing</string>
     <string name="settings_swipe_detail">Slide across a word’s letters to type it</string>
+    <string name="settings_suggestions">Show suggestions</string>
+    <string name="settings_suggestions_detail">Show word suggestions and next words above the keys</string>
+    <string name="settings_double_space_period">Double-space for period</string>
+    <string name="settings_double_space_period_detail">Pressing space twice after a word adds a period and a space</string>
     <string name="settings_swear_words">Suggest swear words</string>
     <string name="settings_swear_words_detail">Slurs are never suggested</string>
     <string name="settings_personal_dictionary">Personal dictionary</string>
     <string name="settings_personal_dictionary_detail">Words autocorrect keeps and suggests</string>
+    <string name="settings_words">Words</string>
+    <string name="settings_words_detail">Import vocabulary and word replacements from a words file</string>
     <string name="settings_popups">Key pop-ups</string>
     <string name="settings_popups_detail">Shows the letter above your finger</string>
     <string name="settings_haptics">Haptics</string>
@@ -141,12 +148,15 @@
     <string name="settings_keyboard_theme">Keyboard theme</string>
     <string name="settings_keyboard_theme_app">Match app theme</string>
     <string name="settings_keyboard_theme_classic">Classic</string>
+    <string name="key_colors_detail">Uses a key color preset for the keys only, overriding the keyboard theme</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Use adaptive colors from your wallpaper (Android 12+).</string>
     <string name="dynamic_color_unavailable">Requires Android 12 or later</string>
     <string name="theme_color_title">Theme color</string>
     <string name="theme_color_subtitle">Used when Material You is off.</string>
     <string name="theme_color_disabled">Turn off Material You to choose a color.</string>
+    <string name="theme_keyboard_title">Keyboard appearance</string>
+    <string name="theme_keyboard_supporting">Match app theme follows Theme color, Material You and Theme mode. A key colors preset overrides the keyboard theme.</string>
     <string name="color_red">Red</string>
     <string name="color_orange">Orange</string>
     <string name="color_amber">Amber</string>
@@ -186,6 +196,7 @@
          the dictation. -->
 <string name="learn_fixes_cancel">Cancel</string>
     <string name="labs_keyboard">Keyboard</string>
+    <string name="labs_section_menu">Menu &amp; strip</string>
     <string name="emoji_suggestions">Emoji suggestions</string>
     <string name="emoji_suggestions_detail">Show an emoji for the English word you type, such as 😊 for “smile”</string>
     <string name="letter_symbols">Symbols on letter keys</string>
@@ -205,7 +216,7 @@
     <string name="local_currency">Local currency</string>
     <string name="local_currency_detail">Uses your region’s currency on the ?123 page and d’s held symbol instead of $</string>
     <string name="keyboard_tools">Keyboard tools</string>
-    <string name="keyboard_tools_detail">Emoji, paste, settings and undo in the suggestion strip</string>
+    <string name="keyboard_tools_detail">Emoji, paste, clipboard, settings and undo in the suggestion strip</string>
     <string name="tools_between_words">Keyboard tools between words</string>
     <string name="tools_between_words_detail">With Keyboard tools on, the tools show after a sentence ends instead of words to start the next one, and a key at the start of the strip swaps the next words for the tools. Typing brings the words back.</string>
     <string name="smart_quotes">Smart quotes</string>
@@ -307,8 +318,9 @@
     <string name="hardware_keyboard_detail">With a Bluetooth or USB keyboard connected, keeps a strip with suggestions instead of hiding the keyboard, and corrects what you type on it</string>
 <string name="volume_in_menu">Volume in the keyboard menu</string>
     <string name="volume_in_menu_detail">Adds Volume to the keyboard menu, which opens the phone’s volume controls</string>
+    <string name="key_sound">Key click</string>
+    <string name="key_sound_detail">Plays a click as you press keys; follows the phone’s Touch sounds</string>
     <string name="key_click_volume">Key click volume</string>
-    <string name="key_click_volume_detail">Plays the key click at the level you set instead of the phone’s. Follows Touch sounds</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">Keypress vibration strength</string>
     <string name="key_vibration_detail">Vibrates keypresses at the strength you set instead of the phone’s. Follows Haptics and touch feedback</string>
@@ -401,6 +413,7 @@
     <string name="words_refused_not_hex_words">Material Keyboard didn’t open this file: it isn’t a words file for Material Keyboard.</string>
     <string name="words_refused_bad_version">Material Keyboard didn’t open this file: its version isn’t one Material Keyboard understands.</string>
     <string name="words_refused_cant_open">Material Keyboard couldn’t open that file.</string>
+    <string name="words_no_file">Open or share a words file to review the words and replacements it adds. Nothing changes until you tap Add.</string>
     <!-- Labs › Dictate from Quick Settings: the Labs row, the tile's label and the sheet's lines. -->
 <!-- Labs › Dictation sounds. -->
     <!-- About -->
@@ -432,6 +445,19 @@
     <string name="contact_mail">Mail</string>
     <string name="license_copyright" translatable="false">Copyright (C) 2026 Material Apps contributors</string>
     <string name="document_unavailable">This document isn’t available.</string>
+    <string name="about_link_unavailable">No app can open this link</string>
+    <!-- Licence page titles: known licence files in assets/licenses, readable names; other files use the file name. -->
+    <string name="licence_title_ofl">SIL Open Font License 1.1</string>
+    <string name="licence_title_apache">Apache License 2.0</string>
+    <string name="licence_title_cc_by_4">Creative Commons Attribution 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 Universal</string>
+    <string name="licence_title_google_books">Creative Commons Attribution 3.0</string>
+    <string name="licence_title_lucide">ISC License (Lucide)</string>
+    <string name="licence_title_mpl">Mozilla Public License 1.1</string>
+    <string name="licence_title_rla_license">RLA-ES dictionaries license</string>
+    <string name="licence_title_rla_readme">RLA-ES Hunspell dictionary notes</string>
+    <string name="licence_title_scowl">SCOWL permission notice</string>
+    <string name="licence_title_unicode">Unicode License v3</string>
     <string name="about_url_source" translatable="false">https://github.com/material-apps/material-keyboard</string>
     <string name="about_url_org" translatable="false">https://material-apps.github.io</string>
     <string name="about_url_bmc" translatable="false">https://buymeacoffee.com/potatemeister</string>

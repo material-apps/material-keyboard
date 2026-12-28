@@ -411,6 +411,10 @@ internal class KeyboardEngine(
      * reading the bundled list then if it was never read. */
     fun emojiSuggestionsChanged() { word?.let { showSuggestions(it) } }
 
+    /** Keyboard › Typing › Show suggestions changed: the strip clears at once when off, and shows the current
+     * word's suggestions or predictions again when on. Tools, the hint and the Undo chip keep working. */
+    fun suggestionsChanged() { showSuggestions(word) }
+
     /** Labs › Keyboard › Keyboard tools (or Keyboard tools between words) changed: the strip's tools follow at once,
      * and a field with nothing before the cursor or a sentence's end before it asks for its predictions again
      * because its sentence starters depend on the labs. A word being typed, a swipe's readings and a word Delete
@@ -614,6 +618,7 @@ internal class KeyboardEngine(
     // their slots from one strip to the next while the same word is typed ([SteadyStrip]).
     private fun showSuggestions(w: TypingWord?) {
         cancelChip()
+        if (!feedback.suggestions) { showStrip(emptyList()); return }
         if (w != null && w.token.isNotEmpty()) {
             // A stand-in's strip already is the finished one: nothing there changes after the pause.
             // A field that asked for no suggestions of its own gets no fix: space leaves its words alone.
@@ -639,11 +644,15 @@ internal class KeyboardEngine(
     }
     /** The word being typed's strip, its words kept in their slots ([SteadyStrip]). */
     private fun showWord(token: String, slots: List<Suggestion>, typed: Suggestion?, early: Boolean = false) =
-        surface?.shown(steady.arrange(token, slots, typed, early))
+        if (feedback.suggestions) {
+            surface?.shown(steady.arrange(token, slots, typed, early))
+        } else {
+            steady.forget(); surface?.shown(emptyList())
+        }
     /** Any other strip (next words, a swipe's, nothing): the next word's strip is laid out afresh. */
     private fun showStrip(slots: List<Suggestion>) {
         steady.forget()
-        surface?.suggestions(slots)
+        surface?.suggestions(if (feedback.suggestions) slots else emptyList())
     }
     /** The current word's emoji when Labs › Keyboard › Emoji suggestions is on and the word names
      * one. The bundled list is read off the main thread the first time; once it is in memory this
@@ -1008,8 +1017,8 @@ internal class KeyboardEngine(
                 return
             }
             sameAnchor(pickedAnchor, b) -> { clearSpaces(); spaceAnchor = b; spaceAt = now; showPredictions(b); return }
-            (word != null || (wordField && literalLayout)) && !exactField && sameAnchor(spaceAnchor, b) &&
-                now - spaceAt <= SpaceRules.DOUBLE_SPACE_MS && SpaceRules.periodFits(b) -> {
+            (word != null || (wordField && literalLayout)) && !exactField && feedback.doubleSpacePeriod &&
+                sameAnchor(spaceAnchor, b) && now - spaceAt <= SpaceRules.DOUBLE_SPACE_MS && SpaceRules.periodFits(b) -> {
                 clearSpaces()
                 if (replace(" ", ". ")) { resetTyping(); showPredictions(advanceBefore(b, 1, ". ")); inputDone(); return }
             }

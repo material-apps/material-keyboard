@@ -52,7 +52,8 @@ class WordsActivity : ComponentActivity() {
 internal class WordsModel : ViewModel() {
     sealed interface State {
         data object Reading : State
-        /** [reason] is one of the reader's refusals, or "cantOpen" when the file couldn't be read at all. */
+        /** [reason] is one of the reader's refusals, "noFile" when opened with no file (from Settings), or
+         * "cantOpen" when the file couldn't be read at all. */
         data class Refused(val reason: String) : State
         data class Review(val read: WordsRead.Read, val before: WordsLists, val customVocabulary: Boolean) : State
         data class Added(val merged: WordsMerged) : State
@@ -76,11 +77,13 @@ internal class WordsModel : ViewModel() {
         store = lists
         val main = Handler(Looper.getMainLooper())
         thread(name = "hex-words-read") {
-            val result = try { if (uri == null) null else read(context, uri) } catch (_: Exception) { null }
-            val next = when (result) {
-                is WordsRead.Read -> State.Review(result, lists.lists(), lists.customVocabulary)
-                is WordsRead.Refused -> State.Refused(result.reason)
-                null -> State.Refused("cantOpen")
+            // Opened from Settings with no file: show how words files arrive instead of a read error.
+            val result = if (uri == null) null else try { read(context, uri) } catch (_: Exception) { null }
+            val next = when {
+                uri == null -> State.Refused("noFile")
+                result is WordsRead.Read -> State.Review(result, lists.lists(), lists.customVocabulary)
+                result is WordsRead.Refused -> State.Refused(result.reason)
+                else -> State.Refused("cantOpen")
             }
             if (next !is State.Review) forget()
             main.post { state = next }

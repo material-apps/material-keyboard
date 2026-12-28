@@ -116,6 +116,8 @@ class HexKeyboard : InputMethodService() {
     }
     /** The phone's night mode as last seen, so a night switch rebuilds the keyboard in the new palette. */
     private var nightMode = false
+    /** The orientation the live view was built in: rotating rebuilds it so sizes follow the new configuration. */
+    private var orientation = 0
     private val typingChanged = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == TypingPreferences.SUGGEST_SWEAR_WORDS) engine.swearWordsChanged()
         if (key == TypingPreferences.KEY_COLORS || key == TypingPreferences.KEY_COLOR) recolor()
@@ -136,6 +138,7 @@ class HexKeyboard : InputMethodService() {
         if (key == TypingPreferences.COMPACT_GERMAN) engine.compactGermanChanged()
         if (key == TypingPreferences.LOCAL_CURRENCY) engine.localCurrencyChanged()
         if (key == TypingPreferences.EMOJI_SUGGESTIONS) engine.emojiSuggestionsChanged()
+        if (key == TypingPreferences.SUGGESTIONS) engine.suggestionsChanged()
         if (key == TypingPreferences.KEYBOARD_TOOLS) { engine.keyboardToolsChanged(); watchClipboard() }
         if (key == TypingPreferences.TOOLS_BETWEEN_WORDS) engine.keyboardToolsChanged()
         if (key == TypingPreferences.PASSWORD_MANAGER_SUGGESTIONS) clearInline()
@@ -246,6 +249,7 @@ class HexKeyboard : InputMethodService() {
         getSharedPreferences("typing", MODE_PRIVATE).registerOnSharedPreferenceChangeListener(typingChanged)
         getSharedPreferences(ThemePreferences.STORE, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(themeChanged)
         nightMode = KeyboardPalettes.systemDark(this)
+        orientation = resources.configuration.orientation
         contentResolver.registerContentObserver(UserDictionary.Words.CONTENT_URI, true, dictionaryChanged)
         ClipboardHistory.lifetimeMs = feedback.clipboardRetention.ms
         clipKeeper.sync()
@@ -258,13 +262,18 @@ class HexKeyboard : InputMethodService() {
         val night = (newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
         val nightChanged = night != nightMode
         nightMode = night
+        // The live views read the orientation when built (strip height, key rows, emoji sizing): rotating rebuilds
+        // them so the keyboard open across a rotation follows the new configuration.
+        val orientationChanged = newConfig.orientation != orientation
+        orientation = newConfig.orientation
         matchNavigationBar()
         // One-handed mode works in portrait only: rotating to landscape leaves it and persists the switch off,
         // so Settings reflects it; rotating back to portrait does not restore it.
         if (leavesOneHanded(newConfig.orientation) && feedback.oneHanded) feedback.oneHanded = false
-        // A keyboard attached or folded away, or Android's "Show on-screen keyboard" changed: the strip or the keys.
+        // A keyboard attached or folded away, Android's "Show on-screen keyboard" changed, or the phone rotated:
+        // the strip, the keys or their orientation-dependent sizes.
         view?.applyOneHanded()
-        if (view != null && compactShown != hardwareStrip()) rebuildView()
+        if (view != null && (compactShown != hardwareStrip() || orientationChanged)) rebuildView()
         // The phone switched between day and night: the keyboard palette (Classic's resources, or the App palette
         // following the system) changes with it, once the new configuration has settled.
         else if (view != null && nightChanged) view?.post { retheme() }

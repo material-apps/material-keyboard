@@ -10,6 +10,37 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ### Added
 
+- Settings › Keyboard gained the standard controls that had lived in Labs:
+  Show suggestions and Double-space for period switches in Typing; Clipboard
+  history with Keep copied items for (shown only while history is on), the
+  Words row (opens the words-file review screen explicitly), Key click
+  switch with its volume slider shown only while on, Keypress vibration
+  strength, Hold delay, Keyboard tools, and Emoji suggestions/search/favourites
+  in Keys & feedback. Labs is now grouped into Keyboard, Typing, Keys &
+  feedback, and Menu & strip sections and keeps only experimental rows; all
+  preference keys are unchanged.
+- New preferences: `suggestions` (default true; off hides word suggestions
+  and next words while the strip keeps its hint, menu, chevron, tools and
+  Undo chip, and swipe typing still types), `doubleSpacePeriod` (default
+  true; off, a double space is just spaces), and `keySound` (default true;
+  off silences key clicks while `keyClickVolume`/`keyClickPercent` stay as
+  before, and moving the volume slider chooses a custom level).
+- Settings › Theme › Keyboard appearance now holds the Keyboard theme row
+  and the Key colors switch and Color row moved from Labs, with a supporting
+  line explaining that Match app theme follows Theme color, Material You and
+  Theme mode while a key colors preset overrides the keyboard theme. Theme is
+  grouped into Theme, Theme color, Keyboard appearance and Text size.
+- Settings › Keyboard languages ends with a row opening Download languages,
+  the packs page; the packs page and rows opening it are now named
+  "Download languages" (`settings_languages`), while Keyboard languages and
+  the keyboard menu's Languages chooser use "Keyboard languages".
+- Deleting an installed language pack now asks "Delete <language>?" with
+  Delete/Cancel first. Licence pages show friendly titles for known licence
+  files (raw file name fallback), and Settings top app bar titles can wrap to
+  two lines. About external links show a toast instead of failing silently
+  when no app can open them. Settings › Keyboard › Typing › Words opens the
+  words-file review screen (with a guidance card when opened without a file;
+  external VIEW/SEND filters unchanged).
 - Keyboard menu root rows: Keyboard settings (opens Settings › Keyboard), Clipboard
   and Languages, with Back returning to the root; the Languages chooser ends with
   Add languages…, which opens Settings › Languages (language packs) via a new
@@ -38,6 +69,13 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ### Changed
 
+- Settings › Theme seed presets now wrap in a FlowRow grid so all 22 seeds are
+  visible across lines; while Material You disables seeds, each swatch itself
+  dims along with its label and the selected ring stays.
+- Setup language-pack suggestion: dismissal is persisted per language code in
+  the setup preferences so it does not return on every fresh launch, and its
+  action row wraps with FlowRow at 320dp or large fonts. Keyboard tools'
+  supporting copy now names Clipboard.
 - Action bar: Menu is pinned outside the horizontally scrollable tool row on the
   chevron's side (left-anchored pinned left; mirrored pinned right), so the nine
   default tools no longer hide Menu/Settings off-screen; the remaining tools still
@@ -81,6 +119,12 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
   for a later locale cleanup.
 - Removed the default string `setup_skip` ("Skip for now"); Done replaces it on
   the try page. Locale copies stay for the later locale cleanup.
+
+### Fixed
+
+- Rotating the phone while the keyboard is open now rebuilds the input view
+  so orientation-dependent sizes (strip height, key rows, emoji sizing) follow
+  the new configuration instead of keeping the construction-time orientation.
 
 ## [0.1.40] - 2026-12-27
 

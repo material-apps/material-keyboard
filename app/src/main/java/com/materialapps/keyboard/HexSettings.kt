@@ -1,6 +1,7 @@
 @file:OptIn(
     androidx.compose.material3.ExperimentalMaterial3Api::class,
     androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+    androidx.compose.foundation.layout.ExperimentalLayoutApi::class,
 )
 
 package com.materialapps.keyboard
@@ -22,8 +23,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -72,6 +71,7 @@ import com.materialapps.keyboard.typing.TypingPreferences
 import com.materialapps.keyboard.typing.resolveLayout
 import com.materialapps.keyboard.typing.systemLocales
 import com.materialapps.keyboard.words.ImportedWordsRows
+import com.materialapps.keyboard.words.WordsActivity
 
 private enum class Page(val title: Int) {
     Home(R.string.app_name), Keyboard(R.string.settings_keyboard), KeyboardLanguages(R.string.settings_keyboard_languages),
@@ -130,6 +130,26 @@ private val HoldSpace.detail get() = when (this) {
 /** Licence files the credits name, in the order they appear in assets/licenses. */
 private fun licenceFiles(context: Context) =
     context.assets.list("licenses").orEmpty().filter { it != "credits.txt" }.sorted()
+
+/** Known licence files' readable titles; anything else keeps its file name. */
+private fun licenceTitleRes(file: String) = when (file) {
+    "OFL-1.1.txt" -> R.string.licence_title_ofl
+    "apache-2.0.txt" -> R.string.licence_title_apache
+    "cc-by-4.0.txt" -> R.string.licence_title_cc_by_4
+    "cc0-1.0.txt" -> R.string.licence_title_cc0
+    "google-books-cc-by-3.0.txt" -> R.string.licence_title_google_books
+    "lucide.txt" -> R.string.licence_title_lucide
+    "mpl-1.1.txt" -> R.string.licence_title_mpl
+    "rla-LICENSE.md" -> R.string.licence_title_rla_license
+    "rla-README_hunspell_es.txt" -> R.string.licence_title_rla_readme
+    "scowl.txt" -> R.string.licence_title_scowl
+    "unicode.txt" -> R.string.licence_title_unicode
+    else -> null
+}
+
+@Composable
+private fun licenceTitle(file: String): String =
+    licenceTitleRes(file)?.let { stringResource(it) } ?: file
 
 private data class ChoiceOption<T>(val value: T, val label: String, val detail: String? = null)
 
@@ -368,7 +388,7 @@ private fun SettingsScaffold(
                 title = {
                     Text(
                         text = title,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 },
@@ -513,6 +533,8 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     val swearWords = remember(revision) { typing.suggestSwearWords }
     val spatial = remember(revision) { typing.spatial }
     val swipe = remember(revision) { typing.swipe }
+    val suggestions = remember(revision) { typing.suggestions }
+    val doubleSpacePeriod = remember(revision) { typing.doubleSpacePeriod }
     val popups = remember(revision) { typing.popups }
     val haptics = remember(revision) { typing.haptics }
     val letterSymbols = remember(revision) { typing.letterSymbols }
@@ -564,7 +586,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
             label = "settingsPage",
             modifier = Modifier.fillMaxSize(),
         ) { currentPage ->
-            val title = if (currentPage == Page.Licence) licence else stringResource(currentPage.title)
+            val title = if (currentPage == Page.Licence) licenceTitle(licence) else stringResource(currentPage.title)
             val onBack: (() -> Unit)? = if (currentPage != Page.Home) {
                 { back() }
             } else {
@@ -745,7 +767,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             }
                         }
                         SettingsSection(title = stringResource(R.string.settings_section_typing)) {
-                            val typingCount = 5 + if (autocorrect) 1 else 0
+                            val typingCount = 9 + if (autocorrect) 1 else 0 + if (clipboardHistory) 1 else 0
                             var typingIndex = 0
                             SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
                                 SwitchRow(
@@ -784,6 +806,22 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             }
                             SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
                                 SwitchRow(
+                                    title = stringResource(R.string.settings_suggestions),
+                                    supporting = stringResource(R.string.settings_suggestions_detail),
+                                    checked = suggestions,
+                                    onCheckedChange = { typing.suggestions = it },
+                                )
+                            }
+                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
+                                SwitchRow(
+                                    title = stringResource(R.string.settings_double_space_period),
+                                    supporting = stringResource(R.string.settings_double_space_period_detail),
+                                    checked = doubleSpacePeriod,
+                                    onCheckedChange = { typing.doubleSpacePeriod = it },
+                                )
+                            }
+                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
+                                SwitchRow(
                                     title = stringResource(R.string.settings_swear_words),
                                     supporting = stringResource(R.string.settings_swear_words_detail),
                                     checked = swearWords,
@@ -801,9 +839,40 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                     },
                                 )
                             }
+                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
+                                ClickableRow(
+                                    title = stringResource(R.string.settings_words),
+                                    supporting = stringResource(R.string.settings_words_detail),
+                                    onClick = { context.startActivity(Intent(context, WordsActivity::class.java)) },
+                                )
+                            }
+                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
+                                // Keyboard › Clipboard history: off deletes every kept text at once, as its line says.
+                                SwitchRow(
+                                    title = stringResource(R.string.clipboard_history),
+                                    supporting = stringResource(R.string.clipboard_history_detail),
+                                    checked = clipboardHistory,
+                                    onCheckedChange = {
+                                        typing.clipboardHistory = it
+                                        if (it) ClipboardHistory.begin(context) else ClipboardHistory.deleteAll(context)
+                                    },
+                                )
+                            }
+                            if (clipboardHistory) {
+                                SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
+                                    // Keyboard › Clipboard history › Keep copied items for: how long unpinned copies stay.
+                                    ClickableRow(
+                                        title = stringResource(R.string.settings_clipboard_retention),
+                                        value = stringResource(clipboardRetention.label),
+                                        onClick = { sheet = "clipboardRetention" },
+                                    )
+                                }
+                            }
                         }
                         SettingsSection(title = stringResource(R.string.settings_section_keys)) {
-                            SettingsCard(position = CardPosition.Top) {
+                            val keysCount = 9
+                            var keysIndex = 0
+                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
                                 SwitchRow(
                                     title = stringResource(R.string.settings_popups),
                                     supporting = stringResource(R.string.settings_popups_detail),
@@ -811,12 +880,58 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                     onCheckedChange = { typing.popups = it },
                                 )
                             }
-                            SettingsCard(position = CardPosition.Bottom) {
+                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
                                 SwitchRow(
                                     title = stringResource(R.string.settings_haptics),
                                     supporting = stringResource(R.string.settings_haptics_detail),
                                     checked = haptics,
                                     onCheckedChange = { typing.haptics = it },
+                                )
+                            }
+                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
+                                KeyClickRows(typing, revision)
+                            }
+                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
+                                KeyVibrationRows(typing, revision)
+                            }
+                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
+                                ClickableRow(
+                                    title = stringResource(R.string.hold_delay),
+                                    supporting = stringResource(R.string.hold_delay_detail),
+                                    value = stringResource(holdDelay.label),
+                                    onClick = { sheet = "holdDelay" },
+                                )
+                            }
+                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
+                                SwitchRow(
+                                    title = stringResource(R.string.keyboard_tools),
+                                    supporting = stringResource(R.string.keyboard_tools_detail),
+                                    checked = keyboardTools,
+                                    onCheckedChange = { typing.keyboardTools = it },
+                                )
+                            }
+                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
+                                SwitchRow(
+                                    title = stringResource(R.string.emoji_suggestions),
+                                    supporting = stringResource(R.string.emoji_suggestions_detail),
+                                    checked = emojiSuggestions,
+                                    onCheckedChange = { typing.emojiSuggestions = it },
+                                )
+                            }
+                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
+                                SwitchRow(
+                                    title = stringResource(R.string.emoji_search),
+                                    supporting = stringResource(R.string.emoji_search_detail),
+                                    checked = emojiSearch,
+                                    onCheckedChange = { typing.emojiSearch = it },
+                                )
+                            }
+                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
+                                SwitchRow(
+                                    title = stringResource(R.string.emoji_favourites),
+                                    supporting = stringResource(R.string.emoji_favourites_detail),
+                                    checked = emojiFavourites,
+                                    onCheckedChange = { typing.emojiFavourites = it },
                                 )
                             }
                         }
@@ -903,6 +1018,13 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 }
                             }
                         }
+                        SettingsCard {
+                            ClickableRow(
+                                title = stringResource(R.string.settings_languages),
+                                supporting = stringResource(R.string.settings_languages_detail),
+                                onClick = { open(Page.Languages) },
+                            )
+                        }
                     }
                     Page.Languages -> {
                         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -937,6 +1059,8 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                         seedColor = seedColor,
                         textScalePercent = textScalePercent,
                         keyboardTheme = keyboardTheme,
+                        keyColors = keyColors,
+                        keyColor = keyColor,
                         onThemeMode = { sheet = "theme" },
                         onDynamicColor = { ThemePreferences.setDynamicColor(context, it) },
                         onSeedColor = {
@@ -944,6 +1068,8 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             ThemePreferences.setDynamicColor(context, false)
                         },
                         onKeyboardTheme = { sheet = "keyboardTheme" },
+                        onKeyColors = { typing.keyColors = it },
+                        onKeyColor = { sheet = "keyColor" },
                         onTextScale = { ThemePreferences.setTextScalePercent(context, it) },
                     )
                     Page.Privacy -> {
@@ -993,43 +1119,22 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 )
                                 HorizontalDivider(Modifier.padding(start = 16.dp))
                                 SwitchRow(
-                                    title = stringResource(R.string.emoji_suggestions),
-                                    supporting = stringResource(R.string.emoji_suggestions_detail),
-                                    checked = emojiSuggestions,
-                                    onCheckedChange = { typing.emojiSuggestions = it },
-                                )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                // Labs › Keyboard › Emoji search: off, the emoji panel has no search bar.
-                                SwitchRow(
-                                    title = stringResource(R.string.emoji_search),
-                                    supporting = stringResource(R.string.emoji_search_detail),
-                                    checked = emojiSearch,
-                                    onCheckedChange = { typing.emojiSearch = it },
-                                )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                // Labs › Keyboard › Emoji favourites: off, the panel is the picker's alone and no pins are read.
-                                SwitchRow(
-                                    title = stringResource(R.string.emoji_favourites),
-                                    supporting = stringResource(R.string.emoji_favourites_detail),
-                                    checked = emojiFavourites,
-                                    onCheckedChange = { typing.emojiFavourites = it },
+                                    title = stringResource(R.string.swiftkey_layout),
+                                    supporting = stringResource(R.string.swiftkey_layout_detail),
+                                    checked = swiftKeyLayout,
+                                    onCheckedChange = { typing.swiftKeyLayout = it },
                                 )
                                 HorizontalDivider(Modifier.padding(start = 16.dp))
                                 SwitchRow(
-                                    title = stringResource(R.string.keyboard_tools),
-                                    supporting = stringResource(R.string.keyboard_tools_detail),
-                                    checked = keyboardTools,
-                                    onCheckedChange = { typing.keyboardTools = it },
+                                    title = stringResource(R.string.compact_german),
+                                    supporting = stringResource(R.string.compact_german_detail),
+                                    checked = compactGerman,
+                                    onCheckedChange = { typing.compactGerman = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                // Labs › Keyboard › Keyboard tools between words: needs Keyboard tools; off, the strip is as before.
-                                SwitchRow(
-                                    title = stringResource(R.string.tools_between_words),
-                                    supporting = stringResource(R.string.tools_between_words_detail),
-                                    checked = toolsBetweenWords,
-                                    onCheckedChange = { typing.toolsBetweenWords = it },
-                                )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
+                            }
+                        }
+                        SettingsSection(title = stringResource(R.string.settings_section_typing)) {
+                            SettingsCard {
                                 SwitchRow(
                                     title = stringResource(R.string.smart_quotes),
                                     supporting = stringResource(R.string.smart_quotes_detail),
@@ -1045,14 +1150,6 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 )
                                 HorizontalDivider(Modifier.padding(start = 16.dp))
                                 DeleteWordsRows(typing, revision)
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                // Labs › Keyboard › Hold delay: Default is today's timing, so it is the lab off.
-                                ClickableRow(
-                                    title = stringResource(R.string.hold_delay),
-                                    supporting = stringResource(R.string.hold_delay_detail),
-                                    value = stringResource(holdDelay.label),
-                                    onClick = { sheet = "holdDelay" },
-                                )
                                 HorizontalDivider(Modifier.padding(start = 16.dp))
                                 // Labs › Keyboard › Hold space: Change language is what a hold has always done, so it is the lab off.
                                 ClickableRow(
@@ -1079,38 +1176,10 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 )
                                 HorizontalDivider(Modifier.padding(start = 16.dp))
                                 SwitchRow(
-                                    title = stringResource(R.string.hold_click),
-                                    supporting = stringResource(R.string.hold_click_detail),
-                                    checked = holdClick,
-                                    onCheckedChange = { typing.holdClick = it },
-                                )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
-                                    title = stringResource(R.string.slide_ticks),
-                                    supporting = stringResource(R.string.slide_ticks_detail),
-                                    checked = slideTicks,
-                                    onCheckedChange = { typing.slideTicks = it },
-                                )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
                                     title = stringResource(R.string.closing_quote_takes_space),
                                     supporting = stringResource(R.string.closing_quote_takes_space_detail),
                                     checked = closingQuoteTakesSpace,
                                     onCheckedChange = { typing.closingQuoteTakesSpace = it },
-                                )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
-                                    title = stringResource(R.string.swiftkey_layout),
-                                    supporting = stringResource(R.string.swiftkey_layout_detail),
-                                    checked = swiftKeyLayout,
-                                    onCheckedChange = { typing.swiftKeyLayout = it },
-                                )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
-                                    title = stringResource(R.string.compact_german),
-                                    supporting = stringResource(R.string.compact_german_detail),
-                                    checked = compactGerman,
-                                    onCheckedChange = { typing.compactGerman = it },
                                 )
                                 HorizontalDivider(Modifier.padding(start = 16.dp))
                                 SwitchRow(
@@ -1178,26 +1247,34 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                         onClick = { resettingTouch = true },
                                     )
                                 }
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                // Labs › Keyboard › Clipboard history: off deletes every kept text at once, as its line says.
+                            }
+                        }
+                        SettingsSection(title = stringResource(R.string.settings_section_keys)) {
+                            SettingsCard {
                                 SwitchRow(
-                                    title = stringResource(R.string.clipboard_history),
-                                    supporting = stringResource(R.string.clipboard_history_detail),
-                                    checked = clipboardHistory,
-                                    onCheckedChange = {
-                                        typing.clipboardHistory = it
-                                        if (it) ClipboardHistory.begin(context) else ClipboardHistory.deleteAll(context)
-                                    },
+                                    title = stringResource(R.string.hold_click),
+                                    supporting = stringResource(R.string.hold_click_detail),
+                                    checked = holdClick,
+                                    onCheckedChange = { typing.holdClick = it },
                                 )
-                                if (clipboardHistory) {
-                                    HorizontalDivider(Modifier.padding(start = 16.dp))
-                                    // Labs › Keyboard › Clipboard history › Keep for: how long unpinned copies stay.
-                                    ClickableRow(
-                                        title = stringResource(R.string.settings_clipboard_retention),
-                                        value = stringResource(clipboardRetention.label),
-                                        onClick = { sheet = "clipboardRetention" },
-                                    )
-                                }
+                                HorizontalDivider(Modifier.padding(start = 16.dp))
+                                SwitchRow(
+                                    title = stringResource(R.string.slide_ticks),
+                                    supporting = stringResource(R.string.slide_ticks_detail),
+                                    checked = slideTicks,
+                                    onCheckedChange = { typing.slideTicks = it },
+                                )
+                            }
+                        }
+                        SettingsSection(title = stringResource(R.string.labs_section_menu)) {
+                            SettingsCard {
+                                // Labs › Keyboard › Keyboard tools between words: needs Keyboard tools; off, the strip is as before.
+                                SwitchRow(
+                                    title = stringResource(R.string.tools_between_words),
+                                    supporting = stringResource(R.string.tools_between_words_detail),
+                                    checked = toolsBetweenWords,
+                                    onCheckedChange = { typing.toolsBetweenWords = it },
+                                )
                                 HorizontalDivider(Modifier.padding(start = 16.dp))
                                 // Labs › Keyboard › Offer what I just copied: reads only what Clipboard history keeps.
                                 SwitchRow(
@@ -1221,29 +1298,6 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                     checked = volumeInMenu,
                                     onCheckedChange = { typing.volumeInMenu = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                KeyClickRows(typing, revision)
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                // Labs › Keyboard › Keypress vibration strength: off, typing taps are the phone's usual tap.
-                                KeyVibrationRows(typing, revision)
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                // Labs › Keyboard › Key colors: iPhone Hex's key themes, the keys only. Off, the keys are
-                                // Automatic's whatever Color says; the choice is kept for the next time it is on.
-                                ListItem(
-                                    modifier = Modifier.toggleable(value = keyColors, role = Role.Switch) {
-                                        typing.keyColors = it
-                                    },
-                                    headlineContent = { Text(stringResource(R.string.key_colors)) },
-                                    trailingContent = { Switch(checked = keyColors, onCheckedChange = null) },
-                                )
-                                if (keyColors) {
-                                    HorizontalDivider(Modifier.padding(start = 16.dp))
-                                    ClickableRow(
-                                        title = stringResource(R.string.key_color),
-                                        value = stringResource(keyColor.label),
-                                        onClick = { sheet = "keyColor" },
-                                    )
-                                }
                                 HorizontalDivider(Modifier.padding(start = 16.dp))
                                 SwitchRow(
                                     title = stringResource(R.string.test_keyboard_on_home),
@@ -1335,7 +1389,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 licenceFiles(context).forEachIndexed { index, file ->
                                     if (index != 0) HorizontalDivider(Modifier.padding(start = 16.dp))
                                     ClickableRow(
-                                        title = file,
+                                        title = licenceTitle(file),
                                         onClick = {
                                             licence = file
                                             open(Page.Licence)
@@ -1486,6 +1540,7 @@ private fun LanguagePackRow(pack: PackInfo) {
     val state = TypingPackInstaller.state(context, pack.code)
     val name = Spoken.matching(pack.code)?.label ?: pack.name
     val size = Formatter.formatShortFileSize(context, pack.sizeBytes)
+    var confirmDelete by remember { mutableStateOf(false) }
     val detail = when (state) {
         PackInstallState.Installed -> "$size · ${stringResource(R.string.languages_installed)}"
         is PackInstallState.Error -> "$size · ${stringResource(R.string.languages_download_failed)}"
@@ -1504,7 +1559,7 @@ private fun LanguagePackRow(pack: PackInfo) {
                         onClick = { TypingPackInstaller.cancel(pack.code) },
                     ) { Text(stringResource(R.string.languages_cancel)) }
                     PackInstallState.Installed -> TextButton(
-                        onClick = { TypingPackInstaller.delete(context, pack.code) },
+                        onClick = { confirmDelete = true },
                     ) { Text(stringResource(R.string.languages_delete)) }
                     is PackInstallState.Error -> TextButton(
                         onClick = { TypingPackInstaller.install(context, pack) },
@@ -1531,6 +1586,23 @@ private fun LanguagePackRow(pack: PackInfo) {
                 )
             }
         }
+    }
+    if (confirmDelete) {
+        AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = { Text(stringResource(R.string.languages_delete_confirm, name)) },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirmDelete = false
+                    TypingPackInstaller.delete(context, pack.code)
+                }) { Text(stringResource(R.string.languages_delete)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirmDelete = false }) {
+                    Text(stringResource(R.string.languages_cancel))
+                }
+            },
+        )
     }
 }
 
@@ -1592,10 +1664,14 @@ private fun ThemePage(
     seedColor: Int,
     textScalePercent: Int,
     keyboardTheme: KeyboardTheme,
+    keyColors: Boolean,
+    keyColor: KeyColor,
     onThemeMode: () -> Unit,
     onDynamicColor: (Boolean) -> Unit,
     onSeedColor: (Color) -> Unit,
     onKeyboardTheme: () -> Unit,
+    onKeyColors: (Boolean) -> Unit,
+    onKeyColor: () -> Unit,
     onTextScale: (Int) -> Unit,
 ) {
     val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -1605,7 +1681,7 @@ private fun ThemePage(
     val textSizeTitle = stringResource(R.string.theme_text_size_title)
     val textSizeValue = stringResource(R.string.theme_text_size_value, textScalePercent)
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        SettingsSection(title = stringResource(R.string.settings_theme)) {
             SettingsCard(position = CardPosition.Top) {
                 ClickableRow(
                     title = stringResource(R.string.theme_mode),
@@ -1613,7 +1689,7 @@ private fun ThemePage(
                     onClick = onThemeMode,
                 )
             }
-            SettingsCard(position = CardPosition.Middle) {
+            SettingsCard(position = CardPosition.Bottom) {
                 ListItem(
                     modifier = Modifier.toggleable(
                         value = dynamicAvailable && dynamicColor,
@@ -1644,13 +1720,6 @@ private fun ThemePage(
                     },
                 )
             }
-            SettingsCard(position = CardPosition.Bottom) {
-                ClickableRow(
-                    title = stringResource(R.string.settings_keyboard_theme),
-                    value = stringResource(keyboardThemeLabel(keyboardTheme)),
-                    onClick = onKeyboardTheme,
-                )
-            }
         }
         SettingsSection(title = stringResource(R.string.theme_color_title)) {
             SettingsCard {
@@ -1665,12 +1734,13 @@ private fun ThemePage(
                         modifier = Modifier.padding(horizontal = 16.dp),
                     )
                     Spacer(Modifier.height(12.dp))
-                    LazyRow(
-                        modifier = Modifier.fillMaxWidth().selectableGroup(),
-                        contentPadding = PaddingValues(horizontal = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    // All 22 seeds wrap across lines instead of hiding off-screen.
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        items(SeedColorOptions) { option ->
+                        SeedColorOptions.forEach { option ->
                             SeedPreset(
                                 option = option,
                                 selected = seedColor == option.color.toArgb(),
@@ -1679,6 +1749,35 @@ private fun ThemePage(
                             )
                         }
                     }
+                }
+            }
+        }
+        SettingsSection(
+            title = stringResource(R.string.theme_keyboard_title),
+            supporting = stringResource(R.string.theme_keyboard_supporting),
+        ) {
+            SettingsCard(position = CardPosition.Top) {
+                ClickableRow(
+                    title = stringResource(R.string.settings_keyboard_theme),
+                    value = stringResource(keyboardThemeLabel(keyboardTheme)),
+                    onClick = onKeyboardTheme,
+                )
+            }
+            SettingsCard(position = if (keyColors) CardPosition.Middle else CardPosition.Bottom) {
+                ListItem(
+                    modifier = Modifier.toggleable(value = keyColors, role = Role.Switch) { onKeyColors(it) },
+                    headlineContent = { Text(stringResource(R.string.key_colors)) },
+                    supportingContent = { Text(stringResource(R.string.key_colors_detail)) },
+                    trailingContent = { Switch(checked = keyColors, onCheckedChange = null) },
+                )
+            }
+            if (keyColors) {
+                SettingsCard(position = CardPosition.Bottom) {
+                    ClickableRow(
+                        title = stringResource(R.string.key_color),
+                        value = stringResource(keyColor.label),
+                        onClick = onKeyColor,
+                    )
                 }
             }
         }
@@ -1770,7 +1869,10 @@ private fun SeedPreset(
             ),
             contentAlignment = Alignment.Center,
         ) {
-            SeedSwatch(option.color, 36.dp)
+            // While Material You makes seeds unavailable the swatch itself dims too.
+            Box(Modifier.alpha(if (enabled) 1f else 0.38f)) {
+                SeedSwatch(option.color, 36.dp)
+            }
         }
         Text(
             text = stringResource(option.nameRes),

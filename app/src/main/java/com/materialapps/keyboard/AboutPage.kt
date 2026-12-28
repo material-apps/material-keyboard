@@ -3,6 +3,7 @@ package com.materialapps.keyboard
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -36,13 +37,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
+/** Opens [url] in the phone's browser or mail app; when nothing can open it, says so instead of failing silently. */
 private fun openLink(context: Context, url: String) {
-    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+    val opened = runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }.isSuccess
+    if (!opened) Toast.makeText(context, R.string.about_link_unavailable, Toast.LENGTH_SHORT).show()
 }
 
 /**
  * Settings › About: a compact single-page hub using stock Material 3 layout and cards.
- * External links open through an implicit ACTION_VIEW intent; missing browsers are ignored.
+ * External links open through an implicit ACTION_VIEW intent; when no app can open a link, a toast says so.
  */
 @Composable
 internal fun AboutPage(

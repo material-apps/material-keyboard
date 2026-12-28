@@ -144,6 +144,16 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var swipe: Boolean
         get() = prefs.getBoolean("swipe", true)
         set(value) { prefs.edit().putBoolean("swipe", value).apply() }
+    /** Keyboard › Typing › Show suggestions: word suggestions and next words in the strip. On by default; off, the
+     * strip keeps its hint, menu label, chevron and tools, and swipe typing still types. */
+    var suggestions: Boolean
+        get() = prefs.getBoolean(SUGGESTIONS, true)
+        set(value) { prefs.edit().putBoolean(SUGGESTIONS, value).apply() }
+    /** Keyboard › Typing › Double-space for period: two spaces in a row after a word become ". ". On by default; off,
+     * the second space is just a space. */
+    var doubleSpacePeriod: Boolean
+        get() = prefs.getBoolean(DOUBLE_SPACE_PERIOD, true)
+        set(value) { prefs.edit().putBoolean(DOUBLE_SPACE_PERIOD, value).apply() }
     var popups: Boolean
         get() = prefs.getBoolean("popups", true)
         set(value) { prefs.edit().putBoolean("popups", value).apply() }
@@ -379,17 +389,27 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     var volumeInMenu: Boolean
         get() = prefs.getBoolean(VOLUME_IN_MENU, false)
         set(value) { prefs.edit().putBoolean(VOLUME_IN_MENU, value).apply() }
-    /** Labs › Keyboard › Key click volume: the key click at [keyClickPercent] instead of the phone's own level (#3005).
-     * Off by default. */
+    /** Keyboard › Keys & feedback › Key click: a click as keys go down. On by default, at the phone's own level
+     * unless a level was chosen; off, no key click plays. */
+    var keySound: Boolean
+        get() = prefs.getBoolean(KEY_SOUND, true)
+        set(value) { prefs.edit().putBoolean(KEY_SOUND, value).apply() }
+    /** Keyboard › Keys & feedback › Key click volume: the key click at [keyClickPercent] instead of the phone's own
+     * level (#3005), set by moving the volume slider. Off by default. */
     var keyClickVolume: Boolean
         get() = prefs.getBoolean(KEY_CLICK_VOLUME, false)
         set(value) { prefs.edit().putBoolean(KEY_CLICK_VOLUME, value).apply() }
-    /** Labs › Keyboard › Key click volume's slider, [KeyClick.MIN]–[KeyClick.MAX]%; kept while the lab is off. */
+    /** Key click volume's slider, [KeyClick.MIN]–[KeyClick.MAX]%; kept while Key click or its volume is off. */
     var keyClickPercent: Int
         get() = KeyClick.clamp(prefs.getInt(KEY_CLICK_PERCENT, KeyClick.DEFAULT))
         set(value) { prefs.edit().putInt(KEY_CLICK_PERCENT, KeyClick.clamp(value)).apply() }
-    /** The percent the keys click at, or null for the phone's own level (the lab off). */
-    val clickPercent: Int? get() = if (keyClickVolume) keyClickPercent else null
+    /** The percent the keys click at: [KeyClick.OFF] while Key click is off, null for the phone's own level, or the
+     * chosen volume. */
+    val clickPercent: Int? get() = when {
+        !keySound -> KeyClick.OFF
+        keyClickVolume -> keyClickPercent
+        else -> null
+    }
     /** Labs › Keyboard › Keypress vibration strength: typing taps at [keyVibrationPercent] of the vibrator's range
      * instead of its default tap, on phones with amplitude control (#3319). Off by default. */
     var keyVibration: Boolean
@@ -448,6 +468,9 @@ internal class TypingPreferences(private val prefs: SharedPreferences) {
     }
     companion object {
         const val SUGGEST_SWEAR_WORDS = "suggestSwearWords"
+        const val SUGGESTIONS = "suggestions"
+        const val DOUBLE_SPACE_PERIOD = "doubleSpacePeriod"
+        const val KEY_SOUND = "keySound"
         const val LAYOUT = "layout"
         const val ENABLED_LAYOUTS = "enabled_layouts"
         const val NUMBER_ROW = "numberRow"

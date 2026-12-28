@@ -25,11 +25,31 @@ packs download only when you choose.
   them; the space bar shows the active language. Uninstalled model
   languages are not selectable until their pack is installed, and
   deleting a pack clears its pinned layout and enabled entry.
-- Settings › Languages lists the built-in English keyboard and the seven
-  downloadable packs with size, download/percentage/cancel, installed and
-  delete states. The setup screen suggests a pack when the phone's system
-  language matches one, and stays silent for English or unsupported
-  languages.
+- Settings › Download languages (the packs page) lists the built-in English
+  keyboard and the seven downloadable packs with size,
+  download/percentage/cancel, installed and delete states; deleting a pack
+  asks "Delete <language>?" with Delete/Cancel first. Settings › Keyboard
+  languages holds the active and enabled languages and ends with a row
+  linking to Download languages; the keyboard menu's Languages chooser ends
+  with Add languages…, which opens the packs page. The setup screen suggests
+  a pack when the phone's system language matches one, stays silent for
+  English or unsupported languages, and remembers a dismissal across fresh
+  launches for that language code.
+- Settings › Keyboard is grouped into Layout, Typing and Keys & feedback.
+  New Typing toggles: Show suggestions (default on; off hides word
+  suggestions and next words while the strip keeps its hint, menu, chevron,
+  tools and Undo chip, and swipe typing still types), Double-space for
+  period (default on; off, a second space adds a space), plus Swipe typing,
+  Autocorrect, Personal dictionary, Words (opens the words-file review
+  screen), and Clipboard history with Keep copied items for shown only while
+  history is on. New Keys & feedback controls: Key click switch (default on;
+  off silences key clicks, and the existing volume slider sets a custom level
+  instead of the phone's while on), Key press vibration strength, Hold delay,
+  Keyboard tools, emoji suggestions/search/favourites, key pop-ups and
+  haptics. Labs keeps only experimental rows in grouped sections (Keyboard,
+  Typing, Keys & feedback, Menu & strip). The keyboard rebuilds its views
+  when rotated while open so strip heights, key rows and emoji sizes follow
+  the new orientation.
 - Number row: off by default, turned on in Settings › Keyboard.
 - Action Bar: Keyboard › Action bar position offers Above suggestions
   (default: its own row above the suggestion strip, growing the keyboard
@@ -55,10 +75,10 @@ packs download only when you choose.
   tap the blank area to exit, automatic exit in landscape, and TalkBack
   announcements. Settings › Keyboard has "One-handed mode" and a "Side"
   picker (Right-handed default / Left-handed).
-- Clipboard history (on by default; toggle in Labs) for copied texts and
-  images: up to 20 recent items plus 20 pinned (pinned always stay;
-  unpinned expire after 24 hours by default, with 1 hour, 24 hours, 7 days
-  or Never under Labs › Keep copied items for), pinned items always
+- Clipboard history (on by default; toggle in Settings › Keyboard › Typing)
+  for copied texts and images: up to 20 recent items plus 20 pinned (pinned
+  always stay; unpinned expire after 24 hours by default, with 1 hour,
+  24 hours, 7 days or Never under Keep copied items for), pinned items always
   first then recent newest first (the current clip shows a quiet "Current"
   label and is named "Current" for TalkBack, not highlighted, and is never
   hoisted above pinned items), and a
@@ -79,23 +99,32 @@ packs download only when you choose.
   Autocorrection undo also appears as a compact strip Undo chip beside the
   menu label even when Keyboard tools are off or suggestions are showing.
 - Material 3 Expressive setup/settings theme with HCT seed schemes
-  (22 presets), light/dark/system mode, Dynamic Color on Android 12+,
+  (22 presets shown in a wrapping grid; swatches dim while Material You makes
+  them unavailable), light/dark/system mode, Dynamic Color on Android 12+,
   Unbounded and Inter typography, and a text-size control with live preview.
-- Keyboard theme under Settings › Theme: Match app theme (default) draws
-  the keyboard's Material You palette from the app's seed colour, Dynamic
-  colour and light/dark mode, and Classic keeps the previous neutral
-  light/dark colours. The keyboard background, keys, modifiers, suggestion
-  strip, Action Bar, Hex menu, Clipboard page, popups, emoji search and
-  panels all follow the palette; it updates with the seed, Material You,
-  theme mode and system night mode, and Labs › Key colors presets still
-  override the key colours.
+  Settings › Theme is grouped into Theme, Theme color, Keyboard appearance
+  and Text size.
+- Keyboard appearance under Settings › Theme: Keyboard theme offers Match
+  app theme (default; draws the keyboard's Material You palette from the
+  app's seed colour, Dynamic colour and light/dark mode) or Classic (the
+  previous neutral light/dark colours), and Key colors (moved from Labs)
+  offers keyboard-only presets that override the keyboard theme. The keyboard
+  background, keys, modifiers, suggestion strip, Action Bar, Hex menu,
+  Clipboard page, popups, emoji search and panels all follow the palette; it
+  updates with the seed, Material You, theme mode and system night mode.
 - Stock Material 3 settings rows, shared bottom-sheet choice pickers, and
-  an About page with privacy, support, contact, and license links.
+  an About page with privacy, support, contact, and license links (a Toast
+  says when no app can open a link). Licence files have friendly titles, and
+  every settings top app bar title can wrap to two lines. Words files open in
+  the review screen from Files, mail, the share sheet, or Settings › Keyboard
+  › Typing › Words.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  All 442 translatable strings, including the action bar, one-handed mode,
-  clipboard retention, menu, undo/redo and keyboard theme strings, are
-  translated across all 20 locales; missing strings fall back to English.
+  The previously shipped translatable strings, including the action bar,
+  one-handed mode, clipboard retention, menu, undo/redo and keyboard theme
+  strings, are translated across all 20 locales; default-English strings
+  added or changed in this slice (listed in docs/style-notes.md) fall back to
+  English until the next translation batch.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 Everything you type, your words, clipboard history and the bundled English
@@ -117,8 +146,8 @@ converted to the Android newline-delimited `pl.valid`); its pack is about
 9.8 MB because that validity list has 525k words, and it downloads only
 when chosen.
 
-Downloads are strictly user-initiated from Settings › Languages or the
-setup suggestion. Each download must match the index's size and SHA-256,
+Downloads are strictly user-initiated from Settings › Download languages or
+the setup suggestion. Each download must match the index's size and SHA-256,
 is unpacked from a flat whitelist of `<code>.hextm` (required) plus
 optional `.valid`, `.capitals` and `.spellings`, and is stored in the app's
 private `files/typing-packs/<code>/` directory. Deleting a pack removes its

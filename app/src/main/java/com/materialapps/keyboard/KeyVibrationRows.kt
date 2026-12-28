@@ -26,10 +26,10 @@ import com.materialapps.keyboard.keyboard.Tap
 import com.materialapps.keyboard.keyboard.tap
 import com.materialapps.keyboard.typing.TypingPreferences
 
-/** Labs › Keyboard › Keypress vibration strength (#3319), inside the Keyboard group's card: the toggle and, while it is
- * on, a 5–100% slider that taps at the strength shown as it moves, through the keys' own gate (Hex's Haptics switch,
- * then Android's touch feedback and Do Not Disturb). A phone without amplitude control gets a note instead: its keys
- * keep the default tap. Off, typing taps are exactly as before. */
+/** Keyboard › Keys & feedback › Keypress vibration strength (#3319): the toggle and, while it is on, a 5–100% slider
+ * that taps at the strength shown as it moves, through the keys' own gate (Hex's Haptics switch, then Android's touch
+ * feedback and Do Not Disturb). A phone without amplitude control gets a note instead: its keys keep the default tap.
+ * Off, typing taps are exactly as before. */
 @Composable
 internal fun KeyVibrationRows(typing: TypingPreferences, revision: Int) {
     val context = LocalContext.current
