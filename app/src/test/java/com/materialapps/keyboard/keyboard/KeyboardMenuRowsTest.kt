@@ -22,7 +22,7 @@ class KeyboardMenuRowsTest {
     @Test fun theRootPageHasNavigationRowsForSettingsClipboardAndLanguages() {
         assertTrue(source.contains("navRow(R.drawable.ic_settings, s(R.string.keyboard_tool_settings)) { ime.openKeyboardSettings() }"))
         assertTrue(source.contains("navRow(R.drawable.ic_clipboard, s(R.string.keyboard_menu_clipboard)) { clipboardPage(direct = false) }"))
-        assertTrue(source.contains("navRow(R.drawable.ic_keyboard, s(R.string.settings_languages)) { languagesPage(direct = false) }"))
+        assertTrue(source.contains("navRow(R.drawable.ic_keyboard, s(R.string.settings_keyboard_languages)) { languagesPage(direct = false) }"))
         // Above the Action bar section.
         val fill = source.substringAfter("private fun fillTools()").substringBefore("private fun fillReorder()")
         assertTrue(fill.indexOf("keyboard_tool_settings") < fill.indexOf("keyboard_menu_section_action_bar"))

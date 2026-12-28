@@ -496,4 +496,41 @@ class KeyboardAuditFixesTest {
         assertTrue(stroke.withinPitches(1.0, 40.0, 60.0))
 
     }
+
+    @Test fun newTypingPreferencesDefaultOnAndKeyClickSwitchMutes() {
+        val raw = MemoryPrefs()
+        val prefs = TypingPreferences(raw)
+        assertTrue(prefs.suggestions)
+        assertTrue(prefs.doubleSpacePeriod)
+        assertTrue(prefs.keySound)
+        // Default stays the phone's own click level; moving the volume slider chooses a custom level.
+        assertNull(prefs.clickPercent)
+        prefs.keyClickPercent = 70
+        prefs.keyClickVolume = true
+        assertEquals(70, prefs.clickPercent)
+        prefs.keySound = false
+        assertTrue(prefs.clickPercent == KeyClick.OFF)
+        // Persisted under the new keys.
+        val reread = TypingPreferences(raw)
+        assertFalse(reread.keySound)
+        assertFalse(raw.getBoolean(TypingPreferences.KEY_SOUND, true))
+    }
+
+    @Test fun suggestionsSwitchHidesTheStripAndDoubleSpaceSwitchKeepsSpaces() {
+        val h = Harness("Hello")
+        h.prefs.suggestions = false
+        h.engine.suggestionsChanged()
+        h.tap("hel")
+        assertTrue(h.surface.lastShown.none { it != null })
+        h.prefs.suggestions = true
+        h.engine.suggestionsChanged()
+        assertTrue(h.surface.lastShown.any { it != null })
+
+        val d = Harness("Hello")
+        d.prefs.doubleSpacePeriod = false
+        d.engine.space()
+        d.now += 150
+        d.engine.space()
+        assertEquals("Hello  ", d.editor.text.toString())
+    }
 }
