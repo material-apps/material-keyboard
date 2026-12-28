@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">Changer de côté en mode une main</string>
     <string name="keyboard_one_handed_exit">Quitter le mode une main</string>
     <string name="keyboard_action_menu">Menu</string>
-    <string name="keyboard_menu_tools">Outils</string>
+    <string name="keyboard_menu_tools">Menu du clavier</string>
     <string name="keyboard_tools_reset">Réinitialiser les outils</string>
     <string name="keyboard_move_up">Monter</string>
     <string name="keyboard_move_down">Descendre</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">Plus de caractères</string>
     <string name="keyboard_menu_clipboard">Presse-papiers</string>
     <string name="keyboard_paste_copied">Coller « %1$s »</string>
-    <string name="keyboard_clipboard_empty">Le texte et les images que vous copiez apparaissent ici · épinglez-les pour les garder</string>
-    <string name="clipboard_limit_note">Garde jusqu’à 20 éléments récents et 20 épinglés ; les éléments épinglés restent toujours.</string>
+    <string name="keyboard_clipboard_empty">Le texte et les images que vous copiez apparaissent ici · les éléments non épinglés expirent ; épinglez-les pour les garder</string>
+    <string name="clipboard_limit_note">Garde jusqu’à 20 éléments récents et 20 épinglés ; les éléments non épinglés sont supprimés automatiquement. Les éléments épinglés restent.</string>
     <string name="clipboard_image">Image</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">Effacer %d élément copié ? Les éléments épinglés restent.</item>
@@ -103,4 +103,6 @@
     <string name="keyboard_one_handed_move_right">Déplacer le clavier à droite</string>
     <string name="keyboard_tools_reorder">Réorganiser les outils</string>
     <string name="keyboard_menu_section_action_bar">Barre d’actions</string>
+    <string name="keyboard_clipboard_clear_current">Effacer le presse-papiers</string>
+    <string name="keyboard_clipboard_clear_current_confirm">Effacer le presse-papiers ?</string>
 </resources>

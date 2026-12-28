@@ -54,7 +54,7 @@
     <string name="keyboard_menu_accents">更多字符</string>
     <string name="keyboard_menu_clipboard">剪贴板</string>
     <string name="keyboard_paste_copied">粘贴“%1$s”</string>
-    <string name="keyboard_clipboard_empty">你复制的文本和图片会显示在这里 · 固定即可保留</string>
+    <string name="keyboard_clipboard_empty">你复制的文本和图片会显示在这里 · 未固定的内容会过期；固定即可保留</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="other">要清除 %d 个已复制内容吗？已固定的会保留。</item>
     </plurals>
@@ -81,12 +81,12 @@
     <string name="keyboard_one_handed_switch_side">切换单手侧边</string>
     <string name="keyboard_one_handed_exit">退出单手模式</string>
     <string name="keyboard_action_menu">菜单</string>
-    <string name="keyboard_menu_tools">工具</string>
+    <string name="keyboard_menu_tools">键盘菜单</string>
     <string name="keyboard_tools_reset">重置工具</string>
     <string name="keyboard_move_up">上移</string>
     <string name="keyboard_move_down">下移</string>
     <string name="keyboard_tool_copy">复制</string>
-    <string name="clipboard_limit_note">最多保留 20 条最近内容和 20 条已固定内容；已固定的内容会一直保留。</string>
+    <string name="clipboard_limit_note">最多保留 20 条最近内容和 20 条已固定内容；未固定的内容会自动移除。已固定的内容会保留。</string>
     <string name="clipboard_image">图片</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -104,4 +104,6 @@
     <string name="keyboard_one_handed_move_right">将键盘右移</string>
     <string name="keyboard_tools_reorder">重新排序工具</string>
     <string name="keyboard_menu_section_action_bar">操作栏</string>
+    <string name="keyboard_clipboard_clear_current">清除剪贴板</string>
+    <string name="keyboard_clipboard_clear_current_confirm">要清除剪贴板吗？</string>
 </resources>

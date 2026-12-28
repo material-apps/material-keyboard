@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">切換單手側邊</string>
     <string name="keyboard_one_handed_exit">結束單手模式</string>
     <string name="keyboard_action_menu">選單</string>
-    <string name="keyboard_menu_tools">工具</string>
+    <string name="keyboard_menu_tools">鍵盤選單</string>
     <string name="keyboard_tools_reset">重設工具</string>
     <string name="keyboard_move_up">上移</string>
     <string name="keyboard_move_down">下移</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">更多字元</string>
     <string name="keyboard_menu_clipboard">剪貼簿</string>
     <string name="keyboard_paste_copied">貼上「%1$s」</string>
-    <string name="keyboard_clipboard_empty">你複製的文字和圖片會顯示在這裡 · 釘選即可保留</string>
-    <string name="clipboard_limit_note">最多保留 20 個最近項目和 20 個已釘選項目；已釘選的項目會永遠保留。</string>
+    <string name="keyboard_clipboard_empty">你複製的文字和圖片會顯示在這裡 · 未釘選的項目會到期；釘選即可保留</string>
+    <string name="clipboard_limit_note">最多保留 20 個最近項目和 20 個已釘選項目；未釘選的項目會自動移除。已釘選的項目會保留。</string>
     <string name="clipboard_image">圖片</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="other">要清除 %d 個已複製項目嗎？已釘選的會保留。</item>
@@ -102,4 +102,6 @@
     <string name="keyboard_one_handed_move_right">將鍵盤右移</string>
     <string name="keyboard_tools_reorder">重新排序工具</string>
     <string name="keyboard_menu_section_action_bar">動作列</string>
+    <string name="keyboard_clipboard_clear_current">清除剪貼簿</string>
+    <string name="keyboard_clipboard_clear_current_confirm">要清除剪貼簿嗎？</string>
 </resources>

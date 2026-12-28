@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">এক হাতের দিক বদলান</string>
     <string name="keyboard_one_handed_exit">এক হাতের মোড থেকে বেরোন</string>
     <string name="keyboard_action_menu">মেনু</string>
-    <string name="keyboard_menu_tools">টুল</string>
+    <string name="keyboard_menu_tools">কীবোর্ড মেনু</string>
     <string name="keyboard_tools_reset">টুল রিসেট করুন</string>
     <string name="keyboard_move_up">ওপরে নিন</string>
     <string name="keyboard_move_down">নিচে নিন</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">আরও অক্ষর</string>
     <string name="keyboard_menu_clipboard">ক্লিপবোর্ড</string>
     <string name="keyboard_paste_copied">“%1$s” পেস্ট করুন</string>
-    <string name="keyboard_clipboard_empty">আপনি যা কপি করেন সেই লেখা ও ছবি এখানে দেখায় · সেগুলো রাখতে পিন করুন</string>
-    <string name="clipboard_limit_note">সর্বোচ্চ ২০টি সাম্প্রতিক ও ২০টি পিন করা আইটেম রাখে; পিন করা আইটেম সবসময় থাকে।</string>
+    <string name="keyboard_clipboard_empty">আপনি যা কপি করেন সেই লেখা ও ছবি এখানে দেখায় · পিন না করা আইটেমের মেয়াদ শেষ হয়; সেগুলো রাখতে পিন করুন</string>
+    <string name="clipboard_limit_note">সর্বোচ্চ ২০টি সাম্প্রতিক ও ২০টি পিন করা আইটেম রাখে; পিন না করা আইটেম স্বয়ংক্রিয়ভাবে মুছে যায়। পিন করা আইটেম থাকে।</string>
     <string name="clipboard_image">ছবি</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">%d টি কপি করা আইটেম মুছবেন? পিন করা থাকবে।</item>
@@ -103,4 +103,6 @@
     <string name="keyboard_one_handed_move_right">কীবোর্ড ডান দিকে সরান</string>
     <string name="keyboard_tools_reorder">টুলের ক্রম বদলান</string>
     <string name="keyboard_menu_section_action_bar">অ্যাকশন বার</string>
+    <string name="keyboard_clipboard_clear_current">ক্লিপবোর্ড মুছুন</string>
+    <string name="keyboard_clipboard_clear_current_confirm">ক্লিপবোর্ড মুছবেন?</string>
 </resources>

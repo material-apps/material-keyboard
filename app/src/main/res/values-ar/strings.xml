@@ -6,7 +6,7 @@
 
     <!-- الإعداد -->
     <string name="setup_on_device" formatted="false">الكتابة على الجهاز</string>
-    <string name="setup_welcome_title">تحدّث بدلًا من الكتابة،\nفي أي تطبيق.</string>
+    <string name="setup_welcome_title">اكتب في أي تطبيق،\nبخصوصية.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">لوحة المفاتيح الحالية</string>
     <string name="setup_keyboard_enabled">اختر Material Keyboard من القائمة</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">اختيار لوحة المفاتيح</string>
     <string name="setup_next_try">جرّبه</string>
     <string name="setup_try_title">جرّب لوحة المفاتيح</string>
-    <string name="setup_try_detail">اضغط مطولًا على مفتاح الميكروفون، قل بضع كلمات ثم ارفع إصبعك.</string>
+    <string name="setup_try_detail">انقر أو اسحب بضع كلمات هنا لتجربتها.</string>
     <string name="setup_try_hint">ستظهر كلماتك هنا</string>
     <string name="setup_choose_hex">اختيار Material Keyboard</string>
-    <string name="setup_skip">تخطٍ الآن</string>
     <string name="setup_done">تم</string>
 
     <!-- الرئيسية -->
@@ -71,9 +70,9 @@
     <string name="settings_privacy_line">تبقى كلماتك على هذا الهاتف</string>
     <string name="settings_privacy_detail">يحتفظ Material Keyboard بما تكتبه وبيانات الكتابة الخاصة به على هذا الهاتف؛ تعمل الاقتراحات والتصحيحات على الجهاز. لا يرفع أي شيء تكتبه. الاستخدام الوحيد للشبكة هو حزمة اللغة التي تختار تنزيلها من GitHub Releases.</string>
     <string name="settings_privacy_labs">بعض ميزات Labs تحتفظ بشيء على هذا الهاتف ولا ترسله أبدًا:</string>
-    <string name="settings_privacy_lab_touch">متوسط مكان نقرك لكل مفتاح. يزيله «حذف ما تعلمه Material Keyboard» في Labs.</string>
-    <string name="settings_privacy_lab_fast_taps">رقم واحد لمدى قراءة النقرات السريعة بتسامح أكبر، يُضبط من التصحيحات التلقائية التي تتراجع عنها والتصحيحات التي تختارها. إيقاف تشغيله أو «حذف ما تعلمه Material Keyboard» في Labs يعيد ضبطه.</string>
-    <string name="settings_privacy_lab_clipboard">يقرأ ما تنسخه ويحتفظ بآخر 20 نصًا وصورة لمدة 24 ساعة ما لم تثبّته، مع تخطي ما يعلّمه تطبيق كحساس وأي شيء يُنسخ أثناء فتح حقل كلمة مرور. يمكنك تغيير مدة احتفاظه بها في Labs. إيقاف تشغيله يحذفها.</string>
+    <string name="settings_privacy_lab_touch">متوسط مكان نقرك لكل مفتاح. يزيله «إعادة ضبط تعلّم اللمس».</string>
+    <string name="settings_privacy_lab_fast_taps">رقم واحد لمدى قراءة النقرات السريعة بتسامح أكبر، يُضبط من التصحيحات التلقائية التي تتراجع عنها والتصحيحات التي تختارها. إيقاف تشغيله يعيد ضبطه.</string>
+    <string name="settings_privacy_lab_clipboard">يقرأ ما تنسخه ويحتفظ بآخر 20 نصًا وصورة إلى أن تنتهي صلاحيتها، 24 ساعة افتراضيًا ما لم تثبّتها («الاحتفاظ بالعناصر المنسوخة لمدة» يغيّر مدة بقائها)، مع تخطي ما يعلّمه تطبيق كحساس وأي شيء يُنسخ أثناء فتح حقل كلمة مرور. إيقاف تشغيله يحذفها.</string>
     <string name="settings_privacy_lab_words">الكلمات من ملف تختار استيراده. إيقاف تشغيله يوقف الاقتراحات؛ «إزالة الكلمات المستوردة» يحذفها.</string>
     <string name="settings_privacy_lab_learned">الكلمات التي تبقيها كما كُتبت، تُضاف إلى القاموس الشخصي في Android الذي يمكن للوحات المفاتيح الأخرى قراءته أيضًا. احذفها من هناك، أو انقر على السطر الذي يعرضه Material Keyboard عند إضافة كلمة؛ إلغاء تثبيت Material Keyboard يتركها.</string>
     <string name="settings_privacy_policy">سياسة الخصوصية</string>
@@ -88,13 +87,13 @@
     <string name="number_row">صف الأرقام</string>
     <string name="number_row_detail">يعرض 1–0 فوق الأحرف</string>
     <string name="settings_expand_left">زر التوسيع على اليسار</string>
-    <string name="settings_expand_left_detail">يضع زر التوسيع وسهمه وأدوات شريط الإجراءات في الطرف الأيسر للشريط، مع موضع الميكروفون على اليمين؛ عند الإيقاف يعكسها إلى الطرف الأيمن</string>
+    <string name="settings_expand_left_detail">يضع زر التوسيع وسهمه وأدوات شريط الإجراءات في الطرف الأيسر للشريط؛ عند الإيقاف يعكسها إلى الطرف الأيمن</string>
     <string name="settings_one_handed">وضع اليد الواحدة</string>
     <string name="settings_one_handed_detail">يضيّق لوحة المفاتيح ويجعلها عائمة إلى جهة واحدة في الوضع الرأسي، ليسهل الوصول إليها بإبهام واحد</string>
     <string name="local_currency">العملة المحلية</string>
     <string name="local_currency_detail">يستخدم عملة منطقتك في صفحة ?123 وكرمز الضغط المطول لـ d بدلًا من $</string>
     <string name="keyboard_tools">أدوات لوحة المفاتيح</string>
-    <string name="keyboard_tools_detail">الرموز التعبيرية واللصق والإعدادات والتراجع في شريط الاقتراحات</string>
+    <string name="keyboard_tools_detail">الرموز التعبيرية واللصق والحافظة والإعدادات والتراجع في شريط الاقتراحات</string>
     <string name="tools_between_words">أدوات لوحة المفاتيح بين الكلمات</string>
     <string name="tools_between_words_detail">عند تشغيل أدوات لوحة المفاتيح، تظهر الأدوات بعد انتهاء الجملة بدلًا من كلمات بدء الجملة التالية، ويزيل مفتاح في بداية الشريط الكلمات التالية لصالح الأدوات. تعيد الكتابة الكلمات.</string>
     <string name="smart_quotes">علامات اقتباس ذكية</string>
@@ -177,13 +176,9 @@
     <string name="closing_quote_takes_space">علامات الاقتباس الختامية تأخذ المسافة</string>
     <string name="closing_quote_takes_space_detail">علامة الاقتباس الختامية المكتوبة أثناء فتح علامة اقتباس تلتصق بالكلمة السابقة</string>
     <string name="swiftkey_layout">تخطيط SwiftKey</string>
-    <string name="swiftkey_layout_detail">رموز SwiftKey عند الضغط المطول والصف السفلي وصفحات الرموز؛ اضغط مطولًا على الفاصلة للتحدث</string>
+    <string name="swiftkey_layout_detail">رموز SwiftKey عند الضغط المطول والصف السفلي وصفحات الرموز</string>
     <string name="compact_german">تخطيط ألماني مدمج</string>
     <string name="compact_german_detail">QWERTZ ألماني بدون مفاتيح ü وö وä؛ اضغط مطولًا على a أو o أو u لكتابتها</string>
-    <string name="hungarian_qwerty">تخطيط QWERTY هنغاري</string>
-    <string name="hungarian_qwerty_detail">الهنغارية على QWERTY بدلًا من QWERTZ، مع نفس الحركات عند الضغط المطول</string>
-    <string name="arabic_layout">التخطيط العربي</string>
-    <string name="arabic_layout_detail">يضيف العربية إلى لوحة المفاتيح › تخطيط لوحة المفاتيح، بمفاتيح Apple العربية؛ تُكتب الأحرف كما تُنقر (لا يوجد نموذج كتابة بعد)</string>
     <string name="learn_words">تعلّم كلمات جديدة</string>
     <string name="learn_words_detail">الكلمة التي تبقيها كما كتبتها، عندما لا يعرفها أي قاموس، تنضم إلى قاموسك الشخصي</string>
     <string name="fast_taps">نقرات سريعة أكثر مرونة</string>
@@ -200,17 +195,16 @@
     <string name="adaptive_touch_reset_confirm">إعادة ضبط تعلّم اللمس؟</string>
     <string name="adaptive_touch_reset_action">إعادة ضبط</string>
     <string name="clipboard_history">سجل الحافظة</string>
-    <string name="clipboard_history_detail">يقرأ ما تنسخه ويحتفظ بآخر 20 نصًا وصورة على هذا الهاتف لمدة 24 ساعة ما لم تثبّتها؛ يغيّر «الاحتفاظ بالعناصر المنسوخة لمدة» مدة بقائها. يتخطى ما يعلّمه تطبيق كحساس. إيقاف تشغيله يحذفها.</string>
+    <string name="clipboard_history_detail">يقرأ ما تنسخه ويحتفظ بآخر 20 نصًا وصورة على هذا الهاتف إلى أن تنتهي صلاحيتها، 24 ساعة افتراضيًا ما لم تثبّتها؛ «الاحتفاظ بالعناصر المنسوخة لمدة» يغيّر مدة بقائها. يتخطى ما يعلّمه تطبيق كحساس. إيقاف تشغيله يحذفها.</string>
     <string name="offer_copied">اقتراح ما نسخته للتوّ</string>
     <string name="offer_copied_detail">عند تشغيل سجل الحافظة وأدوات لوحة المفاتيح، يظهر نص نُسخ خلال آخر دقيقتين مرة واحدة في شريط حقل فارغ. انقر عليه لكتابته، أو ✕ لإخفائه.</string>
     <string name="password_manager_suggestions">اقتراحات مدير كلمات المرور</string>
     <string name="password_manager_suggestions_detail">يعرض تسجيلات الدخول والرموز والبطاقات من خدمة الملء التلقائي في شريط الاقتراحات</string>
     <string name="hardware_keyboard">لوحة مفاتيح فعلية</string>
-    <string name="hardware_keyboard_detail">عند توصيل لوحة مفاتيح Bluetooth أو USB، يُبقي شريطًا بالميكروفون والاقتراحات بدلًا من إخفاء لوحة المفاتيح، ويصحّح ما تكتبه عليها</string>
+    <string name="hardware_keyboard_detail">عند توصيل لوحة مفاتيح Bluetooth أو USB، يُبقي شريطًا بالاقتراحات بدلًا من إخفاء لوحة المفاتيح، ويصحّح ما تكتبه عليها</string>
     <string name="volume_in_menu">مستوى الصوت في قائمة لوحة المفاتيح</string>
     <string name="volume_in_menu_detail">يضيف مستوى الصوت إلى قائمة لوحة المفاتيح، ما يفتح عناصر التحكم في صوت الهاتف</string>
     <string name="key_click_volume">مستوى صوت نقرة المفاتيح</string>
-    <string name="key_click_volume_detail">يشغّل نقرة المفاتيح بالمستوى الذي تحدده بدلًا من مستوى الهاتف. يتبع أصوات اللمس</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">قوة اهتزاز ضغط المفاتيح</string>
     <string name="key_vibration_detail">يهتز عند ضغط المفاتيح بالقوة التي تحددها بدلًا من قوة الهاتف. يتبع الاستجابة اللمسية والتغذية الراجعة باللمس</string>
@@ -399,7 +393,7 @@
     <string name="settings_keyboard_languages">لغات لوحة المفاتيح</string>
     <string name="settings_active_language">اللغة النشطة</string>
     <string name="settings_enabled_languages">اللغات على لوحة المفاتيح هذه</string>
-    <string name="settings_enabled_languages_detail">شغّل اللغات من هنا، ثم اضغط مطولًا على شريط المسافة للتبديل بينها.</string>
+    <string name="settings_enabled_languages_detail">شغّل اللغات من هنا، ثم بدّل بينها بالضغط المطول على شريط المسافة (مع تعيين «الضغط المطول على المسافة» على «تغيير اللغة») أو من قائمة لوحة المفاتيح.</string>
     <string name="settings_last_language_hint">تبقى لغة واحدة على الأقل مفعّلة</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -414,7 +408,7 @@
     <string name="setup_language_pack_detail">%1$s · يُنزَّل مرة واحدة ويبقى على هذا الهاتف</string>
     <string name="setup_language_pack_installed">تم تثبيت لوحة مفاتيح %1$s</string>
     <string name="setup_language_pack_not_now">ليس الآن</string>
-    <string name="settings_languages">اللغات</string>
+    <string name="settings_languages">تنزيل اللغات</string>
     <string name="settings_languages_detail">الإنجليزية مدمجة؛ نزّل لغات أخرى للكتابة بالنقر والسحب</string>
     <string name="languages_intro">الإنجليزية مدمجة. نزّل لغة أخرى لإضافة نموذج الكتابة والتصحيح التلقائي والكتابة بالسحب. تبقى الحزم على هذا الهاتف ويمكن حذفها هنا.</string>
     <string name="languages_english_builtin">مدمجة · لا حاجة إلى تنزيل</string>
@@ -434,4 +428,33 @@
     <string name="settings_clipboard_retention_day">24 ساعة</string>
     <string name="settings_clipboard_retention_week">7 أيام</string>
     <string name="settings_clipboard_retention_never">أبدًا</string>
+    <string name="setup_try_label">اكتب هنا للتجربة</string>
+    <string name="setup_choose_hex_detail">اختر Material Keyboard لبدء الكتابة.</string>
+    <string name="languages_add">إضافة لغات…</string>
+    <string name="languages_delete_confirm">حذف %1$s؟</string>
+    <string name="settings_suggestions">إظهار الاقتراحات</string>
+    <string name="settings_suggestions_detail">إظهار اقتراحات الكلمات والكلمات التالية فوق المفاتيح</string>
+    <string name="settings_double_space_period">مسافة مزدوجة للنقطة</string>
+    <string name="settings_double_space_period_detail">الضغط على مسافة مرتين بعد كلمة يضيف نقطة ومسافة</string>
+    <string name="settings_words">الكلمات</string>
+    <string name="settings_words_detail">استيراد المفردات واستبدالات الكلمات من ملف كلمات</string>
+    <string name="key_colors_detail">يستخدم إعدادًا مسبقًا لألوان المفاتيح للمفاتيح فقط، متجاوزًا مظهر لوحة المفاتيح</string>
+    <string name="theme_keyboard_title">مظهر لوحة المفاتيح</string>
+    <string name="theme_keyboard_supporting">«مطابقة مظهر التطبيق» تتبع لون المظهر وMaterial You ووضع المظهر. إعداد ألوان المفاتيح المسبق يتجاوز مظهر لوحة المفاتيح.</string>
+    <string name="labs_section_menu">القائمة والشريط</string>
+    <string name="key_sound">نقرة المفاتيح</string>
+    <string name="key_sound_detail">يشغّل نقرة عند الضغط على المفاتيح؛ يتبع أصوات اللمس في الهاتف</string>
+    <string name="words_no_file">افتح ملف كلمات أو شاركه لمراجعة الكلمات والاستبدالات التي يضيفها. لا يتغير شيء حتى تنقر على «إضافة».</string>
+    <string name="about_link_unavailable">لا يوجد تطبيق يمكنه فتح هذا الرابط</string>
+    <string name="licence_title_ofl">رخصة SIL للخطوط المفتوحة 1.1</string>
+    <string name="licence_title_apache">رخصة Apache 2.0</string>
+    <string name="licence_title_cc_by_4">رخصة المشاع الإبداعي النسبة 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 عالمي</string>
+    <string name="licence_title_google_books">رخصة المشاع الإبداعي النسبة 3.0</string>
+    <string name="licence_title_lucide">رخصة ISC (Lucide)</string>
+    <string name="licence_title_mpl">رخصة Mozilla العامة 1.1</string>
+    <string name="licence_title_rla_license">رخصة قواميس RLA-ES</string>
+    <string name="licence_title_rla_readme">ملاحظات قاموس Hunspell لـ RLA-ES</string>
+    <string name="licence_title_scowl">إشعار إذن SCOWL</string>
+    <string name="licence_title_unicode">رخصة Unicode v3</string>
 </resources>

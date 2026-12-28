@@ -52,7 +52,7 @@
     <string name="keyboard_menu_accents">Другие символы</string>
     <string name="keyboard_menu_clipboard">Буфер обмена</string>
     <string name="keyboard_paste_copied">Вставить «%1$s»</string>
-    <string name="keyboard_clipboard_empty">Скопированные тексты и изображения появляются здесь · закрепите, чтобы сохранить их</string>
+    <string name="keyboard_clipboard_empty">Скопированные тексты и изображения появляются здесь · незакреплённые элементы истекают; закрепите, чтобы сохранить их</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">Очистить %d скопированный элемент? Закреплённые останутся.</item>
         <item quantity="few">Очистить %d скопированных элемента? Закреплённые останутся.</item>
@@ -83,12 +83,12 @@
     <string name="keyboard_one_handed_switch_side">Сменить сторону одноручного режима</string>
     <string name="keyboard_one_handed_exit">Выйти из одноручного режима</string>
     <string name="keyboard_action_menu">Меню</string>
-    <string name="keyboard_menu_tools">Инструменты</string>
+    <string name="keyboard_menu_tools">Меню клавиатуры</string>
     <string name="keyboard_tools_reset">Сбросить инструменты</string>
     <string name="keyboard_move_up">Вверх</string>
     <string name="keyboard_move_down">Вниз</string>
     <string name="keyboard_tool_copy">Копировать</string>
-    <string name="clipboard_limit_note">Хранит до 20 недавних и 20 закреплённых элементов; закреплённые элементы остаются всегда.</string>
+    <string name="clipboard_limit_note">Хранит до 20 недавних и 20 закреплённых элементов; незакреплённые элементы удаляются автоматически. Закреплённые элементы остаются.</string>
     <string name="clipboard_image">Изображение</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -106,4 +106,6 @@
     <string name="keyboard_one_handed_move_right">Переместить клавиатуру вправо</string>
     <string name="keyboard_tools_reorder">Изменить порядок инструментов</string>
     <string name="keyboard_menu_section_action_bar">Панель действий</string>
+    <string name="keyboard_clipboard_clear_current">Очистить буфер обмена</string>
+    <string name="keyboard_clipboard_clear_current_confirm">Очистить буфер обмена?</string>
 </resources>

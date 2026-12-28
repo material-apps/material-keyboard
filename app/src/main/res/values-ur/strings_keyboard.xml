@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">ایک ہاتھ کی طرف بدلیں</string>
     <string name="keyboard_one_handed_exit">ایک ہاتھ کے موڈ سے نکلیں</string>
     <string name="keyboard_action_menu">مینو</string>
-    <string name="keyboard_menu_tools">اوزار</string>
+    <string name="keyboard_menu_tools">کی بورڈ مینو</string>
     <string name="keyboard_tools_reset">اوزار ری سیٹ کریں</string>
     <string name="keyboard_move_up">اوپر لے جائیں</string>
     <string name="keyboard_move_down">نیچے لے جائیں</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">مزید حروف</string>
     <string name="keyboard_menu_clipboard">کلپ بورڈ</string>
     <string name="keyboard_paste_copied">«%1$s» پیسٹ کریں</string>
-    <string name="keyboard_clipboard_empty">آپ کا کاپی کردہ متن اور تصاویر یہاں دکھائی دیتے ہیں · انہیں رکھنے کے لیے پن کریں</string>
-    <string name="clipboard_limit_note">زیادہ سے زیادہ 20 حالیہ اور 20 پن شدہ آئٹمز رکھتا ہے؛ پن شدہ آئٹمز ہمیشہ رہتے ہیں۔</string>
+    <string name="keyboard_clipboard_empty">آپ کا کاپی کردہ متن اور تصاویر یہاں دکھائی دیتے ہیں · پن نہ شدہ آئٹمز کی میعاد ختم ہو جاتی ہے؛ انہیں رکھنے کے لیے پن کریں</string>
+    <string name="clipboard_limit_note">زیادہ سے زیادہ 20 حالیہ اور 20 پن شدہ آئٹمز رکھتا ہے؛ پن نہ شدہ آئٹمز خود بخود ہٹا دیے جاتے ہیں۔ پن شدہ آئٹمز رہتے ہیں۔</string>
     <string name="clipboard_image">تصویر</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">%d کاپی شدہ آئٹم صاف کریں؟ پن شدہ رہیں گے۔</item>
@@ -103,4 +103,6 @@
     <string name="keyboard_one_handed_move_right">کی بورڈ کو دائیں طرف لے جائیں</string>
     <string name="keyboard_tools_reorder">اوزاروں کی ترتیب بدلیں</string>
     <string name="keyboard_menu_section_action_bar">ایکشن بار</string>
+    <string name="keyboard_clipboard_clear_current">کلپ بورڈ صاف کریں</string>
+    <string name="keyboard_clipboard_clear_current_confirm">کلپ بورڈ صاف کریں؟</string>
 </resources>

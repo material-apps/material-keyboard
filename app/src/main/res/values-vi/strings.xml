@@ -6,7 +6,7 @@
 
     <!-- Thiết lập -->
     <string name="setup_on_device" formatted="false">Gõ trên thiết bị</string>
-    <string name="setup_welcome_title">Nói thay vì gõ,\ntrong mọi ứng dụng.</string>
+    <string name="setup_welcome_title">Gõ trong mọi ứng dụng,\nmột cách riêng tư.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Bàn phím hiện tại</string>
     <string name="setup_keyboard_enabled">Chọn Material Keyboard trong danh sách</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">Chọn bàn phím</string>
     <string name="setup_next_try">Dùng thử</string>
     <string name="setup_try_title">Dùng thử bàn phím</string>
-    <string name="setup_try_detail">Giữ phím micrô, nói vài từ rồi thả ra.</string>
+    <string name="setup_try_detail">Chạm hoặc vuốt vài từ tại đây để dùng thử.</string>
     <string name="setup_try_hint">Các từ của bạn sẽ xuất hiện ở đây</string>
     <string name="setup_choose_hex">Chọn Material Keyboard</string>
-    <string name="setup_skip">Bỏ qua lúc này</string>
     <string name="setup_done">Xong</string>
 
     <!-- Trang chủ -->
@@ -66,9 +65,9 @@
     <string name="settings_privacy_line">Các từ của bạn ở lại trên điện thoại này</string>
     <string name="settings_privacy_detail">Material Keyboard giữ nội dung bạn gõ và dữ liệu gõ của nó trên điện thoại này; gợi ý và sửa lỗi chạy trên thiết bị. Ứng dụng không tải lên bất kỳ nội dung nào bạn gõ. Mạng chỉ được dùng cho gói ngôn ngữ bạn chọn tải xuống từ GitHub Releases.</string>
     <string name="settings_privacy_labs">Một số tính năng trong Labs lưu nội dung trên điện thoại này và không bao giờ gửi nội dung đó đi:</string>
-    <string name="settings_privacy_lab_touch">Điểm trung bình nơi bạn chạm vào từng phím. “Xóa những gì Material Keyboard đã học” trong Labs sẽ xóa dữ liệu này.</string>
-    <string name="settings_privacy_lab_fast_taps">Một con số về mức độ đọc rộng hơn cho các lần chạm nhanh, được điều chỉnh từ các lần tự động sửa lỗi bạn hoàn tác và các bản sửa bạn chọn. Tắt tùy chọn này, hoặc “Xóa những gì Material Keyboard đã học” trong Labs, sẽ đặt lại nó.</string>
-    <string name="settings_privacy_lab_clipboard">Đọc những gì bạn sao chép và giữ 20 văn bản và hình ảnh gần nhất trong 24 giờ trừ khi bạn ghim, bỏ qua những gì ứng dụng đánh dấu là nhạy cảm và mọi thứ được sao chép khi trường mật khẩu đang mở. Bạn có thể thay đổi thời gian lưu giữ trong Labs. Tắt tùy chọn này sẽ xóa chúng.</string>
+    <string name="settings_privacy_lab_touch">Điểm trung bình nơi bạn chạm vào từng phím. “Đặt lại học cảm ứng” sẽ xóa dữ liệu này.</string>
+    <string name="settings_privacy_lab_fast_taps">Một con số về mức độ đọc rộng hơn cho các lần chạm nhanh, được điều chỉnh từ các lần tự động sửa lỗi bạn hoàn tác và các bản sửa bạn chọn. Tắt tùy chọn này sẽ đặt lại nó.</string>
+    <string name="settings_privacy_lab_clipboard">Đọc những gì bạn sao chép và giữ 20 văn bản và hình ảnh gần nhất cho đến khi hết hạn, mặc định là 24 giờ trừ khi bạn ghim (“Giữ mục đã sao chép trong” thay đổi thời gian lưu giữ), bỏ qua những gì ứng dụng đánh dấu là nhạy cảm và mọi thứ được sao chép khi trường mật khẩu đang mở. Tắt tùy chọn này sẽ xóa chúng.</string>
     <string name="settings_privacy_lab_words">Các từ trong tệp bạn chọn nhập. Tắt tùy chọn này sẽ ngừng gợi ý; “Xóa từ đã nhập” sẽ xóa chúng.</string>
     <string name="settings_privacy_lab_learned">Các từ bạn giữ nguyên như đã gõ, được thêm vào từ điển cá nhân của Android mà các bàn phím khác cũng có thể đọc. Xóa chúng ở đó, hoặc nhấn dòng mà Material Keyboard hiển thị khi thêm một từ; gỡ cài đặt Material Keyboard không xóa chúng.</string>
     <string name="settings_privacy_policy">Chính sách quyền riêng tư</string>
@@ -83,13 +82,13 @@
     <string name="number_row">Hàng số</string>
     <string name="number_row_detail">Hiển thị 1–0 phía trên các chữ cái</string>
     <string name="settings_expand_left">Nút mở rộng ở bên trái</string>
-    <string name="settings_expand_left_detail">Đặt nút mở rộng, mũi tên của nút và các công cụ thanh tác vụ ở đầu bên trái của dải, với chỗ giữ micrô ở bên phải; khi tắt sẽ phản chiếu chúng sang đầu bên phải</string>
+    <string name="settings_expand_left_detail">Đặt nút mở rộng, mũi tên của nút và các công cụ thanh tác vụ ở đầu bên trái của dải; khi tắt sẽ phản chiếu chúng sang đầu bên phải</string>
     <string name="settings_one_handed">Chế độ một tay</string>
     <string name="settings_one_handed_detail">Thu hẹp và làm bàn phím nổi về một bên ở chế độ dọc, để dễ với tới hơn bằng một ngón cái</string>
     <string name="local_currency">Tiền tệ địa phương</string>
     <string name="local_currency_detail">Dùng tiền tệ của khu vực bạn trên trang ?123 và làm ký hiệu khi giữ d thay cho $</string>
     <string name="keyboard_tools">Công cụ bàn phím</string>
-    <string name="keyboard_tools_detail">Emoji, dán, cài đặt và hoàn tác trong thanh gợi ý</string>
+    <string name="keyboard_tools_detail">Emoji, dán, bảng nhớ tạm, cài đặt và hoàn tác trong thanh gợi ý</string>
     <string name="tools_between_words">Công cụ bàn phím giữa các từ</string>
     <string name="tools_between_words_detail">Khi bật Công cụ bàn phím, công cụ hiển thị sau khi kết thúc câu thay vì các từ để bắt đầu câu tiếp theo, và một phím ở đầu dải sẽ hoán đổi các từ tiếp theo với công cụ. Gõ sẽ đưa các từ trở lại.</string>
     <string name="smart_quotes">Dấu ngoặc kép thông minh</string>
@@ -152,13 +151,9 @@
     <string name="closing_quote_takes_space">Dấu ngoặc kép đóng lấy dấu cách</string>
     <string name="closing_quote_takes_space_detail">Dấu ngoặc kép đóng được gõ khi đang mở ngoặc kép sẽ sát vào từ phía trước</string>
     <string name="swiftkey_layout">Bố cục SwiftKey</string>
-    <string name="swiftkey_layout_detail">Ký hiệu khi giữ, hàng dưới và các trang ký hiệu của SwiftKey; giữ dấu phẩy để nói</string>
+    <string name="swiftkey_layout_detail">Ký hiệu khi giữ, hàng dưới và các trang ký hiệu của SwiftKey</string>
     <string name="compact_german">Bố cục tiếng Đức thu gọn</string>
     <string name="compact_german_detail">QWERTZ tiếng Đức không có phím ü, ö và ä; giữ a, o hoặc u để gõ chúng</string>
-    <string name="hungarian_qwerty">Bố cục QWERTY tiếng Hungary</string>
-    <string name="hungarian_qwerty_detail">Tiếng Hungary trên QWERTY thay vì QWERTZ, với cùng dấu phụ khi giữ</string>
-    <string name="arabic_layout">Bố cục tiếng Ả Rập</string>
-    <string name="arabic_layout_detail">Thêm العربية vào Bàn phím › Bố cục bàn phím, với các phím tiếng Ả Rập của Apple; chữ cái được gõ như khi chạm (chưa có mô hình gõ)</string>
     <string name="learn_words">Học từ mới</string>
     <string name="learn_words_detail">Một từ bạn giữ nguyên như đã gõ, khi không từ điển nào biết, sẽ vào từ điển cá nhân của bạn</string>
     <string name="fast_taps">Chạm nhanh linh hoạt hơn</string>
@@ -175,17 +170,16 @@
     <string name="adaptive_touch_reset_confirm">Đặt lại học cảm ứng?</string>
     <string name="adaptive_touch_reset_action">Đặt lại</string>
     <string name="clipboard_history">Lịch sử bảng nhớ tạm</string>
-    <string name="clipboard_history_detail">Đọc những gì bạn sao chép và giữ 20 văn bản và hình ảnh gần nhất trên điện thoại này trong 24 giờ trừ khi bạn ghim; “Giữ mục đã sao chép trong” thay đổi thời gian lưu giữ. Bỏ qua những gì ứng dụng đánh dấu là nhạy cảm. Tắt tùy chọn này sẽ xóa chúng.</string>
+    <string name="clipboard_history_detail">Đọc những gì bạn sao chép và giữ 20 văn bản và hình ảnh gần nhất trên điện thoại này cho đến khi hết hạn, mặc định là 24 giờ trừ khi bạn ghim; “Giữ mục đã sao chép trong” thay đổi thời gian lưu giữ. Bỏ qua những gì ứng dụng đánh dấu là nhạy cảm. Tắt tùy chọn này sẽ xóa chúng.</string>
     <string name="offer_copied">Đề xuất nội dung tôi vừa sao chép</string>
     <string name="offer_copied_detail">Khi bật Lịch sử bảng nhớ tạm và Công cụ bàn phím, văn bản được sao chép trong 2 phút qua sẽ hiển thị một lần trong dải của ô trống. Nhấn để gõ nó, hoặc ✕ để ẩn.</string>
     <string name="password_manager_suggestions">Gợi ý trình quản lý mật khẩu</string>
     <string name="password_manager_suggestions_detail">Hiển thị thông tin đăng nhập, mã và thẻ từ dịch vụ tự động điền của bạn trong thanh gợi ý</string>
     <string name="hardware_keyboard">Bàn phím vật lý</string>
-    <string name="hardware_keyboard_detail">Khi có bàn phím Bluetooth hoặc USB được kết nối, giữ một dải có micrô và gợi ý thay vì ẩn bàn phím, và sửa những gì bạn gõ trên đó</string>
+    <string name="hardware_keyboard_detail">Khi có bàn phím Bluetooth hoặc USB được kết nối, giữ một dải có gợi ý thay vì ẩn bàn phím, và sửa những gì bạn gõ trên đó</string>
     <string name="volume_in_menu">Âm lượng trong menu bàn phím</string>
     <string name="volume_in_menu_detail">Thêm Âm lượng vào menu bàn phím, mở bảng điều khiển âm lượng của điện thoại</string>
     <string name="key_click_volume">Âm lượng tiếng nhấp phím</string>
-    <string name="key_click_volume_detail">Phát tiếng nhấp phím ở mức bạn đặt thay vì mức của điện thoại. Theo tùy chọn Âm thanh khi chạm</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">Độ mạnh rung khi nhấn phím</string>
     <string name="key_vibration_detail">Rung khi nhấn phím ở độ mạnh bạn đặt thay vì của điện thoại. Theo Phản hồi xúc giác và phản hồi khi chạm</string>
@@ -344,7 +338,7 @@
     <string name="settings_keyboard_languages">Ngôn ngữ bàn phím</string>
     <string name="settings_active_language">Ngôn ngữ đang dùng</string>
     <string name="settings_enabled_languages">Ngôn ngữ trên bàn phím này</string>
-    <string name="settings_enabled_languages_detail">Bật ngôn ngữ tại đây, sau đó giữ phím cách để chuyển đổi giữa chúng.</string>
+    <string name="settings_enabled_languages_detail">Bật ngôn ngữ tại đây, sau đó chuyển đổi giữa chúng bằng cách giữ phím cách (khi “Giữ phím cách” được đặt thành “Đổi ngôn ngữ”) hoặc từ menu bàn phím.</string>
     <string name="settings_last_language_hint">Ít nhất một ngôn ngữ luôn được bật</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -359,7 +353,7 @@
     <string name="setup_language_pack_detail">%1$s · tải một lần và ở lại trên điện thoại này</string>
     <string name="setup_language_pack_installed">Đã cài bàn phím %1$s</string>
     <string name="setup_language_pack_not_now">Để sau</string>
-    <string name="settings_languages">Ngôn ngữ</string>
+    <string name="settings_languages">Tải ngôn ngữ</string>
     <string name="settings_languages_detail">Tiếng Anh được tích hợp sẵn; tải ngôn ngữ khác để gõ bằng cách nhấn và vuốt</string>
     <string name="languages_intro">Tiếng Anh được tích hợp sẵn. Tải ngôn ngữ khác để thêm mô hình gõ, tự động sửa lỗi và gõ bằng cách vuốt. Các gói được giữ trên điện thoại này và có thể xóa tại đây.</string>
     <string name="languages_english_builtin">Tích hợp sẵn · không cần tải</string>
@@ -379,4 +373,33 @@
     <string name="settings_clipboard_retention_day">24 giờ</string>
     <string name="settings_clipboard_retention_week">7 ngày</string>
     <string name="settings_clipboard_retention_never">Không bao giờ</string>
+    <string name="setup_try_label">Gõ tại đây để dùng thử</string>
+    <string name="setup_choose_hex_detail">Chọn Material Keyboard để bắt đầu gõ.</string>
+    <string name="languages_add">Thêm ngôn ngữ…</string>
+    <string name="languages_delete_confirm">Xóa %1$s?</string>
+    <string name="settings_suggestions">Hiển thị gợi ý</string>
+    <string name="settings_suggestions_detail">Hiển thị gợi ý từ và từ tiếp theo phía trên các phím</string>
+    <string name="settings_double_space_period">Nhấn cách hai lần để chấm câu</string>
+    <string name="settings_double_space_period_detail">Nhấn phím cách hai lần sau một từ sẽ thêm dấu chấm và dấu cách</string>
+    <string name="settings_words">Từ</string>
+    <string name="settings_words_detail">Nhập từ vựng và thay thế từ từ tệp từ</string>
+    <string name="key_colors_detail">Dùng bộ màu phím đặt sẵn chỉ cho các phím, ghi đè chủ đề bàn phím</string>
+    <string name="theme_keyboard_title">Giao diện bàn phím</string>
+    <string name="theme_keyboard_supporting">“Theo chủ đề ứng dụng” tuân theo Màu chủ đề, Material You và Chế độ chủ đề. Bộ màu phím đặt sẵn ghi đè chủ đề bàn phím.</string>
+    <string name="labs_section_menu">Menu và dải</string>
+    <string name="key_sound">Tiếng nhấp phím</string>
+    <string name="key_sound_detail">Phát tiếng nhấp khi bạn nhấn phím; theo tùy chọn Âm thanh khi chạm của điện thoại</string>
+    <string name="words_no_file">Mở hoặc chia sẻ tệp từ để xem lại các từ và thay thế mà tệp thêm vào. Không có gì thay đổi cho đến khi bạn nhấn Thêm.</string>
+    <string name="about_link_unavailable">Không có ứng dụng nào có thể mở liên kết này</string>
+    <string name="licence_title_ofl">Giấy phép SIL Open Font 1.1</string>
+    <string name="licence_title_apache">Giấy phép Apache 2.0</string>
+    <string name="licence_title_cc_by_4">Creative Commons Ghi công 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 Universal</string>
+    <string name="licence_title_google_books">Creative Commons Ghi công 3.0</string>
+    <string name="licence_title_lucide">Giấy phép ISC (Lucide)</string>
+    <string name="licence_title_mpl">Giấy phép Công cộng Mozilla 1.1</string>
+    <string name="licence_title_rla_license">Giấy phép từ điển RLA-ES</string>
+    <string name="licence_title_rla_readme">Ghi chú từ điển Hunspell RLA-ES</string>
+    <string name="licence_title_scowl">Thông báo cho phép SCOWL</string>
+    <string name="licence_title_unicode">Giấy phép Unicode v3</string>
 </resources>

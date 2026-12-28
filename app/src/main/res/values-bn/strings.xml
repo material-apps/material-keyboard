@@ -6,7 +6,7 @@
 
     <!-- সেটআপ -->
     <string name="setup_on_device" formatted="false">ডিভাইসেই টাইপিং</string>
-    <string name="setup_welcome_title">টাইপ করার বদলে কথা বলুন,\nযেকোনো অ্যাপে।</string>
+    <string name="setup_welcome_title">যেকোনো অ্যাপে টাইপ করুন,\nব্যক্তিগতভাবে।</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">বর্তমান কীবোর্ড</string>
     <string name="setup_keyboard_enabled">তালিকা থেকে Material Keyboard বেছে নিন</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">কীবোর্ড বেছে নিন</string>
     <string name="setup_next_try">চেষ্টা করে দেখুন</string>
     <string name="setup_try_title">কীবোর্ড ব্যবহার করে দেখুন</string>
-    <string name="setup_try_detail">মাইক্রোফোন কী চেপে ধরে কয়েকটি শব্দ বলুন, তারপর ছেড়ে দিন।</string>
+    <string name="setup_try_detail">এটি চেষ্টা করতে এখানে কয়েকটি শব্দ ট্যাপ বা সোয়াইপ করুন।</string>
     <string name="setup_try_hint">আপনার শব্দ এখানে দেখা যাবে</string>
     <string name="setup_choose_hex">Material Keyboard বেছে নিন</string>
-    <string name="setup_skip">এখন এড়িয়ে যান</string>
     <string name="setup_done">হয়ে গেছে</string>
 
     <!-- হোম -->
@@ -67,9 +66,9 @@
     <string name="settings_privacy_line">আপনার লেখা এই ফোনেই থাকে</string>
     <string name="settings_privacy_detail">Material Keyboard আপনার লেখা এবং এর টাইপিং ডেটা এই ফোনেই রাখে; পরামর্শ ও সংশোধন ডিভাইসেই চলে। আপনি যা লেখেন তার কিছুই এটি আপলোড করে না। নেটওয়ার্কের একমাত্র ব্যবহার হলো আপনি GitHub Releases থেকে যে ভাষার প্যাক ডাউনলোড করতে বেছে নেন।</string>
     <string name="settings_privacy_labs">Labs-এর কিছু সুবিধা এই ফোনে কিছু রাখে এবং তা কখনোই পাঠায় না:</string>
-    <string name="settings_privacy_lab_touch">প্রতিটি কী-তে আপনার ট্যাপের জায়গার গড়। Labs-এর “Material Keyboard যা শিখেছে তা মুছুন” এটি সরিয়ে দেয়।</string>
-    <string name="settings_privacy_lab_fast_taps">দ্রুত ট্যাপ কতটা শিথিলভাবে পড়া হয় তা বোঝানো একটি সংখ্যা, যা আপনার ফিরিয়ে আনা স্বয়ংক্রিয় সংশোধন ও বেছে নেওয়া সংশোধন থেকে সাজানো হয়। এটি বন্ধ করলে, বা Labs-এর “Material Keyboard যা শিখেছে তা মুছুন”, এটি রিসেট হয়।</string>
-    <string name="settings_privacy_lab_clipboard">আপনি যা কপি করেন তা পড়ে এবং সর্বশেষ ২০টি লেখা ও ছবি ২৪ ঘণ্টার জন্য রাখে যদি না আপনি পিন করেন, অ্যাপ যা সংবেদনশীল বলে চিহ্নিত করে এবং পাসওয়ার্ড ফিল্ড খোলা থাকলে কপি করা সবকিছু এড়িয়ে যায়। সেগুলো কতক্ষণ থাকবে তা আপনি Labs-এ পরিবর্তন করতে পারেন। এটি বন্ধ করলে সেগুলো মুছে যায়।</string>
+    <string name="settings_privacy_lab_touch">প্রতিটি কী-তে আপনার ট্যাপের জায়গার গড়। «টাচ শেখা রিসেট করুন» এটি সরিয়ে দেয়।</string>
+    <string name="settings_privacy_lab_fast_taps">দ্রুত ট্যাপ কতটা শিথিলভাবে পড়া হয় তা বোঝানো একটি সংখ্যা, যা আপনার ফিরিয়ে আনা স্বয়ংক্রিয় সংশোধন ও বেছে নেওয়া সংশোধন থেকে সাজানো হয়। এটি বন্ধ করলে রিসেট হয়।</string>
+    <string name="settings_privacy_lab_clipboard">আপনি যা কপি করেন তা পড়ে এবং সর্বশেষ ২০টি লেখা ও ছবি মেয়াদ শেষ হওয়া পর্যন্ত রাখে, আপনি পিন না করলে স্বাভাবিকভাবে ২৪ ঘণ্টা («কপি করা আইটেম কতদিন রাখবেন» সেগুলো কতদিন থাকবে তা বদলায়), অ্যাপ যা সংবেদনশীল বলে চিহ্নিত করে এবং পাসওয়ার্ড ফিল্ড খোলা থাকলে কপি করা সবকিছু এড়িয়ে যায়। এটি বন্ধ করলে সেগুলো মুছে যায়।</string>
     <string name="settings_privacy_lab_words">আপনি আমদানি করতে বেছে নেওয়া ফাইলের শব্দগুলো। এটি বন্ধ করলে প্রস্তাব বন্ধ হয়; “আমদানি করা শব্দ সরান” সেগুলো মুছে দেয়।</string>
     <string name="settings_privacy_lab_learned">আপনি যেমন টাইপ করেছেন সেভাবেই রাখা শব্দ Android-এর ব্যক্তিগত অভিধানে যোগ হয়, যা অন্য কীবোর্ডও পড়তে পারে। সেখান থেকে সরান, অথবা Material Keyboard শব্দ যোগ করার সময় যে লাইন দেখায় তাতে ট্যাপ করুন; Material Keyboard আনইনস্টল করলেও সেগুলো থাকে।</string>
     <string name="settings_privacy_policy">গোপনীয়তা নীতি</string>
@@ -84,13 +83,13 @@
     <string name="number_row">সংখ্যার সারি</string>
     <string name="number_row_detail">অক্ষরের ওপরে ১–০ দেখায়</string>
     <string name="settings_expand_left">বাঁ দিকে প্রসারিত করার বোতাম</string>
-    <string name="settings_expand_left_detail">প্রসারিত করার বোতাম, তার শেভরন ও অ্যাকশন বারের টুলগুলোকে স্ট্রিপের বাঁ প্রান্তে রাখে, আর মাইক্রোফোনের জায়গা ডান দিকে রাখে; বন্ধ থাকলে সেগুলোকে ডান প্রান্তে আয়না করে</string>
+    <string name="settings_expand_left_detail">প্রসারিত করার বোতাম, তার শেভরন ও অ্যাকশন বারের টুলগুলোকে স্ট্রিপের বাঁ প্রান্তে রাখে; বন্ধ থাকলে সেগুলোকে ডান প্রান্তে আয়না করে</string>
     <string name="settings_one_handed">এক হাতের মোড</string>
     <string name="settings_one_handed_detail">পোর্ট্রেটে কীবোর্ডকে সরু করে এক পাশে ভাসিয়ে রাখে, যাতে এক বুড়ো আঙুলে পৌঁছানো সহজ হয়</string>
     <string name="local_currency">স্থানীয় মুদ্রা</string>
     <string name="local_currency_detail">\?123 পাতায় এবং d চেপে ধরে রাখার চিহ্নে $ -এর বদলে আপনার অঞ্চলের মুদ্রা ব্যবহার করে</string>
     <string name="keyboard_tools">কীবোর্ড টুল</string>
-    <string name="keyboard_tools_detail">পরামর্শ বারে ইমোজি, পেস্ট, সেটিংস ও পূর্বাবস্থায় ফেরান</string>
+    <string name="keyboard_tools_detail">পরামর্শ বারে ইমোজি, পেস্ট, ক্লিপবোর্ড, সেটিংস ও পূর্বাবস্থায় ফেরান</string>
     <string name="tools_between_words">শব্দের মাঝে কীবোর্ড টুল</string>
     <string name="tools_between_words_detail">কীবোর্ড টুল চালু থাকলে বাক্য শেষ হওয়ার পর পরের বাক্য শুরুর শব্দের বদলে টুল দেখায়, আর স্ট্রিপের শুরুতে একটি কী পরের শব্দগুলোকে টুল দিয়ে বদলে দেয়। টাইপ করলে শব্দগুলো ফিরে আসে।</string>
     <string name="smart_quotes">স্মার্ট উদ্ধৃতি চিহ্ন</string>
@@ -157,13 +156,9 @@
     <string name="closing_quote_takes_space">বন্ধ উদ্ধৃতি চিহ্ন স্পেস নিয়ে নেয়</string>
     <string name="closing_quote_takes_space_detail">উদ্ধৃতি চিহ্ন খোলা থাকলে টাইপ করা বন্ধ উদ্ধৃতি চিহ্ন আগের শব্দের সঙ্গে লেগে যায়</string>
     <string name="swiftkey_layout">SwiftKey লেআউট</string>
-    <string name="swiftkey_layout_detail">SwiftKey-এর চেপে ধরা চিহ্ন, নিচের সারি ও চিহ্নের পাতা; কথা বলতে কমা চেপে ধরে রাখুন</string>
+    <string name="swiftkey_layout_detail">SwiftKey-এর চেপে ধরা চিহ্ন, নিচের সারি ও চিহ্নের পাতা</string>
     <string name="compact_german">কম্প্যাক্ট জার্মান লেআউট</string>
     <string name="compact_german_detail">ü, ö ও ä কী ছাড়া জার্মান QWERTZ; সেগুলোর জন্য a, o বা u চেপে ধরে রাখুন</string>
-    <string name="hungarian_qwerty">হাঙ্গেরিয়ান QWERTY লেআউট</string>
-    <string name="hungarian_qwerty_detail">QWERTZ-এর বদলে QWERTY-তে হাঙ্গেরিয়ান, একই চেপে ধরা অ্যাকসেন্ট</string>
-    <string name="arabic_layout">আরবি লেআউট</string>
-    <string name="arabic_layout_detail">কীবোর্ড › কীবোর্ড লেআউট-এ العربية যোগ করে, Apple-এর আরবি কী সহ; অক্ষর ট্যাপ অনুযায়ী টাইপ হয় (এখনো টাইপিং মডেল নেই)</string>
     <string name="learn_words">নতুন শব্দ শিখুন</string>
     <string name="learn_words_detail">কোনো শব্দ আপনি যেমন টাইপ করেছেন সেভাবেই রাখলে, যখন কোনো অভিধান সেটি জানে না, সেটি আপনার ব্যক্তিগত অভিধানে যোগ হয়</string>
     <string name="fast_taps">দ্রুত ট্যাপ আরও শিথিল</string>
@@ -180,17 +175,16 @@
     <string name="adaptive_touch_reset_confirm">টাচ শেখা রিসেট করবেন?</string>
     <string name="adaptive_touch_reset_action">রিসেট করুন</string>
     <string name="clipboard_history">ক্লিপবোর্ড ইতিহাস</string>
-    <string name="clipboard_history_detail">আপনি যা কপি করেন তা পড়ে এবং সর্বশেষ ২০টি লেখা ও ছবি এই ফোনে ২৪ ঘণ্টার জন্য রাখে যদি না আপনি সেগুলো পিন করেন; «কপি করা আইটেম কতদিন রাখবেন» নির্ধারণ করে সেগুলো কতদিন থাকবে। অ্যাপ যা সংবেদনশীল বলে চিহ্নিত করে তা এড়িয়ে যায়। এটি বন্ধ করলে সেগুলো মুছে যায়।</string>
+    <string name="clipboard_history_detail">আপনি যা কপি করেন তা পড়ে এবং সর্বশেষ ২০টি লেখা ও ছবি এই ফোনে মেয়াদ শেষ হওয়া পর্যন্ত রাখে, আপনি পিন না করলে স্বাভাবিকভাবে ২৪ ঘণ্টা; «কপি করা আইটেম কতদিন রাখবেন» নির্ধারণ করে সেগুলো কতদিন থাকবে। অ্যাপ যা সংবেদনশীল বলে চিহ্নিত করে তা এড়িয়ে যায়। এটি বন্ধ করলে সেগুলো মুছে যায়।</string>
     <string name="offer_copied">এইমাত্র যা কপি করেছি তা প্রস্তাব করুন</string>
     <string name="offer_copied_detail">ক্লিপবোর্ড ইতিহাস ও কীবোর্ড টুল চালু থাকলে শেষ ২ মিনিটে কপি করা লেখা খালি ফিল্ডের স্ট্রিপে একবার দেখায়। টাইপ করতে তাতে ট্যাপ করুন, বা লুকাতে ✕।</string>
     <string name="password_manager_suggestions">পাসওয়ার্ড ম্যানেজার প্রস্তাব</string>
     <string name="password_manager_suggestions_detail">আপনার অটোফিল পরিষেবার লগইন, কোড ও কার্ড পরামর্শ বারে দেখায়</string>
     <string name="hardware_keyboard">হার্ডওয়্যার কীবোর্ড</string>
-    <string name="hardware_keyboard_detail">Bluetooth বা USB কীবোর্ড সংযুক্ত থাকলে কীবোর্ড লুকানোর বদলে মাইক্রোফোন ও পরামর্শসহ একটি স্ট্রিপ রাখে, আর তাতে আপনি যা টাইপ করেন তা সংশোধন করে</string>
+    <string name="hardware_keyboard_detail">Bluetooth বা USB কীবোর্ড সংযুক্ত থাকলে কীবোর্ড লুকানোর বদলে পরামর্শসহ একটি স্ট্রিপ রাখে, আর তাতে আপনি যা টাইপ করেন তা সংশোধন করে</string>
     <string name="volume_in_menu">কীবোর্ড মেনুতে ভলিউম</string>
     <string name="volume_in_menu_detail">কীবোর্ড মেনুতে ভলিউম যোগ করে, যা ফোনের ভলিউম নিয়ন্ত্রণ খোলে</string>
     <string name="key_click_volume">কী ক্লিকের ভলিউম</string>
-    <string name="key_click_volume_detail">ফোনের বদলে আপনার সেট করা মাত্রায় কী ক্লিক বাজায়। টাচ শব্দ অনুসরণ করে</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">কী চাপার কম্পনের শক্তি</string>
     <string name="key_vibration_detail">ফোনের বদলে আপনার সেট করা শক্তিতে কী চাপায় কম্পন করে। হ্যাপটিক ফিডব্যাক ও টাচ ফিডব্যাক অনুসরণ করে</string>
@@ -355,7 +349,7 @@
     <string name="settings_keyboard_languages">কীবোর্ডের ভাষা</string>
     <string name="settings_active_language">সক্রিয় ভাষা</string>
     <string name="settings_enabled_languages">এই কীবোর্ডের ভাষাগুলো</string>
-    <string name="settings_enabled_languages_detail">এখানে ভাষা চালু করুন, তারপর সেগুলোর মধ্যে বদলাতে স্পেস বার চেপে ধরে রাখুন।</string>
+    <string name="settings_enabled_languages_detail">এখানে ভাষা চালু করুন, তারপর স্পেস বার চেপে ধরে রাখুন (যখন «স্পেস চেপে ধরে রাখুন» «ভাষা বদলান»-এ সেট থাকে) বা কীবোর্ড মেনু থেকে সেগুলোর মধ্যে বদলান।</string>
     <string name="settings_last_language_hint">অন্তত একটি ভাষা চালু থাকে</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -370,7 +364,7 @@
     <string name="setup_language_pack_detail">%1$s · একবার ডাউনলোড হয় এবং এই ফোনেই থাকে</string>
     <string name="setup_language_pack_installed">%1$s কীবোর্ড ইনস্টল হয়েছে</string>
     <string name="setup_language_pack_not_now">এখন নয়</string>
-    <string name="settings_languages">ভাষা</string>
+    <string name="settings_languages">ভাষা ডাউনলোড করুন</string>
     <string name="settings_languages_detail">ইংরেজি অন্তর্ভুক্ত আছে; ট্যাপ ও সোয়াইপ টাইপিংয়ের জন্য অন্য ভাষা ডাউনলোড করুন</string>
     <string name="languages_intro">ইংরেজি অন্তর্ভুক্ত আছে। অন্য ভাষা ডাউনলোড করলে তার টাইপিং মডেল, স্বয়ংক্রিয় সংশোধন ও সোয়াইপ টাইপিং যোগ হয়। প্যাকগুলো এই ফোনেই থাকে এবং এখান থেকে মুছে ফেলা যায়।</string>
     <string name="languages_english_builtin">অন্তর্ভুক্ত · ডাউনলোডের দরকার নেই</string>
@@ -390,4 +384,33 @@
     <string name="settings_clipboard_retention_day">২৪ ঘণ্টা</string>
     <string name="settings_clipboard_retention_week">৭ দিন</string>
     <string name="settings_clipboard_retention_never">কখনো নয়</string>
+    <string name="setup_try_label">চেষ্টা করতে এখানে টাইপ করুন</string>
+    <string name="setup_choose_hex_detail">টাইপ করা শুরু করতে Material Keyboard বেছে নিন।</string>
+    <string name="languages_add">ভাষা যোগ করুন…</string>
+    <string name="languages_delete_confirm">%1$s মুছবেন?</string>
+    <string name="settings_suggestions">পরামর্শ দেখান</string>
+    <string name="settings_suggestions_detail">কী-গুলোর উপরে শব্দের পরামর্শ ও পরবর্তী শব্দ দেখান</string>
+    <string name="settings_double_space_period">পূর্ণচ্ছেদের জন্য দুবার স্পেস</string>
+    <string name="settings_double_space_period_detail">কোনো শব্দের পরে দুবার স্পেস চাপলে একটি পূর্ণচ্ছেদ ও একটি স্পেস যোগ হয়</string>
+    <string name="settings_words">শব্দ</string>
+    <string name="settings_words_detail">একটি শব্দ ফাইল থেকে শব্দভাণ্ডার ও শব্দ প্রতিস্থাপন আমদানি করুন</string>
+    <string name="key_colors_detail">শুধু কী-গুলোর জন্য একটি কী-রঙের প্রিসেট ব্যবহার করে, কীবোর্ড থিমকে অগ্রাহ্য করে</string>
+    <string name="theme_keyboard_title">কীবোর্ডের চেহারা</string>
+    <string name="theme_keyboard_supporting">«অ্যাপের থিম অনুসরণ করুন» থিমের রঙ, Material You ও থিম মোড অনুসরণ করে। কী-রঙের প্রিসেট কীবোর্ড থিমকে অগ্রাহ্য করে।</string>
+    <string name="labs_section_menu">মেনু ও স্ট্রিপ</string>
+    <string name="key_sound">কী ক্লিক</string>
+    <string name="key_sound_detail">কী চাপলে একটি ক্লিক বাজায়; ফোনের টাচ শব্দ অনুসরণ করে</string>
+    <string name="words_no_file">এটি যে শব্দ ও প্রতিস্থাপন যোগ করে তা পর্যালোচনা করতে একটি শব্দ ফাইল খুলুন বা শেয়ার করুন। «যোগ করুন» ট্যাপ না করা পর্যন্ত কিছুই বদলায় না।</string>
+    <string name="about_link_unavailable">এই লিঙ্ক খুলতে পারে এমন কোনো অ্যাপ নেই</string>
+    <string name="licence_title_ofl">SIL Open Font লাইসেন্স 1.1</string>
+    <string name="licence_title_apache">Apache লাইসেন্স 2.0</string>
+    <string name="licence_title_cc_by_4">ক্রিয়েটিভ কমন্স অ্যাট্রিবিউশন 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 সর্বজনীন</string>
+    <string name="licence_title_google_books">ক্রিয়েটিভ কমন্স অ্যাট্রিবিউশন 3.0</string>
+    <string name="licence_title_lucide">ISC লাইসেন্স (Lucide)</string>
+    <string name="licence_title_mpl">Mozilla পাবলিক লাইসেন্স 1.1</string>
+    <string name="licence_title_rla_license">RLA-ES অভিধান লাইসেন্স</string>
+    <string name="licence_title_rla_readme">RLA-ES Hunspell অভিধান নোট</string>
+    <string name="licence_title_scowl">SCOWL অনুমতি নোটিশ</string>
+    <string name="licence_title_unicode">Unicode লাইসেন্স v3</string>
 </resources>

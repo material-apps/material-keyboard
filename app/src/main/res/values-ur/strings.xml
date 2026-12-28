@@ -6,7 +6,7 @@
 
     <!-- سیٹ اپ -->
     <string name="setup_on_device" formatted="false">ڈیوائس پر ٹائپنگ</string>
-    <string name="setup_welcome_title">ٹائپ کرنے کے بجائے بولیں،\nکسی بھی ایپ میں۔</string>
+    <string name="setup_welcome_title">کسی بھی ایپ میں ٹائپ کریں،\nنجی طور پر۔</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">موجودہ کی بورڈ</string>
     <string name="setup_keyboard_enabled">فہرست میں Material Keyboard منتخب کریں</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">کی بورڈ منتخب کریں</string>
     <string name="setup_next_try">آزمائیں</string>
     <string name="setup_try_title">کی بورڈ آزمائیں</string>
-    <string name="setup_try_detail">مائیکروفون کی کو دبائے رکھیں، چند الفاظ بولیں، پھر چھوڑ دیں۔</string>
+    <string name="setup_try_detail">آزمائش کے لیے یہاں چند الفاظ ٹیپ کریں یا سوائپ کریں۔</string>
     <string name="setup_try_hint">آپ کے الفاظ یہاں ظاہر ہوں گے</string>
     <string name="setup_choose_hex">Material Keyboard منتخب کریں</string>
-    <string name="setup_skip">فی الحال چھوڑ دیں</string>
     <string name="setup_done">ہو گیا</string>
 
     <!-- ہوم -->
@@ -67,9 +66,9 @@
     <string name="settings_privacy_line">آپ کے الفاظ اسی فون پر رہتے ہیں</string>
     <string name="settings_privacy_detail">Material Keyboard آپ کی ٹائپ کردہ چیزیں اور اس کا ٹائپنگ ڈیٹا اسی فون پر رکھتا ہے؛ تجاویز اور تصحیحات ڈیوائس پر چلتی ہیں۔ یہ آپ کی ٹائپ کردہ کوئی چیز اپ لوڈ نہیں کرتا۔ نیٹ ورک کا واحد استعمال وہ زبان کا پیک ہے جسے آپ GitHub Releases سے ڈاؤن لوڈ کرنے کے لیے چنتے ہیں۔</string>
     <string name="settings_privacy_labs">Labs کی کچھ خصوصیات اسی فون پر کچھ رکھتی ہیں اور اسے کبھی نہیں بھیجتیں:</string>
-    <string name="settings_privacy_lab_touch">ہر کی پر ٹیپ کرنے کی جگہ کی اوسط۔ Labs میں «Material Keyboard نے جو سیکھا وہ حذف کریں» اسے ہٹا دیتا ہے۔</string>
-    <string name="settings_privacy_lab_fast_taps">تیز ٹیپس کو کتنا نرمی سے پڑھا جائے اس کا ایک عدد، جو آپ کے واپس کردہ خودکار تصحیحات اور منتخب کردہ اصلاحات سے بہتر ہوتا ہے۔ اسے بند کرنا، یا Labs میں «Material Keyboard نے جو سیکھا وہ حذف کریں»، اسے ری سیٹ کرتا ہے۔</string>
-    <string name="settings_privacy_lab_clipboard">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اور تصاویر 24 گھنٹے کے لیے رکھتا ہے جب تک آپ انہیں پن نہ کریں، جو چیز ایپ حساس قرار دے اور پاس ورڈ فیلڈ کھلے ہونے پر کاپی شدہ ہر چیز کو چھوڑتے ہوئے۔ آپ Labs میں تبدیل کر سکتے ہیں کہ وہ کتنا عرصہ رہیں۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
+    <string name="settings_privacy_lab_touch">ہر کی پر ٹیپ کرنے کی جگہ کی اوسط۔ «ٹچ سیکھنا ری سیٹ کریں» اسے ہٹا دیتا ہے۔</string>
+    <string name="settings_privacy_lab_fast_taps">تیز ٹیپس کو کتنا نرمی سے پڑھا جائے اس کا ایک عدد، جو آپ کے واپس کردہ خودکار تصحیحات اور منتخب کردہ اصلاحات سے بہتر ہوتا ہے۔ اسے بند کرنا اسے ری سیٹ کرتا ہے۔</string>
+    <string name="settings_privacy_lab_clipboard">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اور تصاویر کو ان کی میعاد ختم ہونے تک رکھتا ہے، جب تک آپ انہیں پن نہ کریں بطور ڈیفالٹ 24 گھنٹے («کاپی شدہ آئٹمز کتنے عرصے رکھیں» تبدیل کرتا ہے کہ وہ کتنا عرصہ رہیں)، جو چیز ایپ حساس قرار دے اور پاس ورڈ فیلڈ کھلے ہونے پر کاپی شدہ ہر چیز کو چھوڑتے ہوئے۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
     <string name="settings_privacy_lab_words">اس فائل کے الفاظ جسے آپ درآمد کرنے کے لیے چنیں۔ اسے بند کرنا تجاویز روک دیتا ہے؛ «درآمد شدہ الفاظ ہٹائیں» انہیں حذف کر دیتا ہے۔</string>
     <string name="settings_privacy_lab_learned">وہ الفاظ جو آپ ویسے ہی رکھتے ہیں جیسے ٹائپ کیے، Android کی ذاتی لغت میں شامل ہو جاتے ہیں جسے دوسرے کی بورڈ بھی پڑھ سکتے ہیں۔ انہیں وہاں سے ہٹائیں، یا جب Material Keyboard کوئی لفظ شامل کرے تو اس کی دکھائی گئی سطر پر ٹیپ کریں؛ Material Keyboard کو ان انسٹال کرنے سے وہ نہیں ہٹتے۔</string>
     <string name="settings_privacy_policy">رازداری کی پالیسی</string>
@@ -84,13 +83,13 @@
     <string name="number_row">نمبروں کی قطار</string>
     <string name="number_row_detail">حروف کے اوپر 1–0 دکھاتا ہے</string>
     <string name="settings_expand_left">بائیں طرف پھیلانے کا بٹن</string>
-    <string name="settings_expand_left_detail">پھیلانے کا بٹن، اس کا شیورون اور ایکشن بار کے اوزار پٹی کے بائیں سرے پر رکھتا ہے، اور مائیکروفون کی جگہ دائیں طرف رکھتا ہے؛ بند ہونے پر انہیں دائیں سرے پر عکس کرتا ہے</string>
+    <string name="settings_expand_left_detail">پھیلانے کا بٹن، اس کا شیورون اور ایکشن بار کے اوزار پٹی کے بائیں سرے پر رکھتا ہے؛ بند ہونے پر انہیں دائیں سرے پر عکس کرتا ہے</string>
     <string name="settings_one_handed">ایک ہاتھ کا موڈ</string>
     <string name="settings_one_handed_detail">پورٹریٹ میں کی بورڈ کو ایک طرف تنگ کر کے تیرتا رکھتا ہے، تاکہ ایک انگوٹھے سے اس تک پہنچنا آسان ہو</string>
     <string name="local_currency">مقامی کرنسی</string>
     <string name="local_currency_detail">\?123 صفحے پر اور d کے دبائے رکھنے والی علامت میں $ کی بجائے آپ کے علاقے کی کرنسی استعمال کرتا ہے</string>
     <string name="keyboard_tools">کی بورڈ کے اوزار</string>
-    <string name="keyboard_tools_detail">تجاویز کی پٹی میں ایموجی، پیسٹ، سیٹنگز اور کالعدم</string>
+    <string name="keyboard_tools_detail">تجاویز کی پٹی میں ایموجی، پیسٹ، کلپ بورڈ، سیٹنگز اور کالعدم</string>
     <string name="tools_between_words">الفاظ کے درمیان کی بورڈ کے اوزار</string>
     <string name="tools_between_words_detail">کی بورڈ کے اوزار آن ہونے پر، جملہ ختم ہونے کے بعد اگلا جملہ شروع کرنے والے الفاظ کی بجائے اوزار دکھائی دیتے ہیں، اور پٹی کے شروع کا ایک کی اگلے الفاظ کو اوزاروں سے بدل دیتا ہے۔ ٹائپ کرنے سے الفاظ واپس آ جاتے ہیں۔</string>
     <string name="smart_quotes">سمارٹ اقتباسات</string>
@@ -157,13 +156,9 @@
     <string name="closing_quote_takes_space">بند کرنے والے اقتباسات اسپیس لے لیتے ہیں</string>
     <string name="closing_quote_takes_space_detail">اقتباس کھلا ہونے پر ٹائپ کردہ بند اقتباس پچھلے لفظ کے ساتھ جڑ جاتا ہے</string>
     <string name="swiftkey_layout">SwiftKey لے آؤٹ</string>
-    <string name="swiftkey_layout_detail">SwiftKey کی دبائے رکھنے والی علامات، نچلی قطار اور علامات کے صفحات؛ بولنے کے لیے کوما دبائے رکھیں</string>
+    <string name="swiftkey_layout_detail">SwiftKey کی دبائے رکھنے والی علامات، نچلی قطار اور علامات کے صفحات</string>
     <string name="compact_german">کمپیکٹ جرمن لے آؤٹ</string>
     <string name="compact_german_detail">ü، ö اور ä کیز کے بغیر جرمن QWERTZ؛ ان کے لیے a، o یا u دبائے رکھیں</string>
-    <string name="hungarian_qwerty">ہنگیرین QWERTY لے آؤٹ</string>
-    <string name="hungarian_qwerty_detail">QWERTZ کی بجائے QWERTY پر ہنگیرین، وہی دبائے رکھنے والے اعراب</string>
-    <string name="arabic_layout">عربی لے آؤٹ</string>
-    <string name="arabic_layout_detail">کی بورڈ › کی بورڈ لے آؤٹ میں العربية شامل کرتا ہے، Apple کی عربی کیز کے ساتھ؛ حروف ٹیپ کے مطابق ٹائپ ہوتے ہیں (ابھی ٹائپنگ ماڈل نہیں)</string>
     <string name="learn_words">نئے الفاظ سیکھیں</string>
     <string name="learn_words_detail">جو لفظ آپ ویسے ہی رکھتے ہیں جیسے ٹائپ کیا، جب کسی لغت کو نہیں معلوم، وہ آپ کی ذاتی لغت میں شامل ہو جاتا ہے</string>
     <string name="fast_taps">تیز ٹیپس کو زیادہ نرمی سے</string>
@@ -180,17 +175,16 @@
     <string name="adaptive_touch_reset_confirm">ٹچ سیکھنا ری سیٹ کریں؟</string>
     <string name="adaptive_touch_reset_action">ری سیٹ کریں</string>
     <string name="clipboard_history">کلپ بورڈ کی تاریخ</string>
-    <string name="clipboard_history_detail">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اور تصاویر اسی فون پر 24 گھنٹے کے لیے رکھتا ہے جب تک آپ انہیں پن نہ کریں؛ «کاپی شدہ آئٹمز کتنے عرصے رکھیں» تبدیل کرتا ہے کہ وہ کتنا عرصہ رہیں۔ جو چیز ایپ حساس قرار دے اسے چھوڑتا ہے۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
+    <string name="clipboard_history_detail">آپ کے کاپی کردہ مواد کو پڑھتا ہے اور آخری 20 متون اور تصاویر اسی فون پر ان کی میعاد ختم ہونے تک رکھتا ہے، جب تک آپ انہیں پن نہ کریں بطور ڈیفالٹ 24 گھنٹے؛ «کاپی شدہ آئٹمز کتنے عرصے رکھیں» تبدیل کرتا ہے کہ وہ کتنا عرصہ رہیں۔ جو چیز ایپ حساس قرار دے اسے چھوڑتا ہے۔ اسے بند کرنا انہیں حذف کر دیتا ہے۔</string>
     <string name="offer_copied">ابھی جو کاپی کیا اسے پیش کریں</string>
     <string name="offer_copied_detail">کلپ بورڈ کی تاریخ اور کی بورڈ کے اوزار آن ہونے پر، گزشتہ 2 منٹ میں کاپی شدہ متن خالی فیلڈ کی پٹی میں ایک بار دکھائی دیتا ہے۔ اسے ٹائپ کرنے کے لیے اس پر ٹیپ کریں، یا چھپانے کے لیے ✕۔</string>
     <string name="password_manager_suggestions">پاس ورڈ مینیجر کی تجاویز</string>
     <string name="password_manager_suggestions_detail">آپ کی آٹو فل سروس سے لاگ انز، کوڈز اور کارڈز تجاویز کی پٹی میں دکھائیں</string>
     <string name="hardware_keyboard">ہارڈ ویئر کی بورڈ</string>
-    <string name="hardware_keyboard_detail">Bluetooth یا USB کی بورڈ منسلک ہونے پر، کی بورڈ چھپانے کی بجائے مائیکروفون اور تجاویز والی پٹی رکھتا ہے، اور اس پر آپ کی ٹائپ کردہ چیزیں درست کرتا ہے</string>
+    <string name="hardware_keyboard_detail">Bluetooth یا USB کی بورڈ منسلک ہونے پر، کی بورڈ چھپانے کی بجائے تجاویز والی پٹی رکھتا ہے، اور اس پر آپ کی ٹائپ کردہ چیزیں درست کرتا ہے</string>
     <string name="volume_in_menu">کی بورڈ مینو میں آواز</string>
     <string name="volume_in_menu_detail">کی بورڈ مینو میں آواز شامل کرتا ہے، جو فون کے والیوم کنٹرولز کھولتی ہے</string>
     <string name="key_click_volume">کی کلک کی آواز</string>
-    <string name="key_click_volume_detail">کی کلک کو فون کی بجائے آپ کے مقرر کردہ درجے پر چلاتا ہے۔ ٹچ آوازیں کی پیروی کرتا ہے</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">کی دبانے کی لرزش کی شدت</string>
     <string name="key_vibration_detail">کی دبانے پر فون کی بجائے آپ کی مقرر کردہ شدت سے لرزش کرتا ہے۔ ہیپٹک فیڈبیک اور ٹچ فیڈبیک کی پیروی کرتا ہے</string>
@@ -355,7 +349,7 @@
     <string name="settings_keyboard_languages">کی بورڈ کی زبانیں</string>
     <string name="settings_active_language">فعال زبان</string>
     <string name="settings_enabled_languages">اس کی بورڈ کی زبانیں</string>
-    <string name="settings_enabled_languages_detail">یہاں زبانیں آن کریں، پھر ان کے درمیان بدلنے کے لیے اسپیس بار دبائے رکھیں۔</string>
+    <string name="settings_enabled_languages_detail">یہاں زبانیں آن کریں، پھر «اسپیس دبائے رکھیں» کو «زبان بدلیں» پر سیٹ کرنے کے ساتھ اسپیس بار دبائے رکھ کر یا کی بورڈ مینو سے ان کے درمیان بدلیں۔</string>
     <string name="settings_last_language_hint">کم از کم ایک زبان آن رہتی ہے</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -370,7 +364,7 @@
     <string name="setup_language_pack_detail">%1$s · ایک بار ڈاؤن لوڈ ہوتا ہے اور اسی فون پر رہتا ہے</string>
     <string name="setup_language_pack_installed">%1$s کی بورڈ انسٹال ہو گیا</string>
     <string name="setup_language_pack_not_now">ابھی نہیں</string>
-    <string name="settings_languages">زبانیں</string>
+    <string name="settings_languages">زبانیں ڈاؤن لوڈ کریں</string>
     <string name="settings_languages_detail">انگریزی بلٹ ان ہے؛ ٹیپ اور سوائپ ٹائپنگ کے لیے دوسری زبانیں ڈاؤن لوڈ کریں</string>
     <string name="languages_intro">انگریزی بلٹ ان ہے۔ دوسری زبان ڈاؤن لوڈ کریں تاکہ اس کا ٹائپنگ ماڈل، خودکار تصحیح اور سوائپ ٹائپنگ شامل ہو۔ پیکس اسی فون پر رہتے ہیں اور یہاں حذف کیے جا سکتے ہیں۔</string>
     <string name="languages_english_builtin">بلٹ ان · ڈاؤن لوڈ کی ضرورت نہیں</string>
@@ -390,4 +384,33 @@
     <string name="settings_clipboard_retention_day">24 گھنٹے</string>
     <string name="settings_clipboard_retention_week">7 دن</string>
     <string name="settings_clipboard_retention_never">کبھی نہیں</string>
+    <string name="setup_try_label">آزمائش کے لیے یہاں ٹائپ کریں</string>
+    <string name="setup_choose_hex_detail">ٹائپ کرنا شروع کرنے کے لیے Material Keyboard منتخب کریں۔</string>
+    <string name="languages_add">زبانیں شامل کریں…</string>
+    <string name="languages_delete_confirm">%1$s حذف کریں؟</string>
+    <string name="settings_suggestions">تجاویز دکھائیں</string>
+    <string name="settings_suggestions_detail">کیز کے اوپر الفاظ کی تجاویز اور اگلے الفاظ دکھائیں</string>
+    <string name="settings_double_space_period">وقفے کے لیے دوہری اسپیس</string>
+    <string name="settings_double_space_period_detail">کسی لفظ کے بعد اسپیس دو بار دبانے سے وقفہ اور ایک اسپیس شامل ہوتی ہے</string>
+    <string name="settings_words">الفاظ</string>
+    <string name="settings_words_detail">الفاظ کی فائل سے ذخیرہ الفاظ اور الفاظ کے متبادل درآمد کریں</string>
+    <string name="key_colors_detail">صرف کیز کے لیے کی رنگوں کا پری سیٹ استعمال کرتا ہے، کی بورڈ تھیم کو اوور رائیڈ کرتے ہوئے</string>
+    <string name="theme_keyboard_title">کی بورڈ کی ظاہری شکل</string>
+    <string name="theme_keyboard_supporting">«ایپ تھیم کے مطابق» تھیم کا رنگ، Material You اور تھیم موڈ کی پیروی کرتا ہے۔ کی رنگوں کا پری سیٹ کی بورڈ تھیم کو اوور رائیڈ کرتا ہے۔</string>
+    <string name="labs_section_menu">مینو اور پٹی</string>
+    <string name="key_sound">کی کلک</string>
+    <string name="key_sound_detail">کیز دبانے پر کلک چلاتا ہے؛ فون کی ٹچ آوازوں کی پیروی کرتا ہے</string>
+    <string name="words_no_file">اس میں شامل ہونے والے الفاظ اور متبادل کا جائزہ لینے کے لیے الفاظ کی فائل کھولیں یا شیئر کریں۔ جب تک آپ «شامل کریں» پر ٹیپ نہیں کرتے، کچھ نہیں بدلتا۔</string>
+    <string name="about_link_unavailable">اس لنک کو کوئی ایپ نہیں کھول سکتی</string>
+    <string name="licence_title_ofl">SIL Open Font لائسنس 1.1</string>
+    <string name="licence_title_apache">Apache لائسنس 2.0</string>
+    <string name="licence_title_cc_by_4">کریئیٹو کامنز انتساب 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 عالمگیر</string>
+    <string name="licence_title_google_books">کریئیٹو کامنز انتساب 3.0</string>
+    <string name="licence_title_lucide">ISC لائسنس (Lucide)</string>
+    <string name="licence_title_mpl">Mozilla عوامی لائسنس 1.1</string>
+    <string name="licence_title_rla_license">RLA-ES لغات کا لائسنس</string>
+    <string name="licence_title_rla_readme">RLA-ES Hunspell لغت کے نوٹس</string>
+    <string name="licence_title_scowl">SCOWL اجازت نوٹس</string>
+    <string name="licence_title_unicode">Unicode لائسنس v3</string>
 </resources>

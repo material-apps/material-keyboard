@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">Cambia lato una mano</string>
     <string name="keyboard_one_handed_exit">Esci dalla modalità a una mano</string>
     <string name="keyboard_action_menu">Menu</string>
-    <string name="keyboard_menu_tools">Strumenti</string>
+    <string name="keyboard_menu_tools">Menu tastiera</string>
     <string name="keyboard_tools_reset">Reimposta strumenti</string>
     <string name="keyboard_move_up">Sposta su</string>
     <string name="keyboard_move_down">Sposta giù</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">Altri caratteri</string>
     <string name="keyboard_menu_clipboard">Appunti</string>
     <string name="keyboard_paste_copied">Incolla «%1$s»</string>
-    <string name="keyboard_clipboard_empty">Il testo e le immagini che copi appaiono qui · fissali per conservarli</string>
-    <string name="clipboard_limit_note">Tiene fino a 20 elementi recenti e 20 fissati; gli elementi fissati restano sempre.</string>
+    <string name="keyboard_clipboard_empty">Il testo e le immagini che copi appaiono qui · gli elementi non fissati scadono; fissali per conservarli</string>
+    <string name="clipboard_limit_note">Tiene fino a 20 elementi recenti e 20 fissati; gli elementi non fissati vengono rimossi automaticamente. Gli elementi fissati restano.</string>
     <string name="clipboard_image">Immagine</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">Eliminare %d elemento copiato? Quelli fissati restano.</item>
@@ -103,4 +103,6 @@
     <string name="keyboard_one_handed_move_right">Sposta tastiera a destra</string>
     <string name="keyboard_tools_reorder">Riordina strumenti</string>
     <string name="keyboard_menu_section_action_bar">Barra azioni</string>
+    <string name="keyboard_clipboard_clear_current">Svuota appunti</string>
+    <string name="keyboard_clipboard_clear_current_confirm">Svuotare gli appunti?</string>
 </resources>

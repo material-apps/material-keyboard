@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">تبديل جهة اليد الواحدة</string>
     <string name="keyboard_one_handed_exit">الخروج من وضع اليد الواحدة</string>
     <string name="keyboard_action_menu">القائمة</string>
-    <string name="keyboard_menu_tools">الأدوات</string>
+    <string name="keyboard_menu_tools">قائمة لوحة المفاتيح</string>
     <string name="keyboard_tools_reset">إعادة ضبط الأدوات</string>
     <string name="keyboard_move_up">نقل لأعلى</string>
     <string name="keyboard_move_down">نقل لأسفل</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">مزيد من الأحرف</string>
     <string name="keyboard_menu_clipboard">الحافظة</string>
     <string name="keyboard_paste_copied">لصق «%1$s»</string>
-    <string name="keyboard_clipboard_empty">يظهر هنا النص والصور التي تنسخها · ثبّتها للإبقاء عليها</string>
-    <string name="clipboard_limit_note">يحتفظ بما يصل إلى 20 عنصرًا حديثًا و20 عنصرًا مثبّتًا؛ تبقى العناصر المثبّتة دائمًا.</string>
+    <string name="keyboard_clipboard_empty">يظهر هنا النص والصور التي تنسخها · تنتهي صلاحية العناصر غير المثبّتة؛ ثبّتها للإبقاء عليها</string>
+    <string name="clipboard_limit_note">يحتفظ بما يصل إلى 20 عنصرًا حديثًا و20 عنصرًا مثبّتًا؛ تُزال العناصر غير المثبّتة تلقائيًا. تبقى العناصر المثبّتة.</string>
     <string name="clipboard_image">صورة</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="zero">حذف %d عنصر منسوخ؟ تبقى المثبّتة.</item>
@@ -107,4 +107,6 @@
     <string name="keyboard_one_handed_move_right">نقل لوحة المفاتيح إلى اليمين</string>
     <string name="keyboard_tools_reorder">إعادة ترتيب الأدوات</string>
     <string name="keyboard_menu_section_action_bar">شريط الإجراءات</string>
+    <string name="keyboard_clipboard_clear_current">مسح الحافظة</string>
+    <string name="keyboard_clipboard_clear_current_confirm">مسح الحافظة؟</string>
 </resources>

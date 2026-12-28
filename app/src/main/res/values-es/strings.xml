@@ -6,7 +6,7 @@
 
     <!-- Configuración -->
     <string name="setup_on_device" formatted="false">Escritura en el dispositivo</string>
-    <string name="setup_welcome_title">Habla en vez de escribir,\nen cualquier app.</string>
+    <string name="setup_welcome_title">Escribe en cualquier app,\nde forma privada.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Teclado actual</string>
     <string name="setup_keyboard_enabled">Elige Material Keyboard en la lista</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">Elegir teclado</string>
     <string name="setup_next_try">Probar</string>
     <string name="setup_try_title">Prueba el teclado</string>
-    <string name="setup_try_detail">Mantén pulsada la tecla del micrófono, di unas palabras y suelta.</string>
+    <string name="setup_try_detail">Toca o desliza unas palabras aquí para probarlo.</string>
     <string name="setup_try_hint">Tus palabras aparecerán aquí</string>
     <string name="setup_choose_hex">Elegir Material Keyboard</string>
-    <string name="setup_skip">Saltar por ahora</string>
     <string name="setup_done">Hecho</string>
 
     <!-- Inicio -->
@@ -67,9 +66,9 @@
     <string name="settings_privacy_line">Tus palabras se quedan en este teléfono</string>
     <string name="settings_privacy_detail">Material Keyboard guarda lo que escribes y sus datos de escritura en este teléfono; las sugerencias y correcciones se ejecutan en el dispositivo. No sube nada de lo que escribes. El único uso de la red es el paquete de idioma que eliges descargar de GitHub Releases.</string>
     <string name="settings_privacy_labs">Algunas funciones de Labs guardan algo en este teléfono y nunca lo envían:</string>
-    <string name="settings_privacy_lab_touch">Una media de dónde tocas cada tecla. «Borrar lo que Material Keyboard aprendió» en Labs lo elimina.</string>
-    <string name="settings_privacy_lab_fast_taps">Un número sobre cuánto más flexibles se leen las pulsaciones rápidas, ajustado con las autocorrecciones que deshaces y las correcciones que eliges. Desactivarlo o «Borrar lo que Material Keyboard aprendió» en Labs lo reinicia.</string>
-    <string name="settings_privacy_lab_clipboard">Lee lo que copias y guarda los últimos 20 textos e imágenes durante 24 horas salvo que los fijes, omitiendo lo que una app marca como sensible y lo copiado con un campo de contraseña abierto. Puedes cambiar cuánto tiempo se quedan en Labs. Desactivarlo los borra.</string>
+    <string name="settings_privacy_lab_touch">Una media de dónde tocas cada tecla. «Restablecer aprendizaje táctil» la elimina.</string>
+    <string name="settings_privacy_lab_fast_taps">Un número sobre cuánto más flexibles se leen las pulsaciones rápidas, ajustado con las autocorrecciones que deshaces y las correcciones que eliges. Desactivarlo lo reinicia.</string>
+    <string name="settings_privacy_lab_clipboard">Lee lo que copias y guarda los últimos 20 textos e imágenes hasta que caduquen, 24 horas por defecto salvo que los fijes («Guardar elementos copiados durante» cambia cuánto tiempo se quedan), omitiendo lo que una app marca como sensible y lo copiado con un campo de contraseña abierto. Desactivarlo los borra.</string>
     <string name="settings_privacy_lab_words">Las palabras de un archivo que eliges importar. Desactivarlo detiene las sugerencias; «Quitar palabras importadas» las borra.</string>
     <string name="settings_privacy_lab_learned">Las palabras que conservas tal como las escribiste se añaden al diccionario personal de Android, que otros teclados también pueden leer. Quítalas allí o toca la línea que muestra Material Keyboard cuando añade una; desinstalar Material Keyboard no las elimina.</string>
     <string name="settings_privacy_policy">Política de privacidad</string>
@@ -84,13 +83,13 @@
     <string name="number_row">Fila de números</string>
     <string name="number_row_detail">Muestra 1–0 encima de las letras</string>
     <string name="settings_expand_left">Botón de expandir a la izquierda</string>
-    <string name="settings_expand_left_detail">Coloca el botón de expandir, su cheurón y las herramientas de la barra de acciones al extremo izquierdo de la franja, con el marcador del micrófono a la derecha; desactivado los refleja al extremo derecho</string>
+    <string name="settings_expand_left_detail">Coloca el botón de expandir, su cheurón y las herramientas de la barra de acciones al extremo izquierdo de la franja; desactivado los refleja al extremo derecho</string>
     <string name="settings_one_handed">Modo de una mano</string>
     <string name="settings_one_handed_detail">Estrecha el teclado y lo hace flotar hacia un lado en vertical, para que sea más fácil de alcanzar con un pulgar</string>
     <string name="local_currency">Moneda local</string>
     <string name="local_currency_detail">Usa la moneda de tu región en la página ?123 y como símbolo pulsado de d en lugar de $</string>
     <string name="keyboard_tools">Herramientas del teclado</string>
-    <string name="keyboard_tools_detail">Emoji, pegar, ajustes y deshacer en la barra de sugerencias</string>
+    <string name="keyboard_tools_detail">Emoji, pegar, portapapeles, ajustes y deshacer en la barra de sugerencias</string>
     <string name="tools_between_words">Herramientas del teclado entre palabras</string>
     <string name="tools_between_words_detail">Con las herramientas del teclado activadas, aparecen tras terminar una frase en lugar de palabras para empezar la siguiente, y una tecla al inicio de la franja cambia las siguientes palabras por las herramientas. Al escribir vuelven las palabras.</string>
     <string name="smart_quotes">Comillas tipográficas</string>
@@ -157,13 +156,9 @@
     <string name="closing_quote_takes_space">Las comillas de cierre toman el espacio</string>
     <string name="closing_quote_takes_space_detail">Una comilla de cierre escrita con una comilla abierta queda pegada a la palabra anterior</string>
     <string name="swiftkey_layout">Diseño de SwiftKey</string>
-    <string name="swiftkey_layout_detail">Los símbolos pulsados, la fila inferior y las páginas de símbolos de SwiftKey; mantén la coma para hablar</string>
+    <string name="swiftkey_layout_detail">Los símbolos pulsados, la fila inferior y las páginas de símbolos de SwiftKey</string>
     <string name="compact_german">Diseño alemán compacto</string>
     <string name="compact_german_detail">QWERTZ alemán sin las teclas ü, ö y ä; mantén a, o o u para escribirlas</string>
-    <string name="hungarian_qwerty">Diseño húngaro QWERTY</string>
-    <string name="hungarian_qwerty_detail">Húngaro en QWERTY en lugar de QWERTZ, con los mismos acentos pulsados</string>
-    <string name="arabic_layout">Diseño árabe</string>
-    <string name="arabic_layout_detail">Añade العربية en Teclado › Diseño del teclado, con las teclas árabes de Apple; las letras se escriben tal como se tocan (aún no hay modelo de escritura)</string>
     <string name="learn_words">Aprender palabras nuevas</string>
     <string name="learn_words_detail">Una palabra que conservas tal como la escribiste, cuando ningún diccionario la conoce, se añade a tu diccionario personal</string>
     <string name="fast_taps">Pulsaciones rápidas más flexibles</string>
@@ -180,17 +175,16 @@
     <string name="adaptive_touch_reset_confirm">¿Restablecer aprendizaje táctil?</string>
     <string name="adaptive_touch_reset_action">Restablecer</string>
     <string name="clipboard_history">Historial del portapapeles</string>
-    <string name="clipboard_history_detail">Lee lo que copias y guarda los últimos 20 textos e imágenes en este teléfono durante 24 horas salvo que los fijes; «Guardar elementos copiados durante» cambia cuánto tiempo se quedan. Omite lo que una app marca como sensible. Desactivarlo los borra.</string>
+    <string name="clipboard_history_detail">Lee lo que copias y guarda los últimos 20 textos e imágenes en este teléfono hasta que caduquen, 24 horas por defecto salvo que los fijes; «Guardar elementos copiados durante» cambia cuánto tiempo se quedan. Omite lo que una app marca como sensible. Desactivarlo los borra.</string>
     <string name="offer_copied">Ofrecer lo que acabo de copiar</string>
     <string name="offer_copied_detail">Con el historial del portapapeles y las herramientas del teclado activados, un texto copiado en los últimos 2 minutos aparece una vez en la franja de un campo vacío. Tócalo para escribirlo o ✕ para ocultarlo.</string>
     <string name="password_manager_suggestions">Sugerencias del gestor de contraseñas</string>
     <string name="password_manager_suggestions_detail">Muestra inicios de sesión, códigos y tarjetas de tu servicio de autocompletar en la barra de sugerencias</string>
     <string name="hardware_keyboard">Teclado físico</string>
-    <string name="hardware_keyboard_detail">Con un teclado Bluetooth o USB conectado, mantiene una franja con el micrófono y sugerencias en lugar de ocultar el teclado, y corrige lo que escribes en él</string>
+    <string name="hardware_keyboard_detail">Con un teclado Bluetooth o USB conectado, mantiene una franja con sugerencias en lugar de ocultar el teclado, y corrige lo que escribes en él</string>
     <string name="volume_in_menu">Volumen en el menú del teclado</string>
     <string name="volume_in_menu_detail">Añade Volumen al menú del teclado, que abre los controles de volumen del teléfono</string>
     <string name="key_click_volume">Volumen del clic de tecla</string>
-    <string name="key_click_volume_detail">Reproduce el clic de tecla al nivel que fijes en lugar del del teléfono. Sigue a Sonidos al tocar</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">Intensidad de vibración de tecla</string>
     <string name="key_vibration_detail">Vibra al pulsar teclas con la intensidad que fijes en lugar de la del teléfono. Sigue a Respuesta háptica y respuesta al tacto</string>
@@ -355,7 +349,7 @@
     <string name="settings_keyboard_languages">Idiomas del teclado</string>
     <string name="settings_active_language">Idioma activo</string>
     <string name="settings_enabled_languages">Idiomas en este teclado</string>
-    <string name="settings_enabled_languages_detail">Activa idiomas aquí y, luego, mantén pulsada la barra espaciadora para cambiar entre ellos.</string>
+    <string name="settings_enabled_languages_detail">Activa idiomas aquí y luego cambia entre ellos manteniendo pulsada la barra espaciadora (con «Mantener la barra espaciadora» ajustado a «Cambiar de idioma») o desde el menú del teclado.</string>
     <string name="settings_last_language_hint">Al menos un idioma permanece activado</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -370,7 +364,7 @@
     <string name="setup_language_pack_detail">%1$s · se descarga una vez y se queda en este teléfono</string>
     <string name="setup_language_pack_installed">Teclado de %1$s instalado</string>
     <string name="setup_language_pack_not_now">Ahora no</string>
-    <string name="settings_languages">Idiomas</string>
+    <string name="settings_languages">Descargar idiomas</string>
     <string name="settings_languages_detail">El inglés viene incluido; descarga otros para escribir tocando y deslizando</string>
     <string name="languages_intro">El inglés viene incluido. Descarga otro idioma para añadir su modelo de escritura, autocorrección y escritura deslizando. Los paquetes se quedan en este teléfono y se pueden borrar aquí.</string>
     <string name="languages_english_builtin">Incluido · no hace falta descargar</string>
@@ -390,4 +384,33 @@
     <string name="settings_clipboard_retention_day">24 horas</string>
     <string name="settings_clipboard_retention_week">7 días</string>
     <string name="settings_clipboard_retention_never">Nunca</string>
+    <string name="setup_try_label">Escribe aquí para probar</string>
+    <string name="setup_choose_hex_detail">Elige Material Keyboard para empezar a escribir.</string>
+    <string name="languages_add">Añadir idiomas…</string>
+    <string name="languages_delete_confirm">¿Borrar %1$s?</string>
+    <string name="settings_suggestions">Mostrar sugerencias</string>
+    <string name="settings_suggestions_detail">Mostrar sugerencias de palabras y palabras siguientes encima de las teclas</string>
+    <string name="settings_double_space_period">Doble espacio para punto</string>
+    <string name="settings_double_space_period_detail">Pulsar espacio dos veces después de una palabra añade un punto y un espacio</string>
+    <string name="settings_words">Palabras</string>
+    <string name="settings_words_detail">Importa vocabulario y sustituciones de palabras desde un archivo de palabras</string>
+    <string name="key_colors_detail">Usa una preconfiguración de colores de tecla solo para las teclas, sobrescribiendo el tema del teclado</string>
+    <string name="theme_keyboard_title">Aspecto del teclado</string>
+    <string name="theme_keyboard_supporting">«Seguir el tema de la app» sigue al Color del tema, Material You y el Modo de tema. Una preconfiguración de colores de tecla sobrescribe el tema del teclado.</string>
+    <string name="labs_section_menu">Menú y franja</string>
+    <string name="key_sound">Clic de tecla</string>
+    <string name="key_sound_detail">Reproduce un clic al pulsar teclas; sigue a Sonidos al tocar del teléfono</string>
+    <string name="words_no_file">Abre o comparte un archivo de palabras para revisar las palabras y sustituciones que añade. Nada cambia hasta que toques «Añadir».</string>
+    <string name="about_link_unavailable">Ninguna app puede abrir este enlace</string>
+    <string name="licence_title_ofl">Licencia SIL Open Font 1.1</string>
+    <string name="licence_title_apache">Licencia Apache 2.0</string>
+    <string name="licence_title_cc_by_4">Creative Commons Atribución 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 Universal</string>
+    <string name="licence_title_google_books">Creative Commons Atribución 3.0</string>
+    <string name="licence_title_lucide">Licencia ISC (Lucide)</string>
+    <string name="licence_title_mpl">Licencia pública de Mozilla 1.1</string>
+    <string name="licence_title_rla_license">Licencia de diccionarios RLA-ES</string>
+    <string name="licence_title_rla_readme">Notas del diccionario Hunspell de RLA-ES</string>
+    <string name="licence_title_scowl">Aviso de permiso de SCOWL</string>
+    <string name="licence_title_unicode">Licencia Unicode v3</string>
 </resources>

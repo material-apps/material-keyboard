@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">Ganti sisi satu tangan</string>
     <string name="keyboard_one_handed_exit">Keluar dari mode satu tangan</string>
     <string name="keyboard_action_menu">Menu</string>
-    <string name="keyboard_menu_tools">Alat</string>
+    <string name="keyboard_menu_tools">Menu keyboard</string>
     <string name="keyboard_tools_reset">Reset alat</string>
     <string name="keyboard_move_up">Pindah ke atas</string>
     <string name="keyboard_move_down">Pindah ke bawah</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">Karakter lainnya</string>
     <string name="keyboard_menu_clipboard">Papan klip</string>
     <string name="keyboard_paste_copied">Tempel “%1$s”</string>
-    <string name="keyboard_clipboard_empty">Teks dan gambar yang Anda salin muncul di sini · sematkan untuk menyimpannya</string>
-    <string name="clipboard_limit_note">Menyimpan hingga 20 item terbaru dan 20 item yang disematkan; item yang disematkan selalu tetap ada.</string>
+    <string name="keyboard_clipboard_empty">Teks dan gambar yang Anda salin muncul di sini · item yang tidak disematkan akan kedaluwarsa; sematkan untuk menyimpannya</string>
+    <string name="clipboard_limit_note">Menyimpan hingga 20 item terbaru dan 20 item yang disematkan; item yang tidak disematkan dihapus secara otomatis. Item yang disematkan tetap ada.</string>
     <string name="clipboard_image">Gambar</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="other">Hapus %d item yang disalin? Yang disematkan tetap ada.</item>
@@ -102,4 +102,6 @@
     <string name="keyboard_one_handed_move_right">Pindahkan keyboard ke kanan</string>
     <string name="keyboard_tools_reorder">Urutkan ulang alat</string>
     <string name="keyboard_menu_section_action_bar">Bilah tindakan</string>
+    <string name="keyboard_clipboard_clear_current">Hapus papan klip</string>
+    <string name="keyboard_clipboard_clear_current_confirm">Hapus papan klip?</string>
 </resources>

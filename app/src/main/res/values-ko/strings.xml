@@ -6,7 +6,7 @@
 
     <!-- 설정 -->
     <string name="setup_on_device" formatted="false">기기 내 입력</string>
-    <string name="setup_welcome_title">입력하는 대신 말하세요,\n어떤 앱에서든.</string>
+    <string name="setup_welcome_title">어떤 앱에서든\n비공개로 입력하세요.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">현재 키보드</string>
     <string name="setup_keyboard_enabled">목록에서 Material Keyboard 선택</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">키보드 선택</string>
     <string name="setup_next_try">사용해 보기</string>
     <string name="setup_try_title">키보드 사용해 보기</string>
-    <string name="setup_try_detail">마이크 키를 길게 누른 채 몇 마디 말한 다음 손을 떼세요.</string>
+    <string name="setup_try_detail">여기에서 몇 단어를 탭하거나 스와이프해 사용해 보세요.</string>
     <string name="setup_try_hint">말한 내용이 여기에 표시됩니다</string>
     <string name="setup_choose_hex">Material Keyboard 선택</string>
-    <string name="setup_skip">지금은 건너뛰기</string>
     <string name="setup_done">완료</string>
 
     <!-- 홈 -->
@@ -66,9 +65,9 @@
     <string name="settings_privacy_line">입력한 단어는 이 휴대전화에 남습니다</string>
     <string name="settings_privacy_detail">Material Keyboard는 입력한 내용과 입력 데이터를 이 휴대전화에 보관하며, 추천과 수정은 기기에서 실행됩니다. 입력한 내용을 업로드하지 않습니다. 네트워크는 사용자가 GitHub Releases에서 다운로드하도록 선택한 언어 팩에만 사용됩니다.</string>
     <string name="settings_privacy_labs">일부 Labs 기능은 이 휴대전화에 무언가를 저장하며 절대 전송하지 않습니다:</string>
-    <string name="settings_privacy_lab_touch">각 키를 탭한 위치의 평균입니다. Labs의 “Material Keyboard가 학습한 내용 삭제”에서 지웁니다.</string>
-    <string name="settings_privacy_lab_fast_taps">빠른 탭을 얼마나 넓게 읽을지 나타내는 값으로, 실행 취소한 자동 수정과 선택한 수정에 따라 조정됩니다. 끄거나 Labs의 “Material Keyboard가 학습한 내용 삭제”로 초기화합니다.</string>
-    <string name="settings_privacy_lab_clipboard">복사한 내용을 읽고 마지막 20개 텍스트와 이미지를 고정하지 않으면 24시간 동안 저장하며, 앱이 민감하다고 표시한 항목과 비밀번호 필드가 열려 있을 때 복사된 내용은 건너뜁니다. 보관 기간은 Labs에서 변경할 수 있습니다. 끄면 삭제됩니다.</string>
+    <string name="settings_privacy_lab_touch">각 키를 탭한 위치의 평균입니다. ‘터치 학습 초기화’에서 지웁니다.</string>
+    <string name="settings_privacy_lab_fast_taps">빠른 탭을 얼마나 넓게 읽을지 나타내는 값으로, 실행 취소한 자동 수정과 선택한 수정에 따라 조정됩니다. 끄면 초기화됩니다.</string>
+    <string name="settings_privacy_lab_clipboard">복사한 내용을 읽고 마지막 20개 텍스트와 이미지를 만료될 때까지 저장합니다. 고정하지 않으면 기본적으로 24시간이며(‘복사한 항목 보관 기간’에서 보관 기간을 변경할 수 있음), 앱이 민감하다고 표시한 항목과 비밀번호 필드가 열려 있을 때 복사된 내용은 건너뜁니다. 끄면 삭제됩니다.</string>
     <string name="settings_privacy_lab_words">가져오기로 선택한 파일의 단어입니다. 끄면 추천이 중단되며 “가져온 단어 삭제”로 지웁니다.</string>
     <string name="settings_privacy_lab_learned">입력한 그대로 둔 단어는 다른 키보드도 읽을 수 있는 Android 개인 사전에 추가됩니다. 거기서 삭제하거나 Material Keyboard가 단어를 추가할 때 표시하는 줄을 탭하세요. Material Keyboard를 제거해도 단어는 남습니다.</string>
     <string name="settings_privacy_policy">개인정보처리방침</string>
@@ -83,13 +82,13 @@
     <string name="number_row">숫자 행</string>
     <string name="number_row_detail">글자 위에 1–0을 표시합니다</string>
     <string name="settings_expand_left">펼치기 버튼을 왼쪽에</string>
-    <string name="settings_expand_left_detail">펼치기 버튼, 화살표, 작업 표시줄 도구를 스트립 왼쪽 끝에 두고 마이크 자리 표시자를 오른쪽에 둡니다. 끄면 오른쪽 끝으로 미러링됩니다</string>
+    <string name="settings_expand_left_detail">펼치기 버튼, 화살표, 작업 표시줄 도구를 스트립 왼쪽 끝에 둡니다. 끄면 오른쪽 끝으로 미러링됩니다</string>
     <string name="settings_one_handed">한 손 모드</string>
     <string name="settings_one_handed_detail">세로 화면에서 키보드를 한쪽으로 좁혀 띄우므로 한쪽 엄지로 더 쉽게 닿게 합니다</string>
     <string name="local_currency">현지 통화</string>
     <string name="local_currency_detail">\?123 페이지와 d를 길게 누를 때 $ 대신 지역 통화를 사용합니다</string>
     <string name="keyboard_tools">키보드 도구</string>
-    <string name="keyboard_tools_detail">추천 바에 이모지, 붙여넣기, 설정, 실행 취소를 표시합니다</string>
+    <string name="keyboard_tools_detail">추천 바에 이모지, 붙여넣기, 클립보드, 설정, 실행 취소를 표시합니다</string>
     <string name="tools_between_words">단어 사이의 키보드 도구</string>
     <string name="tools_between_words_detail">키보드 도구가 켜져 있으면 문장이 끝날 때 다음 문장을 시작할 단어 대신 도구가 표시되고, 스트립 시작의 키로 다음 단어와 도구를 전환합니다. 입력하면 단어가 돌아옵니다.</string>
     <string name="smart_quotes">스마트 따옴표</string>
@@ -152,13 +151,9 @@
     <string name="closing_quote_takes_space">닫는 따옴표가 공백을 가져감</string>
     <string name="closing_quote_takes_space_detail">따옴표가 열려 있을 때 입력한 닫는 따옴표는 앞 단어에 붙습니다</string>
     <string name="swiftkey_layout">SwiftKey 레이아웃</string>
-    <string name="swiftkey_layout_detail">SwiftKey의 길게 누르기 기호, 맨 아래 행, 기호 페이지. 쉼표를 길게 눌러 말하세요</string>
+    <string name="swiftkey_layout_detail">SwiftKey의 길게 누르기 기호, 맨 아래 행, 기호 페이지</string>
     <string name="compact_german">간소화된 독일어 레이아웃</string>
     <string name="compact_german_detail">ü, ö, ä 키가 없는 독일어 QWERTZ. a, o, u를 길게 눌러 입력합니다</string>
-    <string name="hungarian_qwerty">헝가리어 QWERTY 레이아웃</string>
-    <string name="hungarian_qwerty_detail">QWERTZ 대신 QWERTY를 쓰는 헝가리어이며 길게 누르기 악센트는 같습니다</string>
-    <string name="arabic_layout">아랍어 레이아웃</string>
-    <string name="arabic_layout_detail">키보드 › 키보드 레이아웃에 العربية를 추가합니다. Apple의 아랍어 키를 사용하며 글자는 탭한 대로 입력됩니다(입력 모델은 아직 없음)</string>
     <string name="learn_words">새 단어 학습</string>
     <string name="learn_words_detail">사전에 없는 단어를 입력한 그대로 두면 개인 사전에 추가됩니다</string>
     <string name="fast_taps">빠른 탭 더 넓게</string>
@@ -175,17 +170,16 @@
     <string name="adaptive_touch_reset_confirm">터치 학습을 초기화할까요?</string>
     <string name="adaptive_touch_reset_action">초기화</string>
     <string name="clipboard_history">클립보드 기록</string>
-    <string name="clipboard_history_detail">복사한 내용을 읽고 마지막 20개 텍스트와 이미지를 이 휴대전화에 고정하지 않는 한 24시간 동안 저장합니다. 보관 기간은 ‘복사한 항목 보관 기간’에서 변경할 수 있습니다. 앱이 민감하다고 표시한 항목은 건너뜁니다. 끄면 삭제됩니다.</string>
+    <string name="clipboard_history_detail">복사한 내용을 읽고 마지막 20개 텍스트와 이미지를 이 휴대전화에 만료될 때까지 저장합니다. 고정하지 않으면 기본적으로 24시간이며, 보관 기간은 ‘복사한 항목 보관 기간’에서 변경할 수 있습니다. 앱이 민감하다고 표시한 항목은 건너뜁니다. 끄면 삭제됩니다.</string>
     <string name="offer_copied">방금 복사한 내용 제안</string>
     <string name="offer_copied_detail">클립보드 기록과 키보드 도구가 켜져 있으면 최근 2분 내에 복사한 텍스트가 빈 필드의 스트립에 한 번 표시됩니다. 탭해 입력하거나 ✕로 숨기세요.</string>
     <string name="password_manager_suggestions">비밀번호 관리자 추천</string>
     <string name="password_manager_suggestions_detail">자동 완성 서비스의 로그인, 코드, 카드를 추천 바에 표시합니다</string>
     <string name="hardware_keyboard">하드웨어 키보드</string>
-    <string name="hardware_keyboard_detail">Bluetooth 또는 USB 키보드가 연결되어 있으면 키보드를 숨기는 대신 마이크와 추천이 있는 스트립을 유지하고, 키보드로 입력한 내용을 수정합니다</string>
+    <string name="hardware_keyboard_detail">Bluetooth 또는 USB 키보드가 연결되어 있으면 키보드를 숨기는 대신 추천이 있는 스트립을 유지하고, 키보드로 입력한 내용을 수정합니다</string>
     <string name="volume_in_menu">키보드 메뉴의 볼륨</string>
     <string name="volume_in_menu_detail">키보드 메뉴에 휴대전화의 볼륨 컨트롤을 여는 볼륨을 추가합니다</string>
     <string name="key_click_volume">키 클릭 볼륨</string>
-    <string name="key_click_volume_detail">휴대전화 볼륨 대신 설정한 수준으로 키 클릭을 재생합니다. 터치 소리를 따릅니다</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">키 누름 진동 강도</string>
     <string name="key_vibration_detail">휴대전화 강도 대신 설정한 강도로 키 누름을 진동시킵니다. 촉각 피드백과 터치 피드백을 따릅니다</string>
@@ -344,7 +338,7 @@
     <string name="settings_keyboard_languages">키보드 언어</string>
     <string name="settings_active_language">활성 언어</string>
     <string name="settings_enabled_languages">이 키보드의 언어</string>
-    <string name="settings_enabled_languages_detail">여기에서 언어를 켠 다음, 스페이스 바를 길게 눌러 언어를 전환하세요.</string>
+    <string name="settings_enabled_languages_detail">여기에서 언어를 켠 다음, ‘스페이스 길게 누르기’가 ‘언어 전환’으로 설정된 상태에서 스페이스 바를 길게 누르거나 키보드 메뉴에서 언어를 전환하세요.</string>
     <string name="settings_last_language_hint">언어가 하나 이상은 항상 켜져 있습니다</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -359,7 +353,7 @@
     <string name="setup_language_pack_detail">%1$s · 한 번 다운로드하면 이 휴대전화에 유지됩니다</string>
     <string name="setup_language_pack_installed">%1$s 키보드 설치됨</string>
     <string name="setup_language_pack_not_now">나중에</string>
-    <string name="settings_languages">언어</string>
+    <string name="settings_languages">언어 다운로드</string>
     <string name="settings_languages_detail">영어는 내장되어 있습니다. 탭 및 스와이프 입력을 위해 다른 언어를 다운로드하세요</string>
     <string name="languages_intro">영어는 내장되어 있습니다. 다른 언어를 다운로드하면 해당 언어의 입력 모델, 자동 수정, 스와이프 입력이 추가됩니다. 언어 팩은 이 휴대전화에 유지되며 여기서 삭제할 수 있습니다.</string>
     <string name="languages_english_builtin">내장됨 · 다운로드 불필요</string>
@@ -379,4 +373,33 @@
     <string name="settings_clipboard_retention_day">24시간</string>
     <string name="settings_clipboard_retention_week">7일</string>
     <string name="settings_clipboard_retention_never">기한 없음</string>
+    <string name="setup_try_label">여기에 입력하여 사용해 보기</string>
+    <string name="setup_choose_hex_detail">입력을 시작하려면 Material Keyboard를 선택하세요.</string>
+    <string name="languages_add">언어 추가…</string>
+    <string name="languages_delete_confirm">%1$s 삭제할까요?</string>
+    <string name="settings_suggestions">추천 표시</string>
+    <string name="settings_suggestions_detail">키 위에 단어 추천과 다음 단어를 표시합니다</string>
+    <string name="settings_double_space_period">스페이스 두 번으로 마침표</string>
+    <string name="settings_double_space_period_detail">단어 뒤에서 스페이스를 두 번 누르면 마침표와 공백이 추가됩니다</string>
+    <string name="settings_words">단어</string>
+    <string name="settings_words_detail">단어 파일에서 어휘와 단어 교체를 가져옵니다</string>
+    <string name="key_colors_detail">키에만 키 색상 프리셋을 사용하여 키보드 테마를 덮어씁니다</string>
+    <string name="theme_keyboard_title">키보드 모양</string>
+    <string name="theme_keyboard_supporting">‘앱 테마 따르기’는 테마 색상, Material You, 테마 모드를 따릅니다. 키 색상 프리셋은 키보드 테마를 덮어씁니다.</string>
+    <string name="labs_section_menu">메뉴와 스트립</string>
+    <string name="key_sound">키 클릭</string>
+    <string name="key_sound_detail">키를 누르면 클릭 소리를 재생합니다. 휴대전화의 터치 소리를 따릅니다</string>
+    <string name="words_no_file">추가될 단어와 교체를 검토하려면 단어 파일을 열거나 공유하세요. 추가를 탭할 때까지 아무것도 변경되지 않습니다.</string>
+    <string name="about_link_unavailable">이 링크를 열 수 있는 앱이 없습니다</string>
+    <string name="licence_title_ofl">SIL Open Font License 1.1</string>
+    <string name="licence_title_apache">Apache License 2.0</string>
+    <string name="licence_title_cc_by_4">Creative Commons 저작자표시 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 Universal</string>
+    <string name="licence_title_google_books">Creative Commons 저작자표시 3.0</string>
+    <string name="licence_title_lucide">ISC License (Lucide)</string>
+    <string name="licence_title_mpl">Mozilla Public License 1.1</string>
+    <string name="licence_title_rla_license">RLA-ES 사전 라이선스</string>
+    <string name="licence_title_rla_readme">RLA-ES Hunspell 사전 참고</string>
+    <string name="licence_title_scowl">SCOWL 허가 고지</string>
+    <string name="licence_title_unicode">Unicode License v3</string>
 </resources>

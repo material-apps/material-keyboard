@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">Chuyển bên một tay</string>
     <string name="keyboard_one_handed_exit">Thoát chế độ một tay</string>
     <string name="keyboard_action_menu">Menu</string>
-    <string name="keyboard_menu_tools">Công cụ</string>
+    <string name="keyboard_menu_tools">Menu bàn phím</string>
     <string name="keyboard_tools_reset">Đặt lại công cụ</string>
     <string name="keyboard_move_up">Di chuyển lên</string>
     <string name="keyboard_move_down">Di chuyển xuống</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">Thêm ký tự</string>
     <string name="keyboard_menu_clipboard">Bảng nhớ tạm</string>
     <string name="keyboard_paste_copied">Dán “%1$s”</string>
-    <string name="keyboard_clipboard_empty">Văn bản và hình ảnh bạn sao chép sẽ xuất hiện ở đây · ghim để giữ chúng lại</string>
-    <string name="clipboard_limit_note">Giữ tối đa 20 mục gần đây và 20 mục đã ghim; mục đã ghim luôn được giữ lại.</string>
+    <string name="keyboard_clipboard_empty">Văn bản và hình ảnh bạn sao chép sẽ xuất hiện ở đây · mục không được ghim sẽ hết hạn; ghim để giữ chúng lại</string>
+    <string name="clipboard_limit_note">Giữ tối đa 20 mục gần đây và 20 mục đã ghim; mục không được ghim sẽ tự động bị xóa. Mục đã ghim vẫn được giữ lại.</string>
     <string name="clipboard_image">Hình ảnh</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="other">Xóa %d mục đã sao chép? Các mục đã ghim vẫn còn.</item>
@@ -102,4 +102,6 @@
     <string name="keyboard_one_handed_move_right">Di chuyển bàn phím sang phải</string>
     <string name="keyboard_tools_reorder">Sắp xếp lại công cụ</string>
     <string name="keyboard_menu_section_action_bar">Thanh tác vụ</string>
+    <string name="keyboard_clipboard_clear_current">Xóa bảng nhớ tạm</string>
+    <string name="keyboard_clipboard_clear_current_confirm">Xóa bảng nhớ tạm?</string>
 </resources>

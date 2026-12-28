@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">Einhandseite wechseln</string>
     <string name="keyboard_one_handed_exit">Einhandmodus beenden</string>
     <string name="keyboard_action_menu">Menü</string>
-    <string name="keyboard_menu_tools">Werkzeuge</string>
+    <string name="keyboard_menu_tools">Tastaturmenü</string>
     <string name="keyboard_tools_reset">Werkzeuge zurücksetzen</string>
     <string name="keyboard_move_up">Nach oben</string>
     <string name="keyboard_move_down">Nach unten</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">Mehr Zeichen</string>
     <string name="keyboard_menu_clipboard">Zwischenablage</string>
     <string name="keyboard_paste_copied">„%1$s“ einfügen</string>
-    <string name="keyboard_clipboard_empty">Kopierter Text und Bilder erscheinen hier · hefte sie an, um sie zu behalten</string>
-    <string name="clipboard_limit_note">Speichert bis zu 20 aktuelle und 20 angeheftete Einträge; angeheftete Einträge bleiben immer.</string>
+    <string name="keyboard_clipboard_empty">Kopierter Text und Bilder erscheinen hier · nicht angeheftete Einträge laufen ab; hefte sie an, um sie zu behalten</string>
+    <string name="clipboard_limit_note">Speichert bis zu 20 aktuelle und 20 angeheftete Einträge; nicht angeheftete Einträge werden automatisch entfernt. Angeheftete Einträge bleiben.</string>
     <string name="clipboard_image">Bild</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">%d kopierten Eintrag löschen? Angeheftete bleiben.</item>
@@ -103,4 +103,6 @@
     <string name="keyboard_one_handed_move_right">Tastatur nach rechts verschieben</string>
     <string name="keyboard_tools_reorder">Werkzeuge neu anordnen</string>
     <string name="keyboard_menu_section_action_bar">Aktionsleiste</string>
+    <string name="keyboard_clipboard_clear_current">Zwischenablage leeren</string>
+    <string name="keyboard_clipboard_clear_current_confirm">Zwischenablage leeren?</string>
 </resources>

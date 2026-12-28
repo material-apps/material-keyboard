@@ -6,7 +6,7 @@
 
     <!-- セットアップ -->
     <string name="setup_on_device" formatted="false">デバイス上で入力</string>
-    <string name="setup_welcome_title">入力する代わりに話す、\nどのアプリでも。</string>
+    <string name="setup_welcome_title">どのアプリでも入力、\nプライベートに。</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">現在のキーボード</string>
     <string name="setup_keyboard_enabled">リストから Material Keyboard を選択</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">キーボードを選択</string>
     <string name="setup_next_try">試してみる</string>
     <string name="setup_try_title">キーボードを試す</string>
-    <string name="setup_try_detail">マイクキーを押したまま、いくつか話してから離します。</string>
+    <string name="setup_try_detail">ここでいくつか単語をタップまたはスワイプして試します。</string>
     <string name="setup_try_hint">話した言葉がここに表示されます</string>
     <string name="setup_choose_hex">Material Keyboard を選択</string>
-    <string name="setup_skip">今はスキップ</string>
     <string name="setup_done">完了</string>
 
     <!-- ホーム -->
@@ -66,9 +65,9 @@
     <string name="settings_privacy_line">入力した言葉はこのスマートフォンに保持されます</string>
     <string name="settings_privacy_detail">Material Keyboard は入力内容とその入力データをこのスマートフォンに保持し、候補と修正は端末上で実行します。入力内容をアップロードすることはありません。ネットワークを使うのは、GitHub Releases からダウンロードすると選んだ言語パックのみです。</string>
     <string name="settings_privacy_labs">一部の Labs 機能はこのスマートフォンにデータを保存し、決して送信しません:</string>
-    <string name="settings_privacy_lab_touch">各キーをタップした位置の平均です。Labs の「Material Keyboard が学習した内容を削除」で削除されます。</string>
-    <string name="settings_privacy_lab_fast_taps">素早いタップをどれだけ緩やかに読み取るかを表す数値で、元に戻した自動修正や選んだ修正に基づいて調整されます。オフにするか、Labs の「Material Keyboard が学習した内容を削除」でリセットされます。</string>
-    <string name="settings_privacy_lab_clipboard">コピーした内容を読み取り、最後の 20 件のテキストと画像をピン留めしない場合は 24 時間保存します。アプリが機密としてマークしたものと、パスワード欄が開いている間にコピーされたものはスキップします。保存期間は Labs で変更できます。オフにすると削除されます。</string>
+    <string name="settings_privacy_lab_touch">各キーをタップした位置の平均です。「タッチ学習をリセット」で削除されます。</string>
+    <string name="settings_privacy_lab_fast_taps">素早いタップをどれだけ緩やかに読み取るかを表す数値で、元に戻した自動修正や選んだ修正に基づいて調整されます。オフにするとリセットされます。</string>
+    <string name="settings_privacy_lab_clipboard">コピーした内容を読み取り、最後の 20 件のテキストと画像を有効期限が切れるまで保存します（ピン留めしない場合は既定で 24 時間、「コピーした項目の保存期間」で保存期間を変更できます）。アプリが機密としてマークしたものと、パスワード欄が開いている間にコピーされたものはスキップします。オフにすると削除されます。</string>
     <string name="settings_privacy_lab_words">インポートすることを選んだファイル内の単語です。オフにすると候補の表示が止まり、「インポートした単語を削除」で削除されます。</string>
     <string name="settings_privacy_lab_learned">入力したまま残した単語は Android の個人辞書に追加され、他のキーボードも読み取れます。そちらで削除するか、Material Keyboard が単語を追加したときに表示する行をタップしてください。Material Keyboard をアンインストールしても残ります。</string>
     <string name="settings_privacy_policy">プライバシー ポリシー</string>
@@ -83,13 +82,13 @@
     <string name="number_row">数字の行</string>
     <string name="number_row_detail">文字の上に 1–0 を表示します</string>
     <string name="settings_expand_left">展開ボタンを左に</string>
-    <string name="settings_expand_left_detail">展開ボタン、そのシェブロン、アクションバーのツールをバーの左端に配置し、マイクのプレースホルダーを右端に置きます。オフにすると右端にミラー表示されます</string>
+    <string name="settings_expand_left_detail">展開ボタン、そのシェブロン、アクションバーのツールをバーの左端に配置します。オフにすると右端にミラー表示されます</string>
     <string name="settings_one_handed">片手モード</string>
     <string name="settings_one_handed_detail">縦画面でキーボードを片側に狭めてフローティング表示し、親指 1 本で届きやすくします</string>
     <string name="local_currency">地域の通貨</string>
     <string name="local_currency_detail">\?123 ページと d の長押し記号で $ の代わりに地域の通貨を使います</string>
     <string name="keyboard_tools">キーボード ツール</string>
-    <string name="keyboard_tools_detail">候補バーに絵文字、貼り付け、設定、元に戻すを表示します</string>
+    <string name="keyboard_tools_detail">候補バーに絵文字、貼り付け、クリップボード、設定、元に戻すを表示します</string>
     <string name="tools_between_words">単語の間にキーボード ツール</string>
     <string name="tools_between_words_detail">キーボード ツールがオンのとき、文の終わりに次の文を始める単語の代わりにツールが表示され、バーの先頭のキーで次の単語をツールと切り替えられます。入力すると単語が戻ります。</string>
     <string name="smart_quotes">スマート引用符</string>
@@ -152,13 +151,9 @@
     <string name="closing_quote_takes_space">閉じ引用符はスペースを取り込みます</string>
     <string name="closing_quote_takes_space_detail">引用符が開いている間に閉じ引用符を入力すると、前の単語に続けて入力されます</string>
     <string name="swiftkey_layout">SwiftKey レイアウト</string>
-    <string name="swiftkey_layout_detail">SwiftKey の長押し記号、最下段、記号ページ。カンマを長押しして話せます</string>
+    <string name="swiftkey_layout_detail">SwiftKey の長押し記号、最下段、記号ページ</string>
     <string name="compact_german">コンパクトなドイツ語レイアウト</string>
     <string name="compact_german_detail">ü、ö、ä キーのないドイツ語 QWERTZ。a、o、u を長押しして入力します</string>
-    <string name="hungarian_qwerty">ハンガリー語 QWERTY レイアウト</string>
-    <string name="hungarian_qwerty_detail">QWERTZ の代わりに QWERTY を使うハンガリー語。長押しのアクセントは同じです</string>
-    <string name="arabic_layout">アラビア語レイアウト</string>
-    <string name="arabic_layout_detail">「キーボード › キーボードのレイアウト」に العربية を追加します。Apple のアラビア語キーを使用し、文字はタップしたとおりに入力されます（入力モデルはまだありません）</string>
     <string name="learn_words">新しい単語を学習</string>
     <string name="learn_words_detail">どの辞書にもない単語を入力したまま残すと、個人辞書に追加されます</string>
     <string name="fast_taps">素早いタップを緩やかに</string>
@@ -175,17 +170,16 @@
     <string name="adaptive_touch_reset_confirm">タッチ学習をリセットしますか？</string>
     <string name="adaptive_touch_reset_action">リセット</string>
     <string name="clipboard_history">クリップボードの履歴</string>
-    <string name="clipboard_history_detail">コピーした内容を読み取り、最後の 20 件のテキストと画像をこのスマートフォンに 24 時間保存します（ピン留めしたものを除く）。保存期間は「コピーした項目の保存期間」で変更できます。アプリが機密としてマークしたものはスキップします。オフにすると削除されます。</string>
+    <string name="clipboard_history_detail">コピーした内容を読み取り、最後の 20 件のテキストと画像をこのスマートフォンに有効期限が切れるまで保存します（ピン留めしない場合は既定で 24 時間）。保存期間は「コピーした項目の保存期間」で変更できます。アプリが機密としてマークしたものはスキップします。オフにすると削除されます。</string>
     <string name="offer_copied">コピーした内容を提案</string>
     <string name="offer_copied_detail">クリップボードの履歴とキーボード ツールがオンのとき、過去 2 分以内にコピーしたテキストが空の欄のバーに 1 回表示されます。タップして入力するか、✕ で非表示にします。</string>
     <string name="password_manager_suggestions">パスワード マネージャーの候補</string>
     <string name="password_manager_suggestions_detail">自動入力サービスのログイン、コード、カードを候補バーに表示します</string>
     <string name="hardware_keyboard">ハードウェア キーボード</string>
-    <string name="hardware_keyboard_detail">Bluetooth または USB キーボードが接続されているとき、キーボードを隠す代わりにマイクと候補のバーを残し、キーボードで入力した内容を修正します</string>
+    <string name="hardware_keyboard_detail">Bluetooth または USB キーボードが接続されているとき、キーボードを隠す代わりに候補のバーを残し、キーボードで入力した内容を修正します</string>
     <string name="volume_in_menu">キーボード メニューの音量</string>
     <string name="volume_in_menu_detail">キーボード メニューに音量を追加し、スマートフォンの音量コントロールを開きます</string>
     <string name="key_click_volume">キー クリックの音量</string>
-    <string name="key_click_volume_detail">スマートフォンの音量ではなく設定した音量でキー クリックを鳴らします。「タッチ音」に従います</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">キー押下の振動の強さ</string>
     <string name="key_vibration_detail">スマートフォンの強さではなく設定した強さでキー押下を振動させます。「触覚フィードバック」と「タッチ フィードバック」に従います</string>
@@ -344,7 +338,7 @@
     <string name="settings_keyboard_languages">キーボードの言語</string>
     <string name="settings_active_language">現在の言語</string>
     <string name="settings_enabled_languages">このキーボードの言語</string>
-    <string name="settings_enabled_languages_detail">ここで言語をオンにしてから、スペースバーを長押しして言語を切り替えます。</string>
+    <string name="settings_enabled_languages_detail">ここで言語をオンにしてから、「スペースの長押し」を「言語を切り替える」に設定した状態でスペースバーを長押しするか、キーボード メニューから言語を切り替えます。</string>
     <string name="settings_last_language_hint">少なくとも 1 つの言語はオンのままになります</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -359,7 +353,7 @@
     <string name="setup_language_pack_detail">%1$s · 一度ダウンロードすると、このスマートフォンに保持されます</string>
     <string name="setup_language_pack_installed">%1$s キーボードをインストールしました</string>
     <string name="setup_language_pack_not_now">今はしない</string>
-    <string name="settings_languages">言語</string>
+    <string name="settings_languages">言語をダウンロード</string>
     <string name="settings_languages_detail">英語は組み込みです。他の言語をダウンロードすると、タップ入力とスワイプ入力ができます</string>
     <string name="languages_intro">英語は組み込みです。別の言語をダウンロードすると、その入力モデル、自動修正、スワイプ入力が追加されます。パックはこのスマートフォンに保持され、ここで削除できます。</string>
     <string name="languages_english_builtin">組み込み · ダウンロード不要</string>
@@ -379,4 +373,33 @@
     <string name="settings_clipboard_retention_day">24 時間</string>
     <string name="settings_clipboard_retention_week">7 日間</string>
     <string name="settings_clipboard_retention_never">無期限</string>
+    <string name="setup_try_label">ここに入力して試す</string>
+    <string name="setup_choose_hex_detail">入力を始めるには Material Keyboard を選択してください。</string>
+    <string name="languages_add">言語を追加…</string>
+    <string name="languages_delete_confirm">%1$s を削除しますか？</string>
+    <string name="settings_suggestions">候補を表示</string>
+    <string name="settings_suggestions_detail">キーの上に単語の候補と次の単語を表示します</string>
+    <string name="settings_double_space_period">スペース 2 回でピリオド</string>
+    <string name="settings_double_space_period_detail">単語の後にスペースを 2 回押すと、ピリオドとスペースが追加されます</string>
+    <string name="settings_words">単語</string>
+    <string name="settings_words_detail">単語ファイルから語彙と単語の置換をインポートします</string>
+    <string name="key_colors_detail">キーのみにキーの色のプリセットを使用し、キーボードのテーマを上書きします</string>
+    <string name="theme_keyboard_title">キーボードの外観</string>
+    <string name="theme_keyboard_supporting">「アプリのテーマに合わせる」はテーマの色、Material You、テーマ モードに従います。キーの色のプリセットはキーボードのテーマを上書きします。</string>
+    <string name="labs_section_menu">メニューとバー</string>
+    <string name="key_sound">キー クリック</string>
+    <string name="key_sound_detail">キーを押すとクリック音を鳴らします。スマートフォンの「タッチ音」に従います</string>
+    <string name="words_no_file">追加される単語と置換を確認するには、単語ファイルを開くか共有します。追加をタップするまで何も変更されません。</string>
+    <string name="about_link_unavailable">このリンクを開けるアプリがありません</string>
+    <string name="licence_title_ofl">SIL Open Font License 1.1</string>
+    <string name="licence_title_apache">Apache License 2.0</string>
+    <string name="licence_title_cc_by_4">Creative Commons 表示 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 Universal</string>
+    <string name="licence_title_google_books">Creative Commons 表示 3.0</string>
+    <string name="licence_title_lucide">ISC License (Lucide)</string>
+    <string name="licence_title_mpl">Mozilla Public License 1.1</string>
+    <string name="licence_title_rla_license">RLA-ES 辞書ライセンス</string>
+    <string name="licence_title_rla_readme">RLA-ES Hunspell 辞書の注記</string>
+    <string name="licence_title_scowl">SCOWL 許可通知</string>
+    <string name="licence_title_unicode">Unicode License v3</string>
 </resources>

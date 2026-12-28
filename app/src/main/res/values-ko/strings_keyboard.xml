@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">한 손 방향 전환</string>
     <string name="keyboard_one_handed_exit">한 손 모드 종료</string>
     <string name="keyboard_action_menu">메뉴</string>
-    <string name="keyboard_menu_tools">도구</string>
+    <string name="keyboard_menu_tools">키보드 메뉴</string>
     <string name="keyboard_tools_reset">도구 초기화</string>
     <string name="keyboard_move_up">위로 이동</string>
     <string name="keyboard_move_down">아래로 이동</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">더 많은 문자</string>
     <string name="keyboard_menu_clipboard">클립보드</string>
     <string name="keyboard_paste_copied">“%1$s” 붙여넣기</string>
-    <string name="keyboard_clipboard_empty">복사한 텍스트와 이미지가 여기에 표시됩니다 · 고정하면 유지됩니다</string>
-    <string name="clipboard_limit_note">최근 항목 20개와 고정 항목 20개까지 보관합니다. 고정한 항목은 항상 남습니다.</string>
+    <string name="keyboard_clipboard_empty">복사한 텍스트와 이미지가 여기에 표시됩니다 · 고정하지 않은 항목은 만료됩니다. 고정하면 유지됩니다</string>
+    <string name="clipboard_limit_note">최근 항목 20개와 고정 항목 20개까지 보관합니다. 고정하지 않은 항목은 자동으로 삭제됩니다. 고정한 항목은 남습니다.</string>
     <string name="clipboard_image">이미지</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="other">복사한 항목 %d개를 지울까요? 고정한 항목은 남습니다.</item>
@@ -102,4 +102,6 @@
     <string name="keyboard_one_handed_move_right">키보드 오른쪽으로 이동</string>
     <string name="keyboard_tools_reorder">도구 순서 변경</string>
     <string name="keyboard_menu_section_action_bar">작업 표시줄</string>
+    <string name="keyboard_clipboard_clear_current">클립보드 지우기</string>
+    <string name="keyboard_clipboard_clear_current_confirm">클립보드를 지울까요?</string>
 </resources>

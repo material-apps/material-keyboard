@@ -6,7 +6,7 @@
 
     <!-- Penyiapan -->
     <string name="setup_on_device" formatted="false">Mengetik di perangkat</string>
-    <string name="setup_welcome_title">Bicara saja daripada mengetik,\ndi aplikasi apa pun.</string>
+    <string name="setup_welcome_title">Ketik di aplikasi apa pun,\nsecara privat.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Keyboard saat ini</string>
     <string name="setup_keyboard_enabled">Pilih Material Keyboard di daftar</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">Pilih keyboard</string>
     <string name="setup_next_try">Coba</string>
     <string name="setup_try_title">Coba keyboard</string>
-    <string name="setup_try_detail">Tahan tombol mikrofon, ucapkan beberapa kata, lalu lepaskan.</string>
+    <string name="setup_try_detail">Ketuk atau geser beberapa kata di sini untuk mencobanya.</string>
     <string name="setup_try_hint">Kata-kata Anda muncul di sini</string>
     <string name="setup_choose_hex">Pilih Material Keyboard</string>
-    <string name="setup_skip">Lewati untuk sekarang</string>
     <string name="setup_done">Selesai</string>
 
     <!-- Beranda -->
@@ -66,9 +65,9 @@
     <string name="settings_privacy_line">Kata-kata Anda tetap di ponsel ini</string>
     <string name="settings_privacy_detail">Material Keyboard menyimpan yang Anda ketik dan data pengetikannya di ponsel ini; saran dan koreksi berjalan di perangkat. Aplikasi ini tidak mengunggah apa pun yang Anda ketik. Satu-satunya penggunaan jaringan adalah paket bahasa yang Anda pilih untuk diunduh dari GitHub Releases.</string>
     <string name="settings_privacy_labs">Beberapa fitur di Labs menyimpan sesuatu di ponsel ini dan tidak pernah mengirimkannya:</string>
-    <string name="settings_privacy_lab_touch">Rata-rata posisi Anda mengetuk setiap tombol. “Hapus yang dipelajari Material Keyboard” di Labs akan menghapusnya.</string>
-    <string name="settings_privacy_lab_fast_taps">Satu angka tentang seberapa longgar ketukan cepat dibaca, disesuaikan dari koreksi otomatis yang Anda urungkan dan perbaikan yang Anda pilih. Menonaktifkannya, atau “Hapus yang dipelajari Material Keyboard” di Labs, akan meresetnya.</string>
-    <string name="settings_privacy_lab_clipboard">Membaca yang Anda salin dan menyimpan 20 teks dan gambar terakhir selama 24 jam kecuali Anda menyematkannya, dengan melewati yang ditandai aplikasi sebagai sensitif dan apa pun yang disalin saat kolom sandi terbuka. Anda dapat mengubah berapa lama item disimpan di Labs. Menonaktifkannya akan menghapusnya.</string>
+    <string name="settings_privacy_lab_touch">Rata-rata posisi Anda mengetuk setiap tombol. “Reset pembelajaran sentuhan” akan menghapusnya.</string>
+    <string name="settings_privacy_lab_fast_taps">Satu angka tentang seberapa longgar ketukan cepat dibaca, disesuaikan dari koreksi otomatis yang Anda urungkan dan perbaikan yang Anda pilih. Menonaktifkannya akan meresetnya.</string>
+    <string name="settings_privacy_lab_clipboard">Membaca yang Anda salin dan menyimpan 20 teks dan gambar terakhir sampai kedaluwarsa, 24 jam secara default kecuali Anda menyematkannya («Simpan item yang disalin selama» mengubah berapa lama item disimpan), dengan melewati yang ditandai aplikasi sebagai sensitif dan apa pun yang disalin saat kolom sandi terbuka. Menonaktifkannya akan menghapusnya.</string>
     <string name="settings_privacy_lab_words">Kata-kata dari berkas yang Anda pilih untuk diimpor. Menonaktifkannya menghentikan saran; “Hapus kata yang diimpor” akan menghapusnya.</string>
     <string name="settings_privacy_lab_learned">Kata yang Anda biarkan seperti yang diketik, ditambahkan ke kamus pribadi Android yang juga dapat dibaca keyboard lain. Hapus di sana, atau ketuk baris yang ditampilkan Material Keyboard saat menambahkannya; menghapus instalasi Material Keyboard tidak menghapusnya.</string>
     <string name="settings_privacy_policy">Kebijakan privasi</string>
@@ -83,13 +82,13 @@
     <string name="number_row">Baris angka</string>
     <string name="number_row_detail">Menampilkan 1–0 di atas huruf</string>
     <string name="settings_expand_left">Tombol perluas di kiri</string>
-    <string name="settings_expand_left_detail">Menempatkan tombol perluas, chevron-nya, dan alat Action Bar di ujung kiri strip, dengan placeholder mikrofon di kanan; jika mati, mencerminkannya ke ujung kanan</string>
+    <string name="settings_expand_left_detail">Menempatkan tombol perluas, chevron-nya, dan alat Action Bar di ujung kiri strip; jika mati, mencerminkannya ke ujung kanan</string>
     <string name="settings_one_handed">Mode satu tangan</string>
     <string name="settings_one_handed_detail">Mempersempit dan membuat keyboard melayang ke satu sisi dalam orientasi potret, sehingga lebih mudah dijangkau dengan satu ibu jari</string>
     <string name="local_currency">Mata uang lokal</string>
     <string name="local_currency_detail">Menggunakan mata uang wilayah Anda pada halaman ?123 dan simbol tahan d alih-alih $</string>
     <string name="keyboard_tools">Alat keyboard</string>
-    <string name="keyboard_tools_detail">Emoji, tempel, setelan, dan urungkan di bilah saran</string>
+    <string name="keyboard_tools_detail">Emoji, tempel, papan klip, setelan, dan urungkan di bilah saran</string>
     <string name="tools_between_words">Alat keyboard di antara kata</string>
     <string name="tools_between_words_detail">Saat Alat keyboard aktif, alat ditampilkan setelah akhir kalimat alih-alih kata untuk memulai kalimat berikutnya, dan tombol di awal strip menukar kata berikutnya dengan alat. Mengetik mengembalikan kata-kata itu.</string>
     <string name="smart_quotes">Tanda kutip pintar</string>
@@ -152,13 +151,9 @@
     <string name="closing_quote_takes_space">Tanda kutip tutup mengambil spasi</string>
     <string name="closing_quote_takes_space_detail">Tanda kutip tutup yang diketik saat kutip terbuka menempel pada kata sebelumnya</string>
     <string name="swiftkey_layout">Tata letak SwiftKey</string>
-    <string name="swiftkey_layout_detail">Simbol tahan, baris bawah, dan halaman simbol SwiftKey; tahan koma untuk berbicara</string>
+    <string name="swiftkey_layout_detail">Simbol tahan, baris bawah, dan halaman simbol SwiftKey</string>
     <string name="compact_german">Tata letak Jerman ringkas</string>
     <string name="compact_german_detail">QWERTZ Jerman tanpa tombol ü, ö, dan ä; tahan a, o, atau u untuk mengetiknya</string>
-    <string name="hungarian_qwerty">Tata letak QWERTY Hungaria</string>
-    <string name="hungarian_qwerty_detail">Bahasa Hungaria pada QWERTY alih-alih QWERTZ, dengan aksen tahan yang sama</string>
-    <string name="arabic_layout">Tata letak Arab</string>
-    <string name="arabic_layout_detail">Menambahkan العربية ke Keyboard › Tata letak keyboard, dengan tombol Arab Apple; huruf diketik sesuai ketukan (belum ada model mengetik)</string>
     <string name="learn_words">Pelajari kata baru</string>
     <string name="learn_words_detail">Kata yang Anda biarkan seperti diketik, saat tidak ada kamus yang mengetahuinya, masuk ke kamus pribadi Anda</string>
     <string name="fast_taps">Ketukan cepat lebih longgar</string>
@@ -175,17 +170,16 @@
     <string name="adaptive_touch_reset_confirm">Reset pembelajaran sentuhan?</string>
     <string name="adaptive_touch_reset_action">Reset</string>
     <string name="clipboard_history">Riwayat papan klip</string>
-    <string name="clipboard_history_detail">Membaca yang Anda salin dan menyimpan 20 teks dan gambar terakhir di ponsel ini selama 24 jam kecuali Anda menyematkannya; «Simpan item yang disalin selama» mengubah berapa lama item disimpan. Melewati yang ditandai aplikasi sebagai sensitif. Menonaktifkannya akan menghapusnya.</string>
+    <string name="clipboard_history_detail">Membaca yang Anda salin dan menyimpan 20 teks dan gambar terakhir di ponsel ini sampai kedaluwarsa, 24 jam secara default kecuali Anda menyematkannya; «Simpan item yang disalin selama» mengubah berapa lama item disimpan. Melewati yang ditandai aplikasi sebagai sensitif. Menonaktifkannya akan menghapusnya.</string>
     <string name="offer_copied">Tawarkan yang baru saja saya salin</string>
     <string name="offer_copied_detail">Dengan Riwayat papan klip dan Alat keyboard aktif, teks yang disalin dalam 2 menit terakhir muncul sekali di strip kolom kosong. Ketuk untuk mengetiknya, atau ✕ untuk menyembunyikannya.</string>
     <string name="password_manager_suggestions">Saran pengelola sandi</string>
     <string name="password_manager_suggestions_detail">Menampilkan login, kode, dan kartu dari layanan isi otomatis Anda di bilah saran</string>
     <string name="hardware_keyboard">Keyboard perangkat keras</string>
-    <string name="hardware_keyboard_detail">Saat keyboard Bluetooth atau USB tersambung, tetap menyimpan strip dengan mikrofon dan saran alih-alih menyembunyikan keyboard, serta mengoreksi apa yang Anda ketik di keyboard itu</string>
+    <string name="hardware_keyboard_detail">Saat keyboard Bluetooth atau USB tersambung, tetap menyimpan strip dengan saran alih-alih menyembunyikan keyboard, serta mengoreksi apa yang Anda ketik di keyboard itu</string>
     <string name="volume_in_menu">Volume di menu keyboard</string>
     <string name="volume_in_menu_detail">Menambahkan Volume ke menu keyboard, yang membuka kontrol volume ponsel</string>
     <string name="key_click_volume">Volume klik tombol</string>
-    <string name="key_click_volume_detail">Memutar klik tombol pada tingkat yang Anda atur, bukan tingkat ponsel. Mengikuti Suara ketukan</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">Kekuatan getaran tombol</string>
     <string name="key_vibration_detail">Menggetarkan penekanan tombol pada kekuatan yang Anda atur, bukan kekuatan ponsel. Mengikuti Haptik dan umpan balik sentuhan</string>
@@ -344,7 +338,7 @@
     <string name="settings_keyboard_languages">Bahasa keyboard</string>
     <string name="settings_active_language">Bahasa aktif</string>
     <string name="settings_enabled_languages">Bahasa di keyboard ini</string>
-    <string name="settings_enabled_languages_detail">Aktifkan bahasa di sini, lalu tahan tombol spasi untuk beralih di antaranya.</string>
+    <string name="settings_enabled_languages_detail">Aktifkan bahasa di sini, lalu beralih di antaranya dengan menahan tombol spasi (dengan Tahan spasi disetel ke Ganti bahasa) atau dari menu keyboard.</string>
     <string name="settings_last_language_hint">Setidaknya satu bahasa tetap aktif</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -359,7 +353,7 @@
     <string name="setup_language_pack_detail">%1$s · diunduh sekali dan tetap di ponsel ini</string>
     <string name="setup_language_pack_installed">Keyboard %1$s terpasang</string>
     <string name="setup_language_pack_not_now">Nanti saja</string>
-    <string name="settings_languages">Bahasa</string>
+    <string name="settings_languages">Unduh bahasa</string>
     <string name="settings_languages_detail">Bahasa Inggris sudah bawaan; unduh bahasa lain untuk mengetik ketuk dan geser</string>
     <string name="languages_intro">Bahasa Inggris sudah bawaan. Unduh bahasa lain untuk menambahkan model mengetik, koreksi otomatis, dan ketik geser. Paket tetap di ponsel ini dan dapat dihapus di sini.</string>
     <string name="languages_english_builtin">Bawaan · tidak perlu diunduh</string>
@@ -379,4 +373,33 @@
     <string name="settings_clipboard_retention_day">24 jam</string>
     <string name="settings_clipboard_retention_week">7 hari</string>
     <string name="settings_clipboard_retention_never">Tidak pernah</string>
+    <string name="setup_try_label">Ketik di sini untuk mencoba</string>
+    <string name="setup_choose_hex_detail">Pilih Material Keyboard untuk mulai mengetik.</string>
+    <string name="languages_add">Tambah bahasa…</string>
+    <string name="languages_delete_confirm">Hapus %1$s?</string>
+    <string name="settings_suggestions">Tampilkan saran</string>
+    <string name="settings_suggestions_detail">Tampilkan saran kata dan kata berikutnya di atas tombol</string>
+    <string name="settings_double_space_period">Spasi ganda untuk titik</string>
+    <string name="settings_double_space_period_detail">Menekan spasi dua kali setelah kata menambahkan titik dan spasi</string>
+    <string name="settings_words">Kata</string>
+    <string name="settings_words_detail">Impor kosakata dan penggantian kata dari berkas kata</string>
+    <string name="key_colors_detail">Menggunakan prasetel warna tombol hanya untuk tombol, menimpa tema keyboard</string>
+    <string name="theme_keyboard_title">Tampilan keyboard</string>
+    <string name="theme_keyboard_supporting">«Ikuti tema aplikasi» mengikuti Warna tema, Material You, dan Mode tema. Prasetel warna tombol menimpa tema keyboard.</string>
+    <string name="labs_section_menu">Menu &amp; strip</string>
+    <string name="key_sound">Klik tombol</string>
+    <string name="key_sound_detail">Memutar klik saat Anda menekan tombol; mengikuti Suara ketukan ponsel</string>
+    <string name="words_no_file">Buka atau bagikan berkas kata untuk meninjau kata dan penggantian yang ditambahkannya. Tidak ada yang berubah sampai Anda mengetuk Tambah.</string>
+    <string name="about_link_unavailable">Tidak ada aplikasi yang dapat membuka tautan ini</string>
+    <string name="licence_title_ofl">Lisensi SIL Open Font 1.1</string>
+    <string name="licence_title_apache">Lisensi Apache 2.0</string>
+    <string name="licence_title_cc_by_4">Creative Commons Attribution 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 Universal</string>
+    <string name="licence_title_google_books">Creative Commons Attribution 3.0</string>
+    <string name="licence_title_lucide">Lisensi ISC (Lucide)</string>
+    <string name="licence_title_mpl">Lisensi Publik Mozilla 1.1</string>
+    <string name="licence_title_rla_license">Lisensi kamus RLA-ES</string>
+    <string name="licence_title_rla_readme">Catatan kamus Hunspell RLA-ES</string>
+    <string name="licence_title_scowl">Pemberitahuan izin SCOWL</string>
+    <string name="licence_title_unicode">Lisensi Unicode v3</string>
 </resources>

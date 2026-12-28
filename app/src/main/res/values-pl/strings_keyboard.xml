@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">Przełącz stronę jednej ręki</string>
     <string name="keyboard_one_handed_exit">Wyjdź z trybu jednej ręki</string>
     <string name="keyboard_action_menu">Menu</string>
-    <string name="keyboard_menu_tools">Narzędzia</string>
+    <string name="keyboard_menu_tools">Menu klawiatury</string>
     <string name="keyboard_tools_reset">Resetuj narzędzia</string>
     <string name="keyboard_move_up">Przenieś w górę</string>
     <string name="keyboard_move_down">Przenieś w dół</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">Więcej znaków</string>
     <string name="keyboard_menu_clipboard">Schowek</string>
     <string name="keyboard_paste_copied">Wklej „%1$s”</string>
-    <string name="keyboard_clipboard_empty">Kopiowany tekst i obrazy pojawiają się tutaj · przypnij, aby je zachować</string>
-    <string name="clipboard_limit_note">Przechowuje do 20 ostatnich i 20 przypiętych elementów; przypięte elementy zawsze zostają.</string>
+    <string name="keyboard_clipboard_empty">Kopiowany tekst i obrazy pojawiają się tutaj · nieprzypięte elementy wygasają; przypnij, aby je zachować</string>
+    <string name="clipboard_limit_note">Przechowuje do 20 ostatnich i 20 przypiętych elementów; nieprzypięte elementy są usuwane automatycznie. Przypięte elementy zostają.</string>
     <string name="clipboard_image">Obraz</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">Wyczyścić %d skopiowany element? Przypięte zostaną.</item>
@@ -105,4 +105,6 @@
     <string name="keyboard_one_handed_move_right">Przesuń klawiaturę w prawo</string>
     <string name="keyboard_tools_reorder">Zmień kolejność narzędzi</string>
     <string name="keyboard_menu_section_action_bar">Pasek akcji</string>
+    <string name="keyboard_clipboard_clear_current">Wyczyść schowek</string>
+    <string name="keyboard_clipboard_clear_current_confirm">Wyczyścić schowek?</string>
 </resources>

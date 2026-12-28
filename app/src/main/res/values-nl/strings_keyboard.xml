@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">Kant van één hand wisselen</string>
     <string name="keyboard_one_handed_exit">Eenhandsmodus afsluiten</string>
     <string name="keyboard_action_menu">Menu</string>
-    <string name="keyboard_menu_tools">Hulpmiddelen</string>
+    <string name="keyboard_menu_tools">Toetsenbordmenu</string>
     <string name="keyboard_tools_reset">Hulpmiddelen resetten</string>
     <string name="keyboard_move_up">Omhoog verplaatsen</string>
     <string name="keyboard_move_down">Omlaag verplaatsen</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">Meer tekens</string>
     <string name="keyboard_menu_clipboard">Klembord</string>
     <string name="keyboard_paste_copied">“%1$s” plakken</string>
-    <string name="keyboard_clipboard_empty">Tekst en afbeeldingen die je kopieert, verschijnen hier · zet ze vast om ze te bewaren</string>
-    <string name="clipboard_limit_note">Bewaart tot 20 recente en 20 vastgezette items; vastgezette items blijven altijd staan.</string>
+    <string name="keyboard_clipboard_empty">Tekst en afbeeldingen die je kopieert, verschijnen hier · niet-vastgezette items verlopen; zet ze vast om ze te bewaren</string>
+    <string name="clipboard_limit_note">Bewaart tot 20 recente en 20 vastgezette items; niet-vastgezette items worden automatisch verwijderd. Vastgezette items blijven staan.</string>
     <string name="clipboard_image">Afbeelding</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">%d gekopieerd item wissen? Vastgezette blijven staan.</item>
@@ -103,4 +103,6 @@
     <string name="keyboard_one_handed_move_right">Toetsenbord naar rechts verplaatsen</string>
     <string name="keyboard_tools_reorder">Hulpmiddelen opnieuw ordenen</string>
     <string name="keyboard_menu_section_action_bar">Actiebalk</string>
+    <string name="keyboard_clipboard_clear_current">Klembord wissen</string>
+    <string name="keyboard_clipboard_clear_current_confirm">Klembord wissen?</string>
 </resources>

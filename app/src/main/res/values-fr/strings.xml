@@ -6,7 +6,7 @@
 
     <!-- Configuration -->
     <string name="setup_on_device" formatted="false">Saisie sur l’appareil</string>
-    <string name="setup_welcome_title">Parlez au lieu d’écrire,\ndans n’importe quelle app.</string>
+    <string name="setup_welcome_title">Écrivez dans n’importe quelle app,\nen privé.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Clavier actuel</string>
     <string name="setup_keyboard_enabled">Choisissez Material Keyboard dans la liste</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">Choisir le clavier</string>
     <string name="setup_next_try">Essayer</string>
     <string name="setup_try_title">Essayez le clavier</string>
-    <string name="setup_try_detail">Maintenez la touche du micro, dites quelques mots, puis relâchez.</string>
+    <string name="setup_try_detail">Touchez ou glissez quelques mots ici pour l’essayer.</string>
     <string name="setup_try_hint">Vos mots apparaissent ici</string>
     <string name="setup_choose_hex">Choisir Material Keyboard</string>
-    <string name="setup_skip">Passer pour l’instant</string>
     <string name="setup_done">Terminé</string>
 
     <!-- Accueil -->
@@ -67,9 +66,9 @@
     <string name="settings_privacy_line">Vos mots restent sur ce téléphone</string>
     <string name="settings_privacy_detail">Material Keyboard conserve ce que vous tapez et ses données de saisie sur ce téléphone ; les suggestions et corrections s’exécutent sur l’appareil. Il ne met en ligne rien de ce que vous tapez. Le seul usage du réseau est le pack de langue que vous choisissez de télécharger depuis GitHub Releases.</string>
     <string name="settings_privacy_labs">Certaines fonctions de Labs gardent quelque chose sur ce téléphone et ne l’envoient jamais :</string>
-    <string name="settings_privacy_lab_touch">Une moyenne de l’endroit où vous touchez chaque touche. « Supprimer ce que Material Keyboard a appris » dans Labs l’efface.</string>
-    <string name="settings_privacy_lab_fast_taps">Un nombre indiquant à quel point les appuis rapides sont lus avec plus de latitude, ajusté selon les corrections automatiques que vous annulez et les corrections que vous choisissez. Le désactiver, ou « Supprimer ce que Material Keyboard a appris » dans Labs, le réinitialise.</string>
-    <string name="settings_privacy_lab_clipboard">Lit ce que vous copiez et garde les 20 derniers textes et images pendant 24 heures sauf si vous l’épinglez, en ignorant ce qu’une app marque comme sensible et tout ce qui est copié dans un champ de mot de passe ouvert. Vous pouvez modifier leur durée de conservation dans Labs. Le désactiver les supprime.</string>
+    <string name="settings_privacy_lab_touch">Une moyenne de l’endroit où vous touchez chaque touche. « Réinitialiser l’apprentissage du toucher » l’efface.</string>
+    <string name="settings_privacy_lab_fast_taps">Un nombre indiquant à quel point les appuis rapides sont lus avec plus de latitude, ajusté selon les corrections automatiques que vous annulez et les corrections que vous choisissez. Le désactiver le réinitialise.</string>
+    <string name="settings_privacy_lab_clipboard">Lit ce que vous copiez et garde les 20 derniers textes et images jusqu’à expiration, 24 heures par défaut sauf si vous les épinglez (« Conserver les éléments copiés pendant » modifie leur durée de conservation), en ignorant ce qu’une app marque comme sensible et tout ce qui est copié dans un champ de mot de passe ouvert. Le désactiver les supprime.</string>
     <string name="settings_privacy_lab_words">Les mots d’un fichier que vous choisissez d’importer. Le désactiver arrête les suggestions ; « Retirer les mots importés » les supprime.</string>
     <string name="settings_privacy_lab_learned">Les mots que vous gardez tels que vous les avez tapés sont ajoutés au dictionnaire personnel d’Android, que d’autres claviers peuvent aussi lire. Retirez-les là-bas ou touchez la ligne que Material Keyboard affiche quand il en ajoute un ; désinstaller Material Keyboard ne les efface pas.</string>
     <string name="settings_privacy_policy">Politique de confidentialité</string>
@@ -84,13 +83,13 @@
     <string name="number_row">Rangée de chiffres</string>
     <string name="number_row_detail">Affiche 1–0 au-dessus des lettres</string>
     <string name="settings_expand_left">Bouton Développer à gauche</string>
-    <string name="settings_expand_left_detail">Place le bouton Développer, son chevron et les outils de la barre d’actions à l’extrémité gauche de la bande, avec l’emplacement du micro à droite ; désactivé, les reflète à l’extrémité droite</string>
+    <string name="settings_expand_left_detail">Place le bouton Développer, son chevron et les outils de la barre d’actions à l’extrémité gauche de la bande ; désactivé, les reflète à l’extrémité droite</string>
     <string name="settings_one_handed">Mode une main</string>
     <string name="settings_one_handed_detail">Réduit le clavier et le fait flotter sur un côté en mode portrait, pour qu’il soit plus facile à atteindre avec un pouce</string>
     <string name="local_currency">Devise locale</string>
     <string name="local_currency_detail">Utilise la devise de votre région sur la page ?123 et comme symbole maintenu de d au lieu de $</string>
     <string name="keyboard_tools">Outils du clavier</string>
-    <string name="keyboard_tools_detail">Emoji, coller, paramètres et annuler dans le bandeau de suggestions</string>
+    <string name="keyboard_tools_detail">Emoji, coller, presse-papiers, paramètres et annuler dans le bandeau de suggestions</string>
     <string name="tools_between_words">Outils du clavier entre les mots</string>
     <string name="tools_between_words_detail">Quand les outils du clavier sont activés, ils s’affichent après la fin d’une phrase au lieu de mots pour commencer la suivante, et une touche au début de la bande remplace les mots suivants par les outils. La saisie fait revenir les mots.</string>
     <string name="smart_quotes">Guillemets typographiques</string>
@@ -157,13 +156,9 @@
     <string name="closing_quote_takes_space">Les guillemets fermants prennent l’espace</string>
     <string name="closing_quote_takes_space_detail">Un guillemet fermant tapé alors qu’un guillemet est ouvert colle au mot précédent</string>
     <string name="swiftkey_layout">Disposition SwiftKey</string>
-    <string name="swiftkey_layout_detail">Les symboles maintenus, la rangée du bas et les pages de symboles de SwiftKey ; maintenez la virgule pour parler</string>
+    <string name="swiftkey_layout_detail">Les symboles maintenus, la rangée du bas et les pages de symboles de SwiftKey</string>
     <string name="compact_german">Disposition allemande compacte</string>
     <string name="compact_german_detail">QWERTZ allemand sans les touches ü, ö et ä ; maintenez a, o ou u pour les obtenir</string>
-    <string name="hungarian_qwerty">Disposition hongroise QWERTY</string>
-    <string name="hungarian_qwerty_detail">Hongrois en QWERTY au lieu de QWERTZ, avec les mêmes accents maintenus</string>
-    <string name="arabic_layout">Disposition arabe</string>
-    <string name="arabic_layout_detail">Ajoute العربية dans Clavier › Disposition du clavier, avec les touches arabes d’Apple ; les lettres s’écrivent telles quelles (pas encore de modèle de saisie)</string>
     <string name="learn_words">Apprendre de nouveaux mots</string>
     <string name="learn_words_detail">Un mot que vous gardez tel que vous l’avez tapé, quand aucun dictionnaire ne le connaît, rejoint votre dictionnaire personnel</string>
     <string name="fast_taps">Appuis rapides plus souples</string>
@@ -180,17 +175,16 @@
     <string name="adaptive_touch_reset_confirm">Réinitialiser l’apprentissage du toucher ?</string>
     <string name="adaptive_touch_reset_action">Réinitialiser</string>
     <string name="clipboard_history">Historique du presse-papiers</string>
-    <string name="clipboard_history_detail">Lit ce que vous copiez et garde les 20 derniers textes et images sur ce téléphone pendant 24 heures sauf si vous les épinglez ; « Conserver les éléments copiés pendant » détermine combien de temps ils restent. Ignore ce qu’une app marque comme sensible. Le désactiver les supprime.</string>
+    <string name="clipboard_history_detail">Lit ce que vous copiez et garde les 20 derniers textes et images sur ce téléphone jusqu’à expiration, 24 heures par défaut sauf si vous les épinglez ; « Conserver les éléments copiés pendant » détermine combien de temps ils restent. Ignore ce qu’une app marque comme sensible. Le désactiver les supprime.</string>
     <string name="offer_copied">Proposer ce que je viens de copier</string>
     <string name="offer_copied_detail">Avec l’historique du presse-papiers et les outils du clavier activés, un texte copié dans les 2 dernières minutes apparaît une fois dans la bande d’un champ vide. Touchez-le pour l’écrire, ou ✕ pour le masquer.</string>
     <string name="password_manager_suggestions">Suggestions du gestionnaire de mots de passe</string>
     <string name="password_manager_suggestions_detail">Affiche les identifiants, codes et cartes de votre service de remplissage automatique dans le bandeau de suggestions</string>
     <string name="hardware_keyboard">Clavier physique</string>
-    <string name="hardware_keyboard_detail">Avec un clavier Bluetooth ou USB connecté, garde une bande avec le micro et des suggestions au lieu de masquer le clavier, et corrige ce que vous tapez dessus</string>
+    <string name="hardware_keyboard_detail">Avec un clavier Bluetooth ou USB connecté, garde une bande avec des suggestions au lieu de masquer le clavier, et corrige ce que vous tapez dessus</string>
     <string name="volume_in_menu">Volume dans le menu du clavier</string>
     <string name="volume_in_menu_detail">Ajoute Volume au menu du clavier, qui ouvre les contrôles du volume du téléphone</string>
     <string name="key_click_volume">Volume du clic de touche</string>
-    <string name="key_click_volume_detail">Joue le clic de touche au niveau que vous réglez au lieu de celui du téléphone. Suit Sons au toucher</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">Intensité de vibration des touches</string>
     <string name="key_vibration_detail">Fait vibrer les appuis à l’intensité que vous réglez au lieu de celle du téléphone. Suit le retour haptique et le retour tactile</string>
@@ -355,7 +349,7 @@
     <string name="settings_keyboard_languages">Langues du clavier</string>
     <string name="settings_active_language">Langue active</string>
     <string name="settings_enabled_languages">Langues de ce clavier</string>
-    <string name="settings_enabled_languages_detail">Activez des langues ici, puis maintenez la barre d’espace enfoncée pour passer de l’une à l’autre.</string>
+    <string name="settings_enabled_languages_detail">Activez des langues ici, puis passez de l’une à l’autre en maintenant la barre d’espace (avec « Maintenir espace » réglé sur « Changer de langue ») ou depuis le menu du clavier.</string>
     <string name="settings_last_language_hint">Une langue au moins reste activée</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -370,7 +364,7 @@
     <string name="setup_language_pack_detail">%1$s · téléchargé une fois et conservé sur ce téléphone</string>
     <string name="setup_language_pack_installed">Clavier %1$s installé</string>
     <string name="setup_language_pack_not_now">Pas maintenant</string>
-    <string name="settings_languages">Langues</string>
+    <string name="settings_languages">Télécharger des langues</string>
     <string name="settings_languages_detail">L’anglais est inclus ; téléchargez d’autres langues pour la saisie au toucher et glissée</string>
     <string name="languages_intro">L’anglais est inclus. Téléchargez une autre langue pour ajouter son modèle de saisie, sa correction automatique et sa saisie glissée. Les packs restent sur ce téléphone et peuvent être supprimés ici.</string>
     <string name="languages_english_builtin">Inclus · aucun téléchargement nécessaire</string>
@@ -390,4 +384,33 @@
     <string name="settings_clipboard_retention_day">24 heures</string>
     <string name="settings_clipboard_retention_week">7 jours</string>
     <string name="settings_clipboard_retention_never">Jamais</string>
+    <string name="setup_try_label">Tapez ici pour essayer</string>
+    <string name="setup_choose_hex_detail">Choisissez Material Keyboard pour commencer à écrire.</string>
+    <string name="languages_add">Ajouter des langues…</string>
+    <string name="languages_delete_confirm">Supprimer %1$s ?</string>
+    <string name="settings_suggestions">Afficher les suggestions</string>
+    <string name="settings_suggestions_detail">Afficher les suggestions de mots et les mots suivants au-dessus des touches</string>
+    <string name="settings_double_space_period">Double espace pour le point</string>
+    <string name="settings_double_space_period_detail">Appuyer deux fois sur espace après un mot ajoute un point et une espace</string>
+    <string name="settings_words">Mots</string>
+    <string name="settings_words_detail">Importer du vocabulaire et des remplacements de mots depuis un fichier de mots</string>
+    <string name="key_colors_detail">Utilise un préréglage de couleurs des touches pour les touches uniquement, en remplaçant le thème du clavier</string>
+    <string name="theme_keyboard_title">Apparence du clavier</string>
+    <string name="theme_keyboard_supporting">« Suit le thème de l’app » suit la Couleur du thème, Material You et le Mode du thème. Un préréglage de couleurs des touches remplace le thème du clavier.</string>
+    <string name="labs_section_menu">Menu et bande</string>
+    <string name="key_sound">Clic de touche</string>
+    <string name="key_sound_detail">Joue un clic lorsque vous appuyez sur les touches ; suit les Sons au toucher du téléphone</string>
+    <string name="words_no_file">Ouvrez ou partagez un fichier de mots pour examiner les mots et remplacements qu’il ajoute. Rien ne change tant que vous n’appuyez pas sur « Ajouter ».</string>
+    <string name="about_link_unavailable">Aucune app ne peut ouvrir ce lien</string>
+    <string name="licence_title_ofl">Licence SIL Open Font 1.1</string>
+    <string name="licence_title_apache">Licence Apache 2.0</string>
+    <string name="licence_title_cc_by_4">Creative Commons Attribution 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 Universal</string>
+    <string name="licence_title_google_books">Creative Commons Attribution 3.0</string>
+    <string name="licence_title_lucide">Licence ISC (Lucide)</string>
+    <string name="licence_title_mpl">Licence publique Mozilla 1.1</string>
+    <string name="licence_title_rla_license">Licence des dictionnaires RLA-ES</string>
+    <string name="licence_title_rla_readme">Notes du dictionnaire Hunspell RLA-ES</string>
+    <string name="licence_title_scowl">Avis de permission SCOWL</string>
+    <string name="licence_title_unicode">Licence Unicode v3</string>
 </resources>

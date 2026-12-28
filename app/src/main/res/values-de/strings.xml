@@ -6,7 +6,7 @@
 
     <!-- Einrichtung -->
     <string name="setup_on_device" formatted="false">Tippen auf dem Gerät</string>
-    <string name="setup_welcome_title">Statt zu tippen,\nsprich einfach – in jeder App.</string>
+    <string name="setup_welcome_title">In jeder App tippen,\nganz privat.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Aktuelle Tastatur</string>
     <string name="setup_keyboard_enabled">Wähle Material Keyboard in der Liste aus</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">Tastatur auswählen</string>
     <string name="setup_next_try">Ausprobieren</string>
     <string name="setup_try_title">Tastatur ausprobieren</string>
-    <string name="setup_try_detail">Halte die Mikrofontaste gedrückt, sag ein paar Wörter und lass dann los.</string>
+    <string name="setup_try_detail">Tippe oder wische hier ein paar Wörter, um es auszuprobieren.</string>
     <string name="setup_try_hint">Deine Wörter erscheinen hier</string>
     <string name="setup_choose_hex">Material Keyboard auswählen</string>
-    <string name="setup_skip">Vorerst überspringen</string>
     <string name="setup_done">Fertig</string>
 
     <!-- Start -->
@@ -67,9 +66,9 @@
     <string name="settings_privacy_line">Deine Wörter bleiben auf diesem Telefon</string>
     <string name="settings_privacy_detail">Material Keyboard behält das Getippte und die Tippdaten auf diesem Telefon; Vorschläge und Korrekturen laufen auf dem Gerät. Es lädt nichts hoch, was du tippst. Das Netzwerk wird nur für das Sprachpaket genutzt, das du zum Herunterladen von GitHub Releases auswählst.</string>
     <string name="settings_privacy_labs">Einige Labs-Funktionen speichern etwas auf diesem Telefon und senden es nie:</string>
-    <string name="settings_privacy_lab_touch">Den Durchschnitt, wo du jede Taste triffst. „Von Material Keyboard Gelerntes löschen“ in Labs entfernt ihn.</string>
-    <string name="settings_privacy_lab_fast_taps">Einen Wert dafür, wie großzügiger schnelles Tippen gelesen wird; er wird aus Autokorrekturen, die du widerrufst, und Korrekturen, die du auswählst, abgestimmt. Ausschalten oder „Von Material Keyboard Gelerntes löschen“ in Labs setzt ihn zurück.</string>
-    <string name="settings_privacy_lab_clipboard">Liest, was du kopierst, und speichert die letzten 20 Texte und Bilder 24 Stunden lang, sofern du sie nicht anheftest. Was eine App als sensibel markiert, und alles, was bei geöffnetem Passwortfeld kopiert wird, wird übersprungen. In Labs kannst du ändern, wie lange sie bleiben. Ausschalten löscht sie.</string>
+    <string name="settings_privacy_lab_touch">Den Durchschnitt, wo du jede Taste triffst. „Berührungslernen zurücksetzen“ entfernt ihn.</string>
+    <string name="settings_privacy_lab_fast_taps">Einen Wert dafür, wie großzügiger schnelles Tippen gelesen wird; er wird aus Autokorrekturen, die du widerrufst, und Korrekturen, die du auswählst, abgestimmt. Ausschalten setzt ihn zurück.</string>
+    <string name="settings_privacy_lab_clipboard">Liest, was du kopierst, und speichert die letzten 20 Texte und Bilder, bis sie ablaufen – standardmäßig 24 Stunden, sofern du sie nicht anheftest („Kopierte Einträge aufbewahren für“ ändert, wie lange sie bleiben). Was eine App als sensibel markiert, und alles, was bei geöffnetem Passwortfeld kopiert wird, wird übersprungen. Ausschalten löscht sie.</string>
     <string name="settings_privacy_lab_words">Die Wörter aus einer Datei, die du zum Importieren auswählst. Ausschalten beendet die Vorschläge; „Importierte Wörter entfernen“ löscht sie.</string>
     <string name="settings_privacy_lab_learned">Wörter, die du so behältst, wie du sie getippt hast, werden zu Androids persönlichem Wörterbuch hinzugefügt, das auch andere Tastaturen lesen können. Entferne sie dort oder tippe auf die Zeile, die Material Keyboard beim Hinzufügen anzeigt; eine Deinstallation von Material Keyboard lässt sie bestehen.</string>
     <string name="settings_privacy_policy">Datenschutzerklärung</string>
@@ -84,13 +83,13 @@
     <string name="number_row">Zahlenreihe</string>
     <string name="number_row_detail">Zeigt 1–0 über den Buchstaben</string>
     <string name="settings_expand_left">Aktionsknopf links</string>
-    <string name="settings_expand_left_detail">Setzt den Aufklappknopf, sein Pfeilzeichen und die Aktionsleisten-Werkzeuge an das linke Ende der Leiste, mit dem Mikrofon-Platzhalter rechts; aus werden sie an das rechte Ende gespiegelt</string>
+    <string name="settings_expand_left_detail">Setzt den Aufklappknopf, sein Pfeilzeichen und die Aktionsleisten-Werkzeuge an das linke Ende der Leiste; aus werden sie an das rechte Ende gespiegelt</string>
     <string name="settings_one_handed">Einhandmodus</string>
     <string name="settings_one_handed_detail">Schmälert die Tastatur und lässt sie im Hochformat an einer Seite schweben, damit du sie mit einem Daumen leichter erreichst</string>
     <string name="local_currency">Lokale Währung</string>
     <string name="local_currency_detail">Nutzt die Währung deiner Region auf der ?123-Seite und als gehaltenes Symbol auf d statt $</string>
     <string name="keyboard_tools">Tastaturwerkzeuge</string>
-    <string name="keyboard_tools_detail">Emoji, Einfügen, Einstellungen und Rückgängig in der Vorschlagsleiste</string>
+    <string name="keyboard_tools_detail">Emoji, Einfügen, Zwischenablage, Einstellungen und Rückgängig in der Vorschlagsleiste</string>
     <string name="tools_between_words">Tastaturwerkzeuge zwischen Wörtern</string>
     <string name="tools_between_words_detail">Wenn die Tastaturwerkzeuge eingeschaltet sind, erscheinen sie nach Satzende statt Wörter für den nächsten Satz, und eine Taste am Anfang der Leiste wechselt zwischen den nächsten Wörtern und den Werkzeugen. Beim Tippen kommen die Wörter zurück.</string>
     <string name="smart_quotes">Typografische Anführungszeichen</string>
@@ -157,13 +156,9 @@
     <string name="closing_quote_takes_space">Schließende Anführungszeichen nehmen das Leerzeichen</string>
     <string name="closing_quote_takes_space_detail">Ein schließendes Anführungszeichen, das bei offenem Anführungszeichen getippt wird, schließt ohne Leerzeichen an das vorherige Wort an</string>
     <string name="swiftkey_layout">SwiftKey-Layout</string>
-    <string name="swiftkey_layout_detail">SwiftKeys gehaltene Symbole, untere Reihe und Symbolseiten; halte das Komma, um zu sprechen</string>
+    <string name="swiftkey_layout_detail">SwiftKeys gehaltene Symbole, untere Reihe und Symbolseiten</string>
     <string name="compact_german">Kompaktes deutsches Layout</string>
     <string name="compact_german_detail">Deutsches QWERTZ ohne die Tasten ü, ö und ä; halte a, o oder u dafür gedrückt</string>
-    <string name="hungarian_qwerty">Ungarisches QWERTY-Layout</string>
-    <string name="hungarian_qwerty_detail">Ungarisch auf QWERTY statt QWERTZ, mit denselben gehaltenen Akzenten</string>
-    <string name="arabic_layout">Arabisches Layout</string>
-    <string name="arabic_layout_detail">Fügt العربية unter Tastatur › Tastaturlayout hinzu, mit Apples arabischen Tasten; Buchstaben werden wie getippt geschrieben (noch kein Tippmodell)</string>
     <string name="learn_words">Neue Wörter lernen</string>
     <string name="learn_words_detail">Ein Wort, das du so behältst, wie du es getippt hast und das kein Wörterbuch kennt, kommt in dein persönliches Wörterbuch</string>
     <string name="fast_taps">Großzügigeres schnelles Tippen</string>
@@ -180,17 +175,16 @@
     <string name="adaptive_touch_reset_confirm">Berührungslernen zurücksetzen?</string>
     <string name="adaptive_touch_reset_action">Zurücksetzen</string>
     <string name="clipboard_history">Zwischenablageverlauf</string>
-    <string name="clipboard_history_detail">Liest, was du kopierst, und speichert die letzten 20 Texte und Bilder auf diesem Telefon 24 Stunden lang, sofern du sie nicht anheftest; „Kopierte Einträge aufbewahren für“ legt fest, wie lange sie bleiben. Was eine App als sensibel markiert, wird übersprungen. Ausschalten löscht sie.</string>
+    <string name="clipboard_history_detail">Liest, was du kopierst, und speichert die letzten 20 Texte und Bilder auf diesem Telefon, bis sie ablaufen – standardmäßig 24 Stunden, sofern du sie nicht anheftest; „Kopierte Einträge aufbewahren für“ legt fest, wie lange sie bleiben. Was eine App als sensibel markiert, wird übersprungen. Ausschalten löscht sie.</string>
     <string name="offer_copied">Anbieten, was ich gerade kopiert habe</string>
     <string name="offer_copied_detail">Mit eingeschaltetem Zwischenablageverlauf und Tastaturwerkzeugen erscheint ein in den letzten 2 Minuten kopierter Text einmal in der Leiste eines leeren Felds. Tippe darauf, um ihn einzugeben, oder auf ✕, um ihn auszublenden.</string>
     <string name="password_manager_suggestions">Passwortmanager-Vorschläge</string>
     <string name="password_manager_suggestions_detail">Zeigt Anmeldungen, Codes und Karten deines Autofill-Dienstes in der Vorschlagsleiste</string>
     <string name="hardware_keyboard">Hardwaretastatur</string>
-    <string name="hardware_keyboard_detail">Bei einer verbundenen Bluetooth- oder USB-Tastatur bleibt eine Leiste mit Mikrofon und Vorschlägen, statt die Tastatur zu verbergen, und das Getippte wird korrigiert</string>
+    <string name="hardware_keyboard_detail">Bei einer verbundenen Bluetooth- oder USB-Tastatur bleibt eine Leiste mit Vorschlägen, statt die Tastatur zu verbergen, und das Getippte wird korrigiert</string>
     <string name="volume_in_menu">Lautstärke im Tastaturmenü</string>
     <string name="volume_in_menu_detail">Fügt dem Tastaturmenü „Lautstärke“ hinzu, das die Lautstärkeregler des Telefons öffnet</string>
     <string name="key_click_volume">Tastenklick-Lautstärke</string>
-    <string name="key_click_volume_detail">Spielt den Tastenklick mit der von dir eingestellten Lautstärke statt der des Telefons ab. Folgt der Einstellung für Tippgeräusche</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">Stärke der Tastenvibration</string>
     <string name="key_vibration_detail">Vibriert bei Tastendruck mit der von dir eingestellten Stärke statt der des Telefons. Folgt dem haptischen Feedback und der Tastrückmeldung</string>
@@ -355,7 +349,7 @@
     <string name="settings_keyboard_languages">Tastatursprachen</string>
     <string name="settings_active_language">Aktive Sprache</string>
     <string name="settings_enabled_languages">Sprachen auf dieser Tastatur</string>
-    <string name="settings_enabled_languages_detail">Aktiviere Sprachen hier und halte dann die Leertaste gedrückt, um zwischen ihnen zu wechseln.</string>
+    <string name="settings_enabled_languages_detail">Aktiviere Sprachen hier und wechsle dann zwischen ihnen, indem du die Leertaste hältst (mit „Leertaste halten“ auf „Sprache wechseln“ eingestellt) oder über das Tastaturmenü.</string>
     <string name="settings_last_language_hint">Mindestens eine Sprache bleibt eingeschaltet</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -370,7 +364,7 @@
     <string name="setup_language_pack_detail">%1$s · wird einmal heruntergeladen und bleibt auf diesem Telefon</string>
     <string name="setup_language_pack_installed">Tastatur %1$s installiert</string>
     <string name="setup_language_pack_not_now">Nicht jetzt</string>
-    <string name="settings_languages">Sprachen</string>
+    <string name="settings_languages">Sprachen herunterladen</string>
     <string name="settings_languages_detail">Englisch ist enthalten; lade weitere für Tippen und Wischen herunter</string>
     <string name="languages_intro">Englisch ist enthalten. Lade eine weitere Sprache herunter, um ihr Tippmodell, Autokorrektur und Wischen hinzuzufügen. Sprachpakete bleiben auf diesem Telefon und können hier gelöscht werden.</string>
     <string name="languages_english_builtin">Enthalten · kein Download nötig</string>
@@ -390,4 +384,33 @@
     <string name="settings_clipboard_retention_day">24 Stunden</string>
     <string name="settings_clipboard_retention_week">7 Tage</string>
     <string name="settings_clipboard_retention_never">Nie</string>
+    <string name="setup_try_label">Zum Ausprobieren hier tippen</string>
+    <string name="setup_choose_hex_detail">Wähle Material Keyboard aus, um mit dem Tippen zu beginnen.</string>
+    <string name="languages_add">Sprachen hinzufügen…</string>
+    <string name="languages_delete_confirm">%1$s löschen?</string>
+    <string name="settings_suggestions">Vorschläge zeigen</string>
+    <string name="settings_suggestions_detail">Wortvorschläge und nächste Wörter über den Tasten anzeigen</string>
+    <string name="settings_double_space_period">Doppelleertaste für Punkt</string>
+    <string name="settings_double_space_period_detail">Zweimal Leertaste nach einem Wort fügt einen Punkt und ein Leerzeichen hinzu</string>
+    <string name="settings_words">Wörter</string>
+    <string name="settings_words_detail">Vokabular und Wortersetzungen aus einer Wörterdatei importieren</string>
+    <string name="key_colors_detail">Verwendet eine Tastenfarben-Voreinstellung nur für die Tasten und überschreibt das Tastaturdesign</string>
+    <string name="theme_keyboard_title">Aussehen der Tastatur</string>
+    <string name="theme_keyboard_supporting">„App-Design übernehmen“ folgt Designfarbe, Material You und Designmodus. Eine Tastenfarben-Voreinstellung überschreibt das Tastaturdesign.</string>
+    <string name="labs_section_menu">Menü &amp; Leiste</string>
+    <string name="key_sound">Tastenklick</string>
+    <string name="key_sound_detail">Spielt beim Drücken von Tasten einen Klick ab; folgt den Tippgeräuschen des Telefons</string>
+    <string name="words_no_file">Öffne eine Wörterdatei oder teile sie, um die Wörter und Ersetzungen zu prüfen, die sie hinzufügt. Erst wenn du auf „Hinzufügen“ tippst, ändert sich etwas.</string>
+    <string name="about_link_unavailable">Keine App kann diesen Link öffnen</string>
+    <string name="licence_title_ofl">SIL Open Font License 1.1</string>
+    <string name="licence_title_apache">Apache-Lizenz 2.0</string>
+    <string name="licence_title_cc_by_4">Creative Commons Namensnennung 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 Universal</string>
+    <string name="licence_title_google_books">Creative Commons Namensnennung 3.0</string>
+    <string name="licence_title_lucide">ISC-Lizenz (Lucide)</string>
+    <string name="licence_title_mpl">Mozilla Public License 1.1</string>
+    <string name="licence_title_rla_license">RLA-ES-Wörterbuchlizenz</string>
+    <string name="licence_title_rla_readme">RLA-ES-Hunspell-Wörterbuchhinweise</string>
+    <string name="licence_title_scowl">SCOWL-Erlaubnishinweis</string>
+    <string name="licence_title_unicode">Unicode-Lizenz v3</string>
 </resources>

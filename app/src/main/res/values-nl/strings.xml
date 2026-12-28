@@ -6,7 +6,7 @@
 
     <!-- Instellen -->
     <string name="setup_on_device" formatted="false">Typen op het apparaat</string>
-    <string name="setup_welcome_title">Praat in plaats van te typen,\nin elke app.</string>
+    <string name="setup_welcome_title">Typ in elke app,\nhelemaal privé.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Huidig toetsenbord</string>
     <string name="setup_keyboard_enabled">Kies Material Keyboard in de lijst</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">Toetsenbord kiezen</string>
     <string name="setup_next_try">Probeer het</string>
     <string name="setup_try_title">Probeer het toetsenbord</string>
-    <string name="setup_try_detail">Houd de microfoontoets ingedrukt, zeg een paar woorden en laat dan los.</string>
+    <string name="setup_try_detail">Tik of veeg hier een paar woorden om het te proberen.</string>
     <string name="setup_try_hint">Je woorden verschijnen hier</string>
     <string name="setup_choose_hex">Material Keyboard kiezen</string>
-    <string name="setup_skip">Nu overslaan</string>
     <string name="setup_done">Klaar</string>
 
     <!-- Start -->
@@ -67,9 +66,9 @@
     <string name="settings_privacy_line">Je woorden blijven op deze telefoon</string>
     <string name="settings_privacy_detail">Material Keyboard bewaart wat je typt en de bijbehorende typgegevens op deze telefoon; suggesties en correcties draaien op het apparaat. Het uploadt niets van wat je typt. Het netwerk wordt alleen gebruikt voor het taalpakket dat je kiest te downloaden van GitHub Releases.</string>
     <string name="settings_privacy_labs">Sommige Labs-functies bewaren iets op deze telefoon en versturen het nooit:</string>
-    <string name="settings_privacy_lab_touch">Een gemiddelde van waar je elke toets raakt. “Verwijderen wat Material Keyboard heeft geleerd” in Labs verwijdert dit.</string>
-    <string name="settings_privacy_lab_fast_taps">Eén getal voor hoeveel ruimer snelle tikken worden gelezen, afgestemd op de automatische correcties die je ongedaan maakt en de correcties die je kiest. Uitzetten, of “Verwijderen wat Material Keyboard heeft geleerd” in Labs, zet dit terug.</string>
-    <string name="settings_privacy_lab_clipboard">Leest wat je kopieert en bewaart de laatste 20 teksten en afbeeldingen 24 uur tenzij je ze vastzet, waarbij wat een app als gevoelig markeert en alles wat wordt gekopieerd terwijl een wachtwoordveld openstaat, wordt overgeslagen. Je kunt in Labs wijzigen hoe lang ze blijven. Uitzetten verwijdert ze.</string>
+    <string name="settings_privacy_lab_touch">Een gemiddelde van waar je elke toets raakt. ‘Tikleren resetten’ verwijdert dit.</string>
+    <string name="settings_privacy_lab_fast_taps">Eén getal voor hoeveel ruimer snelle tikken worden gelezen, afgestemd op de automatische correcties die je ongedaan maakt en de correcties die je kiest. Uitzetten zet dit terug.</string>
+    <string name="settings_privacy_lab_clipboard">Leest wat je kopieert en bewaart de laatste 20 teksten en afbeeldingen tot ze verlopen, standaard 24 uur tenzij je ze vastzet (‘Gekopieerde items bewaren voor’ bepaalt hoe lang ze blijven), waarbij wat een app als gevoelig markeert en alles wat wordt gekopieerd terwijl een wachtwoordveld openstaat, wordt overgeslagen. Uitzetten verwijdert ze.</string>
     <string name="settings_privacy_lab_words">De woorden uit een bestand dat je kiest om te importeren. Uitzetten stopt de voorstellen; “Geïmporteerde woorden verwijderen” verwijdert ze.</string>
     <string name="settings_privacy_lab_learned">Woorden die je laat staan zoals je ze typte, toegevoegd aan het persoonlijke woordenboek van Android, dat andere toetsenborden ook kunnen lezen. Verwijder ze daar, of tik op de regel die Material Keyboard toont wanneer het er een toevoegt; als je Material Keyboard verwijdert, blijven ze staan.</string>
     <string name="settings_privacy_policy">Privacybeleid</string>
@@ -84,13 +83,13 @@
     <string name="number_row">Cijferrij</string>
     <string name="number_row_detail">Toont 1–0 boven de letters</string>
     <string name="settings_expand_left">Uitvouwknop aan de linkerkant</string>
-    <string name="settings_expand_left_detail">Zet de uitvouwknop, de chevron en de actiebalkhulpmiddelen aan de linkerkant van de strook, met de microfoonplaatshouder rechts; uit worden ze naar de rechterkant gespiegeld</string>
+    <string name="settings_expand_left_detail">Zet de uitvouwknop, de chevron en de actiebalkhulpmiddelen aan de linkerkant van de strook; uit worden ze naar de rechterkant gespiegeld</string>
     <string name="settings_one_handed">Eenhandsmodus</string>
     <string name="settings_one_handed_detail">Maakt het toetsenbord smaller en laat het in staand formaat aan één kant zweven, zodat het makkelijker met één duim te bereiken is</string>
     <string name="local_currency">Lokale valuta</string>
     <string name="local_currency_detail">Gebruikt de valuta van je regio op de ?123-pagina en als ingedrukt symbool van d in plaats van $</string>
     <string name="keyboard_tools">Toetsenbordhulpmiddelen</string>
-    <string name="keyboard_tools_detail">Emoji, plakken, instellingen en ongedaan maken in de suggestiestrook</string>
+    <string name="keyboard_tools_detail">Emoji, plakken, klembord, instellingen en ongedaan maken in de suggestiestrook</string>
     <string name="tools_between_words">Toetsenbordhulpmiddelen tussen woorden</string>
     <string name="tools_between_words_detail">Met Toetsenbordhulpmiddelen aan verschijnen de hulpmiddelen na het einde van een zin in plaats van woorden om de volgende te beginnen, en een toets aan het begin van de strook wisselt de volgende woorden om voor de hulpmiddelen. Typen brengt de woorden terug.</string>
     <string name="smart_quotes">Slimme aanhalingstekens</string>
@@ -157,13 +156,9 @@
     <string name="closing_quote_takes_space">Sluitende aanhalingstekens nemen de spatie</string>
     <string name="closing_quote_takes_space_detail">Een sluitend aanhalingsteken dat je typt terwijl een aanhalingsteken openstaat, sluit aan op het woord ervoor</string>
     <string name="swiftkey_layout">SwiftKey-indeling</string>
-    <string name="swiftkey_layout_detail">De ingedrukte symbolen, onderste rij en symboolpagina’s van SwiftKey; houd komma ingedrukt om te praten</string>
+    <string name="swiftkey_layout_detail">De ingedrukte symbolen, onderste rij en symboolpagina’s van SwiftKey</string>
     <string name="compact_german">Compacte Duitse indeling</string>
     <string name="compact_german_detail">Duitse QWERTZ zonder de toetsen ü, ö en ä; houd a, o of u ingedrukt daarvoor</string>
-    <string name="hungarian_qwerty">Hongaarse QWERTY-indeling</string>
-    <string name="hungarian_qwerty_detail">Hongaars op QWERTY in plaats van QWERTZ, met dezelfde ingedrukte accenten</string>
-    <string name="arabic_layout">Arabische indeling</string>
-    <string name="arabic_layout_detail">Voegt العربية toe aan Toetsenbord › Toetsenbordindeling, met de Arabische toetsen van Apple; letters typen zoals getikt (nog geen typemodel)</string>
     <string name="learn_words">Nieuwe woorden leren</string>
     <string name="learn_words_detail">Een woord dat je laat staan zoals je het typte, wanneer geen enkel woordenboek het kent, komt in je persoonlijke woordenboek</string>
     <string name="fast_taps">Ruimere snelle tikken</string>
@@ -180,17 +175,16 @@
     <string name="adaptive_touch_reset_confirm">Tikleren resetten?</string>
     <string name="adaptive_touch_reset_action">Resetten</string>
     <string name="clipboard_history">Klembordgeschiedenis</string>
-    <string name="clipboard_history_detail">Leest wat je kopieert en bewaart de laatste 20 teksten en afbeeldingen op deze telefoon 24 uur tenzij je ze vastzet; ‘Gekopieerde items bewaren voor’ bepaalt hoe lang ze blijven. Wat een app als gevoelig markeert, wordt overgeslagen. Uitzetten verwijdert ze.</string>
+    <string name="clipboard_history_detail">Leest wat je kopieert en bewaart de laatste 20 teksten en afbeeldingen op deze telefoon tot ze verlopen, standaard 24 uur tenzij je ze vastzet; ‘Gekopieerde items bewaren voor’ bepaalt hoe lang ze blijven. Wat een app als gevoelig markeert, wordt overgeslagen. Uitzetten verwijdert ze.</string>
     <string name="offer_copied">Aanbieden wat ik zojuist heb gekopieerd</string>
     <string name="offer_copied_detail">Met Klembordgeschiedenis en Toetsenbordhulpmiddelen aan verschijnt een tekst die in de laatste 2 minuten is gekopieerd één keer in de strook van een leeg veld. Tik erop om hem te typen, of ✕ om hem te verbergen.</string>
     <string name="password_manager_suggestions">Wachtwoordmanager-voorstellen</string>
     <string name="password_manager_suggestions_detail">Toont aanmeldingen, codes en kaarten van je autofill-service in de suggestiestrook</string>
     <string name="hardware_keyboard">Fysiek toetsenbord</string>
-    <string name="hardware_keyboard_detail">Met een verbonden Bluetooth- of USB-toetsenbord blijft een strook met de microfoon en voorstellen staan in plaats van het toetsenbord te verbergen, en corrigeert wat je erop typt</string>
+    <string name="hardware_keyboard_detail">Met een verbonden Bluetooth- of USB-toetsenbord blijft een strook met voorstellen staan in plaats van het toetsenbord te verbergen, en corrigeert wat je erop typt</string>
     <string name="volume_in_menu">Volume in het toetsenbordmenu</string>
     <string name="volume_in_menu_detail">Voegt Volume toe aan het toetsenbordmenu, dat de volumeregelaars van de telefoon opent</string>
     <string name="key_click_volume">Volumeklik toetsen</string>
-    <string name="key_click_volume_detail">Speelt de toetsklik af op het niveau dat je instelt in plaats van dat van de telefoon. Volgt Tikgeluiden</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">Sterkte trilling bij toetsaanslag</string>
     <string name="key_vibration_detail">Laat toetsaanslagen trillen op de sterkte die je instelt in plaats van die van de telefoon. Volgt Haptische feedback en tikfeedback</string>
@@ -355,7 +349,7 @@
     <string name="settings_keyboard_languages">Toetsenbordtalen</string>
     <string name="settings_active_language">Actieve taal</string>
     <string name="settings_enabled_languages">Talen op dit toetsenbord</string>
-    <string name="settings_enabled_languages_detail">Zet hier talen aan en houd dan de spatiebalk ingedrukt om tussen talen te wisselen.</string>
+    <string name="settings_enabled_languages_detail">Zet hier talen aan en wissel dan tussen hen door de spatiebalk ingedrukt te houden (met ‘Spatie vasthouden’ ingesteld op ‘Taal wisselen’) of via het toetsenbordmenu.</string>
     <string name="settings_last_language_hint">Er blijft altijd minstens één taal aan</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -370,7 +364,7 @@
     <string name="setup_language_pack_detail">%1$s · wordt één keer gedownload en blijft op deze telefoon</string>
     <string name="setup_language_pack_installed">Toetsenbord %1$s geïnstalleerd</string>
     <string name="setup_language_pack_not_now">Niet nu</string>
-    <string name="settings_languages">Talen</string>
+    <string name="settings_languages">Talen downloaden</string>
     <string name="settings_languages_detail">Engels is ingebouwd; download andere talen voor tikken en vegen</string>
     <string name="languages_intro">Engels is ingebouwd. Download een andere taal om het typemodel, automatische correctie en veegtypen toe te voegen. Pakketten blijven op deze telefoon en kunnen hier worden verwijderd.</string>
     <string name="languages_english_builtin">Ingebouwd · geen download nodig</string>
@@ -390,4 +384,33 @@
     <string name="settings_clipboard_retention_day">24 uur</string>
     <string name="settings_clipboard_retention_week">7 dagen</string>
     <string name="settings_clipboard_retention_never">Nooit</string>
+    <string name="setup_try_label">Typ hier om het te proberen</string>
+    <string name="setup_choose_hex_detail">Kies Material Keyboard om te beginnen met typen.</string>
+    <string name="languages_add">Talen toevoegen…</string>
+    <string name="languages_delete_confirm">%1$s verwijderen?</string>
+    <string name="settings_suggestions">Suggesties tonen</string>
+    <string name="settings_suggestions_detail">Toont woordvoorstellen en volgende woorden boven de toetsen</string>
+    <string name="settings_double_space_period">Dubbele spatie voor punt</string>
+    <string name="settings_double_space_period_detail">Twee keer op de spatiebalk drukken na een woord voegt een punt en een spatie toe</string>
+    <string name="settings_words">Woorden</string>
+    <string name="settings_words_detail">Importeer woordenschat en woordvervangingen uit een woordenbestand</string>
+    <string name="key_colors_detail">Gebruikt een toetskleurvoorinstelling alleen voor de toetsen en overschrijft het toetsenbordthema</string>
+    <string name="theme_keyboard_title">Weergave van het toetsenbord</string>
+    <string name="theme_keyboard_supporting">‘Volg app-thema’ volgt Themakleur, Material You en Themamodus. Een toetskleurvoorinstelling overschrijft het toetsenbordthema.</string>
+    <string name="labs_section_menu">Menu en strook</string>
+    <string name="key_sound">Toetsklik</string>
+    <string name="key_sound_detail">Speelt een klik af wanneer je toetsen indrukt; volgt de Tikgeluiden van de telefoon</string>
+    <string name="words_no_file">Open of deel een woordenbestand om de woorden en vervangingen te bekijken die het toevoegt. Er verandert niets totdat je op Toevoegen tikt.</string>
+    <string name="about_link_unavailable">Geen enkele app kan deze link openen</string>
+    <string name="licence_title_ofl">SIL Open Font-licentie 1.1</string>
+    <string name="licence_title_apache">Apache-licentie 2.0</string>
+    <string name="licence_title_cc_by_4">Creative Commons Naamsvermelding 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 Universal</string>
+    <string name="licence_title_google_books">Creative Commons Naamsvermelding 3.0</string>
+    <string name="licence_title_lucide">ISC-licentie (Lucide)</string>
+    <string name="licence_title_mpl">Mozilla Public License 1.1</string>
+    <string name="licence_title_rla_license">Licentie voor RLA-ES-woordenboeken</string>
+    <string name="licence_title_rla_readme">Notities bij het RLA-ES Hunspell-woordenboek</string>
+    <string name="licence_title_scowl">SCOWL-toestemmingsmelding</string>
+    <string name="licence_title_unicode">Unicode-licentie v3</string>
 </resources>

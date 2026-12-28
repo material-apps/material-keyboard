@@ -5,7 +5,7 @@
     <string name="back">Назад</string>
     <string name="full_keyboard">Полная клавиатура</string>
     <string name="setup_on_device" formatted="false">Ввод на устройстве</string>
-    <string name="setup_welcome_title">Говорите вместо того, чтобы печатать,\nв любом приложении.</string>
+    <string name="setup_welcome_title">Печатайте в любом приложении,\nконфиденциально.</string>
     <string name="setup_keyboard">Клавиатура Material Keyboard</string>
     <string name="setup_keyboard_chosen">Текущая клавиатура</string>
     <string name="setup_keyboard_enabled">Выберите Material Keyboard в списке</string>
@@ -16,10 +16,9 @@
     <string name="setup_next_choose">Выбрать клавиатуру</string>
     <string name="setup_next_try">Попробовать</string>
     <string name="setup_try_title">Попробуйте клавиатуру</string>
-    <string name="setup_try_detail">Удерживайте клавишу микрофона, скажите несколько слов и отпустите.</string>
+    <string name="setup_try_detail">Нажмите или проведите несколько слов здесь, чтобы попробовать.</string>
     <string name="setup_try_hint">Здесь появятся ваши слова</string>
     <string name="setup_choose_hex">Выберите клавиатуру Material Keyboard</string>
-    <string name="setup_skip">Пропустить</string>
     <string name="setup_done">Готово</string>
 
     <string name="home_ready">Готово</string>
@@ -63,9 +62,9 @@
     <string name="settings_privacy_line">Ваши слова остаются на этом телефоне</string>
     <string name="settings_privacy_detail">Material Keyboard хранит введённый текст и свои данные ввода на этом телефоне; подсказки и исправления работают на устройстве. Он ничего не загружает из введённого вами. Сеть используется только для языкового пакета, который вы решили скачать с GitHub Releases.</string>
     <string name="settings_privacy_labs">Некоторые функции Лаборатории хранят кое-что на этом телефоне и никогда это не отправляют:</string>
-    <string name="settings_privacy_lab_touch">Усреднённое место, куда вы нажимаете на каждую клавишу. Его удаляет «Удалить то, чему научился Material Keyboard» в Лаборатории.</string>
-    <string name="settings_privacy_lab_fast_taps">Одно число — насколько свободнее читаются быстрые нажатия; оно подстраивается по отменённым автозаменам и выбранным исправлениям. Выключение или «Удалить то, чему научился Material Keyboard» в Лаборатории сбрасывает его.</string>
-    <string name="settings_privacy_lab_clipboard">Читает то, что вы копируете, и хранит последние 20 текстов и изображений 24 часа, если вы их не закрепите. Пропускает то, что приложение помечает как конфиденциальное, и всё, что скопировано при открытом поле пароля. В Лаборатории можно изменить, как долго они хранятся. Выключение удаляет их.</string>
+    <string name="settings_privacy_lab_touch">Усреднённое место, куда вы нажимаете на каждую клавишу. «Сбросить обучение касаниям» удаляет его.</string>
+    <string name="settings_privacy_lab_fast_taps">Одно число — насколько свободнее читаются быстрые нажатия; оно подстраивается по отменённым автозаменам и выбранным исправлениям. Выключение сбрасывает его.</string>
+    <string name="settings_privacy_lab_clipboard">Читает то, что вы копируете, и хранит последние 20 текстов и изображений до истечения срока — по умолчанию 24 часа, если вы их не закрепите («Хранить скопированные элементы» задаёт, как долго они хранятся). Пропускает то, что приложение помечает как конфиденциальное, и всё, что скопировано при открытом поле пароля. Выключение удаляет их.</string>
     <string name="settings_privacy_lab_words">Слова из файла, который вы решили импортировать. Выключение отключает подсказки; «Удалить импортированные слова» удаляет их.</string>
     <string name="settings_privacy_lab_learned">Слова, которые вы оставляете как напечатали, добавляются в пользовательский словарь Android, который могут читать и другие клавиатуры. Удаляйте их там или нажмите на строку, которую Material Keyboard показывает, когда добавляет слово; удаление Material Keyboard их не удаляет.</string>
     <string name="settings_privacy_policy">Политика конфиденциальности</string>
@@ -82,7 +81,7 @@
     <string name="local_currency">Местная валюта</string>
     <string name="local_currency_detail">Ставит валюту вашего региона вместо $ на странице ?123 и в символе, который удерживается на d</string>
     <string name="keyboard_tools">Инструменты клавиатуры</string>
-    <string name="keyboard_tools_detail">Эмодзи, вставка, настройки и отмена в панели подсказок</string>
+    <string name="keyboard_tools_detail">Эмодзи, вставка, буфер обмена, настройки и отмена в панели подсказок</string>
     <string name="tools_between_words">Инструменты клавиатуры между словами</string>
     <string name="tools_between_words_detail">Когда включены инструменты клавиатуры, после конца предложения показываются они, а не слова для начала следующего, а кнопка в начале панели меняет подсказки на инструменты. При вводе слова возвращаются.</string>
     <string name="smart_quotes">Типографские кавычки</string>
@@ -157,13 +156,9 @@
     <string name="closing_quote_takes_space">Закрывающая кавычка забирает пробел</string>
     <string name="closing_quote_takes_space_detail">Закрывающая кавычка, введённая при открытой кавычке, ставится вплотную к предыдущему слову</string>
     <string name="swiftkey_layout">Раскладка SwiftKey</string>
-    <string name="swiftkey_layout_detail">Символы при удержании, нижний ряд и страницы символов как в SwiftKey; удерживайте запятую, чтобы говорить</string>
+    <string name="swiftkey_layout_detail">Символы при удержании, нижний ряд и страницы символов как в SwiftKey</string>
     <string name="compact_german">Компактная немецкая раскладка</string>
     <string name="compact_german_detail">Немецкая QWERTZ без клавиш ü, ö и ä; удерживайте a, o или u, чтобы их ввести</string>
-    <string name="hungarian_qwerty">Венгерская раскладка QWERTY</string>
-    <string name="hungarian_qwerty_detail">Венгерский на QWERTY вместо QWERTZ, с той же диакритикой при удержании</string>
-    <string name="arabic_layout">Арабская раскладка</string>
-    <string name="arabic_layout_detail">Добавляет العربية в Клавиатура › Раскладка клавиатуры, с арабскими клавишами Apple; буквы вводятся как нажаты (модели ввода пока нет)</string>
     <string name="learn_words">Запоминать новые слова</string>
     <string name="learn_words_detail">Слово, которое вы оставляете как напечатали и которого нет ни в одном словаре, попадает в ваш пользовательский словарь</string>
     <string name="fast_taps">Свободнее читать быстрые нажатия</string>
@@ -180,17 +175,16 @@
     <string name="adaptive_touch_reset_confirm">Сбросить обучение касаниям?</string>
     <string name="adaptive_touch_reset_action">Сбросить</string>
     <string name="clipboard_history">История буфера обмена</string>
-    <string name="clipboard_history_detail">Читает то, что вы копируете, и хранит последние 20 текстов и изображений на этом телефоне 24 часа, если вы их не закрепите; «Хранить скопированные элементы» задаёт, как долго они хранятся. Пропускает то, что приложение помечает как конфиденциальное. Выключение удаляет их.</string>
+    <string name="clipboard_history_detail">Читает то, что вы копируете, и хранит последние 20 текстов и изображений на этом телефоне до истечения срока — по умолчанию 24 часа, если вы их не закрепите; «Хранить скопированные элементы» задаёт, как долго они хранятся. Пропускает то, что приложение помечает как конфиденциальное. Выключение удаляет их.</string>
     <string name="offer_copied">Предлагать только что скопированное</string>
     <string name="offer_copied_detail">Когда включены история буфера обмена и инструменты клавиатуры, текст, скопированный за последние 2 минуты, один раз появляется в панели пустого поля. Нажмите, чтобы ввести его, или ✕, чтобы скрыть.</string>
     <string name="password_manager_suggestions">Подсказки менеджера паролей</string>
     <string name="password_manager_suggestions_detail">Показывает логины, коды и карты из сервиса автозаполнения в панели подсказок</string>
     <string name="hardware_keyboard">Физическая клавиатура</string>
-    <string name="hardware_keyboard_detail">Когда подключена клавиатура Bluetooth или USB, оставляет панель с микрофоном и подсказками вместо того, чтобы скрывать клавиатуру, и исправляет то, что вы на ней печатаете</string>
+    <string name="hardware_keyboard_detail">Когда подключена клавиатура Bluetooth или USB, оставляет панель с подсказками вместо того, чтобы скрывать клавиатуру, и исправляет то, что вы на ней печатаете</string>
 <string name="volume_in_menu">Громкость в меню клавиатуры</string>
     <string name="volume_in_menu_detail">Добавляет в меню клавиатуры пункт «Громкость», который открывает регуляторы громкости телефона</string>
     <string name="key_click_volume">Громкость щелчка клавиш</string>
-    <string name="key_click_volume_detail">Воспроизводит щелчок клавиш с заданной вами громкостью вместо громкости телефона. Учитывает звуки при касании</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">Сила вибрации клавиш</string>
     <string name="key_vibration_detail">Вибрирует при нажатии клавиш с заданной вами силой вместо силы телефона. Учитывает вибрацию Material Keyboard и виброотклик системы</string>
@@ -299,7 +293,7 @@
     <string name="settings_app_language_detail">Выберите язык, который использует Material Keyboard.</string>
     <string name="language_option_system">Системный по умолчанию</string>
     <string name="settings_expand_left">Кнопка разворачивания слева</string>
-    <string name="settings_expand_left_detail">Ставит кнопку разворачивания, её стрелку и инструменты панели действий к левому краю полосы, а место микрофона — справа; при выключении зеркально переносит их к правому краю</string>
+    <string name="settings_expand_left_detail">Ставит кнопку разворачивания, её стрелку и инструменты панели действий к левому краю полосы; при выключении зеркально переносит их к правому краю</string>
     <string name="settings_one_handed">Одноручный режим</string>
     <string name="settings_one_handed_detail">Сужает клавиатуру и делает её плавающей у одной стороны в портретном режиме, чтобы до неё было легче дотянуться большим пальцем</string>
 
@@ -376,7 +370,7 @@
     <string name="settings_keyboard_languages">Языки клавиатуры</string>
     <string name="settings_active_language">Активный язык</string>
     <string name="settings_enabled_languages">Языки этой клавиатуры</string>
-    <string name="settings_enabled_languages_detail">Включите языки здесь, затем удерживайте пробел, чтобы переключаться между ними.</string>
+    <string name="settings_enabled_languages_detail">Включите языки здесь, а затем переключайтесь между ними, удерживая пробел (если для «Удержание пробела» выбрано «Сменить язык»), или через меню клавиатуры.</string>
     <string name="settings_last_language_hint">Хотя бы один язык остаётся включённым</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -391,7 +385,7 @@
     <string name="setup_language_pack_detail">%1$s · скачивается один раз и остаётся на этом телефоне</string>
     <string name="setup_language_pack_installed">Клавиатура %1$s установлена</string>
     <string name="setup_language_pack_not_now">Не сейчас</string>
-    <string name="settings_languages">Языки</string>
+    <string name="settings_languages">Скачать языки</string>
     <string name="settings_languages_detail">Английский встроен; скачайте другие для ввода нажатиями и непрерывным вводом</string>
     <string name="languages_intro">Английский встроен. Скачайте другой язык, чтобы добавить его модель ввода, автозамену и непрерывный ввод. Пакеты остаются на этом телефоне, и их можно удалить здесь.</string>
     <string name="languages_english_builtin">Встроено · скачивать не нужно</string>
@@ -411,4 +405,33 @@
     <string name="settings_clipboard_retention_day">24 часа</string>
     <string name="settings_clipboard_retention_week">7 дней</string>
     <string name="settings_clipboard_retention_never">Никогда</string>
+    <string name="setup_try_label">Введите здесь, чтобы попробовать</string>
+    <string name="setup_choose_hex_detail">Выберите Material Keyboard, чтобы начать печатать.</string>
+    <string name="languages_add">Добавить языки…</string>
+    <string name="languages_delete_confirm">Удалить %1$s?</string>
+    <string name="settings_suggestions">Показать подсказки</string>
+    <string name="settings_suggestions_detail">Показывать подсказки слов и следующие слова над клавишами</string>
+    <string name="settings_double_space_period">Двойной пробел для точки</string>
+    <string name="settings_double_space_period_detail">Двойное нажатие пробела после слова добавляет точку и пробел</string>
+    <string name="settings_words">Слова</string>
+    <string name="settings_words_detail">Импортировать словарь и замены слов из файла слов</string>
+    <string name="key_colors_detail">Использует набор цветов клавиш только для клавиш, переопределяя тему клавиатуры</string>
+    <string name="theme_keyboard_title">Внешний вид клавиатуры</string>
+    <string name="theme_keyboard_supporting">«Как в приложении» следует за параметрами «Цвет темы», Material You и «Режим темы». Набор цветов клавиш переопределяет тему клавиатуры.</string>
+    <string name="labs_section_menu">Меню и полоса</string>
+    <string name="key_sound">Щелчок клавиш</string>
+    <string name="key_sound_detail">Воспроизводит щелчок при нажатии клавиш; учитывает звуки при касании в настройках телефона</string>
+    <string name="words_no_file">Откройте файл слов или поделитесь им, чтобы просмотреть слова и замены, которые он добавляет. Ничего не изменится, пока вы не нажмёте «Добавить».</string>
+    <string name="about_link_unavailable">Ни одно приложение не может открыть эту ссылку</string>
+    <string name="licence_title_ofl">Лицензия SIL Open Font 1.1</string>
+    <string name="licence_title_apache">Лицензия Apache 2.0</string>
+    <string name="licence_title_cc_by_4">Creative Commons с указанием авторства 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 Universal</string>
+    <string name="licence_title_google_books">Creative Commons с указанием авторства 3.0</string>
+    <string name="licence_title_lucide">Лицензия ISC (Lucide)</string>
+    <string name="licence_title_mpl">Публичная лицензия Mozilla 1.1</string>
+    <string name="licence_title_rla_license">Лицензия словарей RLA-ES</string>
+    <string name="licence_title_rla_readme">Примечания к словарю Hunspell RLA-ES</string>
+    <string name="licence_title_scowl">Уведомление о разрешении SCOWL</string>
+    <string name="licence_title_unicode">Лицензия Unicode v3</string>
 </resources>

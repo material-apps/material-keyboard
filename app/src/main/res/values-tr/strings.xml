@@ -3,7 +3,7 @@
     <string name="back">Geri</string>
     <string name="full_keyboard">Tam klavye</string>
     <string name="setup_on_device" formatted="false">Cihaz üzerinde yazma</string>
-    <string name="setup_welcome_title">Her uygulamada\nyazmak yerine konuşun.</string>
+    <string name="setup_welcome_title">Her uygulamada,\ngizlice yazın.</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">Geçerli klavye</string>
     <string name="setup_keyboard_enabled">Listeden Material Keyboard\'u seçin</string>
@@ -14,10 +14,9 @@
     <string name="setup_next_choose">Klavyeyi seç</string>
     <string name="setup_next_try">Deneyin</string>
     <string name="setup_try_title">Klavyeyi deneyin</string>
-    <string name="setup_try_detail">Mikrofon tuşunu basılı tutun, birkaç kelime söyleyin, sonra bırakın.</string>
+    <string name="setup_try_detail">Denemek için buraya birkaç kelime dokunun veya kaydırın.</string>
     <string name="setup_try_hint">Söyledikleriniz burada görünür</string>
     <string name="setup_choose_hex">Material Keyboard\'u seçin</string>
-    <string name="setup_skip">Şimdilik atla</string>
     <string name="setup_done">Bitti</string>
 
     <string name="home_ready">Hazır</string>
@@ -59,9 +58,9 @@
     <string name="settings_privacy_line">Sözleriniz bu telefonda kalır</string>
     <string name="settings_privacy_detail">Material Keyboard yazdıklarınızı ve yazma verilerini bu telefonda tutar; öneriler ve düzeltmeler cihaz üzerinde çalışır. Yazdıklarınızdan hiçbirini yüklemez. Ağ yalnızca GitHub Releases’ten indirmeyi seçtiğiniz dil paketi için kullanılır.</string>
     <string name="settings_privacy_labs">Bazı Labs özellikleri bu telefonda bir şeyler saklar ve bunları asla göndermez:</string>
-    <string name="settings_privacy_lab_touch">Her tuşa dokunduğunuz yerin ortalaması. Labs\'taki “Material Keyboard\'un öğrendiklerini sil” bunu kaldırır.</string>
-    <string name="settings_privacy_lab_fast_taps">Hızlı dokunuşların ne kadar esnek okunacağını belirten tek bir sayı; geri aldığınız otomatik düzeltmelerden ve seçtiğiniz düzeltmelerden ayarlanır. Kapatmak veya Labs\'taki “Material Keyboard\'un öğrendiklerini sil” onu sıfırlar.</string>
-    <string name="settings_privacy_lab_clipboard">Kopyaladıklarınızı okur ve son 20 metin ve görseli, sabitlemediğiniz sürece 24 saat tutar; bir uygulamanın hassas olarak işaretlediklerini ve bir parola alanı açıkken kopyalanan her şeyi atlar. Ne kadar süre kalacaklarını Labs bölümünden değiştirebilirsiniz. Kapatmak bunları siler.</string>
+    <string name="settings_privacy_lab_touch">Her tuşa dokunduğunuz yerin ortalaması. “Dokunma öğrenimini sıfırla” bunu kaldırır.</string>
+    <string name="settings_privacy_lab_fast_taps">Hızlı dokunuşların ne kadar esnek okunacağını belirten tek bir sayı; geri aldığınız otomatik düzeltmelerden ve seçtiğiniz düzeltmelerden ayarlanır. Kapatmak onu sıfırlar.</string>
+    <string name="settings_privacy_lab_clipboard">Kopyaladıklarınızı okur ve son 20 metin ve görseli, sabitlemediğiniz sürece varsayılan olarak 24 saat sonra dolacak şekilde tutar (“Kopyalanan öğeleri şu süre boyunca tut” ne kadar kalacaklarını değiştirir); bir uygulamanın hassas olarak işaretlediklerini ve bir parola alanı açıkken kopyalanan her şeyi atlar. Kapatmak bunları siler.</string>
     <string name="settings_privacy_lab_words">İçe aktarmayı seçtiğiniz bir dosyadaki kelimeler. Kapatmak önerileri durdurur; “İçe aktarılan kelimeleri kaldır” bunları siler.</string>
     <string name="settings_privacy_lab_learned">Yazdığınız gibi bıraktığınız kelimeler; diğer klavyelerin de okuyabildiği Android\'in kişisel sözlüğüne eklenir. Onları oradan kaldırın veya Material Keyboard bir kelime eklediğinde gösterdiği satıra dokunun; Material Keyboard\'u kaldırmak bunları silmez.</string>
     <string name="settings_privacy_policy">Gizlilik politikası</string>
@@ -78,7 +77,7 @@
     <string name="local_currency">Yerel para birimi</string>
     <string name="local_currency_detail">\?123 sayfasında ve d\'nin basılı tutma simgesinde $ yerine bölgenizin para birimini kullanır</string>
     <string name="keyboard_tools">Klavye araçları</string>
-    <string name="keyboard_tools_detail">Öneri şeridinde emoji, yapıştırma, ayarlar ve geri alma</string>
+    <string name="keyboard_tools_detail">Öneri şeridinde emoji, yapıştırma, pano, ayarlar ve geri alma</string>
     <string name="tools_between_words">Kelimeler arasında klavye araçları</string>
     <string name="tools_between_words_detail">Klavye araçları açıkken, bir cümle bittiğinde sonraki cümleyi başlatacak kelimeler yerine araçlar görünür ve şeridin başındaki bir tuş sonraki kelimeleri araçlarla değiştirir. Yazmaya başlayınca kelimeler geri gelir.</string>
     <string name="smart_quotes">Akıllı tırnaklar</string>
@@ -145,13 +144,9 @@
     <string name="closing_quote_takes_space">Kapanış tırnağı boşluğu alır</string>
     <string name="closing_quote_takes_space_detail">Açık bir tırnak varken yazılan kapanış tırnağı önceki kelimeye bitişir</string>
     <string name="swiftkey_layout">SwiftKey düzeni</string>
-    <string name="swiftkey_layout_detail">SwiftKey\'in basılı tutma simgeleri, alt satırı ve simge sayfaları; konuşmak için virgülü basılı tutun</string>
+    <string name="swiftkey_layout_detail">SwiftKey\'in basılı tutma simgeleri, alt satırı ve simge sayfaları</string>
     <string name="compact_german">Kompakt Almanca düzen</string>
     <string name="compact_german_detail">ü, ö ve ä tuşları olmadan Almanca QWERTZ; bunlar için a, o veya u\'yu basılı tutun</string>
-    <string name="hungarian_qwerty">Macarca QWERTY düzeni</string>
-    <string name="hungarian_qwerty_detail">Macarca için QWERTZ yerine QWERTY; basılı tutulan aksanlı harfler aynı</string>
-    <string name="arabic_layout">Arapça düzen</string>
-    <string name="arabic_layout_detail">Klavye › Klavye düzeni\'ne Apple\'ın Arapça tuşlarıyla العربية ekler; harfler basıldığı gibi yazılır (henüz dil modeli yok)</string>
     <string name="learn_words">Yeni kelimeleri öğren</string>
     <string name="learn_words_detail">Hiçbir sözlüğün bilmediği ve yazdığınız gibi bıraktığınız bir kelime kişisel sözlüğünüze eklenir</string>
     <string name="fast_taps">Hızlı dokunuşlara esneklik</string>
@@ -168,17 +163,16 @@
     <string name="adaptive_touch_reset_confirm">Dokunma öğrenimi sıfırlansın mı?</string>
     <string name="adaptive_touch_reset_action">Sıfırla</string>
     <string name="clipboard_history">Pano geçmişi</string>
-    <string name="clipboard_history_detail">Kopyaladıklarınızı okur ve son 20 metin ve görseli bu telefonda, sabitlemediğiniz sürece 24 saat tutar; “Kopyalanan öğeleri şu süre boyunca tut” ne kadar kalacaklarını değiştirir. Bir uygulamanın hassas olarak işaretlediklerini atlar. Kapatmak bunları siler.</string>
+    <string name="clipboard_history_detail">Kopyaladıklarınızı okur ve son 20 metin ve görseli bu telefonda, sabitlemediğiniz sürece varsayılan olarak 24 saat sonra dolacak şekilde tutar; “Kopyalanan öğeleri şu süre boyunca tut” ne kadar kalacaklarını değiştirir. Bir uygulamanın hassas olarak işaretlediklerini atlar. Kapatmak bunları siler.</string>
     <string name="offer_copied">Az önce kopyaladığımı öner</string>
     <string name="offer_copied_detail">Pano geçmişi ve Klavye araçları açıkken, son 2 dakikada kopyalanan metin boş bir alanda şeritte bir kez görünür. Yazmak için dokunun, gizlemek için ✕.</string>
     <string name="password_manager_suggestions">Parola yöneticisi önerileri</string>
     <string name="password_manager_suggestions_detail">Otomatik doldurma hizmetinizdeki girişleri, kodları ve kartları öneri şeridinde gösterir</string>
     <string name="hardware_keyboard">Fiziksel klavye</string>
-    <string name="hardware_keyboard_detail">Bluetooth veya USB klavye bağlıyken klavyeyi gizlemek yerine mikrofonlu ve önerili bir şerit tutar ve klavyede yazdıklarınızı düzeltir</string>
+    <string name="hardware_keyboard_detail">Bluetooth veya USB klavye bağlıyken klavyeyi gizlemek yerine önerili bir şerit tutar ve klavyede yazdıklarınızı düzeltir</string>
 <string name="volume_in_menu">Klavye menüsünde ses düzeyi</string>
     <string name="volume_in_menu_detail">Klavye menüsüne, telefonun ses düzeyi denetimlerini açan “Ses düzeyi” öğesini ekler</string>
     <string name="key_click_volume">Tuş tıklama ses düzeyi</string>
-    <string name="key_click_volume_detail">Tuş tıklamasını telefonunkinin yerine sizin ayarladığınız düzeyde çalar. Dokunma seslerini izler</string>
     <string name="key_click_volume_percent">%%%1$d</string>
     <string name="key_vibration">Tuşa basma titreşim gücü</string>
     <string name="key_vibration_detail">Tuşa basmaları telefonunkinin yerine sizin ayarladığınız güçte titreştirir. Dokunsal geri bildirimi ve dokunma geri bildirimini izler</string>
@@ -276,7 +270,7 @@
     <string name="settings_app_language_detail">Material Keyboard\'ta kullanılan dili seçin.</string>
     <string name="language_option_system">Sistem varsayılanı</string>
     <string name="settings_expand_left">Genişletme düğmesi solda</string>
-    <string name="settings_expand_left_detail">Genişletme düğmesini, ok işaretini ve İşlem çubuğu araçlarını şeridin sol ucuna, mikrofon yer tutucusunu sağa koyar; kapalıyken bunları sağ uca yansıtır</string>
+    <string name="settings_expand_left_detail">Genişletme düğmesini, ok işaretini ve İşlem çubuğu araçlarını şeridin sol ucuna koyar; kapalıyken bunları sağ uca yansıtır</string>
     <string name="settings_one_handed">Tek el modu</string>
     <string name="settings_one_handed_detail">Dikey modda klavyeyi daraltıp bir yana yüzdürür, böylece tek başparmakla ulaşmak daha kolay olur</string>
 
@@ -353,7 +347,7 @@
     <string name="settings_keyboard_languages">Klavye dilleri</string>
     <string name="settings_active_language">Etkin dil</string>
     <string name="settings_enabled_languages">Bu klavyedeki diller</string>
-    <string name="settings_enabled_languages_detail">Dilleri burada açın, ardından aralarında geçiş yapmak için boşluk çubuğunu basılı tutun.</string>
+    <string name="settings_enabled_languages_detail">Dilleri burada açın, ardından aralarında geçiş yapmak için boşluk çubuğunu basılı tutun (“Boşluk tuşunu basılı tutma” ayarı “Dili değiştir” olduğunda) veya klavye menüsünü kullanın.</string>
     <string name="settings_last_language_hint">En az bir dil açık kalır</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -368,7 +362,7 @@
     <string name="setup_language_pack_detail">%1$s · bir kez indirilir ve bu telefonda kalır</string>
     <string name="setup_language_pack_installed">%1$s klavyesi yüklendi</string>
     <string name="setup_language_pack_not_now">Şimdi değil</string>
-    <string name="settings_languages">Diller</string>
+    <string name="settings_languages">Dilleri indir</string>
     <string name="settings_languages_detail">İngilizce yerleşiktir; dokunarak ve kaydırarak yazma için diğer dilleri indirin</string>
     <string name="languages_intro">İngilizce yerleşiktir. Yazma modelini, otomatik düzeltmeyi ve kaydırarak yazmayı eklemek için başka bir dil indirin. Paketler bu telefonda kalır ve buradan silinebilir.</string>
     <string name="languages_english_builtin">Yerleşik · indirmeye gerek yok</string>
@@ -388,4 +382,33 @@
     <string name="settings_clipboard_retention_day">24 saat</string>
     <string name="settings_clipboard_retention_week">7 gün</string>
     <string name="settings_clipboard_retention_never">Asla</string>
+    <string name="setup_try_label">Denemek için buraya yazın</string>
+    <string name="setup_choose_hex_detail">Yazmaya başlamak için Material Keyboard\'u seçin.</string>
+    <string name="languages_add">Dil ekle…</string>
+    <string name="languages_delete_confirm">%1$s silinsin mi?</string>
+    <string name="settings_suggestions">Önerileri göster</string>
+    <string name="settings_suggestions_detail">Tuşların üzerinde kelime önerilerini ve sonraki kelimeleri göster</string>
+    <string name="settings_double_space_period">Nokta için çift boşluk</string>
+    <string name="settings_double_space_period_detail">Bir kelimeden sonra boşluk tuşuna iki kez basmak nokta ve boşluk ekler</string>
+    <string name="settings_words">Kelimeler</string>
+    <string name="settings_words_detail">Bir kelime dosyasından sözlük ve kelime değiştirmelerini içe aktar</string>
+    <string name="key_colors_detail">Yalnızca tuşlar için bir tuş rengi ön ayarı kullanır ve klavye temasını geçersiz kılar</string>
+    <string name="theme_keyboard_title">Klavye görünümü</string>
+    <string name="theme_keyboard_supporting">“Uygulama temasıyla eşleş” Tema rengi, Material You ve Tema modunu izler. Bir tuş rengi ön ayarı klavye temasını geçersiz kılar.</string>
+    <string name="labs_section_menu">Menü ve şerit</string>
+    <string name="key_sound">Tuş tıklaması</string>
+    <string name="key_sound_detail">Tuşlara bastığınızda bir tıklama çalar; telefonun Dokunma seslerini izler</string>
+    <string name="words_no_file">Eklediği kelimeleri ve değiştirmeleri incelemek için bir kelime dosyası açın veya paylaşın. Ekle düğmesine dokunana kadar hiçbir şey değişmez.</string>
+    <string name="about_link_unavailable">Bu bağlantıyı açabilecek bir uygulama yok</string>
+    <string name="licence_title_ofl">SIL Open Font Lisansı 1.1</string>
+    <string name="licence_title_apache">Apache Lisansı 2.0</string>
+    <string name="licence_title_cc_by_4">Creative Commons Atıf 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 Evrensel</string>
+    <string name="licence_title_google_books">Creative Commons Atıf 3.0</string>
+    <string name="licence_title_lucide">ISC Lisansı (Lucide)</string>
+    <string name="licence_title_mpl">Mozilla Kamu Lisansı 1.1</string>
+    <string name="licence_title_rla_license">RLA-ES sözlük lisansı</string>
+    <string name="licence_title_rla_readme">RLA-ES Hunspell sözlük notları</string>
+    <string name="licence_title_scowl">SCOWL izin bildirimi</string>
+    <string name="licence_title_unicode">Unicode Lisansı v3</string>
 </resources>

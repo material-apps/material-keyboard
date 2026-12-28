@@ -6,7 +6,7 @@
 
     <!-- सेटअप -->
     <string name="setup_on_device" formatted="false">डिवाइस पर टाइपिंग</string>
-    <string name="setup_welcome_title">टाइप करने के बजाय बोलें,\nकिसी भी ऐप में।</string>
+    <string name="setup_welcome_title">किसी भी ऐप में टाइप करें,\nनिजी तौर पर।</string>
     <string name="setup_keyboard">Material Keyboard</string>
     <string name="setup_keyboard_chosen">मौजूदा कीबोर्ड</string>
     <string name="setup_keyboard_enabled">सूची में Material Keyboard चुनें</string>
@@ -17,10 +17,9 @@
     <string name="setup_next_choose">कीबोर्ड चुनें</string>
     <string name="setup_next_try">इसे आज़माएँ</string>
     <string name="setup_try_title">कीबोर्ड आज़माएँ</string>
-    <string name="setup_try_detail">माइक्रोफ़ोन कुंजी को दबाकर रखें, कुछ शब्द बोलें, फिर छोड़ दें।</string>
+    <string name="setup_try_detail">इसे आज़माने के लिए यहाँ कुछ शब्द टैप करें या स्वाइप करें।</string>
     <string name="setup_try_hint">आपके शब्द यहाँ दिखाई देंगे</string>
     <string name="setup_choose_hex">Material Keyboard चुनें</string>
-    <string name="setup_skip">अभी छोड़ें</string>
     <string name="setup_done">हो गया</string>
 
     <!-- होम -->
@@ -67,9 +66,9 @@
     <string name="settings_privacy_line">आपके शब्द इसी फ़ोन पर रहते हैं</string>
     <string name="settings_privacy_detail">Material Keyboard आपके टाइप किए गए और उसका टाइपिंग डेटा इसी फ़ोन पर रखता है; सुझाव और सुधार डिवाइस पर ही चलते हैं। यह आपके टाइप किए कुछ भी अपलोड नहीं करता। नेटवर्क का एकमात्र उपयोग वह भाषा पैक है जिसे आप GitHub Releases से डाउनलोड करना चुनते हैं।</string>
     <string name="settings_privacy_labs">Labs की कुछ सुविधाएँ इसी फ़ोन पर कुछ रखती हैं और उसे कभी नहीं भेजतीं:</string>
-    <string name="settings_privacy_lab_touch">हर कुंजी पर आपके टैप करने की जगह का औसत। Labs में “Material Keyboard ने जो सीखा उसे हटाएँ” इसे हटा देता है।</string>
-    <string name="settings_privacy_lab_fast_taps">एक संख्या कि तेज़ टैप कितनी ढीली तरह से पढ़े जाते हैं, जो आपके द्वारा पूर्ववत किए गए ऑटोकरेक्ट और चुने गए सुधारों से समायोजित होती है। इसे बंद करना, या Labs में “Material Keyboard ने जो सीखा उसे हटाएँ”, इसे रीसेट करता है।</string>
-    <string name="settings_privacy_lab_clipboard">आपके द्वारा कॉपी किए टेक्स्ट और चित्र पढ़ता है और आख़िरी 20 टेक्स्ट व चित्र 24 घंटे तक रखता है जब तक आप उन्हें पिन न करें, जो कुछ ऐप संवेदनशील चिह्नित करता है और पासवर्ड फ़ील्ड खुला होने पर कॉपी किया जाता है उसे छोड़कर। वे कितने समय रहेंगे यह आप Labs में बदल सकते हैं। इसे बंद करना उन्हें हटा देता है।</string>
+    <string name="settings_privacy_lab_touch">हर कुंजी पर आपके टैप करने की जगह का औसत। “टच सीखना रीसेट करें” इसे हटा देता है।</string>
+    <string name="settings_privacy_lab_fast_taps">एक संख्या कि तेज़ टैप कितनी ढीली तरह से पढ़े जाते हैं, जो आपके द्वारा पूर्ववत किए गए ऑटोकरेक्ट और चुने गए सुधारों से समायोजित होती है। इसे बंद करना इसे रीसेट करता है।</string>
+    <string name="settings_privacy_lab_clipboard">आपके द्वारा कॉपी किए टेक्स्ट और चित्र पढ़ता है और आख़िरी 20 टेक्स्ट व चित्र उनकी अवधि पूरी होने तक रखता है, जब तक आप उन्हें पिन न करें डिफ़ॉल्ट रूप से 24 घंटे (“कॉपी किए आइटम इतने समय तक रखें” बदलता है कि वे कितने समय रहें), जो कुछ ऐप संवेदनशील चिह्नित करता है और पासवर्ड फ़ील्ड खुला होने पर कॉपी किया जाता है उसे छोड़कर। इसे बंद करना उन्हें हटा देता है।</string>
     <string name="settings_privacy_lab_words">आपके द्वारा आयात करने के लिए चुनी गई फ़ाइल के शब्द। इसे बंद करना सुझाव रोक देता है; “आयातित शब्द हटाएँ” उन्हें हटा देता है।</string>
     <string name="settings_privacy_lab_learned">आपके द्वारा जैसे टाइप किया गया वैसे ही रखे गए शब्द, Android के व्यक्तिगत शब्दकोश में जोड़े जाते हैं, जिसे दूसरे कीबोर्ड भी पढ़ सकते हैं। उन्हें वहाँ से हटाएँ, या Material Keyboard द्वारा शब्द जोड़ते समय दिखाई गई पंक्ति पर टैप करें; Material Keyboard को अनइंस्टॉल करने से वे नहीं हटते।</string>
     <string name="settings_privacy_policy">गोपनीयता नीति</string>
@@ -84,13 +83,13 @@
     <string name="number_row">संख्या पंक्ति</string>
     <string name="number_row_detail">अक्षरों के ऊपर 1–0 दिखाता है</string>
     <string name="settings_expand_left">बाईं ओर विस्तार बटन</string>
-    <string name="settings_expand_left_detail">विस्तार बटन, उसके शेवरॉन और ऐक्शन बार टूल को पट्टी के बाएँ सिरे पर रखता है, और माइक्रोफ़ोन का स्थान दाईं ओर रखता है; बंद होने पर उन्हें दाएँ सिरे पर दर्पण करता है</string>
+    <string name="settings_expand_left_detail">विस्तार बटन, उसके शेवरॉन और ऐक्शन बार टूल को पट्टी के बाएँ सिरे पर रखता है; बंद होने पर उन्हें दाएँ सिरे पर दर्पण करता है</string>
     <string name="settings_one_handed">एक हाथ का मोड</string>
     <string name="settings_one_handed_detail">पोर्ट्रेट में कीबोर्ड को एक ओर सँकरा और तैरता हुआ रखता है, ताकि एक अंगूठे से उस तक पहुँचना आसान हो</string>
     <string name="local_currency">स्थानीय मुद्रा</string>
     <string name="local_currency_detail">\?123 पेज पर और d को दबाकर रखने वाले प्रतीक में $ के बजाय आपके क्षेत्र की मुद्रा का उपयोग करता है</string>
     <string name="keyboard_tools">कीबोर्ड टूल</string>
-    <string name="keyboard_tools_detail">सुझाव पट्टी में इमोजी, पेस्ट, सेटिंग्स और पूर्ववत करें</string>
+    <string name="keyboard_tools_detail">सुझाव पट्टी में इमोजी, पेस्ट, क्लिपबोर्ड, सेटिंग्स और पूर्ववत करें</string>
     <string name="tools_between_words">शब्दों के बीच कीबोर्ड टूल</string>
     <string name="tools_between_words_detail">कीबोर्ड टूल चालू होने पर, वाक्य ख़त्म होने के बाद अगला वाक्य शुरू करने वाले शब्दों के बजाय टूल दिखाई देते हैं, और पट्टी के शुरू की एक कुंजी अगले शब्दों को टूल से बदल देती है। टाइप करने पर शब्द वापस आ जाते हैं।</string>
     <string name="smart_quotes">स्मार्ट उद्धरण चिह्न</string>
@@ -157,13 +156,9 @@
     <string name="closing_quote_takes_space">बंद करने वाले उद्धरण चिह्न स्पेस ले लेते हैं</string>
     <string name="closing_quote_takes_space_detail">उद्धरण चिह्न खुला होने पर टाइप किया गया बंद उद्धरण चिह्न पिछले शब्द से जुड़ जाता है</string>
     <string name="swiftkey_layout">SwiftKey लेआउट</string>
-    <string name="swiftkey_layout_detail">SwiftKey के दबाकर रखने वाले प्रतीक, निचली पंक्ति और प्रतीक पेज; बोलने के लिए अल्पविराम दबाकर रखें</string>
+    <string name="swiftkey_layout_detail">SwiftKey के दबाकर रखने वाले प्रतीक, निचली पंक्ति और प्रतीक पेज</string>
     <string name="compact_german">कॉम्पैक्ट जर्मन लेआउट</string>
     <string name="compact_german_detail">ü, ö और ä कुंजियों के बिना जर्मन QWERTZ; उनके लिए a, o या u दबाकर रखें</string>
-    <string name="hungarian_qwerty">हंगेरियन QWERTY लेआउट</string>
-    <string name="hungarian_qwerty_detail">QWERTZ के बजाय QWERTY पर हंगेरियन, वही दबाकर रखने वाले एक्सेंट</string>
-    <string name="arabic_layout">अरबी लेआउट</string>
-    <string name="arabic_layout_detail">कीबोर्ड › कीबोर्ड लेआउट में العربية जोड़ता है, Apple की अरबी कुंजियों के साथ; अक्षर टैप के अनुसार टाइप होते हैं (अभी टाइपिंग मॉडल नहीं)</string>
     <string name="learn_words">नए शब्द सीखें</string>
     <string name="learn_words_detail">कोई शब्द जिसे आप जैसे टाइप किया वैसे ही रखते हैं, जब किसी शब्दकोश को वह नहीं पता, आपके व्यक्तिगत शब्दकोश में जुड़ जाता है</string>
     <string name="fast_taps">तेज़ टैप को ज़्यादा ढीला पढ़ना</string>
@@ -180,17 +175,16 @@
     <string name="adaptive_touch_reset_confirm">टच सीखना रीसेट करें?</string>
     <string name="adaptive_touch_reset_action">रीसेट करें</string>
     <string name="clipboard_history">क्लिपबोर्ड इतिहास</string>
-    <string name="clipboard_history_detail">आपके द्वारा कॉपी किए गए टेक्स्ट और चित्र पढ़ता है और आख़िरी 20 टेक्स्ट व चित्र इसी फ़ोन पर 24 घंटे तक रखता है जब तक आप उन्हें पिन न करें; «कॉपी किए आइटम इतने समय तक रखें» बदलता है कि वे कितने समय रहें। जो कुछ ऐप संवेदनशील चिह्नित करता है उसे छोड़ देता है। इसे बंद करना उन्हें हटा देता है।</string>
+    <string name="clipboard_history_detail">आपके द्वारा कॉपी किए गए टेक्स्ट और चित्र पढ़ता है और आख़िरी 20 टेक्स्ट व चित्र इसी फ़ोन पर उनकी अवधि पूरी होने तक रखता है, जब तक आप उन्हें पिन न करें डिफ़ॉल्ट रूप से 24 घंटे; “कॉपी किए आइटम इतने समय तक रखें” बदलता है कि वे कितने समय रहें। जो कुछ ऐप संवेदनशील चिह्नित करता है उसे छोड़ देता है। इसे बंद करना उन्हें हटा देता है।</string>
     <string name="offer_copied">अभी जो कॉपी किया उसे सुझाएँ</string>
     <string name="offer_copied_detail">क्लिपबोर्ड इतिहास और कीबोर्ड टूल चालू होने पर, पिछले 2 मिनट में कॉपी किया गया टेक्स्ट खाली फ़ील्ड की पट्टी में एक बार दिखता है। टाइप करने के लिए उस पर टैप करें, या छिपाने के लिए ✕।</string>
     <string name="password_manager_suggestions">पासवर्ड मैनेजर सुझाव</string>
     <string name="password_manager_suggestions_detail">आपकी ऑटोफ़िल सेवा के लॉगिन, कोड और कार्ड सुझाव पट्टी में दिखाएँ</string>
     <string name="hardware_keyboard">हार्डवेयर कीबोर्ड</string>
-    <string name="hardware_keyboard_detail">Bluetooth या USB कीबोर्ड कनेक्ट होने पर, कीबोर्ड छिपाने के बजाय माइक्रोफ़ोन और सुझावों वाली पट्टी रखता है, और उस पर आपके टाइप किए गए को सुधारता है</string>
+    <string name="hardware_keyboard_detail">Bluetooth या USB कीबोर्ड कनेक्ट होने पर, कीबोर्ड छिपाने के बजाय सुझावों वाली पट्टी रखता है, और उस पर आपके टाइप किए गए को सुधारता है</string>
     <string name="volume_in_menu">कीबोर्ड मेन्यू में वॉल्यूम</string>
     <string name="volume_in_menu_detail">कीबोर्ड मेन्यू में वॉल्यूम जोड़ता है, जो फ़ोन के वॉल्यूम नियंत्रण खोलता है</string>
     <string name="key_click_volume">कुंजी क्लिक की वॉल्यूम</string>
-    <string name="key_click_volume_detail">फ़ोन के बजाय आपके सेट किए स्तर पर कुंजी क्लिक चलाता है। टच ध्वनियों का अनुसरण करता है</string>
     <string name="key_click_volume_percent">%1$d%%</string>
     <string name="key_vibration">कुंजी दबाने पर कंपन की तीव्रता</string>
     <string name="key_vibration_detail">फ़ोन के बजाय आपकी सेट की गई तीव्रता पर कुंजी दबाने पर कंपन करता है। हैप्टिक फ़ीडबैक और टच फ़ीडबैक का अनुसरण करता है</string>
@@ -355,7 +349,7 @@
     <string name="settings_keyboard_languages">कीबोर्ड भाषाएँ</string>
     <string name="settings_active_language">सक्रिय भाषा</string>
     <string name="settings_enabled_languages">इस कीबोर्ड की भाषाएँ</string>
-    <string name="settings_enabled_languages_detail">यहाँ भाषाएँ चालू करें, फिर उनके बीच बदलने के लिए स्पेस बार दबाकर रखें।</string>
+    <string name="settings_enabled_languages_detail">यहाँ भाषाएँ चालू करें, फिर स्पेस बार दबाकर रखने से (“स्पेस दबाकर रखें” को “भाषा बदलें” पर सेट करने के साथ) या कीबोर्ड मेन्यू से उनके बीच बदलें।</string>
     <string name="settings_last_language_hint">कम से कम एक भाषा चालू रहती है</string>
 
     <!-- UI/action bar (0.1.31) -->
@@ -370,7 +364,7 @@
     <string name="setup_language_pack_detail">%1$s · एक बार डाउनलोड होता है और इसी फ़ोन पर रहता है</string>
     <string name="setup_language_pack_installed">%1$s कीबोर्ड इंस्टॉल हो गया</string>
     <string name="setup_language_pack_not_now">अभी नहीं</string>
-    <string name="settings_languages">भाषाएँ</string>
+    <string name="settings_languages">भाषाएँ डाउनलोड करें</string>
     <string name="settings_languages_detail">अंग्रेज़ी अंतर्निहित है; टैप और स्वाइप टाइपिंग के लिए अन्य भाषाएँ डाउनलोड करें</string>
     <string name="languages_intro">अंग्रेज़ी अंतर्निहित है। दूसरी भाषा डाउनलोड करके उसका टाइपिंग मॉडल, ऑटोकरेक्ट और स्वाइप टाइपिंग जोड़ें। पैक इसी फ़ोन पर रहते हैं और यहाँ हटाए जा सकते हैं।</string>
     <string name="languages_english_builtin">अंतर्निहित · डाउनलोड की ज़रूरत नहीं</string>
@@ -390,4 +384,33 @@
     <string name="settings_clipboard_retention_day">24 घंटे</string>
     <string name="settings_clipboard_retention_week">7 दिन</string>
     <string name="settings_clipboard_retention_never">कभी नहीं</string>
+    <string name="setup_try_label">आज़माने के लिए यहाँ टाइप करें</string>
+    <string name="setup_choose_hex_detail">टाइप करना शुरू करने के लिए Material Keyboard चुनें।</string>
+    <string name="languages_add">भाषाएँ जोड़ें…</string>
+    <string name="languages_delete_confirm">%1$s हटाएँ?</string>
+    <string name="settings_suggestions">सुझाव दिखाएँ</string>
+    <string name="settings_suggestions_detail">कुंजियों के ऊपर शब्द सुझाव और अगले शब्द दिखाएँ</string>
+    <string name="settings_double_space_period">पूर्ण विराम के लिए दो बार स्पेस</string>
+    <string name="settings_double_space_period_detail">किसी शब्द के बाद दो बार स्पेस दबाने से पूर्ण विराम और एक स्पेस जुड़ता है</string>
+    <string name="settings_words">शब्द</string>
+    <string name="settings_words_detail">शब्द फ़ाइल से शब्दावली और शब्द प्रतिस्थापन आयात करें</string>
+    <string name="key_colors_detail">केवल कुंजियों के लिए कुंजी रंग प्रीसेट का उपयोग करता है, कीबोर्ड थीम को ओवरराइड करते हुए</string>
+    <string name="theme_keyboard_title">कीबोर्ड का रूप</string>
+    <string name="theme_keyboard_supporting">“ऐप की थीम का अनुसरण करें” थीम रंग, Material You और थीम मोड का अनुसरण करता है। कुंजी रंग प्रीसेट कीबोर्ड थीम को ओवरराइड करता है।</string>
+    <string name="labs_section_menu">मेन्यू और पट्टी</string>
+    <string name="key_sound">कुंजी क्लिक</string>
+    <string name="key_sound_detail">कुंजियाँ दबाने पर क्लिक बजाता है; फ़ोन की टच ध्वनियों का अनुसरण करता है</string>
+    <string name="words_no_file">यह जो शब्द और प्रतिस्थापन जोड़ता है उन्हें देखने के लिए कोई शब्द फ़ाइल खोलें या साझा करें। जब तक आप “जोड़ें” पर टैप नहीं करते, कुछ नहीं बदलता।</string>
+    <string name="about_link_unavailable">कोई भी ऐप यह लिंक नहीं खोल सकता</string>
+    <string name="licence_title_ofl">SIL Open Font लाइसेंस 1.1</string>
+    <string name="licence_title_apache">Apache लाइसेंस 2.0</string>
+    <string name="licence_title_cc_by_4">क्रिएटिव कॉमन्स एट्रिब्यूशन 4.0</string>
+    <string name="licence_title_cc0">CC0 1.0 सार्वभौमिक</string>
+    <string name="licence_title_google_books">क्रिएटिव कॉमन्स एट्रिब्यूशन 3.0</string>
+    <string name="licence_title_lucide">ISC लाइसेंस (Lucide)</string>
+    <string name="licence_title_mpl">Mozilla सार्वजनिक लाइसेंस 1.1</string>
+    <string name="licence_title_rla_license">RLA-ES शब्दकोश लाइसेंस</string>
+    <string name="licence_title_rla_readme">RLA-ES Hunspell शब्दकोश नोट्स</string>
+    <string name="licence_title_scowl">SCOWL अनुमति सूचना</string>
+    <string name="licence_title_unicode">Unicode लाइसेंस v3</string>
 </resources>

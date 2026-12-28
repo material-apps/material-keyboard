@@ -28,7 +28,7 @@
     <string name="keyboard_one_handed_switch_side">Trocar lado de uma mão</string>
     <string name="keyboard_one_handed_exit">Sair do modo de uma mão</string>
     <string name="keyboard_action_menu">Menu</string>
-    <string name="keyboard_menu_tools">Ferramentas</string>
+    <string name="keyboard_menu_tools">Menu do teclado</string>
     <string name="keyboard_tools_reset">Redefinir ferramentas</string>
     <string name="keyboard_move_up">Mover para cima</string>
     <string name="keyboard_move_down">Mover para baixo</string>
@@ -70,8 +70,8 @@
     <string name="keyboard_menu_accents">Mais caracteres</string>
     <string name="keyboard_menu_clipboard">Área de transferência</string>
     <string name="keyboard_paste_copied">Colar “%1$s”</string>
-    <string name="keyboard_clipboard_empty">Textos e imagens que você copia aparecem aqui · fixe-os para mantê-los</string>
-    <string name="clipboard_limit_note">Guarda até 20 itens recentes e 20 fixados; itens fixados permanecem sempre.</string>
+    <string name="keyboard_clipboard_empty">Textos e imagens que você copia aparecem aqui · itens não fixados expiram; fixe-os para mantê-los</string>
+    <string name="clipboard_limit_note">Guarda até 20 itens recentes e 20 fixados; itens não fixados são removidos automaticamente. Itens fixados permanecem.</string>
     <string name="clipboard_image">Imagem</string>
     <plurals name="keyboard_clipboard_clear_confirm">
         <item quantity="one">Limpar %d item copiado? Os fixados permanecem.</item>
@@ -103,4 +103,6 @@
     <string name="keyboard_one_handed_move_right">Mover teclado para a direita</string>
     <string name="keyboard_tools_reorder">Reordenar ferramentas</string>
     <string name="keyboard_menu_section_action_bar">Barra de ações</string>
+    <string name="keyboard_clipboard_clear_current">Limpar área de transferência</string>
+    <string name="keyboard_clipboard_clear_current_confirm">Limpar a área de transferência?</string>
 </resources>
