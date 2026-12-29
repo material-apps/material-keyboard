@@ -26,6 +26,8 @@
     <string name="setup_try_detail">Tap or swipe a few words here to try it.</string>
     <string name="setup_try_label">Type here to try it</string>
     <string name="setup_try_hint">Your words appear here</string>
+    <string name="practice_supporting">Type here to see the keyboard</string>
+    <string name="practice_clear">Clear text</string>
     <string name="setup_choose_hex">Choose Material Keyboard</string>
     <string name="setup_choose_hex_detail">Choose Material Keyboard to start typing.</string>
     <string name="setup_language_pack_title">Add %1$s keyboard?</string>
@@ -148,7 +150,9 @@
     <string name="theme_black">Black</string>
     <string name="settings_keyboard_theme">Keyboard theme</string>
     <string name="settings_keyboard_theme_app">Match app theme</string>
-    <string name="settings_keyboard_theme_classic">Classic</string>
+    <string name="settings_keyboard_theme_light">Light</string>
+    <string name="settings_keyboard_theme_dark">Dark</string>
+    <string name="settings_keyboard_theme_black">Black</string>
     <string name="key_colors_detail">Uses a key color preset for the keys only, overriding the keyboard theme</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Use adaptive colors from your wallpaper (Android 12+).</string>
@@ -157,7 +161,7 @@
     <string name="theme_color_subtitle">Used when Material You is off.</string>
     <string name="theme_color_disabled">Turn off Material You to choose a color.</string>
     <string name="theme_keyboard_title">Keyboard appearance</string>
-    <string name="theme_keyboard_supporting">Match app theme follows Theme color, Material You and Theme mode. A key colors preset overrides the keyboard theme.</string>
+    <string name="theme_keyboard_supporting">Match app theme follows Theme color, Material You and Theme mode. Light, Dark and Black give the keyboard its own colors whatever the app theme is. A key colors preset overrides the keyboard theme.</string>
     <string name="color_red">Red</string>
     <string name="color_orange">Orange</string>
     <string name="color_amber">Amber</string>

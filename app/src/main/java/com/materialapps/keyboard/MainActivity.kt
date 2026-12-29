@@ -390,22 +390,20 @@ private fun Practice(text: String, change: (String) -> Unit, setup: Setup, choos
                 Text(stringResource(R.string.setup_choose_hex))
             }
         }
-        HexCard {
-            OutlinedTextField(
-                value = text,
-                onValueChange = change,
-                modifier = Modifier.fillMaxWidth().padding(16.dp).focusRequester(focus),
-                enabled = setup.chosen,
-                label = { Text(stringResource(R.string.setup_try_label)) },
-                placeholder = { Text(stringResource(R.string.setup_try_hint)) },
-                minLines = 2,
-                maxLines = 4,
-                keyboardOptions = KeyboardOptions(
-                    capitalization = KeyboardCapitalization.Sentences,
-                    imeAction = ImeAction.None,
-                ),
-            )
-        }
+        HexPracticeCard(
+            title = stringResource(R.string.setup_try_label),
+            placeholder = stringResource(R.string.setup_try_hint),
+            value = text,
+            onValueChange = change,
+            enabled = setup.chosen,
+            fieldModifier = Modifier.focusRequester(focus),
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.Sentences,
+                imeAction = ImeAction.None,
+            ),
+            minLines = 2,
+            maxLines = 4,
+        )
     }
     val windowFocused = LocalWindowInfo.current.isWindowFocused
     LaunchedEffect(setup.chosen, windowFocused) {

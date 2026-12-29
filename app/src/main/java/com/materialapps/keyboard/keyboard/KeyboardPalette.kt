@@ -20,12 +20,14 @@ private const val BLACK_HIGHEST = 0xFF1D1D1D.toInt()
 
 /** Which palette the keyboard's custom Views draw in. [App] follows the app's Material theme (seed colour,
  * Dynamic colour, theme mode and the "theme" preferences' scheme), so the keyboard matches the app's Material You
- * surfaces. [Classic] keeps the keyboard's own neutral resources (values/ and values-night/colors.xml) but follows
- * the app's theme mode rather than only the phone's night setting; Black uses its dark resources on a true-black
- * keyboard and page. */
+ * surfaces. [Light], [Dark] and [Black] keep the keyboard's own neutral resources (values/ and values-night/
+ * colors.xml) independent of the app's Theme mode: Light uses the day values, Dark the night values, and Black
+ * uses the night values on a true-black keyboard and page. The legacy "classic" value falls back to [App]. */
 internal enum class KeyboardTheme(val key: String) {
     App("app"),
-    Classic("classic");
+    Light("light"),
+    Dark("dark"),
+    Black("black");
 
     companion object {
         fun of(key: String?): KeyboardTheme = entries.firstOrNull { it.key == key } ?: App
@@ -39,7 +41,7 @@ internal enum class KeyboardTheme(val key: String) {
  *
  * The ten resource-named roles ([page] … [pressed]) mirror `res/values/colors.xml`; the extra key-path roles
  * ([popup], [popupRim], [choice], [choiceInk], [action], [actionPressed], [actionInk]) name the surfaces and
- * states the key views and feedback draw that have no resource of their own in Classic.
+ * states the key views and feedback draw that have no resource of their own in Light/Dark/Black.
  */
 internal data class KeyboardPalette(
     val theme: KeyboardTheme,
@@ -93,6 +95,14 @@ internal object KeyboardPalettes {
     /** Whether [mode] asks for the dark scheme with this phone's night setting. Black counts as dark. */
     fun isDark(context: Context, mode: ThemeMode): Boolean = mode.resolvesDark(systemDark(context))
 
+    /** Whether [theme] resolves to the dark keyboard palette: App follows the app's Theme mode, Light is always
+     * light, and Dark and Black are always dark, whatever the app's Theme mode is. */
+    fun isDark(context: Context, theme: KeyboardTheme): Boolean = when (theme) {
+        KeyboardTheme.App -> isDark(context, ThemePreferences.themeMode(context))
+        KeyboardTheme.Light -> false
+        KeyboardTheme.Dark, KeyboardTheme.Black -> true
+    }
+
     /** A copy of this context whose resources resolve the night or day resource folder for [dark] (uiMode night
      * YES/NO), so values/ and values-night/ colours follow the app's theme mode instead of only the system. */
     private fun Context.nightContext(dark: Boolean): Context {
@@ -103,18 +113,23 @@ internal object KeyboardPalettes {
     }
 
     /** The palette the keyboard draws with now, from the app's "theme" preferences. */
-    fun resolve(context: Context): KeyboardPalette = when (ThemePreferences.keyboardTheme(context)) {
-        KeyboardTheme.Classic -> classic(context)
+    fun resolve(context: Context): KeyboardPalette = resolve(context, ThemePreferences.keyboardTheme(context))
+
+    /** The palette for [theme]: App follows the app's Material theme (seed, Dynamic colour, Theme mode and its
+     * Black overlay), while Light, Dark and Black use the keyboard's own neutral resources and ignore the app's
+     * Theme mode. */
+    fun resolve(context: Context, theme: KeyboardTheme): KeyboardPalette = when (theme) {
         KeyboardTheme.App -> app(context)
+        KeyboardTheme.Light, KeyboardTheme.Dark, KeyboardTheme.Black -> neutral(context, theme)
     }
 
-    /** Classic: the keyboard's own neutral resources, resolved in the light or dark night folder the app theme mode
-     * picks (Black counts dark and pins the keyboard and page to true black). [KeyboardPalette.action] is the
-     * modifier colour, so enter keys stay special keys and the palette matches the neutral look exactly. */
-    private fun classic(context: Context): KeyboardPalette {
-        val mode = ThemePreferences.themeMode(context)
-        val dark = isDark(context, mode)
-        val black = mode == ThemeMode.BLACK
+    /** Light/Dark/Black: the keyboard's own neutral resources from values/ (Light) or values-night/ (Dark and
+     * Black), independent of the app's Theme mode. [KeyboardPalette.action] is the modifier colour, so enter keys
+     * stay special keys and the palette matches the neutral look exactly. Black pins the keyboard and page to true
+     * black. */
+    private fun neutral(context: Context, theme: KeyboardTheme): KeyboardPalette {
+        val dark = isDark(context, theme)
+        val black = theme == KeyboardTheme.Black
         val night = context.nightContext(dark)
         fun c(id: Int) = night.getColor(id)
         val sheet = c(R.color.sheet)
@@ -125,7 +140,7 @@ internal object KeyboardPalettes {
         val modifier = c(R.color.modifier)
         val pressed = c(R.color.pressed)
         return KeyboardPalette(
-            theme = KeyboardTheme.Classic,
+            theme = theme,
             page = page,
             sheet = sheet,
             ink = ink,

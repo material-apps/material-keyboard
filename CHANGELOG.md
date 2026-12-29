@@ -8,7 +8,50 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- Settings › Theme › Keyboard appearance › Keyboard theme now offers
+  independent neutral Light, Dark and Black keyboard palettes alongside
+  Match app theme (default). Light uses the day neutral colours, Dark the
+  night colours, and Black the night colours on a true-black keyboard and
+  page, all ignoring the app's Theme mode; Match app theme still follows the
+  app's seed, Material You, Theme mode and Black overlay. The legacy
+  `classic` preference value falls back to Match app theme; the
+  `keyboard_theme` preference key is unchanged.
+- New default English strings `settings_keyboard_theme_light` ("Light"),
+  `settings_keyboard_theme_dark` ("Dark"), `settings_keyboard_theme_black`
+  ("Black"), `practice_supporting` ("Type here to see the keyboard") and
+  `practice_clear` ("Clear text").
+- Shared `HexPracticeCard` in the Compose UI kit: a tonal note card with a
+  keyboard-mark title/supporting heading, borderless multiline field with
+  placeholder, primary cursor, 88dp minimum height, title semantics and a
+  clear button while text is present; disabled cards dim to 38% alpha with
+  disabled semantics.
+- Practice cards added to the bottom of Settings › Theme, Keyboard languages
+  and Download languages.
+
+### Changed
+
+- Every practice field now uses `HexPracticeCard` instead of the framed
+  `OutlinedTextField`: Settings Home/Keyboard, Setup's Try page (still gated
+  on Material Keyboard being chosen, focusing the field when ready) and the
+  new Theme, Keyboard languages and Download languages cards.
+- `theme_keyboard_supporting` now explains that Light, Dark and Black give
+  the keyboard its own colors whatever the app theme is (and a key colors
+  preset still overrides the keyboard theme).
+
+### Removed
+
+- Default English string `settings_keyboard_theme_classic` ("Classic"),
+  replaced by the independent Light/Dark/Black options (locale files keep
+  it until translation cleanup).
+
+### Fixed
+
+- The adaptive launcher foreground and monochrome glyph layers are scaled to
+  0.86 around the 108dp viewport centre so the key cluster no longer looks
+  oversized in the launcher; the white plate, glyph colours and round icon
+  sharing the foreground are unchanged.
 
 ## [0.1.42] - 2026-12-29
 

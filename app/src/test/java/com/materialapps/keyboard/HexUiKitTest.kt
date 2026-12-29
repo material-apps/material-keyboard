@@ -32,6 +32,7 @@ class HexUiKitTest {
             "internal class HexCardsScope",
             "internal fun HexInfoCard(",
             "internal fun HexPreviewSurface(",
+            "internal fun HexPracticeCard(",
             "internal fun HexSection(",
             "internal fun HexIntro(",
             "internal fun HexRow(",
@@ -107,6 +108,48 @@ class HexUiKitTest {
         assertTrue(settings.contains("HexPreviewSurface {"))
         assertTrue(settings.contains("HexSlider("))
         assertTrue(settings.contains("seedColor == option.color.toArgb()"))
+    }
+
+    @Test fun practiceCardIsTheSharedNoteInputAndIsUsedAcrossPages() {
+        // The remade practice box: tonal surfaceContainerHighest card, largeIncreased shape, borderless
+        // BasicTextField with placeholder, primary cursor, 88dp minimum height, clear button and semantics.
+        assertTrue(kit.contains("shape = MaterialTheme.shapes.largeIncreased"))
+        assertTrue(kit.contains("color = MaterialTheme.colorScheme.surfaceContainerHighest"))
+        assertTrue(kit.contains("BasicTextField("))
+        assertTrue(kit.contains("placeholder"))
+        assertTrue(kit.contains("SolidColor(MaterialTheme.colorScheme.primary)"))
+        assertTrue(kit.contains("heightIn(min = 88.dp)"))
+        assertTrue(kit.contains("R.drawable.ic_cancel"))
+        assertTrue(kit.contains("R.string.practice_clear"))
+        assertTrue(kit.contains("alpha(if (enabled) 1f else 0.38f)"))
+        assertTrue(kit.contains("contentDescription = title"))
+        assertTrue(kit.contains("KeyboardOptions = KeyboardOptions.Default"))
+        // Every practice field now uses the kit card: no OutlinedTextField or old private helper remains.
+        assertFalse(settings.contains("OutlinedTextField("))
+        assertFalse(mentionsCall(settings, "OutlinedTextField"))
+        assertFalse(settings.contains("private fun PracticeField("))
+        assertFalse(main.contains("OutlinedTextField("))
+        assertTrue(main.contains("HexPracticeCard("))
+        val home = settings.substringAfter("Page.Home ->").substringBefore("Page.Keyboard ->")
+        val keyboard = settings.substringAfter("Page.Keyboard ->").substringBefore("Page.KeyboardLanguages ->")
+        val languages = settings.substringAfter("Page.KeyboardLanguages ->").substringBefore("Page.Languages ->")
+        val packs = settings.substringAfter("Page.Languages ->").substringBefore("Page.Theme ->")
+        val theme = settings.substringAfter("private fun ColumnScope.ThemePage(").substringBefore("@Composable\nprivate fun SeedPreset(")
+        for ((name, section) in listOf(
+            "Home" to home,
+            "Keyboard" to keyboard,
+            "KeyboardLanguages" to languages,
+            "Languages" to packs,
+            "Theme" to theme,
+        )) {
+            assertTrue("$name should show the practice card", section.contains("HexPracticeCard("))
+        }
+        assertTrue(languages.contains("R.string.setup_try_title"))
+        assertTrue(packs.contains("R.string.setup_try_title"))
+        assertTrue(theme.contains("R.string.setup_try_title"))
+        val strings = File("src/main/res/values/strings.xml").readText()
+        assertTrue(strings.contains("<string name=\"practice_supporting\">Type here to see the keyboard</string>"))
+        assertTrue(strings.contains("<string name=\"practice_clear\">Clear text</string>"))
     }
 
     @Test fun keyboardLanguagesDisablesLastRowWithAlphaAndSemantics() {

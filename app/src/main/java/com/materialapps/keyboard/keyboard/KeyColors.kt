@@ -75,7 +75,7 @@ internal class KeyPaints(@Suppress("UNUSED_PARAMETER") context: Context, val col
     val choice = set?.accentSelectFill ?: palette.choice
     val choiceInk = set?.ink ?: palette.choiceInk
     /** Enter's fill, pressed tone and symbol in a Send, Go, Search or Done field: the theme's action colour under
-     * white, or the palette's action role (Classic keeps the modifier tone, so enter stays a special key). */
+     * white, or the palette's action role (Light/Dark/Black keep the modifier tone, so enter stays a special key). */
     private val actionFill = set?.actionFill ?: palette.action
     val actionPressed = set?.actionPressedFill ?: palette.actionPressed
     val actionInk = if (set != null) Color.WHITE else palette.actionInk

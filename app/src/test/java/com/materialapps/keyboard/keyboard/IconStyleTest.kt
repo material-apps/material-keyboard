@@ -52,4 +52,22 @@ class IconStyleTest {
         assertEquals("true", root("ic_back").getAttributeNS(ns, "autoMirrored"))
         assertEquals("true", root("ic_chevron_right").getAttributeNS(ns, "autoMirrored"))
     }
+
+    @Test fun launcherGlyphLayersAreScaledInsideTheSafeZone() {
+        // The adaptive foreground and monochrome layers shrink the key glyph cluster to 0.86 around the
+        // 108dp viewport centre so the icon does not read as oversized in the launcher.
+        val ns = "http://schemas.android.com/apk/res/android"
+        for (name in listOf("ic_launcher_foreground", "ic_launcher_monochrome")) {
+            val vector = root(name)
+            assertEquals("$name viewportWidth", "108", vector.getAttributeNS(ns, "viewportWidth"))
+            val groups = vector.getElementsByTagName("group")
+            assertEquals("$name has one scale group", 1, groups.length)
+            val group = groups.item(0) as Element
+            assertEquals("$name scaleX", "0.86", group.getAttributeNS(ns, "scaleX"))
+            assertEquals("$name scaleY", "0.86", group.getAttributeNS(ns, "scaleY"))
+            assertEquals("$name pivotX", "54", group.getAttributeNS(ns, "pivotX"))
+            assertEquals("$name pivotY", "54", group.getAttributeNS(ns, "pivotY"))
+            assertEquals("$name keeps all eight paths inside the group", 8, group.getElementsByTagName("path").length)
+        }
+    }
 }

@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Launcher foreground: the blue keyboard key glyph from the user-supplied Material Keyboard logo,
-     centred in the 66dp adaptive-icon safe zone on the white ic_launcher_background plate. -->
+     scaled to 0.86 around the viewport centre so it sits comfortably in the 66dp adaptive-icon safe zone
+     on the white ic_launcher_background plate. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <group
+        android:scaleX="0.86"
+        android:scaleY="0.86"
+        android:pivotX="54"
+        android:pivotY="54">
     <path
         android:fillColor="#7AA7F5"
         android:pathData="M31,31 H37 A5,5 0 0 1 42,36 V39 A5,5 0 0 1 37,44 H31 A5,5 0 0 1 26,39 V36 A5,5 0 0 1 31,31 Z" />
@@ -30,4 +36,5 @@
     <path
         android:fillColor="#41CAFB"
         android:pathData="M46,68.5 H62 A2,2 0 0 1 64,70.5 V70.5 A2,2 0 0 1 62,72.5 H46 A2,2 0 0 1 44,70.5 V70.5 A2,2 0 0 1 46,68.5 Z" />
+    </group>
 </vector>

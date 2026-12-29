@@ -110,32 +110,37 @@ packs download only when you choose.
   Theme, Theme color, Keyboard appearance and Text size.
 - Keyboard appearance under Settings › Theme: Keyboard theme offers Match
   app theme (default; draws the keyboard's Material You palette from the
-  app's seed colour, Dynamic colour and light/dark/black mode) or Classic
-  (the previous neutral colours, now following the app's theme mode instead
-  of only system night; Black uses a true-black keyboard and page), and Key
-  colors (moved from Labs) offers keyboard-only presets that override the
-  keyboard theme. The keyboard background, keys, modifiers, suggestion
-  strip, Action Bar, Hex menu, Clipboard page, popups, emoji search and
-  panels all follow the palette; Black mode uses a true-black keyboard with
-  near-black keys and modifiers. The emoji panel's theme follows the
-  keyboard palette's dark state, so it matches forced dark and Black modes.
-  The keyboard updates with the seed, Material You, theme mode and system
-  night mode.
+  app's seed colour, Dynamic colour and light/dark/black mode) or its own
+  neutral Light, Dark and Black palettes independent of the app's Theme mode
+  (Light uses the day neutral colours, Dark the night colours, Black the
+  night colours on a true-black keyboard and page). Key colors (moved from
+  Labs) offers keyboard-only presets that override the keyboard theme. The
+  keyboard background, keys, modifiers, suggestion strip, Action Bar, Hex
+  menu, Clipboard page, popups, emoji search and panels all follow the
+  palette; Black mode uses a true-black keyboard with near-black keys and
+  modifiers. The emoji panel's theme follows the keyboard palette's dark
+  state, so it matches forced dark and Black modes. The keyboard updates
+  with the seed, Material You, theme mode, keyboard theme and system night
+  mode.
 - Stock Material 3 settings rows and a shared Compose UI kit (`ui/HexUi.kt`:
-  scaffold/top bar, segmented 16dp cards, rows, switches, sliders and shared
-  bottom-sheet choice pickers) used across Setup, every Settings page, About
-  and the words review screen. About has privacy, support, contact, and
+  scaffold/top bar, segmented 16dp cards, rows, switches, sliders, shared
+  bottom-sheet choice pickers and the `HexPracticeCard` practice text box)
+  used across Setup, every Settings page, About and the words review screen.
+  The remade practice card is a tonal note card with a borderless multiline
+  field, placeholder and clear button, shown on Setup's Try page, Settings
+  Home/Keyboard and at the bottom of the Theme, Keyboard languages and
+  Download languages pages. About has privacy, support, contact, and
   license links (a Toast says when no app can open a link). Licence files
   have friendly titles, and every settings top app bar title can wrap to two
   lines. Words files open in the review screen from Files, mail, the share
   sheet, or Settings › Keyboard › Typing › Words.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  All 472 default translatable strings (460 strings and 12 plurals),
+  The 472 existing default translatable entries (460 strings and 12 plurals),
   including the action bar, one-handed mode, clipboard retention, menu,
   undo/redo, keyboard theme, onboarding, settings, language-pack and licence
-  strings, are translated across all 20 locales; missing future strings fall
-  back to English.
+  strings, are translated across all 20 locales; the new keyboard-theme and
+  practice default English strings fall back to English until translated.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 Everything you type, your words, clipboard history and the bundled English
@@ -214,7 +219,9 @@ Language packs are published separately to the `lang-packs-4` release by
 This app is GPLv3 (see `LICENSE`). The Material Keyboard app icon and
 branding are original to this project (not Hex's): the white-plate blue
 key logo is user-supplied artwork, shipped as adaptive foreground and
-monochrome layers (with a white plate in day and night). It is a typing-only
+monochrome layers (with a white plate in day and night); both glyph layers
+are scaled to 0.86 around the viewport centre so the key cluster sits
+comfortably inside the adaptive-icon safe zone. It is a typing-only
 port of the Android app from upstream Hex
 (https://github.com/anomalyco/hex), pinned at commit
 `3c6589b3d9acc3aa86aa38c4d270c67f60186f84` — see `UPSTREAM.md`.

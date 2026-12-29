@@ -8,10 +8,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /** The keyboard palette's pure pieces: the theme preference parse, the ARGB blend used for pressed/action tones,
- * and the R.color id mapping Classic and App views share. */
+ * and the R.color id mapping the neutral and App views share. */
 class KeyboardPaletteTest {
     private val sample = KeyboardPalette(
-        theme = KeyboardTheme.Classic,
+        theme = KeyboardTheme.Light,
         page = 0x11,
         sheet = 0x22,
         ink = 0x33,
@@ -35,7 +35,11 @@ class KeyboardPaletteTest {
 
     @Test fun keyboardThemeParsesItsKeysAndFallsBackToApp() {
         assertEquals(KeyboardTheme.App, KeyboardTheme.of("app"))
-        assertEquals(KeyboardTheme.Classic, KeyboardTheme.of("classic"))
+        assertEquals(KeyboardTheme.Light, KeyboardTheme.of("light"))
+        assertEquals(KeyboardTheme.Dark, KeyboardTheme.of("dark"))
+        assertEquals(KeyboardTheme.Black, KeyboardTheme.of("black"))
+        // Legacy "classic" and unknown values fall back to Match app theme.
+        assertEquals(KeyboardTheme.App, KeyboardTheme.of("classic"))
         assertEquals(KeyboardTheme.App, KeyboardTheme.of(null))
         assertEquals(KeyboardTheme.App, KeyboardTheme.of(""))
         assertEquals(KeyboardTheme.App, KeyboardTheme.of("unknown"))
@@ -43,7 +47,9 @@ class KeyboardPaletteTest {
 
     @Test fun keyboardThemeKeysAreStable() {
         assertEquals("app", KeyboardTheme.App.key)
-        assertEquals("classic", KeyboardTheme.Classic.key)
+        assertEquals("light", KeyboardTheme.Light.key)
+        assertEquals("dark", KeyboardTheme.Dark.key)
+        assertEquals("black", KeyboardTheme.Black.key)
     }
 
     @Test fun colorMapsEveryPaletteResourceId() {
@@ -91,14 +97,27 @@ class KeyboardPaletteTest {
         assertTrue(settings.contains("ThemePreferences.keyboardTheme(context)"))
         assertTrue(settings.contains("ThemePreferences.setKeyboardTheme(context, it)"))
         assertTrue(settings.contains("sheet = \"keyboardTheme\""))
-        for (key in listOf("settings_keyboard_theme", "settings_keyboard_theme_app", "settings_keyboard_theme_classic")) {
+        for (key in listOf(
+            "settings_keyboard_theme",
+            "settings_keyboard_theme_app",
+            "settings_keyboard_theme_light",
+            "settings_keyboard_theme_dark",
+            "settings_keyboard_theme_black",
+        )) {
             assertTrue("HexSettings should use R.string.$key", settings.contains("R.string.$key"))
         }
         val strings = File("src/main/res/values/strings.xml").readText()
         assertTrue(strings.contains("<string name=\"settings_keyboard_theme\">Keyboard theme</string>"))
         assertTrue(strings.contains("<string name=\"settings_keyboard_theme_app\">Match app theme</string>"))
-        assertTrue(strings.contains("<string name=\"settings_keyboard_theme_classic\">Classic</string>"))
+        assertTrue(strings.contains("<string name=\"settings_keyboard_theme_light\">Light</string>"))
+        assertTrue(strings.contains("<string name=\"settings_keyboard_theme_dark\">Dark</string>"))
+        assertTrue(strings.contains("<string name=\"settings_keyboard_theme_black\">Black</string>"))
+        assertFalse(strings.contains("settings_keyboard_theme_classic"))
+        assertFalse(settings.contains("settings_keyboard_theme_classic"))
         assertTrue(settings.contains("KeyboardTheme.App"))
-        assertTrue(settings.contains("KeyboardTheme.Classic"))
+        assertTrue(settings.contains("KeyboardTheme.Light"))
+        assertTrue(settings.contains("KeyboardTheme.Dark"))
+        assertTrue(settings.contains("KeyboardTheme.Black"))
+        assertFalse(settings.contains("KeyboardTheme.Classic"))
     }
 }

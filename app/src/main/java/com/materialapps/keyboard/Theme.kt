@@ -119,8 +119,9 @@ internal object ThemePreferences {
         prefs(context).edit().putInt(KEY_SEED, color).apply()
     }
 
-    /** The keyboard's palette theme: [KeyboardTheme.App] (match the app's Material theme) by default,
-     * [KeyboardTheme.Classic] for the keyboard's own neutral light/dark colours. */
+    /** The keyboard's palette theme: [KeyboardTheme.App] (match the app's Material theme) by default, or
+     * [KeyboardTheme.Light], [KeyboardTheme.Dark] and [KeyboardTheme.Black] for the keyboard's own neutral
+     * colours independent of the app's Theme mode. Legacy "classic" parses as [KeyboardTheme.App]. */
     fun keyboardTheme(context: Context): KeyboardTheme =
         KeyboardTheme.of(prefs(context).getString(KEY_KEYBOARD_THEME, null))
 

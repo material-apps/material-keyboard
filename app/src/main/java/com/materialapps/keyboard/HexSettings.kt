@@ -381,7 +381,13 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                         }
                     }
                     if (testOnHome) {
-                        PracticeField(practice) { practice = it }
+                        HexPracticeCard(
+                            title = stringResource(R.string.settings_test_keyboard),
+                            supporting = stringResource(R.string.practice_supporting),
+                            placeholder = stringResource(R.string.setup_try_hint),
+                            value = practice,
+                            onValueChange = { practice = it },
+                        )
                     }
                 }
                 Page.Keyboard -> {
@@ -626,7 +632,13 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                     }
                     // With Labs › Keyboard › Test keyboard on Home, the field is on Home instead.
                     if (!testOnHome) {
-                        PracticeField(practice) { practice = it }
+                        HexPracticeCard(
+                            title = stringResource(R.string.settings_test_keyboard),
+                            supporting = stringResource(R.string.practice_supporting),
+                            placeholder = stringResource(R.string.setup_try_hint),
+                            value = practice,
+                            onValueChange = { practice = it },
+                        )
                     }
                 }
                 Page.KeyboardLanguages -> {
@@ -690,6 +702,13 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             )
                         }
                     }
+                    HexPracticeCard(
+                        title = stringResource(R.string.setup_try_title),
+                        supporting = stringResource(R.string.practice_supporting),
+                        placeholder = stringResource(R.string.setup_try_hint),
+                        value = practice,
+                        onValueChange = { practice = it },
+                    )
                 }
                 Page.Languages -> {
                     HexIntro(stringResource(R.string.languages_intro))
@@ -713,6 +732,13 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             card { LanguagePackRow(pack) }
                         }
                     }
+                    HexPracticeCard(
+                        title = stringResource(R.string.setup_try_title),
+                        supporting = stringResource(R.string.practice_supporting),
+                        placeholder = stringResource(R.string.setup_try_hint),
+                        value = practice,
+                        onValueChange = { practice = it },
+                    )
                 }
                 Page.Theme -> ThemePage(
                     themeMode = themeMode,
@@ -722,6 +748,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                     keyboardTheme = keyboardTheme,
                     keyColors = keyColors,
                     keyColor = keyColor,
+                    practice = practice,
                     onThemeMode = { sheet = "theme" },
                     onDynamicColor = { ThemePreferences.setDynamicColor(context, it) },
                     onSeedColor = {
@@ -732,6 +759,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                     onKeyColors = { typing.keyColors = it },
                     onKeyColor = { sheet = "keyColor" },
                     onTextScale = { ThemePreferences.setTextScalePercent(context, it) },
+                    onPractice = { practice = it },
                 )
                 Page.Privacy -> {
                     PrivacyStatement()
@@ -1103,7 +1131,9 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
             title = stringResource(R.string.settings_keyboard_theme),
             options = listOf(
                 ChoiceOption(KeyboardTheme.App, stringResource(R.string.settings_keyboard_theme_app)),
-                ChoiceOption(KeyboardTheme.Classic, stringResource(R.string.settings_keyboard_theme_classic)),
+                ChoiceOption(KeyboardTheme.Light, stringResource(R.string.settings_keyboard_theme_light)),
+                ChoiceOption(KeyboardTheme.Dark, stringResource(R.string.settings_keyboard_theme_dark)),
+                ChoiceOption(KeyboardTheme.Black, stringResource(R.string.settings_keyboard_theme_black)),
             ),
             selected = keyboardTheme,
             onSelect = {
@@ -1311,7 +1341,9 @@ private fun themeModeLabel(mode: ThemeMode): Int = when (mode) {
 
 private fun keyboardThemeLabel(theme: KeyboardTheme): Int = when (theme) {
     KeyboardTheme.App -> R.string.settings_keyboard_theme_app
-    KeyboardTheme.Classic -> R.string.settings_keyboard_theme_classic
+    KeyboardTheme.Light -> R.string.settings_keyboard_theme_light
+    KeyboardTheme.Dark -> R.string.settings_keyboard_theme_dark
+    KeyboardTheme.Black -> R.string.settings_keyboard_theme_black
 }
 
 @Composable
@@ -1323,6 +1355,7 @@ private fun ColumnScope.ThemePage(
     keyboardTheme: KeyboardTheme,
     keyColors: Boolean,
     keyColor: KeyColor,
+    practice: String,
     onThemeMode: () -> Unit,
     onDynamicColor: (Boolean) -> Unit,
     onSeedColor: (Color) -> Unit,
@@ -1330,6 +1363,7 @@ private fun ColumnScope.ThemePage(
     onKeyColors: (Boolean) -> Unit,
     onKeyColor: () -> Unit,
     onTextScale: (Int) -> Unit,
+    onPractice: (String) -> Unit,
 ) {
     val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val colorEnabled = !dynamicAvailable || !dynamicColor
@@ -1471,6 +1505,13 @@ private fun ColumnScope.ThemePage(
             }
         }
     }
+    HexPracticeCard(
+        title = stringResource(R.string.setup_try_title),
+        supporting = stringResource(R.string.practice_supporting),
+        placeholder = stringResource(R.string.setup_try_hint),
+        value = practice,
+        onValueChange = onPractice,
+    )
 }
 
 @Composable
@@ -1559,19 +1600,5 @@ private fun ColumnScope.PrivacyStatement() {
                 }
             }
         }
-    }
-}
-
-/** The Test keyboard… field: Keyboard's practice field, or Home's with Labs › Keyboard › Test keyboard on Home. */
-@Composable
-private fun PracticeField(practice: String, mod: Modifier = Modifier, change: (String) -> Unit) {
-    HexCard(modifier = mod) {
-        OutlinedTextField(
-            value = practice,
-            onValueChange = change,
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
-            label = { Text(stringResource(R.string.settings_test_keyboard)) },
-            maxLines = 4,
-        )
     }
 }

@@ -109,8 +109,8 @@ class HexKeyboard : InputMethodService() {
     }
     /** Labs › Keyboard › Emoji search's index, read the first time a search opens. */
     internal val emojiSearchIndex by lazy { EmojiSearchIndex(assets, words) }
-    /** Settings › Theme or Keyboard › Keyboard theme changed (mode, Dynamic colour, seed or Classic/App): the
-     * keyboard is built again in the new palette, and the navigation bar matches it. */
+    /** Settings › Theme or Keyboard › Keyboard theme changed (mode, Dynamic colour, seed or the keyboard theme):
+     * the keyboard is built again in the new palette, and the navigation bar matches it. */
     private val themeChanged = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == ThemePreferences.KEY_THEME || key == ThemePreferences.KEY_DYNAMIC ||
             key == ThemePreferences.KEY_SEED || key == ThemePreferences.KEY_KEYBOARD_THEME) retheme()
@@ -275,8 +275,8 @@ class HexKeyboard : InputMethodService() {
         // the strip, the keys or their orientation-dependent sizes.
         view?.applyOneHanded()
         if (view != null && (compactShown != hardwareStrip() || orientationChanged)) rebuildView()
-        // The phone switched between day and night: the keyboard palette (Classic's resources, or the App palette
-        // following the system) changes with it, once the new configuration has settled.
+        // The phone switched between day and night: the keyboard palette (the App palette following the system,
+        // or an independent Light/Dark/Black palette) changes with it, once the new configuration has settled.
         else if (view != null && nightChanged) view?.post { retheme() }
     }
 
@@ -290,7 +290,8 @@ class HexKeyboard : InputMethodService() {
         viewing = true; watchClipboard()
     }
 
-    /** The palette the keyboard draws in now: the app theme's Material You palette, or Classic. */
+    /** The palette the keyboard draws in now: the app theme's Material You palette, or the keyboard's own
+     * Light/Dark/Black neutral palette. */
     private fun currentPalette(): KeyboardPalette = KeyboardPalettes.resolve(this)
 
     /** HexIme's navigation bar colour and icon tint reach the window once, in the light or dark mode it was made in;

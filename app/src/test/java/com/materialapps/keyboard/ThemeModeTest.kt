@@ -69,9 +69,15 @@ class ThemeModeTest {
         assertTrue(palette.contains("private const val BLACK_HIGH = 0xFF171717.toInt()"))
         assertTrue(palette.contains("private const val BLACK_HIGHEST = 0xFF1D1D1D.toInt()"))
         assertTrue(palette.contains("lightBars = !dark"))
-        // Classic resolves its colours through the night/day configuration context, not context.getColor directly.
+        // Neutral Light/Dark/Black resolve colours through the night/day configuration context, not context.getColor directly.
         assertTrue(palette.contains("val night = context.nightContext(dark)"))
         assertTrue(palette.contains("fun c(id: Int) = night.getColor(id)"))
+        // Keyboard themes independent of the app theme: Light is always light; Dark/Black are always dark.
+        assertTrue(palette.contains("fun isDark(context: Context, theme: KeyboardTheme): Boolean"))
+        assertTrue(palette.contains("KeyboardTheme.Light -> false"))
+        assertTrue(palette.contains("KeyboardTheme.Dark, KeyboardTheme.Black -> true"))
+        assertTrue(palette.contains("private fun neutral(context: Context, theme: KeyboardTheme): KeyboardPalette"))
+        assertTrue(palette.contains("KeyboardTheme.Light, KeyboardTheme.Dark, KeyboardTheme.Black -> neutral(context, theme)"))
     }
 
     @Test fun emojiPickerFollowsPaletteDarkAndWindowThemeIsAppliedAtLaunch() {
