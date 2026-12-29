@@ -121,15 +121,17 @@ packs download only when you choose.
   keyboard palette's dark state, so it matches forced dark and Black modes.
   The keyboard updates with the seed, Material You, theme mode and system
   night mode.
-- Stock Material 3 settings rows, shared bottom-sheet choice pickers, and
-  an About page with privacy, support, contact, and license links (a Toast
-  says when no app can open a link). Licence files have friendly titles, and
-  every settings top app bar title can wrap to two lines. Words files open in
-  the review screen from Files, mail, the share sheet, or Settings › Keyboard
-  › Typing › Words.
+- Stock Material 3 settings rows and a shared Compose UI kit (`ui/HexUi.kt`:
+  scaffold/top bar, segmented 16dp cards, rows, switches, sliders and shared
+  bottom-sheet choice pickers) used across Setup, every Settings page, About
+  and the words review screen. About has privacy, support, contact, and
+  license links (a Toast says when no app can open a link). Licence files
+  have friendly titles, and every settings top app bar title can wrap to two
+  lines. Words files open in the review screen from Files, mail, the share
+  sheet, or Settings › Keyboard › Typing › Words.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  All 471 default translatable strings (459 strings and 12 plurals),
+  All 472 default translatable strings (460 strings and 12 plurals),
   including the action bar, one-handed mode, clipboard retention, menu,
   undo/redo, keyboard theme, onboarding, settings, language-pack and licence
   strings, are translated across all 20 locales; missing future strings fall

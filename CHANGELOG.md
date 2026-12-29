@@ -8,6 +8,10 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [0.1.42] - 2026-12-29
+
 ### Added
 
 - Settings › Theme › Theme mode gained Black, which forces the dark scheme
@@ -16,8 +20,8 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
   keyboard follows it: Match app theme draws a true-black keyboard surface
   with near-black keys, modifiers and pop-ups, while Classic uses its night
   neutral keys on a true-black keyboard and page.
-- New default English string `theme_black` ("Black"), pending translation
-  in the locale folders.
+- New default English string `theme_black` ("Black"), translated across all
+  20 locales.
 - Shared Compose UI kit (`ui/HexUi.kt`): one `HexScaffold`/`HexTopBar`
   (720dp cap, 16dp padding, 24dp section rhythm, optional bottom action bar),
   `HexSection`/`HexIntro`, segmented `HexCard`/`HexCards` stacks that compute
@@ -49,6 +53,9 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
   files use `HexSwitchRow`, `HexSlider` and `HexRow`/`HexClickableRow` with
   consistent 16dp padding and no in-card dividers. All states, links,
   preference wiring and strings are unchanged; no new strings.
+- Translations: all 472 default translatable keys (460 strings and 12
+  plurals) are translated across all 20 locales (English default plus the 19
+  locale folders), including `theme_black` ("Black").
 
 ### Fixed
 
@@ -639,7 +646,8 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.41...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.42...HEAD
+[0.1.42]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.42
 [0.1.41]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.41
 [0.1.40]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.40
 [0.1.39]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.39
