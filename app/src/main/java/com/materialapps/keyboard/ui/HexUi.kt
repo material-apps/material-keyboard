@@ -37,6 +37,7 @@ import com.materialapps.keyboard.keyboardBarColor
 import com.materialapps.keyboard.keyboardCardColor
 import com.materialapps.keyboard.keyboardPageColor
 import com.materialapps.keyboard.keyboardSheetColor
+import com.materialapps.keyboard.none
 import com.materialapps.keyboard.settingsBottom
 import com.materialapps.keyboard.settingsTop
 import com.materialapps.keyboard.sheetTop
