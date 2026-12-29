@@ -39,6 +39,16 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 - Disabled settings rows (last enabled keyboard language, unavailable dynamic
   color, Material You seed swatches) dim uniformly to 38% alpha and expose
   disabled semantics instead of using colour alone.
+- About, the words-file review screen (`WordsSheet`) and the Key click,
+  Keypress vibration, Delete words when held and SwiftKey words row files now
+  use the shared Compose UI kit: About replaces its 28dp cards with
+  `HexSection`/`HexCards` 16dp segmented cards and a `HexInfoCard`
+  description, kit link rows and an RTL-safe 48dp contact row; the words
+  review screen uses `HexScaffold` with kit switches, rows, sections and
+  info cards, RTL-safe clash radios and end-aligned wrapping buttons; the row
+  files use `HexSwitchRow`, `HexSlider` and `HexRow`/`HexClickableRow` with
+  consistent 16dp padding and no in-card dividers. All states, links,
+  preference wiring and strings are unchanged; no new strings.
 
 ### Fixed
 

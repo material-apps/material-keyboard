@@ -5,31 +5,25 @@ import android.os.Handler
 import android.os.Looper
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
 import kotlin.concurrent.thread
 import com.materialapps.keyboard.R
 import com.materialapps.keyboard.typing.ImportedWords
 import com.materialapps.keyboard.typing.TypingPreferences
+import com.materialapps.keyboard.ui.*
 
 /** Labs › Keyboard › SwiftKey words (#2802), inside the Keyboard group's card: the toggle, Import words…
  * while it is on, and Remove imported words while any are kept, even with the toggle off. */
@@ -70,50 +64,50 @@ internal fun ImportedWordsRows(typing: TypingPreferences, revision: Int) {
     }
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) importFrom(uri) }
     LaunchedEffect(on) { if (!on) status = null }
-    ListItem(
-        modifier = Modifier.toggleable(value = on, role = Role.Switch) { typing.importedWords = it },
-        headlineContent = { Text(stringResource(R.string.imported_words)) },
-        supportingContent = { Text(stringResource(R.string.imported_words_detail)) },
-        trailingContent = { Switch(checked = on, onCheckedChange = null) },
+    HexSwitchRow(
+        title = stringResource(R.string.imported_words),
+        supporting = stringResource(R.string.imported_words_detail),
+        checked = on,
+        onCheckedChange = { typing.importedWords = it },
     )
     if (on) {
-        HorizontalDivider(Modifier.padding(start = 16.dp))
         val importSupporting = if (kept > 0) {
             res.getQuantityString(R.plurals.imported_words_kept, kept, number.format(kept))
         } else {
             stringResource(R.string.imported_words_import_detail)
         }
-        ListItem(
-            modifier = Modifier.clickable(role = Role.Button) { if (!busy) open.launch(arrayOf("*/*")) },
-            headlineContent = { Text(stringResource(R.string.imported_words_import)) },
-            supportingContent = { Text(importSupporting) },
-            trailingContent = {
-                if (busy) {
+        if (busy) {
+            HexRow(
+                title = stringResource(R.string.imported_words_import),
+                supporting = importSupporting,
+                trailing = {
                     CircularProgressIndicator(
                         modifier = Modifier.size(20.dp),
                         strokeWidth = 2.dp,
                     )
-                } else {
-                    Icon(painterResource(R.drawable.ic_chevron_right), null,
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            },
-        )
+                },
+            )
+        } else {
+            HexClickableRow(
+                title = stringResource(R.string.imported_words_import),
+                supporting = importSupporting,
+                onClick = { open.launch(arrayOf("*/*")) },
+            )
+        }
         // An import's result can run to three sentences: shown in full under the row, not cut to the note's two lines.
         status?.let {
             Text(
                 text = it,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
             )
         }
     }
     if (kept > 0) {
-        HorizontalDivider(Modifier.padding(start = 16.dp))
-        ListItem(
-            modifier = Modifier.clickable(role = Role.Button) { removing = true },
-            headlineContent = { Text(stringResource(R.string.imported_words_remove)) },
+        HexClickableRow(
+            title = stringResource(R.string.imported_words_remove),
+            onClick = { removing = true },
         )
     }
     if (removing) {

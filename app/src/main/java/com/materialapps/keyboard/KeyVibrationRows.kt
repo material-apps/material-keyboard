@@ -3,28 +3,21 @@ package com.materialapps.keyboard
 import android.os.Build
 import android.os.Vibrator
 import android.os.VibratorManager
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.ListItem
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 import com.materialapps.keyboard.keyboard.KeyVibration
 import com.materialapps.keyboard.keyboard.Tap
 import com.materialapps.keyboard.keyboard.tap
 import com.materialapps.keyboard.typing.TypingPreferences
+import com.materialapps.keyboard.ui.*
 
 /** Keyboard › Keys & feedback › Keypress vibration strength (#3319): the toggle and, while it is on, a 5–100% slider
  * that taps at the strength shown as it moves, through the keys' own gate (Hex's Haptics switch, then Android's touch
@@ -42,11 +35,11 @@ internal fun KeyVibrationRows(typing: TypingPreferences, revision: Int) {
         else @Suppress("DEPRECATION") context.getSystemService(Vibrator::class.java)
         vibrator?.hasAmplitudeControl() == true
     }
-    ListItem(
-        modifier = Modifier.toggleable(value = on, role = Role.Switch) { typing.keyVibration = it },
-        headlineContent = { Text(stringResource(R.string.key_vibration)) },
-        supportingContent = { Text(stringResource(R.string.key_vibration_detail)) },
-        trailingContent = { Switch(checked = on, onCheckedChange = null) },
+    HexSwitchRow(
+        title = stringResource(R.string.key_vibration),
+        supporting = stringResource(R.string.key_vibration_detail),
+        checked = on,
+        onCheckedChange = { typing.keyVibration = it },
     )
     if (!on) return
     if (!scales) {
@@ -60,29 +53,17 @@ internal fun KeyVibrationRows(typing: TypingPreferences, revision: Int) {
     }
     val name = stringResource(R.string.key_vibration)
     val shown = stringResource(R.string.key_vibration_percent, percent)
-    Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
-        Row(Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Slider(
-                value = percent.toFloat(),
-                onValueChange = { v ->
-                    val p = KeyVibration.clamp((v / KeyVibration.STEP).roundToInt() * KeyVibration.STEP)
-                    if (p != percent) { percent = p; tap(context, typing.haptics, Tap.Press, p) }
-                },
-                onValueChangeFinished = { typing.keyVibrationPercent = percent },
-                valueRange = KeyVibration.MIN.toFloat()..KeyVibration.MAX.toFloat(),
-                steps = (KeyVibration.MAX - KeyVibration.MIN) / KeyVibration.STEP - 1,
-                modifier = Modifier.weight(1f).semantics {
-                    contentDescription = name
-                    stateDescription = shown
-                },
-            )
-            Text(
-                text = shown,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.widthIn(min = 44.dp),
-            )
-        }
-    }
+    HexSlider(
+        name = name,
+        valueText = shown,
+        value = percent.toFloat(),
+        onValueChange = { v ->
+            val p = KeyVibration.clamp((v / KeyVibration.STEP).roundToInt() * KeyVibration.STEP)
+            if (p != percent) { percent = p; tap(context, typing.haptics, Tap.Press, p) }
+        },
+        valueRange = KeyVibration.MIN.toFloat()..KeyVibration.MAX.toFloat(),
+        steps = (KeyVibration.MAX - KeyVibration.MIN) / KeyVibration.STEP - 1,
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+        onValueChangeFinished = { typing.keyVibrationPercent = percent },
+    )
 }
