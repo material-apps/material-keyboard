@@ -18,9 +18,34 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
   neutral keys on a true-black keyboard and page.
 - New default English string `theme_black` ("Black"), pending translation
   in the locale folders.
+- Shared Compose UI kit (`ui/HexUi.kt`): one `HexScaffold`/`HexTopBar`
+  (720dp cap, 16dp padding, 24dp section rhythm, optional bottom action bar),
+  `HexSection`/`HexIntro`, segmented `HexCard`/`HexCards` stacks that compute
+  card corners from the rows actually shown, `HexRow`/`HexClickableRow`,
+  `HexSwitchRow`/`HexRadioRow`/`HexCheckboxRow`, `HexSlider`, the shared
+  `ChoiceSheet`, `HexInfoCard`, `HexPreviewSurface` and `HexDocument`.
+
+### Changed
+
+- Setup and every Settings page now use the shared UI kit for one coherent
+  look: Labs, App language, Privacy labs and the licence-file list moved from
+  single cards with in-card dividers to the same segmented 16dp card stacks as
+  Keyboard/Theme; page intros use one paragraph style; Theme drops its nested
+  column and Text size gains a preview surface above the slider; Setup uses
+  the kit scaffold with 16dp padding, a framed practice field, a grouped
+  welcome status block, a kit-styled language-pack suggestion card and
+  consistent bottom actions, with auto-advance shortened from 800 ms to
+  600 ms.
+- Disabled settings rows (last enabled keyboard language, unavailable dynamic
+  color, Material You seed swatches) dim uniformly to 38% alpha and expose
+  disabled semantics instead of using colour alone.
 
 ### Fixed
 
+- Keyboard › Typing no longer breaks its rounded card corners when Autocorrect
+  or Clipboard history (and their conditional rows) change: the card stack
+  computes card positions from the actual rows, removing the `typingCount`
+  arithmetic precedence bug. Conditional dividers in Labs are gone.
 - The Classic keyboard palette now follows Settings › Theme mode instead of
   only the phone's night setting, and the emoji panel's theme follows the
   keyboard palette's dark state, so forced dark and Black no longer show a

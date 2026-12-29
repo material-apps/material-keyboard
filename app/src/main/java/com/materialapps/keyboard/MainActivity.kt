@@ -55,6 +55,7 @@ import com.materialapps.keyboard.typing.TypingPackInstaller
 import com.materialapps.keyboard.typing.TypingPacks
 import com.materialapps.keyboard.typing.TypingPreferences
 import com.materialapps.keyboard.typing.systemLocales
+import com.materialapps.keyboard.ui.*
 
 /** Setup's remembered choices: the language-pack suggestion dismissed for a language code, so it does not come
  * back on every fresh launch. Nothing else is stored. */
@@ -133,34 +134,32 @@ class MainActivity : ComponentActivity() {
                 val motion = MaterialTheme.motionScheme
                 val spatial = motion.defaultSpatialSpec<Float>()
                 val effects = motion.fastEffectsSpec<Float>()
-                Surface(Modifier.fillMaxSize(), color = keyboardPageColor()) {
-                    AnimatedContent(
-                        targetState = page,
-                        transitionSpec = {
-                            val forward = targetState > initialState
-                            if (forward) {
-                                (fadeIn(effects) + scaleIn(spatial, initialScale = 0.94f)) togetherWith
-                                    (fadeOut(effects) + scaleOut(spatial, targetScale = 0.98f))
-                            } else {
-                                (fadeIn(effects) + scaleIn(spatial, initialScale = 0.98f)) togetherWith
-                                    (fadeOut(effects) + scaleOut(spatial, targetScale = 0.94f))
-                            }
-                        },
-                        label = "setupRoute",
-                        modifier = Modifier.fillMaxSize(),
-                    ) { currentPage ->
-                        if (currentPage == 3) {
-                            HexSettings(setup, typing, { go(it) },
-                                { startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
-                                startPage = startPage)
+                AnimatedContent(
+                    targetState = page,
+                    transitionSpec = {
+                        val forward = targetState > initialState
+                        if (forward) {
+                            (fadeIn(effects) + scaleIn(spatial, initialScale = 0.94f)) togetherWith
+                                (fadeOut(effects) + scaleOut(spatial, targetScale = 0.98f))
                         } else {
-                            SetupScreen(currentPage, setup, ::go,
-                                autoAdvance = autoAdvance,
-                                showUp = currentPage == 2 || fromHome,
-                                up = { if (currentPage == 2) go(1) else go(3) },
-                                enable = { enabling = true; startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
-                                choose = { imm.showInputMethodPicker() })
+                            (fadeIn(effects) + scaleIn(spatial, initialScale = 0.98f)) togetherWith
+                                (fadeOut(effects) + scaleOut(spatial, targetScale = 0.94f))
                         }
+                    },
+                    label = "setupRoute",
+                    modifier = Modifier.fillMaxSize(),
+                ) { currentPage ->
+                    if (currentPage == 3) {
+                        HexSettings(setup, typing, { go(it) },
+                            { startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
+                            startPage = startPage)
+                    } else {
+                        SetupScreen(currentPage, setup, ::go,
+                            autoAdvance = autoAdvance,
+                            showUp = currentPage == 2 || fromHome,
+                            up = { if (currentPage == 2) go(1) else go(3) },
+                            enable = { enabling = true; startActivity(Intent(Settings.ACTION_INPUT_METHOD_SETTINGS)) },
+                            choose = { imm.showInputMethodPicker() })
                     }
                 }
             }
@@ -213,131 +212,70 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, autoAdvance:
     var dismissedPack by rememberSaveable { mutableStateOf(SetupPrefs.dismissedPack(context)) }
     val keyboard = LocalSoftwareKeyboardController.current
     val practice = page == 2
-    Surface(Modifier.fillMaxSize(), color = keyboardPageColor()) {
-        Scaffold(
-            containerColor = keyboardPageColor(),
-            topBar = {
-                TopAppBar(
-                    title = {
-                        if (practice) {
-                            Text(
-                                text = stringResource(R.string.setup_try_title),
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        } else {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_keyboard),
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(24.dp),
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                Text(
-                                    text = stringResource(R.string.app_name),
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            }
-                        }
-                    },
-                    navigationIcon = {
-                        if (showUp) {
-                            IconButton(onClick = up) {
-                                Icon(
-                                    painter = painterResource(R.drawable.ic_back),
-                                    contentDescription = stringResource(R.string.back),
-                                )
-                            }
-                        }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = keyboardBarColor()),
-                )
-            },
-        ) { inner ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(inner)
-                    .consumeWindowInsets(inner)
-                    .imePadding(),
-                contentAlignment = Alignment.TopCenter,
-            ) {
-                Column(
-                    modifier = Modifier
-                        .widthIn(max = ContentMaxWidth)
-                        .fillMaxWidth()
-                        .fillMaxHeight()
-                        .padding(horizontal = 20.dp),
+    HexScaffold(
+        title = if (practice) {
+            stringResource(R.string.setup_try_title)
+        } else {
+            stringResource(R.string.app_name)
+        },
+        onBack = if (showUp) up else null,
+        titleIcon = !practice,
+        bottomBar = {
+            if (practice) {
+                Button(
+                    onClick = { keyboard?.hide(); go(3) },
+                    modifier = Modifier.fillMaxWidth(),
                 ) {
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxWidth()
-                            .verticalScroll(rememberScrollState())
-                            .padding(top = 12.dp, bottom = 16.dp),
+                    Text(stringResource(R.string.setup_done))
+                }
+            } else if (setup.ready) {
+                // Setup already done here: Done leaves for Home, Try it stays as the secondary way in.
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = { go(3) },
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
-                        if (practice) {
-                            Practice(text, { text = it }, setup, choose)
-                        } else {
-                            // Moves on by itself once the keyboard is ready (also when setup is re-run with it
-                            // already enabled); not after Back returns from Try, so Back stays on this page.
-                            LaunchedEffect(setup.ready, autoAdvance) {
-                                if (autoAdvance && setup.ready) { delay(800); go(2) }
-                            }
-                            Welcome(setup)
-                            suggestedPack?.let { pack ->
-                                if (pack.code != dismissedPack) {
-                                    Spacer(Modifier.height(16.dp))
-                                    LanguagePackSuggestion(pack) {
-                                        dismissedPack = pack.code
-                                        SetupPrefs.dismissPack(context, pack.code)
-                                    }
-                                }
-                            }
-                        }
+                        Text(stringResource(R.string.setup_done))
                     }
-                    if (practice) {
-                        Button(
-                            onClick = { keyboard?.hide(); go(3) },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Text(stringResource(R.string.setup_done))
-                        }
-                    } else if (setup.ready) {
-                        // Setup already done here: Done leaves for Home, Try it stays as the secondary way in.
-                        Column(Modifier.fillMaxWidth()) {
-                            Button(
-                                onClick = { go(3) },
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Text(stringResource(R.string.setup_done))
-                            }
-                            Spacer(Modifier.height(8.dp))
-                            OutlinedButton(
-                                onClick = { go(2) },
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Text(stringResource(R.string.setup_next_try))
-                            }
-                        }
-                    } else {
-                        val next = setup.next
-                        Button(
-                            onClick = {
-                                when (next) {
-                                    Next.Keyboard -> enable()
-                                    Next.Choose -> choose()
-                                    Next.Try -> go(2)
-                                }
-                            },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Text(stringResource(next.label))
-                        }
+                    OutlinedButton(
+                        onClick = { go(2) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text(stringResource(R.string.setup_next_try))
                     }
-                    Spacer(Modifier.height(12.dp))
+                }
+            } else {
+                val next = setup.next
+                Button(
+                    onClick = {
+                        when (next) {
+                            Next.Keyboard -> enable()
+                            Next.Choose -> choose()
+                            Next.Try -> go(2)
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(next.label))
+                }
+            }
+        },
+    ) {
+        if (practice) {
+            Practice(text, { text = it }, setup, choose)
+        } else {
+            // Moves on by itself once the keyboard is ready (also when setup is re-run with it
+            // already enabled); not after Back returns from Try, so Back stays on this page.
+            LaunchedEffect(setup.ready, autoAdvance) {
+                if (autoAdvance && setup.ready) { delay(600); go(2) }
+            }
+            Welcome(setup)
+            suggestedPack?.let { pack ->
+                if (pack.code != dismissedPack) {
+                    LanguagePackSuggestion(pack) {
+                        dismissedPack = pack.code
+                        SetupPrefs.dismissPack(context, pack.code)
+                    }
                 }
             }
         }
@@ -346,114 +284,129 @@ private fun SetupScreen(page: Int, setup: Setup, go: (Int) -> Unit, autoAdvance:
 
 @Composable
 private fun Welcome(setup: Setup) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Spacer(Modifier.height(12.dp))
-        Box(
-            modifier = Modifier
-                .size(80.dp)
-                .clip(MaterialTheme.shapes.full)
-                .background(MaterialTheme.colorScheme.primaryContainer),
-            contentAlignment = Alignment.Center,
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_keyboard),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                modifier = Modifier.size(40.dp),
+            Spacer(Modifier.height(8.dp))
+            Box(
+                modifier = Modifier
+                    .size(80.dp)
+                    .clip(MaterialTheme.shapes.full)
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_keyboard),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(40.dp),
+                )
+            }
+            Spacer(Modifier.height(16.dp))
+            Text(
+                text = stringResource(R.string.setup_welcome_title),
+                style = MaterialTheme.typography.headlineLargeEmphasized,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center,
             )
+            Spacer(Modifier.height(12.dp))
+            OnDevice()
         }
-        Spacer(Modifier.height(16.dp))
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            HexCard {
+                val trailing: (@Composable () -> Unit)? = if (setup.chosen) {
+                    {
+                        Text(
+                            text = stringResource(R.string.setup_ready),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                } else {
+                    null
+                }
+                HexRow(
+                    title = stringResource(R.string.setup_keyboard),
+                    supporting = stringResource(when {
+                        setup.chosen -> R.string.setup_keyboard_chosen
+                        setup.enabled -> R.string.setup_keyboard_enabled
+                        else -> R.string.setup_keyboard_off
+                    }),
+                    leading = {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_keyboard),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    },
+                    trailing = trailing,
+                )
+            }
+            // Said before Android's own warning, which every keyboard gets, so it isn't a surprise.
+            if (setup.next == Next.Keyboard) {
+                Text(
+                    text = stringResource(R.string.setup_keyboard_warning),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 4.dp),
+                )
+            }
+        }
         Text(
-            text = stringResource(R.string.setup_welcome_title),
-            style = MaterialTheme.typography.headlineLargeEmphasized,
-            color = MaterialTheme.colorScheme.onSurface,
-            textAlign = TextAlign.Center,
-        )
-        Spacer(Modifier.height(12.dp))
-        OnDevice()
-    }
-    Spacer(Modifier.height(24.dp))
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.contentCard,
-        color = keyboardCardColor(),
-    ) {
-        SetupRow(
-            title = stringResource(R.string.setup_keyboard),
-            note = stringResource(when {
-                setup.chosen -> R.string.setup_keyboard_chosen
-                setup.enabled -> R.string.setup_keyboard_enabled
-                else -> R.string.setup_keyboard_off
-            }),
-            ready = setup.chosen,
-        )
-    }
-    // Said before Android's own warning, which every keyboard gets, so it isn't a surprise.
-    if (setup.next == Next.Keyboard) {
-        Spacer(Modifier.height(12.dp))
-        Text(
-            text = stringResource(R.string.setup_keyboard_warning),
-            style = MaterialTheme.typography.bodyMedium,
+            text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
+            style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 4.dp),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
         )
     }
-    Spacer(Modifier.height(16.dp))
-    Text(
-        text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth(),
-    )
 }
 
 /** The try page: a field with Material Keyboard up, to type in before choosing it for good. */
 @Composable
 private fun Practice(text: String, change: (String) -> Unit, setup: Setup, choose: () -> Unit) {
     val keyboard = LocalSoftwareKeyboardController.current
-    Spacer(Modifier.height(12.dp))
-    Text(
-        text = stringResource(R.string.setup_try_detail),
-        style = MaterialTheme.typography.bodyLarge,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-    if (!setup.chosen) {
-        // Nothing to type on yet: ask for Material Keyboard first instead of bringing up whichever keyboard is
-        // currently active.
-        Spacer(Modifier.height(12.dp))
+    val focus = remember { FocusRequester() }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(
-            text = stringResource(R.string.setup_choose_hex_detail),
-            style = MaterialTheme.typography.bodyMedium,
+            text = stringResource(R.string.setup_try_detail),
+            style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Spacer(Modifier.height(8.dp))
-        Button(
-            onClick = choose,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Text(stringResource(R.string.setup_choose_hex))
+        if (!setup.chosen) {
+            // Nothing to type on yet: ask for Material Keyboard first instead of bringing up whichever keyboard is
+            // currently active.
+            Text(
+                text = stringResource(R.string.setup_choose_hex_detail),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Button(
+                onClick = choose,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.setup_choose_hex))
+            }
+        }
+        HexCard {
+            OutlinedTextField(
+                value = text,
+                onValueChange = change,
+                modifier = Modifier.fillMaxWidth().padding(16.dp).focusRequester(focus),
+                enabled = setup.chosen,
+                label = { Text(stringResource(R.string.setup_try_label)) },
+                placeholder = { Text(stringResource(R.string.setup_try_hint)) },
+                minLines = 2,
+                maxLines = 4,
+                keyboardOptions = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.Sentences,
+                    imeAction = ImeAction.None,
+                ),
+            )
         }
     }
-    Spacer(Modifier.height(20.dp))
-    val focus = remember { FocusRequester() }
-    OutlinedTextField(
-        value = text,
-        onValueChange = change,
-        modifier = Modifier.fillMaxWidth().focusRequester(focus),
-        enabled = setup.chosen,
-        label = { Text(stringResource(R.string.setup_try_label)) },
-        placeholder = { Text(stringResource(R.string.setup_try_hint)) },
-        minLines = 2,
-        maxLines = 4,
-        keyboardOptions = KeyboardOptions(
-            capitalization = KeyboardCapitalization.Sentences,
-            imeAction = ImeAction.None,
-        ),
-    )
     val windowFocused = LocalWindowInfo.current.isWindowFocused
     LaunchedEffect(setup.chosen, windowFocused) {
         if (setup.chosen && windowFocused) { focus.requestFocus(); keyboard?.show() }
@@ -476,109 +429,82 @@ private fun LanguagePackSuggestion(pack: PackInfo, onDismiss: () -> Unit) {
     val state = TypingPackInstaller.state(context, pack.code)
     val name = Spoken.matching(pack.code)?.label ?: pack.name
     val size = Formatter.formatShortFileSize(context, pack.sizeBytes)
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.contentCard,
-        colors = CardDefaults.cardColors(containerColor = keyboardCardColor()),
-    ) {
-        Column(Modifier.fillMaxWidth().padding(16.dp)) {
-            if (state == PackInstallState.Installed) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(painterResource(R.drawable.ic_check), null, Modifier.size(16.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(R.string.setup_language_pack_installed, name),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                }
-            } else {
+    HexInfoCard {
+        if (state == PackInstallState.Installed) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_check),
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                )
+                Spacer(Modifier.width(8.dp))
                 Text(
-                    text = stringResource(R.string.setup_language_pack_title, name),
+                    text = stringResource(R.string.setup_language_pack_installed, name),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
-                Spacer(Modifier.height(4.dp))
+            }
+        } else {
+            Text(
+                text = stringResource(R.string.setup_language_pack_title, name),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = stringResource(R.string.setup_language_pack_detail, size),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (state is PackInstallState.Downloading) {
+                val total = if (state.total > 0) state.total else pack.sizeBytes
+                val fraction = (state.bytes.toFloat() / total).coerceIn(0f, 1f)
+                val percent = ((state.bytes * 100) / total).toInt().coerceIn(0, 100)
+                Spacer(Modifier.height(12.dp))
+                LinearProgressIndicator(
+                    progress = { fraction },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(Modifier.height(6.dp))
                 Text(
-                    text = stringResource(R.string.setup_language_pack_detail, size),
+                    text = stringResource(R.string.languages_downloading, percent),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+            }
+            if (state is PackInstallState.Error) {
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = stringResource(R.string.languages_download_failed),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            // Wraps at 320dp or large fonts instead of clipping a translated button label.
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 if (state is PackInstallState.Downloading) {
-                    val total = if (state.total > 0) state.total else pack.sizeBytes
-                    val fraction = (state.bytes.toFloat() / total).coerceIn(0f, 1f)
-                    val percent = ((state.bytes * 100) / total).toInt().coerceIn(0, 100)
-                    Spacer(Modifier.height(10.dp))
-                    LinearProgressIndicator(
-                        progress = { fraction },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        text = stringResource(R.string.languages_downloading, percent),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                if (state is PackInstallState.Error) {
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.languages_download_failed),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                Spacer(Modifier.height(8.dp))
-                // Wraps at 320dp or large fonts instead of clipping a translated button label.
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    if (state is PackInstallState.Downloading) {
-                        TextButton(onClick = { TypingPackInstaller.cancel(pack.code) }) {
-                            Text(stringResource(R.string.languages_cancel))
-                        }
-                    } else {
-                        TextButton(onClick = onDismiss) {
-                            Text(stringResource(R.string.setup_language_pack_not_now))
-                        }
-                        Button(onClick = { TypingPackInstaller.install(context, pack) }) {
-                            Text(stringResource(
-                                if (state is PackInstallState.Error) R.string.languages_retry
-                                else R.string.languages_download,
-                            ))
-                        }
+                    TextButton(onClick = { TypingPackInstaller.cancel(pack.code) }) {
+                        Text(stringResource(R.string.languages_cancel))
+                    }
+                } else {
+                    TextButton(onClick = onDismiss) {
+                        Text(stringResource(R.string.setup_language_pack_not_now))
+                    }
+                    Button(onClick = { TypingPackInstaller.install(context, pack) }) {
+                        Text(stringResource(
+                            if (state is PackInstallState.Error) R.string.languages_retry
+                            else R.string.languages_download,
+                        ))
                     }
                 }
             }
         }
     }
-}
-
-@Composable
-private fun SetupRow(title: String, note: String, ready: Boolean) {
-    ListItem(
-        leadingContent = {
-            Icon(
-                painter = painterResource(R.drawable.ic_keyboard),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        },
-        headlineContent = { Text(title) },
-        supportingContent = { Text(note) },
-        trailingContent = if (ready) {
-            {
-                Text(
-                    text = stringResource(R.string.setup_ready),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.labelLarge,
-                )
-            }
-        } else {
-            null
-        },
-    )
 }
 
 /** "100% on device", as the welcome page had it. */

@@ -28,7 +28,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -72,6 +71,7 @@ import com.materialapps.keyboard.typing.resolveLayout
 import com.materialapps.keyboard.typing.systemLocales
 import com.materialapps.keyboard.words.ImportedWordsRows
 import com.materialapps.keyboard.words.WordsActivity
+import com.materialapps.keyboard.ui.*
 
 private enum class Page(val title: Int) {
     Home(R.string.app_name), Keyboard(R.string.settings_keyboard), KeyboardLanguages(R.string.settings_keyboard_languages),
@@ -150,291 +150,6 @@ private fun licenceTitleRes(file: String) = when (file) {
 @Composable
 private fun licenceTitle(file: String): String =
     licenceTitleRes(file)?.let { stringResource(it) } ?: file
-
-private data class ChoiceOption<T>(val value: T, val label: String, val detail: String? = null)
-
-/** The shared choice selection sheet: stock ModalBottomSheet, no drag handle, stock rows. */
-@Composable
-private fun <T> ChoiceSheet(
-    title: String,
-    options: List<ChoiceOption<T>>,
-    selected: T,
-    onSelect: (T) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-        shape = MaterialTheme.shapes.sheetTop,
-        containerColor = keyboardSheetColor(),
-        dragHandle = null,
-    ) {
-        Column(Modifier.fillMaxWidth().navigationBarsPadding().padding(bottom = 16.dp)) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 24.dp, bottom = 8.dp),
-            )
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 440.dp)
-                    .verticalScroll(rememberScrollState())
-                    .selectableGroup(),
-            ) {
-                options.forEach { option ->
-                    val chosen = option.value == selected
-                    val detail = option.detail
-                    val supporting: (@Composable () -> Unit)? = if (detail != null) {
-                        { Text(detail) }
-                    } else {
-                        null
-                    }
-                    ListItem(
-                        modifier = Modifier.selectable(
-                            selected = chosen,
-                            role = Role.RadioButton,
-                        ) {
-                            onSelect(option.value)
-                        },
-                        headlineContent = {
-                            Text(
-                                text = option.label,
-                                style = if (chosen) {
-                                    MaterialTheme.typography.bodyLargeEmphasized
-                                } else {
-                                    MaterialTheme.typography.bodyLarge
-                                },
-                            )
-                        },
-                        supportingContent = supporting,
-                        trailingContent = { RadioButton(selected = chosen, onClick = null) },
-                    )
-                }
-            }
-        }
-    }
-}
-
-private enum class CardPosition { Single, Top, Middle, Bottom }
-
-private fun cardPosition(index: Int, count: Int): CardPosition = when {
-    count <= 1 -> CardPosition.Single
-    index <= 0 -> CardPosition.Top
-    index >= count - 1 -> CardPosition.Bottom
-    else -> CardPosition.Middle
-}
-
-/** Segmented settings card (STYLE.md §10): 16dp outer corners and 4dp gaps between cards. */
-@Composable
-private fun SettingsCard(
-    position: CardPosition = CardPosition.Single,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    val shape = when (position) {
-        CardPosition.Single -> MaterialTheme.shapes.large
-        CardPosition.Top -> MaterialTheme.shapes.settingsTop
-        CardPosition.Middle -> MaterialTheme.shapes.none
-        CardPosition.Bottom -> MaterialTheme.shapes.settingsBottom
-    }
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = shape,
-        color = keyboardCardColor(),
-    ) {
-        Column(Modifier.fillMaxWidth(), content = content)
-    }
-}
-
-/** Collection-approved 18dp content card for information and documents. */
-@Composable
-private fun ContentCard(content: @Composable ColumnScope.() -> Unit) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.contentCard,
-        color = keyboardCardColor(),
-    ) {
-        Column(Modifier.fillMaxWidth(), content = content)
-    }
-}
-
-@Composable
-private fun SettingsSection(
-    title: String,
-    supporting: String? = null,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Column(
-            modifier = Modifier.padding(horizontal = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.semantics { heading() },
-            )
-            if (supporting != null) {
-                Text(
-                    text = supporting,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-        }
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            content = content,
-        )
-    }
-}
-
-@Composable
-private fun Chevron() {
-    Icon(
-        painter = painterResource(R.drawable.ic_chevron_right),
-        contentDescription = null,
-        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-}
-
-@Composable
-private fun ExternalIcon() {
-    Icon(
-        painter = painterResource(R.drawable.ic_open_in_new),
-        contentDescription = null,
-        tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.size(20.dp),
-    )
-}
-
-@Composable
-private fun ValueTrailing(value: String) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Text(
-            text = value,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.widthIn(max = 160.dp),
-        )
-        Chevron()
-    }
-}
-
-@Composable
-private fun ClickableRow(
-    title: String,
-    supporting: String? = null,
-    value: String? = null,
-    external: Boolean = false,
-    chevron: Boolean = true,
-    enabled: Boolean = true,
-    onClick: () -> Unit,
-) {
-    val supportingContent: (@Composable () -> Unit)? = if (supporting != null) {
-        { Text(supporting) }
-    } else {
-        null
-    }
-    val trailingContent: (@Composable () -> Unit)? = when {
-        value != null -> { { ValueTrailing(value) } }
-        external -> { { ExternalIcon() } }
-        chevron -> { { Chevron() } }
-        else -> null
-    }
-    ListItem(
-        modifier = Modifier
-            .alpha(if (enabled) 1f else 0.38f)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick),
-        headlineContent = { Text(title) },
-        supportingContent = supportingContent,
-        trailingContent = trailingContent,
-    )
-}
-
-@Composable
-private fun SwitchRow(
-    title: String,
-    supporting: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-) {
-    ListItem(
-        modifier = Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
-        headlineContent = { Text(title) },
-        supportingContent = { Text(supporting) },
-        trailingContent = { Switch(checked = checked, onCheckedChange = null) },
-    )
-}
-
-@Composable
-private fun SettingsScaffold(
-    title: String,
-    onBack: (() -> Unit)?,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Scaffold(
-        containerColor = keyboardPageColor(),
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = title,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                navigationIcon = {
-                    if (onBack != null) {
-                        IconButton(onClick = onBack) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_back),
-                                contentDescription = stringResource(R.string.back),
-                            )
-                        }
-                    } else {
-                        Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_keyboard),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(24.dp),
-                            )
-                        }
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(containerColor = keyboardBarColor()),
-            )
-        },
-    ) { inner ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(inner)
-                .consumeWindowInsets(inner)
-                .imePadding(),
-            contentAlignment = Alignment.TopCenter,
-        ) {
-            Column(
-                modifier = Modifier
-                    .widthIn(max = ContentMaxWidth)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(24.dp),
-                content = content,
-            )
-        }
-    }
-}
 
 @Composable
 internal fun HexSettings(setup: Setup, typing: TypingPreferences,
@@ -571,43 +286,45 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
     val spatialSpec = motion.defaultSpatialSpec<Float>()
     val effectsSpec = motion.fastEffectsSpec<Float>()
 
-    Surface(Modifier.fillMaxSize(), color = keyboardPageColor()) {
-        AnimatedContent(
-            targetState = page,
-            transitionSpec = {
-                if (forward) {
-                    (fadeIn(effectsSpec) + scaleIn(spatialSpec, initialScale = 0.94f)) togetherWith
-                        (fadeOut(effectsSpec) + scaleOut(spatialSpec, targetScale = 0.98f))
-                } else {
-                    (fadeIn(effectsSpec) + scaleIn(spatialSpec, initialScale = 0.98f)) togetherWith
-                        (fadeOut(effectsSpec) + scaleOut(spatialSpec, targetScale = 0.94f))
-                }
-            },
-            label = "settingsPage",
-            modifier = Modifier.fillMaxSize(),
-        ) { currentPage ->
-            val title = if (currentPage == Page.Licence) licenceTitle(licence) else stringResource(currentPage.title)
-            val onBack: (() -> Unit)? = if (currentPage != Page.Home) {
-                { back() }
+    AnimatedContent(
+        targetState = page,
+        transitionSpec = {
+            if (forward) {
+                (fadeIn(effectsSpec) + scaleIn(spatialSpec, initialScale = 0.94f)) togetherWith
+                    (fadeOut(effectsSpec) + scaleOut(spatialSpec, targetScale = 0.98f))
             } else {
-                null
+                (fadeIn(effectsSpec) + scaleIn(spatialSpec, initialScale = 0.98f)) togetherWith
+                    (fadeOut(effectsSpec) + scaleOut(spatialSpec, targetScale = 0.94f))
             }
-            SettingsScaffold(title = title, onBack = onBack) {
-                when (currentPage) {
-                    Page.Home -> {
-                        val steps = if (setup.chosen) 0 else 1
-                        val status = when {
-                            steps > 0 -> pluralStringResource(R.plurals.home_finish_setup, steps, steps)
-                            else -> stringResource(R.string.home_ready)
-                        }
-                        SettingsCard {
-                            ListItem(
+        },
+        label = "settingsPage",
+        modifier = Modifier.fillMaxSize(),
+    ) { currentPage ->
+        val title = if (currentPage == Page.Licence) licenceTitle(licence) else stringResource(currentPage.title)
+        val onBack: (() -> Unit)? = if (currentPage != Page.Home) {
+            { back() }
+        } else {
+            null
+        }
+        HexScaffold(title = title, onBack = onBack) {
+            when (currentPage) {
+                Page.Home -> {
+                    val steps = if (setup.chosen) 0 else 1
+                    val status = when {
+                        steps > 0 -> pluralStringResource(R.plurals.home_finish_setup, steps, steps)
+                        else -> stringResource(R.string.home_ready)
+                    }
+                    HexCards {
+                        card {
+                            HexRow(
+                                title = status,
+                                emphasized = steps == 0,
                                 modifier = if (steps > 0) {
                                     Modifier.clickable(role = Role.Button) { setupPage(1) }
                                 } else {
                                     Modifier
                                 },
-                                leadingContent = {
+                                leading = {
                                     Icon(
                                         painter = painterResource(
                                             if (steps == 0) R.drawable.ic_check else R.drawable.ic_keyboard,
@@ -620,142 +337,117 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                         },
                                     )
                                 },
-                                headlineContent = {
-                                    Text(
-                                        text = status,
-                                        style = if (steps == 0) {
-                                            MaterialTheme.typography.bodyLargeEmphasized
-                                        } else {
-                                            MaterialTheme.typography.bodyLarge
-                                        },
-                                    )
-                                },
-                                trailingContent = if (steps > 0) {
-                                    { Chevron() }
+                                trailing = if (steps > 0) {
+                                    { HexChevron() }
                                 } else {
                                     null
                                 },
                             )
                         }
-                        val destinations = listOf<Pair<Page, Int?>>(
-                            Page.Keyboard to null,
-                            Page.Languages to R.string.settings_languages_detail,
-                            Page.AppLanguage to languageNameRes(appLanguageTag),
-                            Page.Theme to null,
-                            Page.Privacy to null,
-                            Page.Labs to null,
-                            Page.About to null,
-                        )
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            destinations.forEachIndexed { index, (dest, note) ->
-                                val supporting: (@Composable () -> Unit)? = if (note != null) {
-                                    { Text(stringResource(note)) }
-                                } else {
-                                    null
-                                }
-                                SettingsCard(position = cardPosition(index, destinations.size)) {
-                                    ListItem(
-                                        modifier = Modifier.clickable(role = Role.Button) { open(dest) },
-                                        headlineContent = { Text(stringResource(dest.title)) },
-                                        supportingContent = supporting,
-                                        trailingContent = { Chevron() },
-                                    )
-                                }
-                            }
-                        }
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            SettingsCard(position = CardPosition.Top) {
-                                ClickableRow(
-                                    title = stringResource(R.string.home_keyboard_settings),
-                                    external = true,
-                                    onClick = systemSettings,
+                    }
+                    val destinations = listOf<Pair<Page, Int?>>(
+                        Page.Keyboard to null,
+                        Page.Languages to R.string.settings_languages_detail,
+                        Page.AppLanguage to languageNameRes(appLanguageTag),
+                        Page.Theme to null,
+                        Page.Privacy to null,
+                        Page.Labs to null,
+                        Page.About to null,
+                    )
+                    HexCards {
+                        destinations.forEach { (dest, note) ->
+                            card {
+                                HexClickableRow(
+                                    title = stringResource(dest.title),
+                                    supporting = if (note != null) stringResource(note) else null,
+                                    onClick = { open(dest) },
                                 )
                             }
-                            SettingsCard(position = CardPosition.Bottom) {
-                                ClickableRow(
-                                    title = stringResource(R.string.home_run_setup),
-                                    onClick = { setupPage(1) },
-                                )
-                            }
-                        }
-                        if (testOnHome) {
-                            PracticeField(practice) { practice = it }
                         }
                     }
-                    Page.Keyboard -> {
-                        val layoutNote = if (selectedLayout == null) {
-                            stringResource(R.string.settings_layout_follows, automatic.label)
-                        } else {
-                            null
+                    HexCards {
+                        card {
+                            HexClickableRow(
+                                title = stringResource(R.string.home_keyboard_settings),
+                                external = true,
+                                onClick = systemSettings,
+                            )
                         }
-                        val layoutValue = selectedLayout?.label ?: stringResource(R.string.settings_automatic)
-                        val layoutSupporting: (@Composable () -> Unit)? = if (layoutNote != null) {
-                            { Text(layoutNote) }
-                        } else {
-                            null
+                        card {
+                            HexClickableRow(
+                                title = stringResource(R.string.home_run_setup),
+                                onClick = { setupPage(1) },
+                            )
                         }
-                        SettingsSection(title = stringResource(R.string.settings_section_layout)) {
-                            SettingsCard(position = CardPosition.Top) {
-                                ListItem(
-                                    modifier = Modifier.clickable(role = Role.Button) { open(Page.KeyboardLanguages) },
-                                    headlineContent = { Text(stringResource(R.string.settings_keyboard_layout)) },
-                                    supportingContent = layoutSupporting,
-                                    trailingContent = { ValueTrailing(layoutValue) },
+                    }
+                    if (testOnHome) {
+                        PracticeField(practice) { practice = it }
+                    }
+                }
+                Page.Keyboard -> {
+                    val layoutNote = if (selectedLayout == null) {
+                        stringResource(R.string.settings_layout_follows, automatic.label)
+                    } else {
+                        null
+                    }
+                    val layoutValue = selectedLayout?.label ?: stringResource(R.string.settings_automatic)
+                    HexSection(title = stringResource(R.string.settings_section_layout)) {
+                        HexCards {
+                            card {
+                                HexClickableRow(
+                                    title = stringResource(R.string.settings_keyboard_layout),
+                                    supporting = layoutNote,
+                                    value = layoutValue,
+                                    onClick = { open(Page.KeyboardLanguages) },
                                 )
                             }
-                            SettingsCard(position = CardPosition.Middle) {
-                                ClickableRow(
+                            card {
+                                HexClickableRow(
                                     title = stringResource(R.string.settings_languages),
                                     supporting = stringResource(R.string.settings_languages_detail),
                                     onClick = { open(Page.Languages) },
                                 )
                             }
-                            SettingsCard(position = CardPosition.Middle) {
-                                ClickableRow(
+                            card {
+                                HexClickableRow(
                                     title = stringResource(R.string.settings_keyboard_height),
                                     value = stringResource(height.label),
                                     onClick = { sheet = "height" },
                                 )
                             }
-                            SettingsCard(position = CardPosition.Middle) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.number_row),
                                     supporting = stringResource(R.string.number_row_detail),
                                     checked = numberRow,
                                     onCheckedChange = { typing.numberRow = it },
                                 )
                             }
-                            SettingsCard(position = CardPosition.Middle) {
-                                ClickableRow(
+                            card {
+                                HexClickableRow(
                                     title = stringResource(R.string.settings_action_bar_mode),
                                     value = stringResource(actionBarModeLabel(actionBarMode)),
                                     onClick = { sheet = "actionBarMode" },
                                 )
                             }
-                            SettingsCard(position = CardPosition.Middle) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.settings_expand_left),
                                     supporting = stringResource(R.string.settings_expand_left_detail),
                                     checked = actionBarLeft,
                                     onCheckedChange = { typing.actionBarLeft = it },
                                 )
                             }
-                            SettingsCard(position = CardPosition.Middle) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.settings_one_handed),
                                     supporting = stringResource(R.string.settings_one_handed_detail),
                                     checked = oneHanded,
                                     onCheckedChange = { typing.oneHanded = it },
                                 )
                             }
-                            SettingsCard(position = CardPosition.Bottom) {
-                                ClickableRow(
+                            card {
+                                HexClickableRow(
                                     title = stringResource(R.string.settings_one_handed_side),
                                     value = stringResource(
                                         if (oneHandedLeft) R.string.settings_one_handed_side_left
@@ -766,19 +458,19 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 )
                             }
                         }
-                        SettingsSection(title = stringResource(R.string.settings_section_typing)) {
-                            val typingCount = 9 + if (autocorrect) 1 else 0 + if (clipboardHistory) 1 else 0
-                            var typingIndex = 0
-                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
-                                SwitchRow(
+                    }
+                    HexSection(title = stringResource(R.string.settings_section_typing)) {
+                        HexCards {
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.settings_auto_capitalisation),
                                     supporting = stringResource(R.string.settings_auto_capitalisation_detail),
                                     checked = autoCapitalize,
                                     onCheckedChange = { typing.autoCapitalize = it },
                                 )
                             }
-                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.settings_autocorrect),
                                     supporting = stringResource(R.string.settings_autocorrect_detail),
                                     checked = autocorrect,
@@ -787,8 +479,8 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             }
                             // Shown under Autocorrect while it is on, as on iPhone (it was alone on an Experiments page, on by default).
                             if (autocorrect) {
-                                SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
-                                    SwitchRow(
+                                card {
+                                    HexSwitchRow(
                                         title = stringResource(R.string.settings_spatial),
                                         supporting = stringResource(R.string.settings_spatial_detail),
                                         checked = spatial,
@@ -796,40 +488,40 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                     )
                                 }
                             }
-                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.settings_swipe),
                                     supporting = stringResource(R.string.settings_swipe_detail),
                                     checked = swipe,
                                     onCheckedChange = { typing.swipe = it },
                                 )
                             }
-                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.settings_suggestions),
                                     supporting = stringResource(R.string.settings_suggestions_detail),
                                     checked = suggestions,
                                     onCheckedChange = { typing.suggestions = it },
                                 )
                             }
-                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.settings_double_space_period),
                                     supporting = stringResource(R.string.settings_double_space_period_detail),
                                     checked = doubleSpacePeriod,
                                     onCheckedChange = { typing.doubleSpacePeriod = it },
                                 )
                             }
-                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.settings_swear_words),
                                     supporting = stringResource(R.string.settings_swear_words_detail),
                                     checked = swearWords,
                                     onCheckedChange = { typing.suggestSwearWords = it },
                                 )
                             }
-                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
-                                ClickableRow(
+                            card {
+                                HexClickableRow(
                                     title = stringResource(R.string.settings_personal_dictionary),
                                     supporting = stringResource(R.string.settings_personal_dictionary_detail),
                                     external = true,
@@ -839,16 +531,16 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                     },
                                 )
                             }
-                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
-                                ClickableRow(
+                            card {
+                                HexClickableRow(
                                     title = stringResource(R.string.settings_words),
                                     supporting = stringResource(R.string.settings_words_detail),
                                     onClick = { context.startActivity(Intent(context, WordsActivity::class.java)) },
                                 )
                             }
-                            SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
+                            card {
                                 // Keyboard › Clipboard history: off deletes every kept text at once, as its line says.
-                                SwitchRow(
+                                HexSwitchRow(
                                     title = stringResource(R.string.clipboard_history),
                                     supporting = stringResource(R.string.clipboard_history_detail),
                                     checked = clipboardHistory,
@@ -859,9 +551,9 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 )
                             }
                             if (clipboardHistory) {
-                                SettingsCard(position = cardPosition(typingIndex++, typingCount)) {
+                                card {
                                     // Keyboard › Clipboard history › Keep copied items for: how long unpinned copies stay.
-                                    ClickableRow(
+                                    HexClickableRow(
                                         title = stringResource(R.string.settings_clipboard_retention),
                                         value = stringResource(clipboardRetention.label),
                                         onClick = { sheet = "clipboardRetention" },
@@ -869,65 +561,61 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 }
                             }
                         }
-                        SettingsSection(title = stringResource(R.string.settings_section_keys)) {
-                            val keysCount = 9
-                            var keysIndex = 0
-                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
-                                SwitchRow(
+                    }
+                    HexSection(title = stringResource(R.string.settings_section_keys)) {
+                        HexCards {
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.settings_popups),
                                     supporting = stringResource(R.string.settings_popups_detail),
                                     checked = popups,
                                     onCheckedChange = { typing.popups = it },
                                 )
                             }
-                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.settings_haptics),
                                     supporting = stringResource(R.string.settings_haptics_detail),
                                     checked = haptics,
                                     onCheckedChange = { typing.haptics = it },
                                 )
                             }
-                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
-                                KeyClickRows(typing, revision)
-                            }
-                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
-                                KeyVibrationRows(typing, revision)
-                            }
-                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
-                                ClickableRow(
+                            card { KeyClickRows(typing, revision) }
+                            card { KeyVibrationRows(typing, revision) }
+                            card {
+                                HexClickableRow(
                                     title = stringResource(R.string.hold_delay),
                                     supporting = stringResource(R.string.hold_delay_detail),
                                     value = stringResource(holdDelay.label),
                                     onClick = { sheet = "holdDelay" },
                                 )
                             }
-                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.keyboard_tools),
                                     supporting = stringResource(R.string.keyboard_tools_detail),
                                     checked = keyboardTools,
                                     onCheckedChange = { typing.keyboardTools = it },
                                 )
                             }
-                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.emoji_suggestions),
                                     supporting = stringResource(R.string.emoji_suggestions_detail),
                                     checked = emojiSuggestions,
                                     onCheckedChange = { typing.emojiSuggestions = it },
                                 )
                             }
-                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.emoji_search),
                                     supporting = stringResource(R.string.emoji_search_detail),
                                     checked = emojiSearch,
                                     onCheckedChange = { typing.emojiSearch = it },
                                 )
                             }
-                            SettingsCard(position = cardPosition(keysIndex++, keysCount)) {
-                                SwitchRow(
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.emoji_favourites),
                                     supporting = stringResource(R.string.emoji_favourites_detail),
                                     checked = emojiFavourites,
@@ -935,197 +623,172 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 )
                             }
                         }
-                        // With Labs › Keyboard › Test keyboard on Home, the field is on Home instead.
-                        if (!testOnHome) {
-                            PracticeField(practice) { practice = it }
+                    }
+                    // With Labs › Keyboard › Test keyboard on Home, the field is on Home instead.
+                    if (!testOnHome) {
+                        PracticeField(practice) { practice = it }
+                    }
+                }
+                Page.KeyboardLanguages -> {
+                    HexSection(title = stringResource(R.string.settings_active_language)) {
+                        val options: List<Spoken?> = listOf<Spoken?>(null) + enabledAvailable
+                        HexCards {
+                            options.forEach { option ->
+                                val chosen = selectedLayout == option
+                                card {
+                                    HexRadioRow(
+                                        title = option?.label ?: stringResource(R.string.settings_automatic),
+                                        selected = chosen,
+                                        supporting = if (option == null) {
+                                            stringResource(R.string.settings_layout_follows, automatic.label)
+                                        } else {
+                                            null
+                                        },
+                                        onClick = { if (!chosen) typing.selectLayout(option, availableLayouts) },
+                                    )
+                                }
+                            }
                         }
                     }
-                    Page.KeyboardLanguages -> {
-                        SettingsSection(title = stringResource(R.string.settings_active_language)) {
-                            val options: List<Spoken?> = listOf<Spoken?>(null) + enabledAvailable
-                            options.forEachIndexed { index, option ->
-                                val chosen = selectedLayout == option
-                                val supporting: (@Composable () -> Unit)? = if (option == null) {
-                                    { Text(stringResource(R.string.settings_layout_follows, automatic.label)) }
-                                } else {
-                                    null
-                                }
-                                SettingsCard(position = cardPosition(index, options.size)) {
-                                    ListItem(
-                                        modifier = Modifier.selectable(
-                                            selected = chosen,
-                                            role = Role.RadioButton,
-                                        ) {
-                                            if (!chosen) typing.selectLayout(option, availableLayouts)
-                                        },
-                                        headlineContent = {
-                                            Text(
-                                                text = option?.label ?: stringResource(R.string.settings_automatic),
-                                                style = if (chosen) {
-                                                    MaterialTheme.typography.bodyLargeEmphasized
-                                                } else {
-                                                    MaterialTheme.typography.bodyLarge
-                                                },
-                                            )
-                                        },
-                                        supportingContent = supporting,
-                                        trailingContent = { RadioButton(selected = chosen, onClick = null) },
-                                    )
-                                }
-                            }
-                        }
-                        SettingsSection(
-                            title = stringResource(R.string.settings_enabled_languages),
-                            supporting = stringResource(R.string.settings_enabled_languages_detail),
-                        ) {
-                            availableLayouts.forEachIndexed { index, language ->
+                    HexSection(
+                        title = stringResource(R.string.settings_enabled_languages),
+                        supporting = stringResource(R.string.settings_enabled_languages_detail),
+                    ) {
+                        HexCards {
+                            availableLayouts.forEach { language ->
                                 val checked = language in enabledAvailable
                                 val lastEnabled = checked && enabledAvailable.size <= 1
-                                val supporting: (@Composable () -> Unit)? = if (lastEnabled) {
-                                    { Text(stringResource(R.string.settings_last_language_hint)) }
-                                } else {
-                                    null
-                                }
-                                SettingsCard(position = cardPosition(index, availableLayouts.size)) {
-                                    ListItem(
-                                        modifier = Modifier.toggleable(
-                                            value = checked,
-                                            enabled = !lastEnabled,
-                                            role = Role.Checkbox,
-                                        ) {
-                                            if (checked) {
+                                card {
+                                    HexCheckboxRow(
+                                        title = language.label,
+                                        checked = checked,
+                                        enabled = !lastEnabled,
+                                        supporting = if (lastEnabled) {
+                                            stringResource(R.string.settings_last_language_hint)
+                                        } else {
+                                            null
+                                        },
+                                        onCheckedChange = { on ->
+                                            if (on) {
+                                                typing.addEnabledLayout(language, availableLayouts)
+                                            } else {
                                                 typing.removeEnabledLayout(language, availableLayouts)
                                                 if (typing.layout == language) typing.layout = null
-                                            } else {
-                                                typing.addEnabledLayout(language, availableLayouts)
                                             }
-                                        },
-                                        headlineContent = {
-                                            Text(
-                                                text = language.label,
-                                                color = if (lastEnabled) {
-                                                    MaterialTheme.colorScheme.outline
-                                                } else {
-                                                    MaterialTheme.colorScheme.onSurface
-                                                },
-                                            )
-                                        },
-                                        supportingContent = supporting,
-                                        trailingContent = {
-                                            Checkbox(checked = checked, onCheckedChange = null, enabled = !lastEnabled)
                                         },
                                     )
                                 }
                             }
                         }
-                        SettingsCard {
-                            ClickableRow(
+                    }
+                    HexCards {
+                        card {
+                            HexClickableRow(
                                 title = stringResource(R.string.settings_languages),
                                 supporting = stringResource(R.string.settings_languages_detail),
                                 onClick = { open(Page.Languages) },
                             )
                         }
                     }
-                    Page.Languages -> {
-                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Text(
-                                text = stringResource(R.string.languages_intro),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 4.dp),
+                }
+                Page.Languages -> {
+                    HexIntro(stringResource(R.string.languages_intro))
+                    val packs = remember { TypingPacks.all(context) }
+                    HexCards {
+                        card {
+                            HexRow(
+                                title = Spoken.English.label,
+                                supporting = stringResource(R.string.languages_english_builtin),
+                                leading = {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_check),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(20.dp),
+                                    )
+                                },
                             )
-                            SettingsCard {
-                                ListItem(
-                                    headlineContent = { Text(Spoken.English.label) },
-                                    supportingContent = { Text(stringResource(R.string.languages_english_builtin)) },
-                                )
-                            }
-                            val packs = remember { TypingPacks.all(context) }
-                            Column(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
-                                packs.forEachIndexed { index, pack ->
-                                    SettingsCard(position = cardPosition(index, packs.size)) {
-                                        LanguagePackRow(pack)
-                                    }
-                                }
-                            }
+                        }
+                        packs.forEach { pack ->
+                            card { LanguagePackRow(pack) }
                         }
                     }
-                    Page.Theme -> ThemePage(
-                        themeMode = themeMode,
-                        dynamicColor = dynamicColor,
-                        seedColor = seedColor,
-                        textScalePercent = textScalePercent,
-                        keyboardTheme = keyboardTheme,
-                        keyColors = keyColors,
-                        keyColor = keyColor,
-                        onThemeMode = { sheet = "theme" },
-                        onDynamicColor = { ThemePreferences.setDynamicColor(context, it) },
-                        onSeedColor = {
-                            ThemePreferences.setSeedColor(context, it.toArgb())
-                            ThemePreferences.setDynamicColor(context, false)
-                        },
-                        onKeyboardTheme = { sheet = "keyboardTheme" },
-                        onKeyColors = { typing.keyColors = it },
-                        onKeyColor = { sheet = "keyColor" },
-                        onTextScale = { ThemePreferences.setTextScalePercent(context, it) },
-                    )
-                    Page.Privacy -> {
-                        PrivacyStatement()
-                        Column(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            SettingsCard(position = CardPosition.Top) {
-                                ClickableRow(
-                                    title = stringResource(R.string.settings_privacy_policy),
-                                    onClick = { open(Page.Policy) },
-                                )
-                            }
-                            SettingsCard(position = CardPosition.Bottom) {
-                                ClickableRow(
-                                    title = stringResource(R.string.settings_licences),
-                                    onClick = { open(Page.Licences) },
-                                )
-                            }
+                }
+                Page.Theme -> ThemePage(
+                    themeMode = themeMode,
+                    dynamicColor = dynamicColor,
+                    seedColor = seedColor,
+                    textScalePercent = textScalePercent,
+                    keyboardTheme = keyboardTheme,
+                    keyColors = keyColors,
+                    keyColor = keyColor,
+                    onThemeMode = { sheet = "theme" },
+                    onDynamicColor = { ThemePreferences.setDynamicColor(context, it) },
+                    onSeedColor = {
+                        ThemePreferences.setSeedColor(context, it.toArgb())
+                        ThemePreferences.setDynamicColor(context, false)
+                    },
+                    onKeyboardTheme = { sheet = "keyboardTheme" },
+                    onKeyColors = { typing.keyColors = it },
+                    onKeyColor = { sheet = "keyColor" },
+                    onTextScale = { ThemePreferences.setTextScalePercent(context, it) },
+                )
+                Page.Privacy -> {
+                    PrivacyStatement()
+                    HexCards {
+                        card {
+                            HexClickableRow(
+                                title = stringResource(R.string.settings_privacy_policy),
+                                onClick = { open(Page.Policy) },
+                            )
+                        }
+                        card {
+                            HexClickableRow(
+                                title = stringResource(R.string.settings_licences),
+                                onClick = { open(Page.Licences) },
+                            )
                         }
                     }
-                    Page.Labs -> {
-                        SettingsSection(title = stringResource(R.string.labs_keyboard)) {
-                            SettingsCard {
-                                // Labs › Keyboard › Hardware keyboard: off, Android hides the input view with a
-                                // physical keyboard attached and no key of it is read.
-                                SwitchRow(
+                }
+                Page.Labs -> {
+                    HexSection(title = stringResource(R.string.labs_keyboard)) {
+                        HexCards {
+                            // Labs › Keyboard › Hardware keyboard: off, Android hides the input view with a
+                            // physical keyboard attached and no key of it is read.
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.hardware_keyboard),
                                     supporting = stringResource(R.string.hardware_keyboard_detail),
                                     checked = hardwareKeyboard,
                                     onCheckedChange = { typing.hardwareKeyboard = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.letter_symbols),
                                     supporting = stringResource(R.string.letter_symbols_detail),
                                     checked = letterSymbols,
                                     onCheckedChange = { typing.letterSymbols = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.local_currency),
                                     supporting = stringResource(R.string.local_currency_detail),
                                     checked = localCurrency,
                                     onCheckedChange = { typing.localCurrency = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.swiftkey_layout),
                                     supporting = stringResource(R.string.swiftkey_layout_detail),
                                     checked = swiftKeyLayout,
                                     onCheckedChange = { typing.swiftKeyLayout = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.compact_german),
                                     supporting = stringResource(R.string.compact_german_detail),
                                     checked = compactGerman,
@@ -1133,65 +796,72 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 )
                             }
                         }
-                        SettingsSection(title = stringResource(R.string.settings_section_typing)) {
-                            SettingsCard {
-                                SwitchRow(
+                    }
+                    HexSection(title = stringResource(R.string.settings_section_typing)) {
+                        HexCards {
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.smart_quotes),
                                     supporting = stringResource(R.string.smart_quotes_detail),
                                     checked = smartQuotes,
                                     onCheckedChange = { typing.smartQuotes = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.swipe_delete_letters),
                                     supporting = stringResource(R.string.swipe_delete_letters_detail),
                                     checked = swipeDeleteLetters,
                                     onCheckedChange = { typing.swipeDeleteLetters = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                DeleteWordsRows(typing, revision)
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                // Labs › Keyboard › Hold space: Change language is what a hold has always done, so it is the lab off.
-                                ClickableRow(
+                            }
+                            card { DeleteWordsRows(typing, revision) }
+                            // Labs › Keyboard › Hold space: Change language is what a hold has always done, so it is the lab off.
+                            card {
+                                HexClickableRow(
                                     title = stringResource(R.string.hold_space),
                                     supporting = stringResource(R.string.hold_space_detail),
                                     value = stringResource(holdSpace.label),
                                     onClick = { sheet = "holdSpace" },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                ImportedWordsRows(typing, revision)
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card { ImportedWordsRows(typing, revision) }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.marks_take_fix_space),
                                     supporting = stringResource(R.string.marks_take_fix_space_detail),
                                     checked = marksTakeFixSpace,
                                     onCheckedChange = { typing.marksTakeFixSpace = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.marks_keep_space),
                                     supporting = stringResource(R.string.marks_keep_space_detail),
                                     checked = marksKeepSpace,
                                     onCheckedChange = { typing.marksKeepSpace = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.closing_quote_takes_space),
                                     supporting = stringResource(R.string.closing_quote_takes_space_detail),
                                     checked = closingQuoteTakesSpace,
                                     onCheckedChange = { typing.closingQuoteTakesSpace = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.learn_words),
                                     supporting = stringResource(R.string.learn_words_detail),
                                     checked = learnWords,
                                     onCheckedChange = { typing.learnWords = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
+                            }
+                            card {
                                 // Labs › Keyboard › Looser fast taps: off, every tap is read with the same spread, nothing is tuned,
                                 // and what it tuned is forgotten.
-                                SwitchRow(
+                                HexSwitchRow(
                                     title = stringResource(R.string.fast_taps),
                                     supporting = stringResource(R.string.fast_taps_detail),
                                     checked = fastTaps,
@@ -1200,24 +870,27 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                         if (!it) typing.forgetFastTapsGain()
                                     },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.letter_spaces),
                                     supporting = stringResource(R.string.letter_spaces_detail),
                                     checked = letterSpaces,
                                     onCheckedChange = { typing.letterSpaces = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.shifted_words),
                                     supporting = stringResource(R.string.shifted_words_detail),
                                     checked = shiftedWords,
                                     onCheckedChange = { typing.shiftedWords = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
+                            }
+                            card {
                                 // Labs › Keyboard › Adaptive touch: off, the keys read the drawn centres and learn nothing;
                                 // what was learned stays on the phone until Reset touch learning or Delete what Hex learned.
-                                SwitchRow(
+                                HexSwitchRow(
                                     title = stringResource(R.string.adaptive_touch),
                                     supporting = stringResource(R.string.adaptive_touch_detail),
                                     checked = adaptiveTouch,
@@ -1239,9 +912,10 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
                                     )
                                 }
-                                if (adaptiveTouch || touchStored) {
-                                    HorizontalDivider(Modifier.padding(start = 16.dp))
-                                    ClickableRow(
+                            }
+                            if (adaptiveTouch || touchStored) {
+                                card {
+                                    HexClickableRow(
                                         title = stringResource(R.string.adaptive_touch_reset),
                                         chevron = false,
                                         onClick = { resettingTouch = true },
@@ -1249,16 +923,19 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 }
                             }
                         }
-                        SettingsSection(title = stringResource(R.string.settings_section_keys)) {
-                            SettingsCard {
-                                SwitchRow(
+                    }
+                    HexSection(title = stringResource(R.string.settings_section_keys)) {
+                        HexCards {
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.hold_click),
                                     supporting = stringResource(R.string.hold_click_detail),
                                     checked = holdClick,
                                     onCheckedChange = { typing.holdClick = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.slide_ticks),
                                     supporting = stringResource(R.string.slide_ticks_detail),
                                     checked = slideTicks,
@@ -1266,40 +943,46 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                                 )
                             }
                         }
-                        SettingsSection(title = stringResource(R.string.labs_section_menu)) {
-                            SettingsCard {
-                                // Labs › Keyboard › Keyboard tools between words: needs Keyboard tools; off, the strip is as before.
-                                SwitchRow(
+                    }
+                    HexSection(title = stringResource(R.string.labs_section_menu)) {
+                        HexCards {
+                            // Labs › Keyboard › Keyboard tools between words: needs Keyboard tools; off, the strip is as before.
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.tools_between_words),
                                     supporting = stringResource(R.string.tools_between_words_detail),
                                     checked = toolsBetweenWords,
                                     onCheckedChange = { typing.toolsBetweenWords = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                // Labs › Keyboard › Offer what I just copied: reads only what Clipboard history keeps.
-                                SwitchRow(
+                            }
+                            // Labs › Keyboard › Offer what I just copied: reads only what Clipboard history keeps.
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.offer_copied),
                                     supporting = stringResource(R.string.offer_copied_detail),
                                     checked = offerCopied,
                                     onCheckedChange = { typing.offerCopied = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.password_manager_suggestions),
                                     supporting = stringResource(R.string.password_manager_suggestions_detail),
                                     checked = passwordManager,
                                     onCheckedChange = { typing.passwordManagerSuggestions = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                // Labs › Keyboard › Volume in the Hex menu: off, the Hex menu has no Volume row.
-                                SwitchRow(
+                            }
+                            // Labs › Keyboard › Volume in the Hex menu: off, the Hex menu has no Volume row.
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.volume_in_menu),
                                     supporting = stringResource(R.string.volume_in_menu_detail),
                                     checked = volumeInMenu,
                                     onCheckedChange = { typing.volumeInMenu = it },
                                 )
-                                HorizontalDivider(Modifier.padding(start = 16.dp))
-                                SwitchRow(
+                            }
+                            card {
+                                HexSwitchRow(
                                     title = stringResource(R.string.test_keyboard_on_home),
                                     supporting = stringResource(R.string.test_keyboard_on_home_detail),
                                     checked = testOnHome,
@@ -1308,87 +991,62 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             }
                         }
                     }
-                    Page.AppLanguage -> {
-                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(
-                                text = stringResource(R.string.settings_app_language_detail),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(horizontal = 4.dp),
-                            )
-                            SettingsCard {
-                                LanguageOptions.forEachIndexed { index, option ->
-                                    if (index != 0) HorizontalDivider(Modifier.padding(start = 16.dp))
-                                    val chosen = option.tag == appLanguageTag
-                                    ListItem(
-                                        modifier = Modifier.selectable(
-                                            selected = chosen,
-                                            role = Role.RadioButton,
-                                        ) {
-                                            if (!chosen) {
-                                                AppLocale.select(context, option.tag)
-                                                // Android 13+ recreates the activity itself when LocaleManager changes.
-                                                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
-                                                    (context as? Activity)?.recreate()
-                                                }
+                }
+                Page.AppLanguage -> {
+                    HexIntro(stringResource(R.string.settings_app_language_detail))
+                    HexCards {
+                        LanguageOptions.forEach { option ->
+                            val chosen = option.tag == appLanguageTag
+                            card {
+                                HexRadioRow(
+                                    title = stringResource(option.nameRes),
+                                    selected = chosen,
+                                    onClick = {
+                                        if (!chosen) {
+                                            AppLocale.select(context, option.tag)
+                                            // Android 13+ recreates the activity itself when LocaleManager changes.
+                                            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                                                (context as? Activity)?.recreate()
                                             }
-                                        },
-                                        headlineContent = {
-                                            Text(
-                                                text = stringResource(option.nameRes),
-                                                style = if (chosen) {
-                                                    MaterialTheme.typography.bodyLargeEmphasized
-                                                } else {
-                                                    MaterialTheme.typography.bodyLarge
-                                                },
-                                            )
-                                        },
-                                        trailingContent = { RadioButton(selected = chosen, onClick = null) },
-                                    )
-                                }
+                                        }
+                                    },
+                                )
                             }
                         }
                     }
-                    Page.Policy, Page.Licences, Page.Licence -> {
-                        val asset = when (currentPage) {
-                            Page.Policy -> "privacy-policy.txt"
-                            Page.Licences -> "licenses/credits.txt"
-                            else -> "licenses/$licence"
-                        }
-                        val text = remember(asset) {
-                            runCatching { context.assets.open(asset).bufferedReader().use { it.readText() } }.getOrNull()
-                        }
-                        if (text == null) {
-                            if (currentPage == Page.Policy) {
-                                PrivacyStatement()
-                            } else {
-                                ContentCard {
-                                    Text(
-                                        text = stringResource(R.string.document_unavailable),
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.padding(16.dp),
-                                    )
-                                }
-                            }
+                }
+                Page.Policy, Page.Licences, Page.Licence -> {
+                    val asset = when (currentPage) {
+                        Page.Policy -> "privacy-policy.txt"
+                        Page.Licences -> "licenses/credits.txt"
+                        else -> "licenses/$licence"
+                    }
+                    val text = remember(asset) {
+                        runCatching { context.assets.open(asset).bufferedReader().use { it.readText() } }.getOrNull()
+                    }
+                    if (text == null) {
+                        if (currentPage == Page.Policy) {
+                            PrivacyStatement()
                         } else {
-                            ContentCard {
-                                SelectionContainer {
-                                    Column(
-                                        modifier = Modifier.fillMaxWidth().padding(16.dp),
-                                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                                    ) {
-                                        Document(text)
-                                    }
-                                }
+                            HexInfoCard {
+                                Text(
+                                    text = stringResource(R.string.document_unavailable),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
                         }
-                        // The credits name these files; each opens here.
-                        if (currentPage == Page.Licences) {
-                            SettingsCard {
-                                licenceFiles(context).forEachIndexed { index, file ->
-                                    if (index != 0) HorizontalDivider(Modifier.padding(start = 16.dp))
-                                    ClickableRow(
+                    } else {
+                        HexInfoCard {
+                            HexDocument(text)
+                        }
+                    }
+                    // The credits name these files; each opens here.
+                    if (currentPage == Page.Licences) {
+                        HexCards {
+                            licenceFiles(context).forEach { file ->
+                                card {
+                                    HexClickableRow(
                                         title = licenceTitle(file),
                                         onClick = {
                                             licence = file
@@ -1399,15 +1057,14 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                             }
                         }
                     }
-                    Page.About -> AboutPage(
-                        onOpenPrivacyPolicy = { open(Page.Policy) },
-                        onOpenLicences = { open(Page.Licences) },
-                    )
                 }
+                Page.About -> AboutPage(
+                    onOpenPrivacyPolicy = { open(Page.Policy) },
+                    onOpenLicences = { open(Page.Licences) },
+                )
             }
         }
     }
-
     if (resettingTouch) {
         AlertDialog(
             onDismissRequest = { resettingTouch = false },
@@ -1547,45 +1204,43 @@ private fun LanguagePackRow(pack: PackInfo) {
         is PackInstallState.Error -> "$size · ${stringResource(R.string.languages_download_failed)}"
         else -> size
     }
-    Column(Modifier.fillMaxWidth()) {
-        ListItem(
-            headlineContent = { Text(name) },
-            supportingContent = { Text(detail) },
-            trailingContent = {
-                when (state) {
-                    PackInstallState.NotInstalled -> TextButton(
-                        onClick = { TypingPackInstaller.install(context, pack) },
-                    ) { Text(stringResource(R.string.languages_download)) }
-                    is PackInstallState.Downloading -> TextButton(
-                        onClick = { TypingPackInstaller.cancel(pack.code) },
-                    ) { Text(stringResource(R.string.languages_cancel)) }
-                    PackInstallState.Installed -> TextButton(
-                        onClick = { confirmDelete = true },
-                    ) { Text(stringResource(R.string.languages_delete)) }
-                    is PackInstallState.Error -> TextButton(
-                        onClick = { TypingPackInstaller.install(context, pack) },
-                    ) { Text(stringResource(R.string.languages_retry)) }
-                }
-            },
-        )
-        if (state is PackInstallState.Downloading) {
-            val total = if (state.total > 0) state.total else pack.sizeBytes
-            val fraction = (state.bytes.toFloat() / total).coerceIn(0f, 1f)
-            val percent = ((state.bytes * 100) / total).toInt().coerceIn(0, 100)
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Text(
-                    text = stringResource(R.string.languages_downloading, percent),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                LinearProgressIndicator(
-                    progress = { fraction },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+    HexRow(
+        title = name,
+        supporting = detail,
+        trailing = {
+            when (state) {
+                PackInstallState.NotInstalled -> TextButton(
+                    onClick = { TypingPackInstaller.install(context, pack) },
+                ) { Text(stringResource(R.string.languages_download)) }
+                is PackInstallState.Downloading -> TextButton(
+                    onClick = { TypingPackInstaller.cancel(pack.code) },
+                ) { Text(stringResource(R.string.languages_cancel)) }
+                PackInstallState.Installed -> TextButton(
+                    onClick = { confirmDelete = true },
+                ) { Text(stringResource(R.string.languages_delete)) }
+                is PackInstallState.Error -> TextButton(
+                    onClick = { TypingPackInstaller.install(context, pack) },
+                ) { Text(stringResource(R.string.languages_retry)) }
             }
+        },
+    )
+    if (state is PackInstallState.Downloading) {
+        val total = if (state.total > 0) state.total else pack.sizeBytes
+        val fraction = (state.bytes.toFloat() / total).coerceIn(0f, 1f)
+        val percent = ((state.bytes * 100) / total).toInt().coerceIn(0, 100)
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.languages_downloading, percent),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            LinearProgressIndicator(
+                progress = { fraction },
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
     if (confirmDelete) {
@@ -1660,7 +1315,7 @@ private fun keyboardThemeLabel(theme: KeyboardTheme): Int = when (theme) {
 }
 
 @Composable
-private fun ThemePage(
+private fun ColumnScope.ThemePage(
     themeMode: ThemeMode,
     dynamicColor: Boolean,
     seedColor: Int,
@@ -1678,104 +1333,87 @@ private fun ThemePage(
 ) {
     val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val colorEnabled = !dynamicAvailable || !dynamicColor
-    val supportingColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val disabledColor = MaterialTheme.colorScheme.outline
     val textSizeTitle = stringResource(R.string.theme_text_size_title)
     val textSizeValue = stringResource(R.string.theme_text_size_value, textScalePercent)
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(24.dp)) {
-        SettingsSection(title = stringResource(R.string.settings_theme)) {
-            SettingsCard(position = CardPosition.Top) {
-                ClickableRow(
+    HexSection(title = stringResource(R.string.settings_theme)) {
+        HexCards {
+            card {
+                HexClickableRow(
                     title = stringResource(R.string.theme_mode),
                     supporting = stringResource(themeModeLabel(themeMode)),
                     onClick = onThemeMode,
                 )
             }
-            SettingsCard(position = CardPosition.Bottom) {
-                ListItem(
-                    modifier = Modifier.toggleable(
-                        value = dynamicAvailable && dynamicColor,
-                        enabled = dynamicAvailable,
-                        role = Role.Switch,
-                    ) { if (dynamicAvailable) onDynamicColor(it) },
-                    headlineContent = {
-                        Text(
-                            text = stringResource(R.string.dynamic_color_title),
-                            color = if (dynamicAvailable) MaterialTheme.colorScheme.onSurface else disabledColor,
-                        )
-                    },
-                    supportingContent = {
-                        Text(
-                            text = stringResource(
-                                if (dynamicAvailable) R.string.dynamic_color_subtitle
-                                else R.string.dynamic_color_unavailable,
-                            ),
-                            color = if (dynamicAvailable) supportingColor else disabledColor,
-                        )
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = dynamicAvailable && dynamicColor,
-                            onCheckedChange = null,
-                            enabled = dynamicAvailable,
-                        )
-                    },
+            card {
+                HexSwitchRow(
+                    title = stringResource(R.string.dynamic_color_title),
+                    supporting = stringResource(
+                        if (dynamicAvailable) R.string.dynamic_color_subtitle
+                        else R.string.dynamic_color_unavailable,
+                    ),
+                    checked = dynamicAvailable && dynamicColor,
+                    enabled = dynamicAvailable,
+                    onCheckedChange = { if (dynamicAvailable) onDynamicColor(it) },
                 )
             }
         }
-        SettingsSection(title = stringResource(R.string.theme_color_title)) {
-            SettingsCard {
-                Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
-                    Text(
-                        text = stringResource(
-                            if (colorEnabled) R.string.theme_color_subtitle
-                            else R.string.theme_color_disabled,
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = if (colorEnabled) supportingColor else disabledColor,
-                        modifier = Modifier.padding(horizontal = 16.dp),
-                    )
-                    Spacer(Modifier.height(12.dp))
-                    // All 22 seeds wrap across lines instead of hiding off-screen.
-                    FlowRow(
-                        modifier = Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
-                    ) {
-                        SeedColorOptions.forEach { option ->
-                            SeedPreset(
-                                option = option,
-                                selected = seedColor == option.color.toArgb(),
-                                enabled = colorEnabled,
-                                onSelect = { onSeedColor(option.color) },
-                            )
-                        }
+    }
+    HexSection(title = stringResource(R.string.theme_color_title)) {
+        HexCard {
+            Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+                Text(
+                    text = stringResource(
+                        if (colorEnabled) R.string.theme_color_subtitle
+                        else R.string.theme_color_disabled,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                        .alpha(if (colorEnabled) 1f else 0.38f),
+                )
+                Spacer(Modifier.height(12.dp))
+                // All 22 seeds wrap across lines instead of hiding off-screen.
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    SeedColorOptions.forEach { option ->
+                        SeedPreset(
+                            option = option,
+                            selected = seedColor == option.color.toArgb(),
+                            enabled = colorEnabled,
+                            onSelect = { onSeedColor(option.color) },
+                        )
                     }
                 }
             }
         }
-        SettingsSection(
-            title = stringResource(R.string.theme_keyboard_title),
-            supporting = stringResource(R.string.theme_keyboard_supporting),
-        ) {
-            SettingsCard(position = CardPosition.Top) {
-                ClickableRow(
+    }
+    HexSection(
+        title = stringResource(R.string.theme_keyboard_title),
+        supporting = stringResource(R.string.theme_keyboard_supporting),
+    ) {
+        HexCards {
+            card {
+                HexClickableRow(
                     title = stringResource(R.string.settings_keyboard_theme),
                     value = stringResource(keyboardThemeLabel(keyboardTheme)),
                     onClick = onKeyboardTheme,
                 )
             }
-            SettingsCard(position = if (keyColors) CardPosition.Middle else CardPosition.Bottom) {
-                ListItem(
-                    modifier = Modifier.toggleable(value = keyColors, role = Role.Switch) { onKeyColors(it) },
-                    headlineContent = { Text(stringResource(R.string.key_colors)) },
-                    supportingContent = { Text(stringResource(R.string.key_colors_detail)) },
-                    trailingContent = { Switch(checked = keyColors, onCheckedChange = null) },
+            card {
+                HexSwitchRow(
+                    title = stringResource(R.string.key_colors),
+                    supporting = stringResource(R.string.key_colors_detail),
+                    checked = keyColors,
+                    onCheckedChange = onKeyColors,
                 )
             }
             if (keyColors) {
-                SettingsCard(position = CardPosition.Bottom) {
-                    ClickableRow(
+                card {
+                    HexClickableRow(
                         title = stringResource(R.string.key_color),
                         value = stringResource(keyColor.label),
                         onClick = onKeyColor,
@@ -1783,62 +1421,51 @@ private fun ThemePage(
                 }
             }
         }
-        SettingsSection(title = textSizeTitle) {
-            SettingsCard {
-                Column(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
-                        Slider(
-                            value = textScalePercent.toFloat(),
-                            onValueChange = { value ->
-                                val snapped = ((value / ThemePreferences.TEXT_SCALE_STEP).roundToInt() *
-                                    ThemePreferences.TEXT_SCALE_STEP)
-                                    .coerceIn(ThemePreferences.MIN_TEXT_SCALE, ThemePreferences.MAX_TEXT_SCALE)
-                                if (snapped != textScalePercent) onTextScale(snapped)
-                            },
-                            valueRange = ThemePreferences.MIN_TEXT_SCALE.toFloat()..
-                                ThemePreferences.MAX_TEXT_SCALE.toFloat(),
-                            steps = (ThemePreferences.MAX_TEXT_SCALE - ThemePreferences.MIN_TEXT_SCALE) /
-                                ThemePreferences.TEXT_SCALE_STEP - 1,
-                            modifier = Modifier.weight(1f).semantics {
-                                contentDescription = textSizeTitle
-                                stateDescription = textSizeValue
-                            },
-                        )
-                        Text(
-                            text = textSizeValue,
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.theme_text_size_value, ThemePreferences.MIN_TEXT_SCALE),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = supportingColor,
-                        )
-                        Text(
-                            text = stringResource(R.string.theme_text_size_value, ThemePreferences.MAX_TEXT_SCALE),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = supportingColor,
-                        )
-                    }
-                    Text(
-                        text = stringResource(R.string.theme_text_size_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = supportingColor,
-                    )
+    }
+    HexSection(
+        title = textSizeTitle,
+        supporting = stringResource(R.string.theme_text_size_subtitle),
+    ) {
+        HexCard {
+            Column(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                HexPreviewSurface {
                     Text(
                         text = stringResource(R.string.theme_text_size_sample),
                         style = MaterialTheme.typography.bodyLargeEmphasized,
                         color = MaterialTheme.colorScheme.onSurface,
+                    )
+                }
+                HexSlider(
+                    name = textSizeTitle,
+                    valueText = textSizeValue,
+                    value = textScalePercent.toFloat(),
+                    onValueChange = { value ->
+                        val snapped = ((value / ThemePreferences.TEXT_SCALE_STEP).roundToInt() *
+                            ThemePreferences.TEXT_SCALE_STEP)
+                            .coerceIn(ThemePreferences.MIN_TEXT_SCALE, ThemePreferences.MAX_TEXT_SCALE)
+                        if (snapped != textScalePercent) onTextScale(snapped)
+                    },
+                    valueRange = ThemePreferences.MIN_TEXT_SCALE.toFloat()..
+                        ThemePreferences.MAX_TEXT_SCALE.toFloat(),
+                    steps = (ThemePreferences.MAX_TEXT_SCALE - ThemePreferences.MIN_TEXT_SCALE) /
+                        ThemePreferences.TEXT_SCALE_STEP - 1,
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = stringResource(R.string.theme_text_size_value, ThemePreferences.MIN_TEXT_SCALE),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Text(
+                        text = stringResource(R.string.theme_text_size_value, ThemePreferences.MAX_TEXT_SCALE),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
@@ -1853,10 +1480,10 @@ private fun SeedPreset(
     enabled: Boolean,
     onSelect: () -> Unit,
 ) {
-    val labelColor = if (enabled) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.outline
     Column(
         modifier = Modifier
             .defaultMinSize(minWidth = 48.dp, minHeight = 48.dp)
+            .alpha(if (enabled) 1f else 0.38f)
             .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onSelect)
             .padding(horizontal = 8.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1871,15 +1498,12 @@ private fun SeedPreset(
             ),
             contentAlignment = Alignment.Center,
         ) {
-            // While Material You makes seeds unavailable the swatch itself dims too.
-            Box(Modifier.alpha(if (enabled) 1f else 0.38f)) {
-                SeedSwatch(option.color, 36.dp)
-            }
+            SeedSwatch(option.color, 36.dp)
         }
         Text(
             text = stringResource(option.nameRes),
             style = MaterialTheme.typography.labelMedium,
-            color = labelColor,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
@@ -1891,97 +1515,63 @@ private fun SeedPreset(
 /** The in-app privacy statement: shown on Settings › Privacy and as the fallback when the bundled
  * privacy-policy document is not present. */
 @Composable
-private fun PrivacyStatement() {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        // A statement, not rows that look tappable.
-        // The promise is never cut short: it wraps, with the lock beside its first line.
-        ContentCard {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Row(verticalAlignment = Alignment.Top) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_lock),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(top = 3.dp).size(16.dp),
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        text = stringResource(R.string.settings_privacy_line),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                }
-                Text(
-                    text = stringResource(R.string.settings_privacy_detail),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+private fun ColumnScope.PrivacyStatement() {
+    // A statement, not rows that look tappable.
+    // The promise is never cut short: it wraps, with the lock beside its first line.
+    HexInfoCard {
+        Row(verticalAlignment = Alignment.Top) {
+            Icon(
+                painter = painterResource(R.drawable.ic_lock),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(top = 3.dp).size(16.dp),
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(
+                text = stringResource(R.string.settings_privacy_line),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
         }
-        // What each lab keeps, one row per lab under its own name: rows with no arrow, so they read as a
-        // list, not as links. The policy, one tap away, keeps the long form.
-        SettingsSection(title = stringResource(R.string.settings_privacy_labs)) {
-            SettingsCard {
-                listOf(
-                    R.string.adaptive_touch to R.string.settings_privacy_lab_touch,
-                    R.string.fast_taps to R.string.settings_privacy_lab_fast_taps,
-                    R.string.clipboard_history to R.string.settings_privacy_lab_clipboard,
-                    R.string.imported_words to R.string.settings_privacy_lab_words,
-                    R.string.learn_words to R.string.settings_privacy_lab_learned,
-                ).forEachIndexed { index, (name, keeps) ->
-                    if (index != 0) HorizontalDivider(Modifier.padding(start = 16.dp))
-                    ListItem(
-                        headlineContent = { Text(stringResource(name)) },
-                        supportingContent = { Text(stringResource(keeps)) },
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = stringResource(R.string.settings_privacy_detail),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+    // What each lab keeps, one row per lab under its own name: rows with no arrow, so they read as a
+    // list, not as links. The policy, one tap away, keeps the long form.
+    HexSection(title = stringResource(R.string.settings_privacy_labs)) {
+        HexCards {
+            listOf(
+                R.string.adaptive_touch to R.string.settings_privacy_lab_touch,
+                R.string.fast_taps to R.string.settings_privacy_lab_fast_taps,
+                R.string.clipboard_history to R.string.settings_privacy_lab_clipboard,
+                R.string.imported_words to R.string.settings_privacy_lab_words,
+                R.string.learn_words to R.string.settings_privacy_lab_learned,
+            ).forEach { (name, keeps) ->
+                card {
+                    HexRow(
+                        title = stringResource(name),
+                        supporting = stringResource(keeps),
                     )
                 }
             }
         }
-    }
-}
-
-/** Plain text as paragraphs: hard-wrapped lines joined so they wrap to the screen, and a short first line
- * with no closing punctuation (the policy's section names) set as a heading. */
-@Composable private fun Document(text: String) {
-    for (block in text.trim().split(Regex("\\n\\s*\\n"))) {
-        val lines = block.lines().map { it.trim() }.filter { it.isNotEmpty() }
-        if (lines.isEmpty()) continue
-        val titled = lines.size > 1 && lines[0].length <= 40 && lines[0].last() !in ".,:;!?)"
-        if (titled) {
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(lines[0], style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface)
-                Text(reflow(lines.drop(1)), style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
-            }
-        } else {
-            Text(reflow(lines), style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
-}
-
-/** Joins a line to the next unless it ends a sentence or a list entry, or ends with an address. */
-private fun reflow(lines: List<String>) = buildString {
-    for ((i, line) in lines.withIndex()) {
-        append(line)
-        if (i == lines.lastIndex) break
-        val ends = line.last() in ".:;!?)" || line.substringAfterLast(' ').startsWith("http")
-        append(if (ends) "\n" else " ")
     }
 }
 
 /** The Test keyboard… field: Keyboard's practice field, or Home's with Labs › Keyboard › Test keyboard on Home. */
 @Composable
 private fun PracticeField(practice: String, mod: Modifier = Modifier, change: (String) -> Unit) {
-    OutlinedTextField(
-        value = practice,
-        onValueChange = change,
-        modifier = mod.fillMaxWidth(),
-        label = { Text(stringResource(R.string.settings_test_keyboard)) },
-        maxLines = 4,
-    )
+    HexCard(modifier = mod) {
+        OutlinedTextField(
+            value = practice,
+            onValueChange = change,
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            label = { Text(stringResource(R.string.settings_test_keyboard)) },
+            maxLines = 4,
+        )
+    }
 }
