@@ -1433,6 +1433,7 @@ internal fun HexSettings(setup: Setup, typing: TypingPreferences,
                 ChoiceOption(ThemeMode.SYSTEM, stringResource(R.string.theme_system)),
                 ChoiceOption(ThemeMode.LIGHT, stringResource(R.string.theme_light)),
                 ChoiceOption(ThemeMode.DARK, stringResource(R.string.theme_dark)),
+                ChoiceOption(ThemeMode.BLACK, stringResource(R.string.theme_black)),
             ),
             selected = themeMode,
             onSelect = {
@@ -1650,6 +1651,7 @@ private fun themeModeLabel(mode: ThemeMode): Int = when (mode) {
     ThemeMode.SYSTEM -> R.string.theme_system
     ThemeMode.LIGHT -> R.string.theme_light
     ThemeMode.DARK -> R.string.theme_dark
+    ThemeMode.BLACK -> R.string.theme_black
 }
 
 private fun keyboardThemeLabel(theme: KeyboardTheme): Int = when (theme) {

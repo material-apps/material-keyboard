@@ -10,7 +10,6 @@ import android.os.Handler
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -18,6 +17,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.materialapps.keyboard.AppLocale
 import com.materialapps.keyboard.HexTheme
+import com.materialapps.keyboard.applyInitialWindowTheme
 import java.io.File
 import kotlin.concurrent.thread
 
@@ -33,7 +33,7 @@ class WordsActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        applyInitialWindowTheme(this)
         val model = ViewModelProvider(this)[WordsModel::class.java]
         model.open(applicationContext, source(intent))
         setContent { HexTheme { WordsSheet(model, done = ::finish) } }

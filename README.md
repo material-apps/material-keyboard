@@ -101,18 +101,26 @@ packs download only when you choose.
   menu label even when Keyboard tools are off or suggestions are showing.
 - Material 3 Expressive setup/settings theme with HCT seed schemes
   (22 presets shown in a wrapping grid; swatches dim while Material You makes
-  them unavailable), light/dark/system mode, Dynamic Color on Android 12+,
-  Unbounded and Inter typography, and a text-size control with live preview.
-  Settings › Theme is grouped into Theme, Theme color, Keyboard appearance
-  and Text size.
+  them unavailable), system/light/dark/black theme mode, Dynamic Color on
+  Android 12+, Unbounded and Inter typography, and a text-size control with
+  live preview. Black forces the dark scheme and overlays true-black pages
+  and near-black elevated surfaces while keeping the generated dark accents.
+  The Activity window background follows the resolved theme (including Black)
+  from launch, and system bars match it. Settings › Theme is grouped into
+  Theme, Theme color, Keyboard appearance and Text size.
 - Keyboard appearance under Settings › Theme: Keyboard theme offers Match
   app theme (default; draws the keyboard's Material You palette from the
-  app's seed colour, Dynamic colour and light/dark mode) or Classic (the
-  previous neutral light/dark colours), and Key colors (moved from Labs)
-  offers keyboard-only presets that override the keyboard theme. The keyboard
-  background, keys, modifiers, suggestion strip, Action Bar, Hex menu,
-  Clipboard page, popups, emoji search and panels all follow the palette; it
-  updates with the seed, Material You, theme mode and system night mode.
+  app's seed colour, Dynamic colour and light/dark/black mode) or Classic
+  (the previous neutral colours, now following the app's theme mode instead
+  of only system night; Black uses a true-black keyboard and page), and Key
+  colors (moved from Labs) offers keyboard-only presets that override the
+  keyboard theme. The keyboard background, keys, modifiers, suggestion
+  strip, Action Bar, Hex menu, Clipboard page, popups, emoji search and
+  panels all follow the palette; Black mode uses a true-black keyboard with
+  near-black keys and modifiers. The emoji panel's theme follows the
+  keyboard palette's dark state, so it matches forced dark and Black modes.
+  The keyboard updates with the seed, Material You, theme mode and system
+  night mode.
 - Stock Material 3 settings rows, shared bottom-sheet choice pickers, and
   an About page with privacy, support, contact, and license links (a Toast
   says when no app can open a link). Licence files have friendly titles, and

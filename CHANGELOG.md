@@ -8,7 +8,26 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Added
+
+- Settings › Theme › Theme mode gained Black, which forces the dark scheme
+  and overlays true-black pages and near-black elevated surfaces while
+  keeping the generated dark accent roles, matching Material Notes. The
+  keyboard follows it: Match app theme draws a true-black keyboard surface
+  with near-black keys, modifiers and pop-ups, while Classic uses its night
+  neutral keys on a true-black keyboard and page.
+- New default English string `theme_black` ("Black"), pending translation
+  in the locale folders.
+
+### Fixed
+
+- The Classic keyboard palette now follows Settings › Theme mode instead of
+  only the phone's night setting, and the emoji panel's theme follows the
+  keyboard palette's dark state, so forced dark and Black no longer show a
+  light picker inside a dark keyboard.
+- The app window background and system-bar polarity follow the resolved
+  theme from launch (including Black and forced dark/light), avoiding a
+  system-palette flash on cold start.
 
 ## [0.1.41] - 2026-12-28
 

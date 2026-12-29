@@ -787,8 +787,10 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
         // offer yet, and the grid keeps the whole panel.
         val favs = favouritesRow(px(EmojiFavourites.HEIGHT))
         val gridHeight = height - bar - if (favs?.shown == true) px(EmojiFavourites.HEIGHT) else 0
-        val p = picker?.also { it.setRecentEmojiProvider(recents); it.post { it.toTop() } } ?: EmojiPickerView(ContextThemeWrapper(context, R.style.HexEmoji)).also { p ->
+        val p = picker?.also { it.setRecentEmojiProvider(recents); it.post { it.toTop() } } ?: EmojiPickerView(emojiContext()).also { p ->
             p.setRecentEmojiProvider(recents)
+            // The panel background follows the keyboard palette (true black in Black mode), not only HexEmoji's resources.
+            p.setBackgroundColor(host.palette.keyboard)
             p.setOnEmojiPickedListener { item ->
                 // Gboard's tap as an emoji is chosen; the picker's own view plays the click.
                 tap(context, ime.feedback.haptics, Tap.Press, ime.feedback.vibrationPercent)
@@ -820,6 +822,15 @@ internal class KeyPlaneView(context: Context, private val ime: HexKeyboard, priv
         emojiOpen = false
     }
     private val recents by lazy { RecentEmoji(context) { ime.engine.learnsTyping } }
+
+    /** The picker's HexEmoji theme resolved against the keyboard palette's dark flag (Black counts dark), so the
+     * emoji panel follows the app's Theme mode rather than only the phone's night setting. */
+    private fun emojiContext(): Context {
+        val config = Configuration(context.resources.configuration)
+        config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+            (if (host.palette.dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO)
+        return ContextThemeWrapper(context.createConfigurationContext(config), R.style.HexEmoji)
+    }
 
     /** Where the grid goes: after the search bar and the favourites row, the ones that are there. They are always the
      * panel's first views, so counting them gives the index. */

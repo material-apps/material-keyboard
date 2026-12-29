@@ -2,7 +2,9 @@ package com.materialapps.keyboard
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.Configuration
 import android.graphics.Color as AndroidColor
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -51,11 +53,24 @@ import com.materialkolor.hct.Hct
 import com.materialkolor.scheme.SchemeMonochrome
 import com.materialkolor.scheme.SchemeTonalSpot
 
-/** Theme mode preference: follow the system, or force light or dark. */
-internal enum class ThemeMode {
-    SYSTEM,
-    LIGHT,
-    DARK,
+/** Theme mode preference: follow the system, force light, force dark, or force the true-black dark scheme. */
+internal enum class ThemeMode(val key: String) {
+    SYSTEM("system"),
+    LIGHT("light"),
+    DARK("dark"),
+    BLACK("black");
+
+    companion object {
+        /** Parses the stored key; a missing or unknown key falls back to [SYSTEM]. */
+        fun of(key: String?): ThemeMode = entries.firstOrNull { it.key == key } ?: SYSTEM
+    }
+}
+
+/** Whether [mode] resolves to the dark scheme given the phone's current night setting. Black is dark. */
+internal fun ThemeMode.resolvesDark(systemDark: Boolean): Boolean = when (this) {
+    ThemeMode.SYSTEM -> systemDark
+    ThemeMode.LIGHT -> false
+    ThemeMode.DARK, ThemeMode.BLACK -> true
 }
 
 /**
@@ -83,21 +98,10 @@ internal object ThemePreferences {
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
     fun themeMode(context: Context): ThemeMode =
-        when (prefs(context).getString(KEY_THEME, null)) {
-            "light" -> ThemeMode.LIGHT
-            "dark" -> ThemeMode.DARK
-            else -> ThemeMode.SYSTEM
-        }
+        ThemeMode.of(prefs(context).getString(KEY_THEME, null))
 
     fun setThemeMode(context: Context, mode: ThemeMode) {
-        prefs(context).edit().putString(
-            KEY_THEME,
-            when (mode) {
-                ThemeMode.SYSTEM -> "system"
-                ThemeMode.LIGHT -> "light"
-                ThemeMode.DARK -> "dark"
-            },
-        ).apply()
+        prefs(context).edit().putString(KEY_THEME, mode.key).apply()
     }
 
     /** Dynamic color defaults to on; it only takes effect on Android 12+ (API 31). */
@@ -232,6 +236,74 @@ private fun schemeFromSeed(seed: Color, dark: Boolean): ColorScheme {
 }
 
 /**
+ * True-black AMOLED variant of a dark scheme, mirroring Material Notes: the generated dark scheme
+ * still supplies accent, container, error, outline, inverse and content roles, while the neutral
+ * surfaces become true black and near-black tonal steps. Page background (`surfaceContainerLow`)
+ * is true black; cards, sheets and bars keep subtle separation from the page.
+ */
+private fun ColorScheme.forBlackTheme(): ColorScheme = copy(
+    background = Color(0xFF000000),
+    surface = Color(0xFF000000),
+    surfaceDim = Color(0xFF000000),
+    surfaceContainerLowest = Color(0xFF050505),
+    surfaceContainerLow = Color(0xFF000000),
+    surfaceContainer = Color(0xFF101010),
+    surfaceContainerHigh = Color(0xFF171717),
+    surfaceContainerHighest = Color(0xFF1D1D1D),
+    surfaceBright = Color(0xFF222222),
+    surfaceVariant = Color(0xFF141414),
+    surfaceTint = primary,
+)
+
+/** The scheme for the stored theme state: Dynamic Color on Android 12+ when enabled, otherwise the
+ * seed scheme; [black] overlays the true-black surfaces on the dark scheme. */
+private fun schemeFor(
+    context: Context,
+    dynamicColor: Boolean,
+    seedColor: Int,
+    dark: Boolean,
+    black: Boolean,
+): ColorScheme {
+    val base = if (dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+    } else {
+        schemeFromSeed(Color(seedColor), dark)
+    }
+    return if (black) base.forBlackTheme() else base
+}
+
+private fun systemNight(context: Context): Boolean =
+    (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+        Configuration.UI_MODE_NIGHT_YES
+
+/** Whether the stored Theme mode resolves to dark right now, given the phone's night setting. */
+internal fun resolvedAppDark(context: Context): Boolean =
+    ThemePreferences.themeMode(context).resolvesDark(systemNight(context))
+
+/** Page colour for the window background before Compose draws its first frame. */
+internal fun initialPageColorArgb(context: Context): Int {
+    val mode = ThemePreferences.themeMode(context)
+    return schemeFor(
+        context,
+        ThemePreferences.dynamicColor(context),
+        ThemePreferences.seedColor(context),
+        mode.resolvesDark(systemNight(context)),
+        mode == ThemeMode.BLACK,
+    ).surfaceContainerLow.toArgb()
+}
+
+/** Sets the Activity window background and system-bar polarity to the stored theme before the first
+ * Compose frame, so a forced dark/black mode on a light phone does not flash the system palette. */
+internal fun applyInitialWindowTheme(activity: ComponentActivity) {
+    val dark = resolvedAppDark(activity)
+    activity.window.setBackgroundDrawable(ColorDrawable(initialPageColorArgb(activity)))
+    activity.enableEdgeToEdge(
+        statusBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT) { dark },
+        navigationBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT) { dark },
+    )
+}
+
+/**
  * M3 Expressive shape scale. Material3 1.5 omits `none` and `full`; the collection extension
  * below exposes them until Material3 1.6 includes them natively.
  */
@@ -295,27 +367,24 @@ internal fun HexTheme(content: @Composable () -> Unit) {
         onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
 
-    val dark = when (state.mode) {
-        ThemeMode.SYSTEM -> isSystemInDarkTheme()
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK -> true
-    }
+    val dark = state.mode.resolvesDark(isSystemInDarkTheme())
+    val black = state.mode == ThemeMode.BLACK
 
-    val colorScheme: ColorScheme = remember(state.dynamicColor, state.seedColor, dark) {
-        when {
-            state.dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ->
-                if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-
-            else -> schemeFromSeed(Color(state.seedColor), dark)
-        }
+    val colorScheme: ColorScheme = remember(state.dynamicColor, state.seedColor, dark, black) {
+        schemeFor(context, state.dynamicColor, state.seedColor, dark, black)
     }
 
     val activity = context as? ComponentActivity
     SideEffect {
-        activity?.enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT) { dark },
-            navigationBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT) { dark },
-        )
+        activity?.let { a ->
+            // Keep the window behind Compose on the resolved page colour (true black in Black mode),
+            // including while content animates or insets resize the window.
+            a.window.setBackgroundDrawable(ColorDrawable(colorScheme.surfaceContainerLow.toArgb()))
+            a.enableEdgeToEdge(
+                statusBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT) { dark },
+                navigationBarStyle = SystemBarStyle.auto(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT) { dark },
+            )
+        }
     }
 
     val density = LocalDensity.current

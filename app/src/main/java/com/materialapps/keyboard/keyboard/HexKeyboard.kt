@@ -9,6 +9,7 @@ import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.database.ContentObserver
+import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Icon
 import android.net.Uri
 import android.os.Build
@@ -297,6 +298,9 @@ class HexKeyboard : InputMethodService() {
      * the current palette. */
     private fun matchNavigationBar(palette: KeyboardPalette = currentPalette()) {
         val w = window?.window ?: return
+        // The window behind the keyboard follows the palette too (true black in Black mode), not only the
+        // system-night HexIme windowBackground, so the area behind the navigation bar and any resize gap matches.
+        w.setBackgroundDrawable(ColorDrawable(palette.keyboard))
         @Suppress("DEPRECATION") // Still the colour Android draws under the IME's back and switcher buttons.
         w.navigationBarColor = palette.keyboard
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {

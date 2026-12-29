@@ -8,14 +8,21 @@ import com.materialapps.keyboard.R
 import com.materialapps.keyboard.ThemeMode
 import com.materialapps.keyboard.ThemePreferences
 import com.materialapps.keyboard.materialScheme
+import com.materialapps.keyboard.resolvesDark
 import com.materialkolor.dynamiccolor.DynamicColor
 import com.materialkolor.dynamiccolor.MaterialDynamicColors
 import kotlin.math.roundToInt
 
+/** Near-black steps mirroring the Black theme's neutral surfaces (Theme.kt `forBlackTheme`). */
+private const val BLACK = 0xFF000000.toInt()
+private const val BLACK_HIGH = 0xFF171717.toInt()
+private const val BLACK_HIGHEST = 0xFF1D1D1D.toInt()
+
 /** Which palette the keyboard's custom Views draw in. [App] follows the app's Material theme (seed colour,
  * Dynamic colour, theme mode and the "theme" preferences' scheme), so the keyboard matches the app's Material You
- * surfaces. [Classic] keeps the keyboard's own neutral light/dark resources (values/ and values-night/colors.xml)
- * exactly as before the app palette existed. */
+ * surfaces. [Classic] keeps the keyboard's own neutral resources (values/ and values-night/colors.xml) but follows
+ * the app's theme mode rather than only the phone's night setting; Black uses its dark resources on a true-black
+ * keyboard and page. */
 internal enum class KeyboardTheme(val key: String) {
     App("app"),
     Classic("classic");
@@ -83,11 +90,16 @@ internal object KeyboardPalettes {
         (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
             Configuration.UI_MODE_NIGHT_YES
 
-    /** Whether [mode] asks for the dark scheme with this phone's night setting. */
-    fun isDark(context: Context, mode: ThemeMode): Boolean = when (mode) {
-        ThemeMode.SYSTEM -> systemDark(context)
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK -> true
+    /** Whether [mode] asks for the dark scheme with this phone's night setting. Black counts as dark. */
+    fun isDark(context: Context, mode: ThemeMode): Boolean = mode.resolvesDark(systemDark(context))
+
+    /** A copy of this context whose resources resolve the night or day resource folder for [dark] (uiMode night
+     * YES/NO), so values/ and values-night/ colours follow the app's theme mode instead of only the system. */
+    private fun Context.nightContext(dark: Boolean): Context {
+        val config = Configuration(resources.configuration)
+        config.uiMode = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+            (if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO)
+        return createConfigurationContext(config)
     }
 
     /** The palette the keyboard draws with now, from the app's "theme" preferences. */
@@ -96,13 +108,17 @@ internal object KeyboardPalettes {
         KeyboardTheme.App -> app(context)
     }
 
-    /** Classic: the keyboard's own neutral resources, light or dark with the phone (values-night), as before.
-     * [KeyboardPalette.action] is the modifier colour, so enter keys stay special keys and the palette matches
-     * the neutral look exactly. */
+    /** Classic: the keyboard's own neutral resources, resolved in the light or dark night folder the app theme mode
+     * picks (Black counts dark and pins the keyboard and page to true black). [KeyboardPalette.action] is the
+     * modifier colour, so enter keys stay special keys and the palette matches the neutral look exactly. */
     private fun classic(context: Context): KeyboardPalette {
-        fun c(id: Int) = context.getColor(id)
+        val mode = ThemePreferences.themeMode(context)
+        val dark = isDark(context, mode)
+        val black = mode == ThemeMode.BLACK
+        val night = context.nightContext(dark)
+        fun c(id: Int) = night.getColor(id)
         val sheet = c(R.color.sheet)
-        val page = c(R.color.page)
+        val page = if (black) BLACK else c(R.color.page)
         val ink = c(R.color.ink)
         val rule = c(R.color.rule)
         val key = c(R.color.key)
@@ -115,7 +131,7 @@ internal object KeyboardPalettes {
             ink = ink,
             quiet = c(R.color.quiet),
             rule = rule,
-            keyboard = c(R.color.keyboard),
+            keyboard = if (black) BLACK else c(R.color.keyboard),
             key = key,
             modifier = modifier,
             emojiPressed = c(R.color.emoji_pressed),
@@ -127,8 +143,8 @@ internal object KeyboardPalettes {
             action = modifier,
             actionPressed = pressed,
             actionInk = ink,
-            dark = systemDark(context),
-            lightBars = context.resources.getBoolean(R.bool.light_bars),
+            dark = dark,
+            lightBars = !dark,
         )
     }
 
@@ -140,6 +156,10 @@ internal object KeyboardPalettes {
      * quiet, `outlineVariant` rules and pop-up rims, `secondaryContainer`/`onSecondaryContainer` held-key
      * choices, `primary`/`onPrimary` action keys, and `surfaceContainerHigh` sheets and pop-ups.
      *
+     * In Black mode the neutral surfaces are overlaid with the Black theme's true-black steps (keyboard and page
+     * #000000, keys and pop-ups #171717, modifiers #1D1D1D) while ink, quiet, rules, choices and action accents
+     * stay on the generated dark scheme.
+     *
      * This View layer has no Compose, so Dynamic colour on Android 12+ (API 31) is approximated from the
      * phone's system accent (`android.R.color.system_accent1_500`) as the `SchemeTonalSpot` seed; if that
      * resource is unavailable it falls back to the app's seed colour. The platform exposes accent tones, not
@@ -147,30 +167,42 @@ internal object KeyboardPalettes {
      * derives a matching tonal-spot scheme from the same accent family.
      */
     private fun app(context: Context): KeyboardPalette {
-        val dark = isDark(context, ThemePreferences.themeMode(context))
+        val mode = ThemePreferences.themeMode(context)
+        val dark = isDark(context, mode)
+        val black = mode == ThemeMode.BLACK
         val seed = if (ThemePreferences.dynamicColor(context) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             dynamicSeed(context)
         } else ThemePreferences.seedColor(context)
         val scheme = materialScheme(seed, dark)
         val colors = MaterialDynamicColors()
         fun role(color: DynamicColor): Int = color.getArgb(scheme)
-        val surface = role(colors.surface())
+        val surface = if (black) BLACK else role(colors.surface())
         val onSurface = role(colors.onSurface())
-        val key = if (dark) role(colors.surfaceContainerHigh()) else role(colors.surfaceContainerLowest())
+        val key = when {
+            black -> BLACK_HIGH
+            dark -> role(colors.surfaceContainerHigh())
+            else -> role(colors.surfaceContainerLowest())
+        }
+        val modifier = if (black) BLACK_HIGHEST else role(colors.surfaceContainerHighest())
+        val sheet = if (black) BLACK_HIGH else role(colors.surfaceContainerHigh())
         val primary = role(colors.primary())
         return KeyboardPalette(
             theme = KeyboardTheme.App,
             page = surface,
-            sheet = role(colors.surfaceContainerHigh()),
+            sheet = sheet,
             ink = onSurface,
             quiet = role(colors.onSurfaceVariant()),
             rule = role(colors.outlineVariant()),
-            keyboard = if (dark) role(colors.surfaceContainerLowest()) else role(colors.surfaceContainer()),
+            keyboard = when {
+                black -> BLACK
+                dark -> role(colors.surfaceContainerLowest())
+                else -> role(colors.surfaceContainer())
+            },
             key = key,
-            modifier = role(colors.surfaceContainerHighest()),
+            modifier = modifier,
             emojiPressed = onSurface.withAlpha(if (dark) 0x40 else 0x33),
             pressed = blend(key, onSurface, 0.16f),
-            popup = role(colors.surfaceContainerHigh()),
+            popup = sheet,
             popupRim = role(colors.outlineVariant()),
             choice = role(colors.secondaryContainer()),
             choiceInk = role(colors.onSecondaryContainer()),
