@@ -110,6 +110,59 @@ class HexUiKitTest {
         assertTrue(settings.contains("seedColor == option.color.toArgb()"))
     }
 
+    @Test fun themePageStartsWithLiveKeyboardPreviewAndKeepsSections() {
+        // The preview resolves the palette and key-colour override exactly as the keyboard does, watching
+        // both preference stores so it updates live while the settings below change.
+        val preview = File("src/main/java/com/materialapps/keyboard/ui/KeyboardPreview.kt").readText()
+        assertTrue(preview.contains("internal fun KeyboardThemePreview("))
+        assertTrue(preview.contains("KeyboardPalettes.resolve(context, ThemePreferences.keyboardTheme(context))"))
+        assertTrue(preview.contains("KeyPaints(context, typing.drawnKeyColor, palette)"))
+        assertTrue(preview.contains("ThemePreferences.STORE"))
+        assertTrue(preview.contains("\"typing\""))
+        assertTrue(preview.contains("registerOnSharedPreferenceChangeListener"))
+        for (role in listOf(
+            "Color(palette.keyboard)",
+            "Color(palette.ink)",
+            "Color(palette.rule)",
+            "Color(paints.key)",
+            "Color(paints.modifier)",
+            "Color(paints.ink)",
+            "Color(paints.quiet)",
+            "Color(paints.actionInk)",
+            "EditorInfo.IME_ACTION_SEARCH",
+            "RoundedCornerShape(20.dp)",
+        )) {
+            assertTrue("KeyboardPreview should draw $role", preview.contains(role))
+        }
+        // ThemePage orders Preview, App theme, Keyboard, Text size and the shared practice card.
+        val theme = settings.substringAfter("private fun ColumnScope.ThemePage(")
+            .substringBefore("@Composable\nprivate fun SeedPreset(")
+        val order = listOf(
+            "KeyboardThemePreview(",
+            "R.string.theme_app_title",
+            "R.string.theme_keyboard_title",
+            "title = textSizeTitle",
+            "HexPracticeCard(",
+        ).map { theme.indexOf(it) }
+        assertTrue("ThemePage should keep all sections in order: $order", order.all { it >= 0 } && order == order.sorted())
+        // App theme groups mode, Material You and the seed grid; Keyboard keeps its switch and sheet rows.
+        for (key in listOf(
+            "R.string.theme_mode",
+            "R.string.dynamic_color_title",
+            "R.string.theme_color_title",
+            "R.string.settings_keyboard_theme",
+            "R.string.key_colors",
+            "if (keyColors) {",
+        )) {
+            assertTrue("ThemePage should keep $key", theme.contains(key))
+        }
+        val strings = File("src/main/res/values/strings.xml").readText()
+        assertTrue(strings.contains("<string name=\"theme_preview_title\">Keyboard preview</string>"))
+        assertTrue(strings.contains("<string name=\"theme_preview_supporting\">The keyboard can look different from the app.</string>"))
+        assertTrue(strings.contains("<string name=\"theme_app_title\">App theme</string>"))
+        assertTrue(strings.contains("<string name=\"theme_keyboard_title\">Keyboard</string>"))
+    }
+
     @Test fun practiceCardIsTheSharedNoteInputAndIsUsedAcrossPages() {
         // The remade practice box: tonal surfaceContainerHighest card, largeIncreased shape, borderless
         // BasicTextField with placeholder, primary cursor, 88dp minimum height, clear button and semantics.

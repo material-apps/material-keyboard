@@ -10,7 +10,18 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ### Added
 
-- Settings › Theme › Keyboard appearance › Keyboard theme now offers
+- Live keyboard preview at the top of Settings › Theme (`ui/KeyboardPreview.kt`,
+  `KeyboardThemePreview`): a miniature keyboard drawn with the current
+  effective colours, resolved exactly as the IME does (`KeyboardPalettes.resolve`
+  for the keyboard theme plus `KeyPaints` with the typed `drawnKeyColor`), so
+  it follows the app theme mode, Material You, seed colour, keyboard theme and
+  key-colour preset live as preferences change. It shows a rounded keyboard
+  surface, a suggestion strip, QWERTY letter rows, modifier keys, a space bar
+  and an accent Search enter key.
+- New default English strings `theme_preview_title` ("Keyboard preview"),
+  `theme_preview_supporting` ("The keyboard can look different from the app.")
+  and `theme_app_title` ("App theme").
+- Settings › Theme › Keyboard › Keyboard theme now offers
   independent neutral Light, Dark and Black keyboard palettes alongside
   Match app theme (default). Light uses the day neutral colours, Dark the
   night colours, and Black the night colours on a true-black keyboard and
@@ -32,6 +43,15 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ### Changed
 
+- Settings › Theme is simplified into four ordered sections: **Keyboard
+  preview** (the live preview card), **App theme** (Theme mode and Material
+  You in one segmented stack, with the 22-seed Theme color grid as the third
+  card), **Keyboard** (Keyboard theme and Key colors) and **Text size**, with
+  the practice card at the bottom. All preference keys, sheets, disabled-seed
+  logic and accessibility semantics are unchanged. `theme_keyboard_title`
+  default English is now "Keyboard" (was "Keyboard appearance") and
+  `theme_keyboard_supporting` is shortened to "Match app theme follows the app
+  theme. Light, Dark and Black give the keyboard its own neutral colors."
 - Every practice field now uses `HexPracticeCard` instead of the framed
   `OutlinedTextField`: Settings Home/Keyboard, Setup's Try page (still gated
   on Material Keyboard being chosen, focusing the field when ready) and the

@@ -106,9 +106,12 @@ packs download only when you choose.
   live preview. Black forces the dark scheme and overlays true-black pages
   and near-black elevated surfaces while keeping the generated dark accents.
   The Activity window background follows the resolved theme (including Black)
-  from launch, and system bars match it. Settings › Theme is grouped into
-  Theme, Theme color, Keyboard appearance and Text size.
-- Keyboard appearance under Settings › Theme: Keyboard theme offers Match
+  from launch, and system bars match it. Settings › Theme opens with a live
+  Keyboard preview card, drawn with the same palette and key-colour overrides
+  as the IME and updating as the settings below change, and is grouped into
+  four sections: App theme (Theme mode and Material You, then the 22-seed
+  Theme color grid), Keyboard, Text size, and the practice card at the bottom.
+- Keyboard under Settings › Theme: Keyboard theme offers Match
   app theme (default; draws the keyboard's Material You palette from the
   app's seed colour, Dynamic colour and light/dark/black mode) or its own
   neutral Light, Dark and Black palettes independent of the app's Theme mode
@@ -139,8 +142,9 @@ packs download only when you choose.
   The 472 existing default translatable entries (460 strings and 12 plurals),
   including the action bar, one-handed mode, clipboard retention, menu,
   undo/redo, keyboard theme, onboarding, settings, language-pack and licence
-  strings, are translated across all 20 locales; the new keyboard-theme and
-  practice default English strings fall back to English until translated.
+  strings, are translated across all 20 locales; the new keyboard-theme,
+  practice and preview default English strings fall back to English until
+  translated.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 Everything you type, your words, clipboard history and the bundled English

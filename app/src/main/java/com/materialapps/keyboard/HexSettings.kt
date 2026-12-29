@@ -1369,12 +1369,20 @@ private fun ColumnScope.ThemePage(
     val colorEnabled = !dynamicAvailable || !dynamicColor
     val textSizeTitle = stringResource(R.string.theme_text_size_title)
     val textSizeValue = stringResource(R.string.theme_text_size_value, textScalePercent)
-    HexSection(title = stringResource(R.string.settings_theme)) {
+    HexSection(
+        title = stringResource(R.string.theme_preview_title),
+        supporting = stringResource(R.string.theme_preview_supporting),
+    ) {
+        HexCard {
+            KeyboardThemePreview(Modifier.fillMaxWidth().padding(12.dp))
+        }
+    }
+    HexSection(title = stringResource(R.string.theme_app_title)) {
         HexCards {
             card {
                 HexClickableRow(
                     title = stringResource(R.string.theme_mode),
-                    supporting = stringResource(themeModeLabel(themeMode)),
+                    value = stringResource(themeModeLabel(themeMode)),
                     onClick = onThemeMode,
                 )
             }
@@ -1390,36 +1398,40 @@ private fun ColumnScope.ThemePage(
                     onCheckedChange = { if (dynamicAvailable) onDynamicColor(it) },
                 )
             }
-        }
-    }
-    HexSection(title = stringResource(R.string.theme_color_title)) {
-        HexCard {
-            Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
-                Text(
-                    text = stringResource(
-                        if (colorEnabled) R.string.theme_color_subtitle
-                        else R.string.theme_color_disabled,
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .padding(horizontal = 16.dp)
-                        .alpha(if (colorEnabled) 1f else 0.38f),
-                )
-                Spacer(Modifier.height(12.dp))
-                // All 22 seeds wrap across lines instead of hiding off-screen.
-                FlowRow(
-                    modifier = Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                ) {
-                    SeedColorOptions.forEach { option ->
-                        SeedPreset(
-                            option = option,
-                            selected = seedColor == option.color.toArgb(),
-                            enabled = colorEnabled,
-                            onSelect = { onSeedColor(option.color) },
-                        )
+            card {
+                Column(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 8.dp)) {
+                    Text(
+                        text = stringResource(R.string.theme_color_title),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                    )
+                    Text(
+                        text = stringResource(
+                            if (colorEnabled) R.string.theme_color_subtitle
+                            else R.string.theme_color_disabled,
+                        ),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier
+                            .padding(start = 16.dp, end = 16.dp, top = 2.dp)
+                            .alpha(if (colorEnabled) 1f else 0.38f),
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    // All 22 seeds wrap across lines instead of hiding off-screen.
+                    FlowRow(
+                        modifier = Modifier.fillMaxWidth().selectableGroup().padding(horizontal = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        SeedColorOptions.forEach { option ->
+                            SeedPreset(
+                                option = option,
+                                selected = seedColor == option.color.toArgb(),
+                                enabled = colorEnabled,
+                                onSelect = { onSeedColor(option.color) },
+                            )
+                        }
                     }
                 }
             }

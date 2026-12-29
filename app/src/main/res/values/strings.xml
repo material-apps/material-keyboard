@@ -143,6 +143,9 @@
     <string name="settings_section_keys">Keys &amp; feedback</string>
     <!-- Theme -->
     <string name="settings_theme">Theme</string>
+    <string name="theme_preview_title">Keyboard preview</string>
+    <string name="theme_preview_supporting">The keyboard can look different from the app.</string>
+    <string name="theme_app_title">App theme</string>
     <string name="theme_mode">Theme mode</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Light</string>
@@ -160,8 +163,8 @@
     <string name="theme_color_title">Theme color</string>
     <string name="theme_color_subtitle">Used when Material You is off.</string>
     <string name="theme_color_disabled">Turn off Material You to choose a color.</string>
-    <string name="theme_keyboard_title">Keyboard appearance</string>
-    <string name="theme_keyboard_supporting">Match app theme follows Theme color, Material You and Theme mode. Light, Dark and Black give the keyboard its own colors whatever the app theme is. A key colors preset overrides the keyboard theme.</string>
+    <string name="theme_keyboard_title">Keyboard</string>
+    <string name="theme_keyboard_supporting">Match app theme follows the app theme. Light, Dark and Black give the keyboard its own neutral colors.</string>
     <string name="color_red">Red</string>
     <string name="color_orange">Orange</string>
     <string name="color_amber">Amber</string>
