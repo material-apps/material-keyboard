@@ -282,6 +282,7 @@
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
+    <string name="theme_black">Negro</string>
     <string name="settings_keyboard_theme">Tema del teclado</string>
     <string name="settings_keyboard_theme_app">Seguir el tema de la app</string>
     <string name="settings_keyboard_theme_classic">Clásico</string>

@@ -271,6 +271,7 @@
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Terang</string>
     <string name="theme_dark">Gelap</string>
+    <string name="theme_black">Hitam</string>
     <string name="settings_keyboard_theme">Tema keyboard</string>
     <string name="settings_keyboard_theme_app">Ikuti tema aplikasi</string>
     <string name="settings_keyboard_theme_classic">Klasik</string>

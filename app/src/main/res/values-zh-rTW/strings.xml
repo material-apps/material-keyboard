@@ -271,6 +271,7 @@
     <string name="theme_system">跟隨系統</string>
     <string name="theme_light">淺色</string>
     <string name="theme_dark">深色</string>
+    <string name="theme_black">黑色</string>
     <string name="settings_keyboard_theme">鍵盤主題</string>
     <string name="settings_keyboard_theme_app">跟隨應用程式主題</string>
     <string name="settings_keyboard_theme_classic">經典</string>

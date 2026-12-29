@@ -282,6 +282,7 @@
     <string name="theme_system">سسٹم</string>
     <string name="theme_light">ہلکا</string>
     <string name="theme_dark">گہرا</string>
+    <string name="theme_black">کالا</string>
     <string name="settings_keyboard_theme">کی بورڈ تھیم</string>
     <string name="settings_keyboard_theme_app">ایپ تھیم کے مطابق</string>
     <string name="settings_keyboard_theme_classic">کلاسک</string>

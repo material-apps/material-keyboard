@@ -282,6 +282,7 @@
     <string name="theme_system">सिस्टम</string>
     <string name="theme_light">हल्का</string>
     <string name="theme_dark">गहरा</string>
+    <string name="theme_black">काला</string>
     <string name="settings_keyboard_theme">कीबोर्ड थीम</string>
     <string name="settings_keyboard_theme_app">ऐप की थीम का अनुसरण करें</string>
     <string name="settings_keyboard_theme_classic">क्लासिक</string>

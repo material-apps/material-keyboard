@@ -326,6 +326,7 @@
     <string name="theme_system">النظام</string>
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
+    <string name="theme_black">أسود</string>
     <string name="settings_keyboard_theme">مظهر لوحة المفاتيح</string>
     <string name="settings_keyboard_theme_app">مطابقة مظهر التطبيق</string>
     <string name="settings_keyboard_theme_classic">كلاسيكي</string>

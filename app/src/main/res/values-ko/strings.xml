@@ -271,6 +271,7 @@
     <string name="theme_system">시스템</string>
     <string name="theme_light">라이트</string>
     <string name="theme_dark">다크</string>
+    <string name="theme_black">블랙</string>
     <string name="settings_keyboard_theme">키보드 테마</string>
     <string name="settings_keyboard_theme_app">앱 테마 따르기</string>
     <string name="settings_keyboard_theme_classic">클래식</string>

@@ -271,6 +271,7 @@
     <string name="theme_system">Hệ thống</string>
     <string name="theme_light">Sáng</string>
     <string name="theme_dark">Tối</string>
+    <string name="theme_black">Đen</string>
     <string name="settings_keyboard_theme">Chủ đề bàn phím</string>
     <string name="settings_keyboard_theme_app">Theo chủ đề ứng dụng</string>
     <string name="settings_keyboard_theme_classic">Cổ điển</string>
