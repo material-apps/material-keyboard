@@ -109,8 +109,9 @@ packs download only when you choose.
   from launch, and system bars match it. Settings › Theme opens with a live
   Keyboard preview card, drawn with the same palette and key-colour overrides
   as the IME and updating as the settings below change, and is grouped into
-  four sections: App theme (Theme mode and Material You, then the 22-seed
-  Theme color grid), Keyboard, Text size, and the practice card at the bottom.
+  four sections: Keyboard preview, App theme (Theme mode and Material You,
+  then the 22-seed Theme color grid), Keyboard and Text size, with the
+  practice card at the bottom.
 - Keyboard under Settings › Theme: Keyboard theme offers Match
   app theme (default; draws the keyboard's Material You palette from the
   app's seed colour, Dynamic colour and light/dark/black mode) or its own
@@ -139,12 +140,11 @@ packs download only when you choose.
   sheet, or Settings › Keyboard › Typing › Words.
 - 20 UI locales supported by the collection's locale infrastructure, with
   an in-app language picker (System default or any of the 20 languages).
-  The 472 existing default translatable entries (460 strings and 12 plurals),
+  All 479 default translatable entries (467 strings and 12 plurals),
   including the action bar, one-handed mode, clipboard retention, menu,
-  undo/redo, keyboard theme, onboarding, settings, language-pack and licence
-  strings, are translated across all 20 locales; the new keyboard-theme,
-  practice and preview default English strings fall back to English until
-  translated.
+  undo/redo, keyboard theme, practice card, live preview, onboarding,
+  settings, language-pack and licence strings, are translated across all 20
+  locales.
 
 There is no dictation: the app declares no `RECORD_AUDIO` permission.
 Everything you type, your words, clipboard history and the bundled English

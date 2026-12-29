@@ -8,6 +8,10 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 
 ## [Unreleased]
 
+No unreleased changes yet.
+
+## [0.1.43] - 2026-12-29
+
 ### Added
 
 - Live keyboard preview at the top of Settings › Theme (`ui/KeyboardPreview.kt`,
@@ -59,12 +63,18 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 - `theme_keyboard_supporting` now explains that Light, Dark and Black give
   the keyboard its own colors whatever the app theme is (and a key colors
   preset still overrides the keyboard theme).
+- Translations: all 479 default translatable keys (467 strings and 12
+  plurals), including the new keyboard-theme, practice-card and preview
+  strings, the updated `theme_keyboard_title` ("Keyboard") and
+  `theme_keyboard_supporting`, are translated across all 20 locales (English
+  default plus the 19 locale folders); the removed
+  `settings_keyboard_theme_classic` string is gone from every locale file.
 
 ### Removed
 
 - Default English string `settings_keyboard_theme_classic` ("Classic"),
-  replaced by the independent Light/Dark/Black options (locale files keep
-  it until translation cleanup).
+  replaced by the independent Light/Dark/Black options (removed from the
+  default English file and all 19 locale files).
 
 ### Fixed
 
@@ -709,7 +719,8 @@ Pre-1.0 releases use the `0.1.x` line; `versionCode` is `10000 + patch` for `0.1
 - `SHA256SUMS` alongside the release APK and AAB.
 - `CHANGELOG.md`.
 
-[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.42...HEAD
+[Unreleased]: https://github.com/material-apps/material-keyboard/compare/v0.1.43...HEAD
+[0.1.43]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.43
 [0.1.42]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.42
 [0.1.41]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.41
 [0.1.40]: https://github.com/material-apps/material-keyboard/releases/tag/v0.1.40
