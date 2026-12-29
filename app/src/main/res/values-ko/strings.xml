@@ -19,6 +19,8 @@
     <string name="setup_try_title">키보드 사용해 보기</string>
     <string name="setup_try_detail">여기에서 몇 단어를 탭하거나 스와이프해 사용해 보세요.</string>
     <string name="setup_try_hint">말한 내용이 여기에 표시됩니다</string>
+    <string name="practice_supporting">키보드를 보려면 여기에 입력</string>
+    <string name="practice_clear">텍스트 지우기</string>
     <string name="setup_choose_hex">Material Keyboard 선택</string>
     <string name="setup_done">완료</string>
 
@@ -267,6 +269,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">테마</string>
+    <string name="theme_preview_title">키보드 미리보기</string>
+    <string name="theme_preview_supporting">키보드가 앱과 다르게 보일 수 있습니다.</string>
+    <string name="theme_app_title">앱 테마</string>
     <string name="theme_mode">테마 모드</string>
     <string name="theme_system">시스템</string>
     <string name="theme_light">라이트</string>
@@ -274,7 +279,9 @@
     <string name="theme_black">블랙</string>
     <string name="settings_keyboard_theme">키보드 테마</string>
     <string name="settings_keyboard_theme_app">앱 테마 따르기</string>
-    <string name="settings_keyboard_theme_classic">클래식</string>
+    <string name="settings_keyboard_theme_light">라이트</string>
+    <string name="settings_keyboard_theme_dark">다크</string>
+    <string name="settings_keyboard_theme_black">블랙</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">배경화면의 색상을 사용해 테마를 조정합니다 (Android 12 이상).</string>
     <string name="dynamic_color_unavailable">Android 12 이상이 필요합니다</string>
@@ -385,8 +392,8 @@
     <string name="settings_words">단어</string>
     <string name="settings_words_detail">단어 파일에서 어휘와 단어 교체를 가져옵니다</string>
     <string name="key_colors_detail">키에만 키 색상 프리셋을 사용하여 키보드 테마를 덮어씁니다</string>
-    <string name="theme_keyboard_title">키보드 모양</string>
-    <string name="theme_keyboard_supporting">‘앱 테마 따르기’는 테마 색상, Material You, 테마 모드를 따릅니다. 키 색상 프리셋은 키보드 테마를 덮어씁니다.</string>
+    <string name="theme_keyboard_title">키보드</string>
+    <string name="theme_keyboard_supporting">‘앱 테마 따르기’는 앱 테마를 따릅니다. 라이트, 다크, 블랙은 키보드에 고유한 중립 색상을 적용합니다.</string>
     <string name="labs_section_menu">메뉴와 스트립</string>
     <string name="key_sound">키 클릭</string>
     <string name="key_sound_detail">키를 누르면 클릭 소리를 재생합니다. 휴대전화의 터치 소리를 따릅니다</string>

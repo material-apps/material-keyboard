@@ -19,6 +19,8 @@
     <string name="setup_try_title">Prova la tastiera</string>
     <string name="setup_try_detail">Tocca o scorri qualche parola qui per provarlo.</string>
     <string name="setup_try_hint">Le tue parole appaiono qui</string>
+    <string name="practice_supporting">Scrivi qui per vedere la tastiera</string>
+    <string name="practice_clear">Cancella testo</string>
     <string name="setup_choose_hex">Scegli Material Keyboard</string>
     <string name="setup_done">Fatto</string>
 
@@ -278,6 +280,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">Tema</string>
+    <string name="theme_preview_title">Anteprima della tastiera</string>
+    <string name="theme_preview_supporting">La tastiera può avere un aspetto diverso dall’app.</string>
+    <string name="theme_app_title">Tema dell’app</string>
     <string name="theme_mode">Modalità tema</string>
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Chiaro</string>
@@ -285,7 +290,9 @@
     <string name="theme_black">Nero</string>
     <string name="settings_keyboard_theme">Tema della tastiera</string>
     <string name="settings_keyboard_theme_app">Segui il tema dell’app</string>
-    <string name="settings_keyboard_theme_classic">Classico</string>
+    <string name="settings_keyboard_theme_light">Chiaro</string>
+    <string name="settings_keyboard_theme_dark">Scuro</string>
+    <string name="settings_keyboard_theme_black">Nero</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Usa colori adattivi dallo sfondo (Android 12+).</string>
     <string name="dynamic_color_unavailable">Richiede Android 12 o versioni successive</string>
@@ -396,8 +403,8 @@
     <string name="settings_words">Parole</string>
     <string name="settings_words_detail">Importa vocabolario e sostituzioni di parole da un file di parole</string>
     <string name="key_colors_detail">Usa un preset di colori dei tasti solo per i tasti, sostituendo il tema della tastiera</string>
-    <string name="theme_keyboard_title">Aspetto della tastiera</string>
-    <string name="theme_keyboard_supporting">«Segui il tema dell’app» segue Colore del tema, Material You e Modalità tema. Un preset di colori dei tasti sostituisce il tema della tastiera.</string>
+    <string name="theme_keyboard_title">Tastiera</string>
+    <string name="theme_keyboard_supporting">«Segui il tema dell’app» segue il tema dell’app. Chiaro, Scuro e Nero danno alla tastiera i suoi colori neutri.</string>
     <string name="labs_section_menu">Menu e striscia</string>
     <string name="key_sound">Clic dei tasti</string>
     <string name="key_sound_detail">Riproduce un clic quando premi i tasti; segue i Suoni al tocco del telefono</string>

@@ -19,6 +19,8 @@
     <string name="setup_try_title">কীবোর্ড ব্যবহার করে দেখুন</string>
     <string name="setup_try_detail">এটি চেষ্টা করতে এখানে কয়েকটি শব্দ ট্যাপ বা সোয়াইপ করুন।</string>
     <string name="setup_try_hint">আপনার শব্দ এখানে দেখা যাবে</string>
+    <string name="practice_supporting">কীবোর্ড দেখতে এখানে টাইপ করুন</string>
+    <string name="practice_clear">টেক্সট মুছুন</string>
     <string name="setup_choose_hex">Material Keyboard বেছে নিন</string>
     <string name="setup_done">হয়ে গেছে</string>
 
@@ -278,6 +280,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">থিম</string>
+    <string name="theme_preview_title">কীবোর্ডের প্রিভিউ</string>
+    <string name="theme_preview_supporting">কীবোর্ডের চেহারা অ্যাপ থেকে ভিন্ন হতে পারে।</string>
+    <string name="theme_app_title">অ্যাপের থিম</string>
     <string name="theme_mode">থিম মোড</string>
     <string name="theme_system">সিস্টেম</string>
     <string name="theme_light">হালকা</string>
@@ -285,7 +290,9 @@
     <string name="theme_black">কালো</string>
     <string name="settings_keyboard_theme">কীবোর্ড থিম</string>
     <string name="settings_keyboard_theme_app">অ্যাপের থিম অনুসরণ করুন</string>
-    <string name="settings_keyboard_theme_classic">ক্লাসিক</string>
+    <string name="settings_keyboard_theme_light">হালকা</string>
+    <string name="settings_keyboard_theme_dark">গাঢ়</string>
+    <string name="settings_keyboard_theme_black">কালো</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">আপনার ওয়ালপেপার থেকে অ্যাডাপ্টিভ রঙ ব্যবহার করুন (Android 12+)।</string>
     <string name="dynamic_color_unavailable">Android 12 বা তার পরবর্তী সংস্করণ প্রয়োজন</string>
@@ -396,8 +403,8 @@
     <string name="settings_words">শব্দ</string>
     <string name="settings_words_detail">একটি শব্দ ফাইল থেকে শব্দভাণ্ডার ও শব্দ প্রতিস্থাপন আমদানি করুন</string>
     <string name="key_colors_detail">শুধু কী-গুলোর জন্য একটি কী-রঙের প্রিসেট ব্যবহার করে, কীবোর্ড থিমকে অগ্রাহ্য করে</string>
-    <string name="theme_keyboard_title">কীবোর্ডের চেহারা</string>
-    <string name="theme_keyboard_supporting">«অ্যাপের থিম অনুসরণ করুন» থিমের রঙ, Material You ও থিম মোড অনুসরণ করে। কী-রঙের প্রিসেট কীবোর্ড থিমকে অগ্রাহ্য করে।</string>
+    <string name="theme_keyboard_title">কীবোর্ড</string>
+    <string name="theme_keyboard_supporting">«অ্যাপের থিম অনুসরণ করুন» অ্যাপের থিম অনুসরণ করে। হালকা, গাঢ় ও কালো কীবোর্ডকে নিজস্ব নিরপেক্ষ রং দেয়।</string>
     <string name="labs_section_menu">মেনু ও স্ট্রিপ</string>
     <string name="key_sound">কী ক্লিক</string>
     <string name="key_sound_detail">কী চাপলে একটি ক্লিক বাজায়; ফোনের টাচ শব্দ অনুসরণ করে</string>

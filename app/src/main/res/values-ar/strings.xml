@@ -19,6 +19,8 @@
     <string name="setup_try_title">جرّب لوحة المفاتيح</string>
     <string name="setup_try_detail">انقر أو اسحب بضع كلمات هنا لتجربتها.</string>
     <string name="setup_try_hint">ستظهر كلماتك هنا</string>
+    <string name="practice_supporting">اكتب هنا لترى لوحة المفاتيح</string>
+    <string name="practice_clear">مسح النص</string>
     <string name="setup_choose_hex">اختيار Material Keyboard</string>
     <string name="setup_done">تم</string>
 
@@ -322,6 +324,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">المظهر</string>
+    <string name="theme_preview_title">معاينة لوحة المفاتيح</string>
+    <string name="theme_preview_supporting">قد يبدو مظهر لوحة المفاتيح مختلفًا عن التطبيق.</string>
+    <string name="theme_app_title">مظهر التطبيق</string>
     <string name="theme_mode">وضع المظهر</string>
     <string name="theme_system">النظام</string>
     <string name="theme_light">فاتح</string>
@@ -329,7 +334,9 @@
     <string name="theme_black">أسود</string>
     <string name="settings_keyboard_theme">مظهر لوحة المفاتيح</string>
     <string name="settings_keyboard_theme_app">مطابقة مظهر التطبيق</string>
-    <string name="settings_keyboard_theme_classic">كلاسيكي</string>
+    <string name="settings_keyboard_theme_light">فاتح</string>
+    <string name="settings_keyboard_theme_dark">داكن</string>
+    <string name="settings_keyboard_theme_black">أسود</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">استخدم ألوانًا تكيفية من خلفية الشاشة (Android 12+).</string>
     <string name="dynamic_color_unavailable">يتطلب Android 12 أو أحدث</string>
@@ -440,8 +447,8 @@
     <string name="settings_words">الكلمات</string>
     <string name="settings_words_detail">استيراد المفردات واستبدالات الكلمات من ملف كلمات</string>
     <string name="key_colors_detail">يستخدم إعدادًا مسبقًا لألوان المفاتيح للمفاتيح فقط، متجاوزًا مظهر لوحة المفاتيح</string>
-    <string name="theme_keyboard_title">مظهر لوحة المفاتيح</string>
-    <string name="theme_keyboard_supporting">«مطابقة مظهر التطبيق» تتبع لون المظهر وMaterial You ووضع المظهر. إعداد ألوان المفاتيح المسبق يتجاوز مظهر لوحة المفاتيح.</string>
+    <string name="theme_keyboard_title">لوحة المفاتيح</string>
+    <string name="theme_keyboard_supporting">«مطابقة مظهر التطبيق» تتبع مظهر التطبيق. يمنح الفاتح والداكن والأسود لوحة المفاتيح ألوانًا محايدة خاصة بها.</string>
     <string name="labs_section_menu">القائمة والشريط</string>
     <string name="key_sound">نقرة المفاتيح</string>
     <string name="key_sound_detail">يشغّل نقرة عند الضغط على المفاتيح؛ يتبع أصوات اللمس في الهاتف</string>

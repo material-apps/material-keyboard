@@ -19,6 +19,8 @@
     <string name="setup_try_title">Probeer het toetsenbord</string>
     <string name="setup_try_detail">Tik of veeg hier een paar woorden om het te proberen.</string>
     <string name="setup_try_hint">Je woorden verschijnen hier</string>
+    <string name="practice_supporting">Typ hier om het toetsenbord te zien</string>
+    <string name="practice_clear">Tekst wissen</string>
     <string name="setup_choose_hex">Material Keyboard kiezen</string>
     <string name="setup_done">Klaar</string>
 
@@ -278,6 +280,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">Thema</string>
+    <string name="theme_preview_title">Voorbeeld van het toetsenbord</string>
+    <string name="theme_preview_supporting">Het toetsenbord kan er anders uitzien dan de app.</string>
+    <string name="theme_app_title">App-thema</string>
     <string name="theme_mode">Themamodus</string>
     <string name="theme_system">Systeem</string>
     <string name="theme_light">Licht</string>
@@ -285,7 +290,9 @@
     <string name="theme_black">Zwart</string>
     <string name="settings_keyboard_theme">Toetsenbordthema</string>
     <string name="settings_keyboard_theme_app">Volg app-thema</string>
-    <string name="settings_keyboard_theme_classic">Klassiek</string>
+    <string name="settings_keyboard_theme_light">Licht</string>
+    <string name="settings_keyboard_theme_dark">Donker</string>
+    <string name="settings_keyboard_theme_black">Zwart</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Gebruik adaptieve kleuren van je achtergrond (Android 12+).</string>
     <string name="dynamic_color_unavailable">Vereist Android 12 of nieuwer</string>
@@ -396,8 +403,8 @@
     <string name="settings_words">Woorden</string>
     <string name="settings_words_detail">Importeer woordenschat en woordvervangingen uit een woordenbestand</string>
     <string name="key_colors_detail">Gebruikt een toetskleurvoorinstelling alleen voor de toetsen en overschrijft het toetsenbordthema</string>
-    <string name="theme_keyboard_title">Weergave van het toetsenbord</string>
-    <string name="theme_keyboard_supporting">‘Volg app-thema’ volgt Themakleur, Material You en Themamodus. Een toetskleurvoorinstelling overschrijft het toetsenbordthema.</string>
+    <string name="theme_keyboard_title">Toetsenbord</string>
+    <string name="theme_keyboard_supporting">‘Volg app-thema’ volgt het app-thema. Licht, Donker en Zwart geven het toetsenbord eigen neutrale kleuren.</string>
     <string name="labs_section_menu">Menu en strook</string>
     <string name="key_sound">Toetsklik</string>
     <string name="key_sound_detail">Speelt een klik af wanneer je toetsen indrukt; volgt de Tikgeluiden van de telefoon</string>

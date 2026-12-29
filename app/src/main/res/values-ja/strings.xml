@@ -19,6 +19,8 @@
     <string name="setup_try_title">キーボードを試す</string>
     <string name="setup_try_detail">ここでいくつか単語をタップまたはスワイプして試します。</string>
     <string name="setup_try_hint">話した言葉がここに表示されます</string>
+    <string name="practice_supporting">キーボードを表示するにはここに入力</string>
+    <string name="practice_clear">テキストを消去</string>
     <string name="setup_choose_hex">Material Keyboard を選択</string>
     <string name="setup_done">完了</string>
 
@@ -267,6 +269,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">テーマ</string>
+    <string name="theme_preview_title">キーボードのプレビュー</string>
+    <string name="theme_preview_supporting">キーボードはアプリと異なる外観になることがあります。</string>
+    <string name="theme_app_title">アプリのテーマ</string>
     <string name="theme_mode">テーマ モード</string>
     <string name="theme_system">システム</string>
     <string name="theme_light">ライト</string>
@@ -274,7 +279,9 @@
     <string name="theme_black">ブラック</string>
     <string name="settings_keyboard_theme">キーボードのテーマ</string>
     <string name="settings_keyboard_theme_app">アプリのテーマに合わせる</string>
-    <string name="settings_keyboard_theme_classic">クラシック</string>
+    <string name="settings_keyboard_theme_light">ライト</string>
+    <string name="settings_keyboard_theme_dark">ダーク</string>
+    <string name="settings_keyboard_theme_black">ブラック</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">壁紙の色に合わせて配色します（Android 12以降）。</string>
     <string name="dynamic_color_unavailable">Android 12 以降が必要です</string>
@@ -385,8 +392,8 @@
     <string name="settings_words">単語</string>
     <string name="settings_words_detail">単語ファイルから語彙と単語の置換をインポートします</string>
     <string name="key_colors_detail">キーのみにキーの色のプリセットを使用し、キーボードのテーマを上書きします</string>
-    <string name="theme_keyboard_title">キーボードの外観</string>
-    <string name="theme_keyboard_supporting">「アプリのテーマに合わせる」はテーマの色、Material You、テーマ モードに従います。キーの色のプリセットはキーボードのテーマを上書きします。</string>
+    <string name="theme_keyboard_title">キーボード</string>
+    <string name="theme_keyboard_supporting">「アプリのテーマに合わせる」はアプリのテーマに従います。ライト、ダーク、ブラックではキーボードに独自のニュートラル カラーが使われます。</string>
     <string name="labs_section_menu">メニューとバー</string>
     <string name="key_sound">キー クリック</string>
     <string name="key_sound_detail">キーを押すとクリック音を鳴らします。スマートフォンの「タッチ音」に従います</string>

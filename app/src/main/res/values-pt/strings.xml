@@ -19,6 +19,8 @@
     <string name="setup_try_title">Experimente o teclado</string>
     <string name="setup_try_detail">Toque ou deslize algumas palavras aqui para experimentar.</string>
     <string name="setup_try_hint">Suas palavras aparecem aqui</string>
+    <string name="practice_supporting">Digite aqui para ver o teclado</string>
+    <string name="practice_clear">Limpar texto</string>
     <string name="setup_choose_hex">Escolher Material Keyboard</string>
     <string name="setup_done">Concluído</string>
 
@@ -278,6 +280,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">Tema</string>
+    <string name="theme_preview_title">Prévia do teclado</string>
+    <string name="theme_preview_supporting">O teclado pode parecer diferente do app.</string>
+    <string name="theme_app_title">Tema do app</string>
     <string name="theme_mode">Modo do tema</string>
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Claro</string>
@@ -285,7 +290,9 @@
     <string name="theme_black">Preto</string>
     <string name="settings_keyboard_theme">Tema do teclado</string>
     <string name="settings_keyboard_theme_app">Seguir o tema do app</string>
-    <string name="settings_keyboard_theme_classic">Clássico</string>
+    <string name="settings_keyboard_theme_light">Claro</string>
+    <string name="settings_keyboard_theme_dark">Escuro</string>
+    <string name="settings_keyboard_theme_black">Preto</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Use cores adaptáveis do seu papel de parede (Android 12+).</string>
     <string name="dynamic_color_unavailable">Requer Android 12 ou mais recente</string>
@@ -396,8 +403,8 @@
     <string name="settings_words">Palavras</string>
     <string name="settings_words_detail">Importar vocabulário e substituições de palavras de um arquivo de palavras</string>
     <string name="key_colors_detail">Usa uma predefinição de cores de tecla apenas para as teclas, substituindo o tema do teclado</string>
-    <string name="theme_keyboard_title">Aparência do teclado</string>
-    <string name="theme_keyboard_supporting">“Seguir o tema do app” segue a Cor do tema, o Material You e o Modo do tema. Uma predefinição de cores de tecla substitui o tema do teclado.</string>
+    <string name="theme_keyboard_title">Teclado</string>
+    <string name="theme_keyboard_supporting">“Seguir o tema do app” segue o tema do app. Claro, Escuro e Preto dão ao teclado suas próprias cores neutras.</string>
     <string name="labs_section_menu">Menu e faixa</string>
     <string name="key_sound">Clique de tecla</string>
     <string name="key_sound_detail">Reproduz um clique ao pressionar teclas; segue os Sons de toque do celular</string>

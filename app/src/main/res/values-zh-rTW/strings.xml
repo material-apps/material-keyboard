@@ -19,6 +19,8 @@
     <string name="setup_try_title">試用鍵盤</string>
     <string name="setup_try_detail">在這裡點按或滑動幾個詞語來試試。</string>
     <string name="setup_try_hint">你說的話會顯示在這裡</string>
+    <string name="practice_supporting">在這裡輸入以查看鍵盤</string>
+    <string name="practice_clear">清除文字</string>
     <string name="setup_choose_hex">選擇 Material Keyboard</string>
     <string name="setup_done">完成</string>
 
@@ -267,6 +269,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">主題</string>
+    <string name="theme_preview_title">鍵盤預覽</string>
+    <string name="theme_preview_supporting">鍵盤外觀可能與應用程式不同。</string>
+    <string name="theme_app_title">應用程式主題</string>
     <string name="theme_mode">主題模式</string>
     <string name="theme_system">跟隨系統</string>
     <string name="theme_light">淺色</string>
@@ -274,7 +279,9 @@
     <string name="theme_black">黑色</string>
     <string name="settings_keyboard_theme">鍵盤主題</string>
     <string name="settings_keyboard_theme_app">跟隨應用程式主題</string>
-    <string name="settings_keyboard_theme_classic">經典</string>
+    <string name="settings_keyboard_theme_light">淺色</string>
+    <string name="settings_keyboard_theme_dark">深色</string>
+    <string name="settings_keyboard_theme_black">黑色</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">使用桌布中的自動調色（Android 12 以上）。</string>
     <string name="dynamic_color_unavailable">需要 Android 12 以上版本</string>
@@ -385,8 +392,8 @@
     <string name="settings_words">詞語</string>
     <string name="settings_words_detail">從詞語檔案匯入詞彙和詞語取代</string>
     <string name="key_colors_detail">僅對按鍵使用按鍵色彩預設，覆寫鍵盤主題</string>
-    <string name="theme_keyboard_title">鍵盤外觀</string>
-    <string name="theme_keyboard_supporting">「跟隨應用程式主題」會跟隨主題顏色、Material You 和主題模式。按鍵色彩預設會覆寫鍵盤主題。</string>
+    <string name="theme_keyboard_title">鍵盤</string>
+    <string name="theme_keyboard_supporting">「跟隨應用程式主題」會跟隨應用程式主題。淺色、深色和黑色會賦予鍵盤專屬的中性色彩。</string>
     <string name="labs_section_menu">選單與列</string>
     <string name="key_sound">按鍵點擊聲</string>
     <string name="key_sound_detail">按下按鍵時播放點擊聲；遵循手機的觸控音效設定</string>

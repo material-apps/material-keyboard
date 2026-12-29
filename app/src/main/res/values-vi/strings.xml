@@ -19,6 +19,8 @@
     <string name="setup_try_title">Dùng thử bàn phím</string>
     <string name="setup_try_detail">Chạm hoặc vuốt vài từ tại đây để dùng thử.</string>
     <string name="setup_try_hint">Các từ của bạn sẽ xuất hiện ở đây</string>
+    <string name="practice_supporting">Gõ tại đây để xem bàn phím</string>
+    <string name="practice_clear">Xóa văn bản</string>
     <string name="setup_choose_hex">Chọn Material Keyboard</string>
     <string name="setup_done">Xong</string>
 
@@ -267,6 +269,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">Chủ đề</string>
+    <string name="theme_preview_title">Xem trước bàn phím</string>
+    <string name="theme_preview_supporting">Bàn phím có thể trông khác ứng dụng.</string>
+    <string name="theme_app_title">Chủ đề ứng dụng</string>
     <string name="theme_mode">Chế độ chủ đề</string>
     <string name="theme_system">Hệ thống</string>
     <string name="theme_light">Sáng</string>
@@ -274,7 +279,9 @@
     <string name="theme_black">Đen</string>
     <string name="settings_keyboard_theme">Chủ đề bàn phím</string>
     <string name="settings_keyboard_theme_app">Theo chủ đề ứng dụng</string>
-    <string name="settings_keyboard_theme_classic">Cổ điển</string>
+    <string name="settings_keyboard_theme_light">Sáng</string>
+    <string name="settings_keyboard_theme_dark">Tối</string>
+    <string name="settings_keyboard_theme_black">Đen</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Dùng màu thích ứng từ hình nền của bạn (Android 12+).</string>
     <string name="dynamic_color_unavailable">Yêu cầu Android 12 trở lên</string>
@@ -385,8 +392,8 @@
     <string name="settings_words">Từ</string>
     <string name="settings_words_detail">Nhập từ vựng và thay thế từ từ tệp từ</string>
     <string name="key_colors_detail">Dùng bộ màu phím đặt sẵn chỉ cho các phím, ghi đè chủ đề bàn phím</string>
-    <string name="theme_keyboard_title">Giao diện bàn phím</string>
-    <string name="theme_keyboard_supporting">“Theo chủ đề ứng dụng” tuân theo Màu chủ đề, Material You và Chế độ chủ đề. Bộ màu phím đặt sẵn ghi đè chủ đề bàn phím.</string>
+    <string name="theme_keyboard_title">Bàn phím</string>
+    <string name="theme_keyboard_supporting">“Theo chủ đề ứng dụng” tuân theo chủ đề ứng dụng. Sáng, Tối và Đen mang lại cho bàn phím các màu trung tính riêng.</string>
     <string name="labs_section_menu">Menu và dải</string>
     <string name="key_sound">Tiếng nhấp phím</string>
     <string name="key_sound_detail">Phát tiếng nhấp khi bạn nhấn phím; theo tùy chọn Âm thanh khi chạm của điện thoại</string>

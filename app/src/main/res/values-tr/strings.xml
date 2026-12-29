@@ -16,6 +16,8 @@
     <string name="setup_try_title">Klavyeyi deneyin</string>
     <string name="setup_try_detail">Denemek için buraya birkaç kelime dokunun veya kaydırın.</string>
     <string name="setup_try_hint">Söyledikleriniz burada görünür</string>
+    <string name="practice_supporting">Klavyeyi görmek için buraya yazın</string>
+    <string name="practice_clear">Metni temizle</string>
     <string name="setup_choose_hex">Material Keyboard\'u seçin</string>
     <string name="setup_done">Bitti</string>
 
@@ -276,6 +278,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">Tema</string>
+    <string name="theme_preview_title">Klavye önizlemesi</string>
+    <string name="theme_preview_supporting">Klavye uygulamadan farklı görünebilir.</string>
+    <string name="theme_app_title">Uygulama teması</string>
     <string name="theme_mode">Tema modu</string>
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Açık</string>
@@ -283,7 +288,9 @@
     <string name="theme_black">Siyah</string>
     <string name="settings_keyboard_theme">Klavye teması</string>
     <string name="settings_keyboard_theme_app">Uygulama temasıyla eşleş</string>
-    <string name="settings_keyboard_theme_classic">Klasik</string>
+    <string name="settings_keyboard_theme_light">Açık</string>
+    <string name="settings_keyboard_theme_dark">Koyu</string>
+    <string name="settings_keyboard_theme_black">Siyah</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Duvar kağıdınızdan uyarlanabilir renkler kullanın (Android 12+).</string>
     <string name="dynamic_color_unavailable">Android 12 veya üzeri gerektirir</string>
@@ -394,8 +401,8 @@
     <string name="settings_words">Kelimeler</string>
     <string name="settings_words_detail">Bir kelime dosyasından sözlük ve kelime değiştirmelerini içe aktar</string>
     <string name="key_colors_detail">Yalnızca tuşlar için bir tuş rengi ön ayarı kullanır ve klavye temasını geçersiz kılar</string>
-    <string name="theme_keyboard_title">Klavye görünümü</string>
-    <string name="theme_keyboard_supporting">“Uygulama temasıyla eşleş” Tema rengi, Material You ve Tema modunu izler. Bir tuş rengi ön ayarı klavye temasını geçersiz kılar.</string>
+    <string name="theme_keyboard_title">Klavye</string>
+    <string name="theme_keyboard_supporting">“Uygulama temasıyla eşleş” uygulama temasını izler. Açık, Koyu ve Siyah klavyeye kendi nötr renklerini verir.</string>
     <string name="labs_section_menu">Menü ve şerit</string>
     <string name="key_sound">Tuş tıklaması</string>
     <string name="key_sound_detail">Tuşlara bastığınızda bir tıklama çalar; telefonun Dokunma seslerini izler</string>

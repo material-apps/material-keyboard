@@ -19,6 +19,8 @@
     <string name="setup_try_title">Tastatur ausprobieren</string>
     <string name="setup_try_detail">Tippe oder wische hier ein paar Wörter, um es auszuprobieren.</string>
     <string name="setup_try_hint">Deine Wörter erscheinen hier</string>
+    <string name="practice_supporting">Tippe hier, um die Tastatur zu sehen</string>
+    <string name="practice_clear">Text löschen</string>
     <string name="setup_choose_hex">Material Keyboard auswählen</string>
     <string name="setup_done">Fertig</string>
 
@@ -278,6 +280,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">Design</string>
+    <string name="theme_preview_title">Tastaturvorschau</string>
+    <string name="theme_preview_supporting">Die Tastatur kann anders als die App aussehen.</string>
+    <string name="theme_app_title">App-Design</string>
     <string name="theme_mode">Designmodus</string>
     <string name="theme_system">System</string>
     <string name="theme_light">Hell</string>
@@ -285,7 +290,9 @@
     <string name="theme_black">Schwarz</string>
     <string name="settings_keyboard_theme">Tastaturdesign</string>
     <string name="settings_keyboard_theme_app">App-Design übernehmen</string>
-    <string name="settings_keyboard_theme_classic">Klassisch</string>
+    <string name="settings_keyboard_theme_light">Hell</string>
+    <string name="settings_keyboard_theme_dark">Dunkel</string>
+    <string name="settings_keyboard_theme_black">Schwarz</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Adaptive Farben aus deinem Hintergrundbild verwenden (Android 12+).</string>
     <string name="dynamic_color_unavailable">Erfordert Android 12 oder neuer</string>
@@ -396,8 +403,8 @@
     <string name="settings_words">Wörter</string>
     <string name="settings_words_detail">Vokabular und Wortersetzungen aus einer Wörterdatei importieren</string>
     <string name="key_colors_detail">Verwendet eine Tastenfarben-Voreinstellung nur für die Tasten und überschreibt das Tastaturdesign</string>
-    <string name="theme_keyboard_title">Aussehen der Tastatur</string>
-    <string name="theme_keyboard_supporting">„App-Design übernehmen“ folgt Designfarbe, Material You und Designmodus. Eine Tastenfarben-Voreinstellung überschreibt das Tastaturdesign.</string>
+    <string name="theme_keyboard_title">Tastatur</string>
+    <string name="theme_keyboard_supporting">„App-Design übernehmen“ folgt dem App-Design. Hell, Dunkel und Schwarz geben der Tastatur eigene neutrale Farben.</string>
     <string name="labs_section_menu">Menü &amp; Leiste</string>
     <string name="key_sound">Tastenklick</string>
     <string name="key_sound_detail">Spielt beim Drücken von Tasten einen Klick ab; folgt den Tippgeräuschen des Telefons</string>

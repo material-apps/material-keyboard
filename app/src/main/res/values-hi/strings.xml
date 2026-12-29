@@ -19,6 +19,8 @@
     <string name="setup_try_title">कीबोर्ड आज़माएँ</string>
     <string name="setup_try_detail">इसे आज़माने के लिए यहाँ कुछ शब्द टैप करें या स्वाइप करें।</string>
     <string name="setup_try_hint">आपके शब्द यहाँ दिखाई देंगे</string>
+    <string name="practice_supporting">कीबोर्ड देखने के लिए यहाँ टाइप करें</string>
+    <string name="practice_clear">टेक्स्ट साफ़ करें</string>
     <string name="setup_choose_hex">Material Keyboard चुनें</string>
     <string name="setup_done">हो गया</string>
 
@@ -278,6 +280,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">थीम</string>
+    <string name="theme_preview_title">कीबोर्ड पूर्वावलोकन</string>
+    <string name="theme_preview_supporting">कीबोर्ड ऐप से अलग दिख सकता है।</string>
+    <string name="theme_app_title">ऐप थीम</string>
     <string name="theme_mode">थीम मोड</string>
     <string name="theme_system">सिस्टम</string>
     <string name="theme_light">हल्का</string>
@@ -285,7 +290,9 @@
     <string name="theme_black">काला</string>
     <string name="settings_keyboard_theme">कीबोर्ड थीम</string>
     <string name="settings_keyboard_theme_app">ऐप की थीम का अनुसरण करें</string>
-    <string name="settings_keyboard_theme_classic">क्लासिक</string>
+    <string name="settings_keyboard_theme_light">हल्का</string>
+    <string name="settings_keyboard_theme_dark">गहरा</string>
+    <string name="settings_keyboard_theme_black">काला</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">अपने वॉलपेपर से अनुकूली रंग उपयोग करें (Android 12+)।</string>
     <string name="dynamic_color_unavailable">Android 12 या बाद के संस्करण की आवश्यकता है</string>
@@ -396,8 +403,8 @@
     <string name="settings_words">शब्द</string>
     <string name="settings_words_detail">शब्द फ़ाइल से शब्दावली और शब्द प्रतिस्थापन आयात करें</string>
     <string name="key_colors_detail">केवल कुंजियों के लिए कुंजी रंग प्रीसेट का उपयोग करता है, कीबोर्ड थीम को ओवरराइड करते हुए</string>
-    <string name="theme_keyboard_title">कीबोर्ड का रूप</string>
-    <string name="theme_keyboard_supporting">“ऐप की थीम का अनुसरण करें” थीम रंग, Material You और थीम मोड का अनुसरण करता है। कुंजी रंग प्रीसेट कीबोर्ड थीम को ओवरराइड करता है।</string>
+    <string name="theme_keyboard_title">कीबोर्ड</string>
+    <string name="theme_keyboard_supporting">“ऐप की थीम का अनुसरण करें” ऐप थीम का अनुसरण करता है। हल्का, गहरा और काला कीबोर्ड को उसके अपने तटस्थ रंग देते हैं।</string>
     <string name="labs_section_menu">मेन्यू और पट्टी</string>
     <string name="key_sound">कुंजी क्लिक</string>
     <string name="key_sound_detail">कुंजियाँ दबाने पर क्लिक बजाता है; फ़ोन की टच ध्वनियों का अनुसरण करता है</string>

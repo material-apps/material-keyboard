@@ -19,6 +19,8 @@
     <string name="setup_try_title">Essayez le clavier</string>
     <string name="setup_try_detail">Touchez ou glissez quelques mots ici pour l’essayer.</string>
     <string name="setup_try_hint">Vos mots apparaissent ici</string>
+    <string name="practice_supporting">Tapez ici pour voir le clavier</string>
+    <string name="practice_clear">Effacer le texte</string>
     <string name="setup_choose_hex">Choisir Material Keyboard</string>
     <string name="setup_done">Terminé</string>
 
@@ -278,6 +280,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">Thème</string>
+    <string name="theme_preview_title">Aperçu du clavier</string>
+    <string name="theme_preview_supporting">Le clavier peut avoir une apparence différente de celle de l’app.</string>
+    <string name="theme_app_title">Thème de l’app</string>
     <string name="theme_mode">Mode du thème</string>
     <string name="theme_system">Système</string>
     <string name="theme_light">Clair</string>
@@ -285,7 +290,9 @@
     <string name="theme_black">Noir</string>
     <string name="settings_keyboard_theme">Thème du clavier</string>
     <string name="settings_keyboard_theme_app">Suit le thème de l’app</string>
-    <string name="settings_keyboard_theme_classic">Classique</string>
+    <string name="settings_keyboard_theme_light">Clair</string>
+    <string name="settings_keyboard_theme_dark">Sombre</string>
+    <string name="settings_keyboard_theme_black">Noir</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Utilisez des couleurs adaptatives issues de votre fond d’écran (Android 12+).</string>
     <string name="dynamic_color_unavailable">Nécessite Android 12 ou version ultérieure</string>
@@ -396,8 +403,8 @@
     <string name="settings_words">Mots</string>
     <string name="settings_words_detail">Importer du vocabulaire et des remplacements de mots depuis un fichier de mots</string>
     <string name="key_colors_detail">Utilise un préréglage de couleurs des touches pour les touches uniquement, en remplaçant le thème du clavier</string>
-    <string name="theme_keyboard_title">Apparence du clavier</string>
-    <string name="theme_keyboard_supporting">« Suit le thème de l’app » suit la Couleur du thème, Material You et le Mode du thème. Un préréglage de couleurs des touches remplace le thème du clavier.</string>
+    <string name="theme_keyboard_title">Clavier</string>
+    <string name="theme_keyboard_supporting">« Suit le thème de l’app » suit le thème de l’app. Clair, Sombre et Noir donnent au clavier ses propres couleurs neutres.</string>
     <string name="labs_section_menu">Menu et bande</string>
     <string name="key_sound">Clic de touche</string>
     <string name="key_sound_detail">Joue un clic lorsque vous appuyez sur les touches ; suit les Sons au toucher du téléphone</string>

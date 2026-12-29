@@ -16,6 +16,8 @@
     <string name="setup_try_title">试用键盘</string>
     <string name="setup_try_detail">在这里点按或滑动几个词来试用。</string>
     <string name="setup_try_hint">你说的话会显示在这里</string>
+    <string name="practice_supporting">在此输入以查看键盘</string>
+    <string name="practice_clear">清除文字</string>
     <string name="setup_choose_hex">选择 Material Keyboard</string>
     <string name="setup_done">完成</string>
 
@@ -265,6 +267,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">主题</string>
+    <string name="theme_preview_title">键盘预览</string>
+    <string name="theme_preview_supporting">键盘外观可能与应用不同。</string>
+    <string name="theme_app_title">应用主题</string>
     <string name="theme_mode">主题模式</string>
     <string name="theme_system">跟随系统</string>
     <string name="theme_light">浅色</string>
@@ -272,7 +277,9 @@
     <string name="theme_black">黑色</string>
     <string name="settings_keyboard_theme">键盘主题</string>
     <string name="settings_keyboard_theme_app">跟随应用主题</string>
-    <string name="settings_keyboard_theme_classic">经典</string>
+    <string name="settings_keyboard_theme_light">浅色</string>
+    <string name="settings_keyboard_theme_dark">深色</string>
+    <string name="settings_keyboard_theme_black">黑色</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">使用壁纸中的自适应颜色（Android 12 及更高版本）。</string>
     <string name="dynamic_color_unavailable">需要 Android 12 或更高版本</string>
@@ -383,8 +390,8 @@
     <string name="settings_words">词语</string>
     <string name="settings_words_detail">从词语文件导入词汇和词语替换</string>
     <string name="key_colors_detail">仅对按键使用按键颜色预设，覆盖键盘主题</string>
-    <string name="theme_keyboard_title">键盘外观</string>
-    <string name="theme_keyboard_supporting">“跟随应用主题”会跟随主题颜色、Material You 和主题模式。按键颜色预设会覆盖键盘主题。</string>
+    <string name="theme_keyboard_title">键盘</string>
+    <string name="theme_keyboard_supporting">“跟随应用主题”会跟随应用主题。浅色、深色和黑色为键盘提供专属的中性颜色。</string>
     <string name="labs_section_menu">菜单与栏</string>
     <string name="key_sound">按键点击声</string>
     <string name="key_sound_detail">按下按键时播放点击声；遵循手机的触摸提示音设置</string>

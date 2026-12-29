@@ -19,6 +19,8 @@
     <string name="setup_try_title">کی بورڈ آزمائیں</string>
     <string name="setup_try_detail">آزمائش کے لیے یہاں چند الفاظ ٹیپ کریں یا سوائپ کریں۔</string>
     <string name="setup_try_hint">آپ کے الفاظ یہاں ظاہر ہوں گے</string>
+    <string name="practice_supporting">کی بورڈ دیکھنے کے لیے یہاں ٹائپ کریں</string>
+    <string name="practice_clear">متن صاف کریں</string>
     <string name="setup_choose_hex">Material Keyboard منتخب کریں</string>
     <string name="setup_done">ہو گیا</string>
 
@@ -278,6 +280,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">تھیم</string>
+    <string name="theme_preview_title">کی بورڈ کا پیش نظارہ</string>
+    <string name="theme_preview_supporting">کی بورڈ ایپ سے مختلف دکھائی دے سکتا ہے۔</string>
+    <string name="theme_app_title">ایپ تھیم</string>
     <string name="theme_mode">تھیم موڈ</string>
     <string name="theme_system">سسٹم</string>
     <string name="theme_light">ہلکا</string>
@@ -285,7 +290,9 @@
     <string name="theme_black">کالا</string>
     <string name="settings_keyboard_theme">کی بورڈ تھیم</string>
     <string name="settings_keyboard_theme_app">ایپ تھیم کے مطابق</string>
-    <string name="settings_keyboard_theme_classic">کلاسک</string>
+    <string name="settings_keyboard_theme_light">ہلکا</string>
+    <string name="settings_keyboard_theme_dark">گہرا</string>
+    <string name="settings_keyboard_theme_black">کالا</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">اپنے وال پیپر سے موافق رنگ استعمال کریں (Android 12+)۔</string>
     <string name="dynamic_color_unavailable">Android 12 یا اس سے نیا درکار ہے</string>
@@ -396,8 +403,8 @@
     <string name="settings_words">الفاظ</string>
     <string name="settings_words_detail">الفاظ کی فائل سے ذخیرہ الفاظ اور الفاظ کے متبادل درآمد کریں</string>
     <string name="key_colors_detail">صرف کیز کے لیے کی رنگوں کا پری سیٹ استعمال کرتا ہے، کی بورڈ تھیم کو اوور رائیڈ کرتے ہوئے</string>
-    <string name="theme_keyboard_title">کی بورڈ کی ظاہری شکل</string>
-    <string name="theme_keyboard_supporting">«ایپ تھیم کے مطابق» تھیم کا رنگ، Material You اور تھیم موڈ کی پیروی کرتا ہے۔ کی رنگوں کا پری سیٹ کی بورڈ تھیم کو اوور رائیڈ کرتا ہے۔</string>
+    <string name="theme_keyboard_title">کی بورڈ</string>
+    <string name="theme_keyboard_supporting">«ایپ تھیم کے مطابق» ایپ تھیم کی پیروی کرتا ہے۔ ہلکا، گہرا اور کالا کی بورڈ کو اس کے اپنے غیر جانبدار رنگ دیتے ہیں۔</string>
     <string name="labs_section_menu">مینو اور پٹی</string>
     <string name="key_sound">کی کلک</string>
     <string name="key_sound_detail">کیز دبانے پر کلک چلاتا ہے؛ فون کی ٹچ آوازوں کی پیروی کرتا ہے</string>

@@ -19,6 +19,8 @@
     <string name="setup_try_title">Coba keyboard</string>
     <string name="setup_try_detail">Ketuk atau geser beberapa kata di sini untuk mencobanya.</string>
     <string name="setup_try_hint">Kata-kata Anda muncul di sini</string>
+    <string name="practice_supporting">Ketik di sini untuk melihat keyboard</string>
+    <string name="practice_clear">Hapus teks</string>
     <string name="setup_choose_hex">Pilih Material Keyboard</string>
     <string name="setup_done">Selesai</string>
 
@@ -267,6 +269,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">Tema</string>
+    <string name="theme_preview_title">Pratinjau keyboard</string>
+    <string name="theme_preview_supporting">Keyboard bisa terlihat berbeda dari aplikasi.</string>
+    <string name="theme_app_title">Tema aplikasi</string>
     <string name="theme_mode">Mode tema</string>
     <string name="theme_system">Sistem</string>
     <string name="theme_light">Terang</string>
@@ -274,7 +279,9 @@
     <string name="theme_black">Hitam</string>
     <string name="settings_keyboard_theme">Tema keyboard</string>
     <string name="settings_keyboard_theme_app">Ikuti tema aplikasi</string>
-    <string name="settings_keyboard_theme_classic">Klasik</string>
+    <string name="settings_keyboard_theme_light">Terang</string>
+    <string name="settings_keyboard_theme_dark">Gelap</string>
+    <string name="settings_keyboard_theme_black">Hitam</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Gunakan warna adaptif dari wallpaper Anda (Android 12+).</string>
     <string name="dynamic_color_unavailable">Memerlukan Android 12 atau lebih baru</string>
@@ -385,8 +392,8 @@
     <string name="settings_words">Kata</string>
     <string name="settings_words_detail">Impor kosakata dan penggantian kata dari berkas kata</string>
     <string name="key_colors_detail">Menggunakan prasetel warna tombol hanya untuk tombol, menimpa tema keyboard</string>
-    <string name="theme_keyboard_title">Tampilan keyboard</string>
-    <string name="theme_keyboard_supporting">«Ikuti tema aplikasi» mengikuti Warna tema, Material You, dan Mode tema. Prasetel warna tombol menimpa tema keyboard.</string>
+    <string name="theme_keyboard_title">Keyboard</string>
+    <string name="theme_keyboard_supporting">«Ikuti tema aplikasi» mengikuti tema aplikasi. Terang, Gelap, dan Hitam memberi keyboard warna netralnya sendiri.</string>
     <string name="labs_section_menu">Menu &amp; strip</string>
     <string name="key_sound">Klik tombol</string>
     <string name="key_sound_detail">Memutar klik saat Anda menekan tombol; mengikuti Suara ketukan ponsel</string>

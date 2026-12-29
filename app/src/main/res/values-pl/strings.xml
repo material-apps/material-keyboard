@@ -19,6 +19,8 @@
     <string name="setup_try_title">Wypróbuj klawiaturę</string>
     <string name="setup_try_detail">Stuknij lub przesuń tutaj kilka słów, aby wypróbować.</string>
     <string name="setup_try_hint">Twoje słowa pojawią się tutaj</string>
+    <string name="practice_supporting">Pisz tutaj, aby zobaczyć klawiaturę</string>
+    <string name="practice_clear">Wyczyść tekst</string>
     <string name="setup_choose_hex">Wybierz Material Keyboard</string>
     <string name="setup_done">Gotowe</string>
 
@@ -300,6 +302,9 @@
 
     <!-- Theme and About (0.1.28) -->
     <string name="settings_theme">Motyw</string>
+    <string name="theme_preview_title">Podgląd klawiatury</string>
+    <string name="theme_preview_supporting">Klawiatura może wyglądać inaczej niż aplikacja.</string>
+    <string name="theme_app_title">Motyw aplikacji</string>
     <string name="theme_mode">Tryb motywu</string>
     <string name="theme_system">Systemowy</string>
     <string name="theme_light">Jasny</string>
@@ -307,7 +312,9 @@
     <string name="theme_black">Czarny</string>
     <string name="settings_keyboard_theme">Motyw klawiatury</string>
     <string name="settings_keyboard_theme_app">Zgodny z motywem aplikacji</string>
-    <string name="settings_keyboard_theme_classic">Klasyczny</string>
+    <string name="settings_keyboard_theme_light">Jasny</string>
+    <string name="settings_keyboard_theme_dark">Ciemny</string>
+    <string name="settings_keyboard_theme_black">Czarny</string>
     <string name="dynamic_color_title">Material You</string>
     <string name="dynamic_color_subtitle">Używaj kolorów adaptacyjnych z tapety (Android 12+).</string>
     <string name="dynamic_color_unavailable">Wymaga Androida 12 lub nowszego</string>
@@ -418,8 +425,8 @@
     <string name="settings_words">Słowa</string>
     <string name="settings_words_detail">Importuj słownictwo i zamiany słów z pliku słów</string>
     <string name="key_colors_detail">Używa presetu kolorów klawiszy tylko dla klawiszy, zastępując motyw klawiatury</string>
-    <string name="theme_keyboard_title">Wygląd klawiatury</string>
-    <string name="theme_keyboard_supporting">„Zgodny z motywem aplikacji” stosuje Kolor motywu, Material You i Tryb motywu. Preset kolorów klawiszy zastępuje motyw klawiatury.</string>
+    <string name="theme_keyboard_title">Klawiatura</string>
+    <string name="theme_keyboard_supporting">„Zgodny z motywem aplikacji” stosuje motyw aplikacji. Jasny, Ciemny i Czarny nadają klawiaturze własne neutralne kolory.</string>
     <string name="labs_section_menu">Menu i pasek</string>
     <string name="key_sound">Kliknięcie klawisza</string>
     <string name="key_sound_detail">Odtwarza kliknięcie po naciśnięciu klawisza; jest zgodna z Dźwiękami dotyku w telefonie</string>
